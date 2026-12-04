@@ -1,0 +1,43 @@
+{
+  "credentials": {
+    "HF_TOKEN": {
+      "present": false,
+      "purpose": "Model access and competition artifact upload"
+    },
+    "MODAL_TOKEN_ID": {
+      "present": false,
+      "purpose": "Modal GPU access"
+    },
+    "MODAL_TOKEN_SECRET": {
+      "present": false,
+      "purpose": "Modal GPU access"
+    },
+    "OPENROUTER_API_KEY": {
+      "present": true,
+      "purpose": "Optional hosted generation and judging"
+    },
+    "WHITECIRCLE_API_KEY": {
+      "present": true,
+      "purpose": "Optional White Circle trajectory scoring"
+    }
+  },
+  "gpu_device_present": false,
+  "non_secret_settings": [
+    "Hugging Face namespace",
+    "White Circle environment ID",
+    "GPU credit allocation and limits"
+  ],
+  "nvidia_smi_available": false,
+  "offline_foundation_requires_secrets": false,
+  "whitecircle": {
+    "active_condition_count": null,
+    "authenticated": null,
+    "environment_required": true,
+    "http_status": null,
+    "referenced_environment_count": null,
+    "region": null,
+    "selected_environment_condition_count": null,
+    "selected_environment_policy_count": null,
+    "status": "region_required"
+  }
+}

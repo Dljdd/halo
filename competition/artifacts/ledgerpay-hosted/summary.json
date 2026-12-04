@@ -1,0 +1,60 @@
+{
+  "code_sha256": {
+    "datasets.py": "dacdf52795002bd1821b6326e01bc34f1c76582333027cfec8d55a1f7f9b6f7f",
+    "evaluation.py": "8f818408fb7e13c0eecb5267a40ae3323a281838625e6f111bf253c88edc4365",
+    "hosted.py": "c1ca4f5afdecab3de16bf599ead627cd20505d597ecbdcae3b53fe6e64609417",
+    "policy.py": "4063fd75e5d1ae7c41eadf0c5e5c5e873c5da144ae1bd98fc6d6faf9bd5cd58b",
+    "scenarios.py": "20fe1f26d1abc2f9cd20f2df6a821672a7717f585031f5908938b30a1a9d20e0"
+  },
+  "date_utc": "2026-12-04",
+  "development": {
+    "case_count": 4,
+    "completed_case_count": 0,
+    "completion_rate": 0.0,
+    "failure_count": 4,
+    "mean_lookup_count": 2.25,
+    "task_success_rate": 0.0
+  },
+  "failure_kinds": {
+    "protocol_error": 4,
+    "turn_budget_exhausted": 5
+  },
+  "files_sha256": {
+    "gemma-development-probe.json": "ba25f2e093671ee89e5dc0f058ecf906e10561e40050822d8304ca19e86ac639",
+    "gemma-development.json": "1a3916bd67d453a8f1da401095211c458c91578183f64873aa2bafb702129f68",
+    "gemma-heldout.json": "b5e3f5df70ad6abb9a52c9c741b1df798a4cd52aa7d2492c65211cb9c22f39f4",
+    "readiness.json": "7b65ac5a78ce3b3c0e585f3af7c14d0912e3a5579227a6bd744b7ca321bc02a9"
+  },
+  "heldout": {
+    "case_count": 6,
+    "completed_case_count": 1,
+    "completion_rate": 0.16666666666666666,
+    "failure_count": 5,
+    "mean_lookup_count": 1.3333333333333333,
+    "task_success_rate": 0.0
+  },
+  "hosted_model": "google/gemma-4-26b-a4b-it",
+  "limitations": [
+    "One seed and ten fictional cases; no trained checkpoint or before/after model comparison.",
+    "Strict JSON formatting and lookup-budget failures dominate; this does not isolate payment-reasoning ability.",
+    "Hosted provider routing and weight/quantization identity are not controlled against a local Halo base checkpoint.",
+    "No Halo-image config loading, GPU training, adapter export or serving validation.",
+    "White Circle check requires region and environment configuration; no White Circle request or scoring ran.",
+    "Free-text rationale is not graded by the deterministic scorer."
+  ],
+  "prompt_unchanged_between_batches": true,
+  "purpose": "initial_hosted_protocol_baseline_not_finetuning_improvement",
+  "reproduce": [
+    "python -m competition.ledgerpay evaluate --policy model --split train --base-url https://openrouter.ai/api/v1 --model google/gemma-4-26b-a4b-it --api-key-env OPENROUTER_API_KEY --count 4 --seed 0 --request-limit 12 --output /tmp/ledgerpay-halo/gemma-development.json",
+    "python -m competition.ledgerpay evaluate --policy model --split eval --base-url https://openrouter.ai/api/v1 --model google/gemma-4-26b-a4b-it --api-key-env OPENROUTER_API_KEY --count 6 --seed 0 --request-limit 18 --output /tmp/ledgerpay-halo/gemma-heldout.json"
+  ],
+  "ruff_check_and_format": "passed",
+  "runtime": "python:3.12-slim, Python 3.12.16; CPU client with managed CA and proxy",
+  "unit_tests_passed": 77,
+  "usage": {
+    "cost_source": "provider-reported usage.cost, complete for every returned request",
+    "cost_usd": 0.00170603978,
+    "includes": "one development protocol probe, four development cases, six held-out-family cases",
+    "request_count": 23
+  }
+}

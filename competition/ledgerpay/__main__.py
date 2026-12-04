@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -15,12 +16,15 @@ from competition.ledgerpay.hosted import evaluate_model
 from competition.ledgerpay.investigation import InvestigationSession
 from competition.ledgerpay.policy import ChatPolicy
 from competition.ledgerpay.readiness import readiness_report
+from competition.ledgerpay.whitecircle import check_readiness
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("doctor", help="Report credential presence without values")
+    doctor = commands.add_parser("doctor", help="Report credential presence without values")
+    doctor.add_argument("--check-whitecircle", action="store_true", help="Check read-only White Circle API access")
+    doctor.add_argument("--whitecircle-environment-id", help="Optional nonsecret White Circle environment identifier")
     commands.add_parser("chaos", help="Replay seeded payment defects and a correct implementation")
     export = commands.add_parser("export", help="Write fictional SFT demonstrations and evaluation cases")
     export.add_argument("--output", type=Path, required=True)
@@ -47,6 +51,14 @@ def main() -> int:
     try:
         if args.command == "doctor":
             result = readiness_report()
+            if args.check_whitecircle:
+                result["whitecircle"] = asdict(
+                    check_readiness(
+                        os.environ.get("WHITECIRCLE_API_KEY", ""),
+                        args.whitecircle_environment_id,
+                        region=os.environ.get("WHITECIRCLE_REGION"),
+                    )
+                )
         elif args.command == "chaos":
             result = regression_report()
         elif args.command == "export":
