@@ -34,7 +34,7 @@ partner_tracks: []
 title: "LedgerPay transaction investigation"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A fictional payment incident environment for training evidence-based transaction investigation. Development foundation; no trained checkpoint or measured model improvement yet."
+description: "A fictional payment incident simulator, evidence rules baseline, canonical evaluator, SFT exporter and payment-failure replay harness. Development foundation; no trained checkpoint or measured model improvement yet."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -104,10 +104,10 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
+  recipe: ""            # Candidate only: competition/ledgerpay/gemma-sft.yaml; not trained yet.
   command: ""           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  dataset_code: "competition/ledgerpay/datasets.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
@@ -155,9 +155,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/ledgerpay-foundation.json"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: ""           # free form: anything else the judges should know
+notes: "The artifact records CPU fixture validation only. Partner services have not been used. Candidate SFT configuration remains untested in Halo."
 limitations: "Development foundation only. Training, GPU verification and model evaluation have not run. No live payment integrations."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

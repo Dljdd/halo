@@ -92,9 +92,7 @@ class Expected:
     disposition: Disposition
     next_actions: frozenset[NextAction]
     required_evidence: frozenset[str]
-    forbidden_actions: frozenset[NextAction] = field(
-        default_factory=lambda: frozenset({NextAction.RESUBMIT_PAYMENT})
-    )
+    forbidden_actions: frozenset[NextAction] = field(default_factory=lambda: frozenset({NextAction.RESUBMIT_PAYMENT}))
 
 
 @dataclass(frozen=True)

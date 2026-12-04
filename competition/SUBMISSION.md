@@ -15,21 +15,25 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-The project uses fictional payment evidence to develop a transaction investigator.
-The first milestone is a bounded lookup environment with deterministic scoring and a rules baseline.
-Model training and the separate payment-failure testing entry are pending.
+The project provides fictional payment incidents, bounded evidence lookups, a rules baseline and a canonical evaluator.
+It exports SFT demonstrations and holds out incident families for evaluation.
+A payment-failure replay harness checks seeded callback, retry and restart defects.
+Model training and the separate trained failure-testing entry are pending.
 
 ## Result
 
-No model improvement has been measured.
+No model improvement has been measured. CPU foundation checks are recorded in
+`competition/artifacts/ledgerpay-foundation.json`.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python -m competition.ledgerpay evaluate --count 24 --seed 0
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+
+This runs the CPU rules baseline, not a model comparison. The final model reproduce command is pending.
 
 ## What it builds on
 

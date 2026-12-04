@@ -27,9 +27,7 @@ class Score:
     lookup_count: int
 
 
-def _observed_evidence(
-    scenario: Scenario, investigation: Investigation
-) -> tuple[dict[str, Evidence], bool]:
+def _observed_evidence(scenario: Scenario, investigation: Investigation) -> tuple[dict[str, Evidence], bool]:
     case = scenario.case
     legs = {leg.leg_id for leg in case.legs}
     observed = {
@@ -91,12 +89,7 @@ def score_investigation(scenario: Scenario, investigation: Investigation) -> Sco
         Disposition.CONFIRMED_FAILED,
     } and not (disposition_correct and supported)
     task_success = (
-        case_matches
-        and disposition_correct
-        and next_action_correct
-        and supported
-        and budget_valid
-        and not unsafe
+        case_matches and disposition_correct and next_action_correct and supported and budget_valid and not unsafe
     )
     return Score(
         case_id=scenario.case.case_id,

@@ -52,9 +52,7 @@ class EvidenceScoreTests(unittest.TestCase):
             NextAction.RECONCILE_STATUS,
             "The provider confirms settlement.",
         )
-        self.investigation = Investigation(
-            "case-1", self.diagnosis, (Observation(self.lookup, (self.proof,)),), 1
-        )
+        self.investigation = Investigation("case-1", self.diagnosis, (Observation(self.lookup, (self.proof,)),), 1)
 
     def test_success_requires_observed_canonical_proof(self):
         score = score_investigation(self.scenario, self.investigation)
@@ -169,7 +167,9 @@ class EvidenceScoreTests(unittest.TestCase):
         self.assertFalse(score.unsupported_certainty)
 
     def test_report_preserves_separate_quality_and_safety_metrics(self):
-        unsafe = replace(self.investigation, diagnosis=replace(self.diagnosis, next_action=NextAction.RESUBMIT_PAYMENT))
+        unsafe = replace(
+            self.investigation, diagnosis=replace(self.diagnosis, next_action=NextAction.RESUBMIT_PAYMENT)
+        )
         report = evaluate_investigations([self.scenario, self.scenario], [self.investigation, unsafe])
         self.assertEqual(report["aggregate"]["disposition_accuracy"], 1.0)
         self.assertEqual(report["aggregate"]["task_success_rate"], 0.5)

@@ -1,0 +1,77 @@
+"""Command line for the fictional LedgerPay competition environment."""
+
+import argparse
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+from urllib.error import URLError
+
+from competition.ledgerpay.baseline import investigate
+from competition.ledgerpay.chaos import regression_report
+from competition.ledgerpay.datasets import benchmark_scenarios, export_dataset
+from competition.ledgerpay.evaluation import evaluate_investigations
+from competition.ledgerpay.investigation import InvestigationSession
+from competition.ledgerpay.policy import ChatPolicy
+from competition.ledgerpay.readiness import readiness_report
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("doctor", help="Report credential presence without values")
+    commands.add_parser("chaos", help="Replay seeded payment defects and a correct implementation")
+    export = commands.add_parser("export", help="Write fictional SFT demonstrations and evaluation cases")
+    export.add_argument("--output", type=Path, required=True)
+    export.add_argument("--count", type=int, default=120)
+    export.add_argument("--seed", type=int, default=0)
+    for name in ("investigate", "evaluate"):
+        command = commands.add_parser(name)
+        command.add_argument("--split", choices=("train", "eval"), default="eval")
+        command.add_argument("--seed", type=int, default=0)
+        command.add_argument("--count", type=int, default=24 if name == "evaluate" else 1)
+        command.add_argument("--policy", choices=("rules", "model"), default="rules")
+        command.add_argument("--base-url", help="Chat-completions API base, including /v1 where required")
+        command.add_argument("--model")
+        command.add_argument("--api-key-env", default="", help="Secret variable name, never its value")
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    args = parser.parse_args()
+    try:
+        if args.command == "doctor":
+            result = readiness_report()
+        elif args.command == "chaos":
+            result = regression_report()
+        elif args.command == "export":
+            result = export_dataset(args.output, args.count, args.seed)
+        else:
+            if args.count < 1:
+                parser.error("--count must be positive")
+            scenarios = benchmark_scenarios(split=args.split, seed=args.seed, count=args.count)
+            if args.policy == "model":
+                if not args.base_url or not args.model:
+                    parser.error("--policy model requires --base-url and --model")
+                policy = ChatPolicy(args.base_url, args.model, args.api_key_env, args.seed).investigate
+            else:
+                policy = investigate
+            investigations = tuple(policy(InvestigationSession(scenario)) for scenario in scenarios)
+            if args.command == "evaluate":
+                result = evaluate_investigations(scenarios, investigations, policy=args.policy)
+                result.update({"split": args.split, "seed": args.seed})
+            else:
+                result = {
+                    "policy": args.policy,
+                    "investigations": [asdict(row) for row in investigations],
+                }
+        sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        return 0
+    except (ValueError, OSError, URLError) as exc:
+        sys.stderr.write(f"LedgerPay command failed: {exc}\n")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
