@@ -143,9 +143,8 @@ class _Payout:
                     raise ValueError("reconciliation requires a payout intent")
                 key = self.current_key
                 if key is None:
-                    if bug != Bug.CRASH_RECOVERY or not self.restarted:
-                        if not self.queue:
-                            self.queue.append("obligation-1")
+                    if (bug != Bug.CRASH_RECOVERY or not self.restarted) and not self.queue:
+                        self.queue.append("obligation-1")
                 elif self.timed_out and key not in self.known_keys:
                     if bug == Bug.AMBIGUOUS_RETRY:
                         self.queue.append(f"retry-{len(self.evidence)}")

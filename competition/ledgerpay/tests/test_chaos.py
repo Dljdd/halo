@@ -81,8 +81,14 @@ class ChaosTests(TestCase):
 
     def test_oracle_uses_records_instead_of_disposition_or_bug_label(self):
         replay = run_sequence([])
-        unsupported = Evidence("forged", Source.INTERNAL, "fictional-order-1", "fiat-payout", 1,
-                               {"kind": "order_settled", "operation_id": "missing"})
+        unsupported = Evidence(
+            "forged",
+            Source.INTERNAL,
+            "fictional-order-1",
+            "fiat-payout",
+            1,
+            {"kind": "order_settled", "operation_id": "missing"},
+        )
         altered = replace(replay, evidence=(unsupported,), disposition=Disposition.IN_FLIGHT)
         self.assertEqual(find_violations(altered), ("unsupported_settlement",))
         self.assertEqual(find_violations(replace(replay, disposition=Disposition.SETTLED)), ())
@@ -90,14 +96,19 @@ class ChaosTests(TestCase):
     def test_replays_are_deterministic(self):
         for case in regression_report()["cases"]:
             with self.subTest(bug=case["bug"]):
-                self.assertEqual(run_sequence(case["events"], case["bug"]),
-                                 run_sequence(case["events"], case["bug"]))
+                self.assertEqual(run_sequence(case["events"], case["bug"]), run_sequence(case["events"], case["bug"]))
 
     def test_internal_status_cannot_replace_provider_completion_evidence(self):
-        replay = run_sequence([
-            "confirm_deposit", "confirm_conversion", "request_payout", "drain_worker",
-            "provider_accepts_request", "deliver_callback",
-        ])
+        replay = run_sequence(
+            [
+                "confirm_deposit",
+                "confirm_conversion",
+                "request_payout",
+                "drain_worker",
+                "provider_accepts_request",
+                "deliver_callback",
+            ]
+        )
         records = tuple(
             replace(record, source=Source.INTERNAL) if record.facts["kind"] == "provider_completed" else record
             for record in replay.evidence
