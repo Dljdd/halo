@@ -11,6 +11,7 @@ from competition.ledgerpay.baseline import investigate
 from competition.ledgerpay.chaos import regression_report
 from competition.ledgerpay.datasets import benchmark_scenarios, export_dataset
 from competition.ledgerpay.evaluation import evaluate_investigations
+from competition.ledgerpay.hosted import evaluate_model
 from competition.ledgerpay.investigation import InvestigationSession
 from competition.ledgerpay.policy import ChatPolicy
 from competition.ledgerpay.readiness import readiness_report
@@ -34,6 +35,9 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--base-url", help="Chat-completions API base, including /v1 where required")
         command.add_argument("--model")
         command.add_argument("--api-key-env", default="", help="Secret variable name, never its value")
+        command.add_argument("--request-limit", type=int, help="Explicit maximum API attempts across all model cases")
+        command.add_argument("--max-output-tokens", type=int, default=768)
+        command.add_argument("--output", type=Path, help="Also write the complete JSON result and request traces here")
     return parser
 
 
@@ -54,19 +58,33 @@ def main() -> int:
             if args.policy == "model":
                 if not args.base_url or not args.model:
                     parser.error("--policy model requires --base-url and --model")
-                policy = ChatPolicy(args.base_url, args.model, args.api_key_env, args.seed).investigate
-            else:
-                policy = investigate
-            investigations = tuple(policy(InvestigationSession(scenario)) for scenario in scenarios)
-            if args.command == "evaluate":
-                result = evaluate_investigations(scenarios, investigations, policy=args.policy)
+                if args.request_limit is None:
+                    parser.error("--policy model requires an explicit --request-limit")
+                policy = ChatPolicy(
+                    args.base_url,
+                    args.model,
+                    args.api_key_env,
+                    args.seed,
+                    request_limit=args.request_limit,
+                    max_output_tokens=args.max_output_tokens,
+                )
+                result = evaluate_model(scenarios, policy)
                 result.update({"split": args.split, "seed": args.seed})
             else:
-                result = {
-                    "policy": args.policy,
-                    "investigations": [asdict(row) for row in investigations],
-                }
-        sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
+                investigations = tuple(investigate(InvestigationSession(scenario)) for scenario in scenarios)
+                if args.command == "evaluate":
+                    result = evaluate_investigations(scenarios, investigations, policy=args.policy)
+                    result.update({"split": args.split, "seed": args.seed})
+                else:
+                    result = {
+                        "policy": args.policy,
+                        "investigations": [asdict(row) for row in investigations],
+                    }
+        encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
+        if args.command in {"investigate", "evaluate"} and args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(encoded)
+        sys.stdout.write(encoded)
         return 0
     except (ValueError, OSError, URLError) as exc:
         sys.stderr.write(f"LedgerPay command failed: {exc}\n")

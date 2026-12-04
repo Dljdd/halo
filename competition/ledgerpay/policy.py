@@ -1,8 +1,12 @@
 """JSON investigation protocol and an optional chat-completions client."""
 
 import json
+import math
 import os
+from copy import deepcopy
 from dataclasses import asdict
+from http.client import HTTPException
+from time import monotonic
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -70,58 +74,155 @@ def validate_endpoint(base_url: str, api_key_env: str = "") -> str:
     return base_url.rstrip("/") + "/chat/completions"
 
 
+class PolicyFailure(ValueError):
+    def __init__(self, kind: str):
+        messages = {
+            "protocol_error": "Model response did not match the JSON action protocol",
+            "turn_budget_exhausted": "Model did not finish within the investigation turn budget",
+            "request_limit_exhausted": "The explicit API request limit was reached",
+            "response_error": "Model endpoint returned no valid text assistant response",
+            "transport_error": "Model response transport failed",
+            "missing_credential": "The configured model credential is missing",
+            "invalid_credential": "The configured model credential contains invalid header characters",
+        }
+        super().__init__(messages[kind])
+        self.kind = kind
+
+
+def _usage(value: object) -> dict:
+    usage = value if isinstance(value, dict) else {}
+    result = {}
+    for name in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        count = usage.get(name)
+        result[name] = count if isinstance(count, int) and not isinstance(count, bool) and count >= 0 else None
+    cost = usage.get("cost")
+    result["cost_usd"] = (
+        cost
+        if isinstance(cost, (int, float)) and not isinstance(cost, bool) and math.isfinite(cost) and cost >= 0
+        else None
+    )
+    return result
+
+
 class ChatPolicy:
-    def __init__(self, base_url: str, model: str, api_key_env: str = "", seed: int = 0):
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        api_key_env: str = "",
+        seed: int = 0,
+        *,
+        request_limit: int = 1,
+        max_output_tokens: int = 768,
+    ):
+        if isinstance(request_limit, bool) or not isinstance(request_limit, int) or request_limit < 1:
+            raise ValueError("request_limit must be a positive integer")
+        if isinstance(max_output_tokens, bool) or not isinstance(max_output_tokens, int) or max_output_tokens < 1:
+            raise ValueError("max_output_tokens must be a positive integer")
+        if not isinstance(model, str) or not model:
+            raise ValueError("model must be a nonempty identifier")
         self.endpoint = validate_endpoint(base_url, api_key_env)
         self.model = model
         self.api_key_env = api_key_env
         self.seed = seed
+        self.request_limit = request_limit
+        self.max_output_tokens = max_output_tokens
+        self._request_traces: list[dict] = []
+        self._case_id: str | None = None
+
+    @property
+    def request_traces(self) -> tuple[dict, ...]:
+        return deepcopy(tuple(self._request_traces))
+
+    @property
+    def parameters(self) -> dict:
+        return {"model": self.model, "temperature": 0, "max_tokens": self.max_output_tokens, "seed": self.seed}
+
+    @property
+    def usage(self) -> dict:
+        requests = self._request_traces
+        result = {"request_count": len(requests), "request_limit": self.request_limit}
+        for name in ("prompt_tokens", "completion_tokens", "total_tokens", "cost_usd"):
+            reported = [trace["usage"][name] for trace in requests if trace["usage"][name] is not None]
+            result[name] = sum(reported) if reported else None
+            result[f"{name}_reported_requests"] = len(reported)
+        result["cost_complete"] = bool(requests) and result["cost_usd_reported_requests"] == len(requests)
+        return result
 
     def investigate(self, session):
+        self._case_id = session.case.case_id
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(asdict(session.case), sort_keys=True)},
         ]
         for _ in range(session.case.lookup_budget + 1):
             response = self.complete(messages)
-            action = parse_action(response)
+            try:
+                action = parse_action(response)
+            except ValueError as exc:
+                raise PolicyFailure("protocol_error") from exc
             messages.append({"role": "assistant", "content": response})
             if isinstance(action, Diagnosis):
                 return session.finish(action)
             observation = session.lookup(action)
             messages.append({"role": "user", "content": json.dumps(asdict(observation), sort_keys=True)})
-        raise ValueError("Model did not finish within the investigation turn budget")
+        raise PolicyFailure("turn_budget_exhausted")
 
     def complete(self, messages: list[dict[str, str]]) -> str:
+        if len(self._request_traces) >= self.request_limit:
+            raise PolicyFailure("request_limit_exhausted")
         headers = {"Content-Type": "application/json"}
         if self.api_key_env:
             token = os.environ.get(self.api_key_env, "")
             if not token:
-                raise ValueError(f"Missing environment secret: {self.api_key_env}")
+                raise PolicyFailure("missing_credential")
+            if not token.isascii() or not token.isprintable() or any(character.isspace() for character in token):
+                raise PolicyFailure("invalid_credential")
             headers["Authorization"] = f"Bearer {token}"
         request = Request(
             self.endpoint,
-            data=json.dumps(
-                {
-                    "model": self.model,
-                    "messages": messages,
-                    "temperature": 0,
-                    "max_tokens": 768,
-                    "seed": self.seed,
-                }
-            ).encode(),
+            data=json.dumps({**self.parameters, "messages": messages}).encode(),
             headers=headers,
             method="POST",
         )
-        with build_opener(RejectRedirects()).open(request, timeout=60) as response:
-            value = json.load(response)
+        trace = {
+            "request_index": len(self._request_traces) + 1,
+            "case_id": self._case_id,
+            "requested_model": self.model,
+            "returned_model": None,
+            "endpoint": self.endpoint,
+            "request_parameters": self.parameters,
+            "messages": deepcopy(messages),
+            "response": None,
+            "usage": _usage(None),
+            "error_type": None,
+            "elapsed_seconds": None,
+        }
+        self._request_traces.append(trace)
+        started = monotonic()
         try:
-            content = value["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError) as exc:
-            raise ValueError("Model endpoint returned no assistant content") from exc
-        if not isinstance(content, str):
-            raise ValueError("Model endpoint returned non-text assistant content")
-        return content
+            with build_opener(RejectRedirects()).open(request, timeout=60) as response:
+                value = json.load(response)
+            if not isinstance(value, dict):
+                raise PolicyFailure("response_error")
+            trace["usage"] = _usage(value.get("usage"))
+            trace["returned_model"] = value.get("model") if isinstance(value.get("model"), str) else None
+            try:
+                content = value["choices"][0]["message"]["content"]
+            except (KeyError, IndexError, TypeError) as exc:
+                raise PolicyFailure("response_error") from exc
+            if not isinstance(content, str):
+                raise PolicyFailure("response_error")
+            trace["response"] = content
+            return content
+        except HTTPException as exc:
+            trace["error_type"] = type(exc).__name__
+            raise PolicyFailure("transport_error") from exc
+        except (ValueError, OSError) as exc:
+            trace["error_type"] = type(exc).__name__
+            raise
+        finally:
+            trace["elapsed_seconds"] = monotonic() - started
 
 
 class RejectRedirects(HTTPRedirectHandler):
