@@ -155,9 +155,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/artifacts/ledgerpay-foundation.json", "competition/artifacts/ledgerpay-hosted/summary.json", "competition/artifacts/ledgerpay-hosted/gemma-development-probe.json", "competition/artifacts/ledgerpay-hosted/gemma-development.json", "competition/artifacts/ledgerpay-hosted/gemma-heldout.json", "competition/artifacts/ledgerpay-hosted/readiness.json"]
+artifacts: ["competition/artifacts/ledgerpay-foundation.json", "competition/artifacts/ledgerpay-hosted/summary.json", "competition/artifacts/ledgerpay-hosted/gemma-development-probe.json", "competition/artifacts/ledgerpay-hosted/gemma-development.json", "competition/artifacts/ledgerpay-hosted/gemma-heldout.json", "competition/artifacts/ledgerpay-hosted/readiness.json", "competition/artifacts/ledgerpay-whitecircle-access.json"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "CPU tests and a small hosted Gemma baseline are recorded in artifacts. Model-result fields remain empty because no trained checkpoint comparison exists. Candidate SFT configuration remains untested in Halo."
+notes: "CPU tests, a small hosted Gemma baseline and read-only White Circle access verification are recorded in artifacts. White Circle environment settings are saved locally; scoring policies remain unconfigured. No trained checkpoint comparison exists, and the candidate SFT configuration remains untested in Halo."
 limitations: "No training or GPU verification. Hosted pilot failures are dominated by JSON protocol and lookup budgets; payment-reasoning gains are unmeasured. No live payment integrations or White Circle scoring."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

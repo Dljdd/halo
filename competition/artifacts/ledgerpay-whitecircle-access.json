@@ -1,0 +1,30 @@
+{
+  "api_version": "2026-06-01",
+  "date_utc": "2026-12-05",
+  "endpoint": "https://us.whitecircle.com/api/condition/list",
+  "limitation": "The environment has no policy references; event scoring is not configured or verified.",
+  "local_settings": {
+    "contains_api_key": false,
+    "git_ignored": true,
+    "path": ".env",
+    "source": "existing environment reference returned by authenticated White Circle API",
+    "variables": [
+      "WHITECIRCLE_REGION",
+      "WHITECIRCLE_ENVIRONMENT_ID"
+    ]
+  },
+  "purpose": "read_only_whitecircle_access_verification_not_trajectory_scoring",
+  "readiness": {
+    "active_condition_count": 1,
+    "authenticated": true,
+    "environment_required": false,
+    "http_status": 200,
+    "referenced_environment_count": 1,
+    "region": "us",
+    "selected_environment_condition_count": 1,
+    "selected_environment_policy_count": 0,
+    "status": "no_policy_references"
+  },
+  "reproduce": "Pass the local .env to Docker with --env-file .env, forward WHITECIRCLE_API_KEY, and run python -m competition.ledgerpay doctor --check-whitecircle",
+  "scoring_requests": 0
+}

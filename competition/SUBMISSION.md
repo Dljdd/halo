@@ -41,7 +41,8 @@ This runs the CPU rules baseline, not a model comparison. The final model reprod
 
 OpenRouter served 23 Gemma 4 requests for a protocol probe and ten fictional baseline cases,
 with provider-reported total cost USD 0.00170603978. It did not train a model.
-White Circle scoring is pending region and environment configuration.
+White Circle authentication and environment references are verified; local settings hold the region and ID.
+Scoring policies remain unconfigured.
 
 ## What it builds on
 

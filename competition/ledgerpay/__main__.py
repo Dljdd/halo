@@ -24,7 +24,11 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor", help="Report credential presence without values")
     doctor.add_argument("--check-whitecircle", action="store_true", help="Check read-only White Circle API access")
-    doctor.add_argument("--whitecircle-environment-id", help="Optional nonsecret White Circle environment identifier")
+    doctor.add_argument(
+        "--whitecircle-environment-id",
+        default=os.environ.get("WHITECIRCLE_ENVIRONMENT_ID"),
+        help="White Circle environment identifier; defaults to WHITECIRCLE_ENVIRONMENT_ID",
+    )
     commands.add_parser("chaos", help="Replay seeded payment defects and a correct implementation")
     export = commands.add_parser("export", help="Write fictional SFT demonstrations and evaluation cases")
     export.add_argument("--output", type=Path, required=True)

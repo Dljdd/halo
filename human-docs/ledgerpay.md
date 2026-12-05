@@ -120,9 +120,11 @@ To check White Circle authentication and active condition references without sco
 python -m competition.ledgerpay doctor --check-whitecircle
 ```
 
-Pass `--whitecircle-environment-id` to check whether active conditions reference your chosen
-environment and any policies. Set `WHITECIRCLE_REGION` to `eu` or `us` if your key does not identify
-its region. The check returns counts, without listing account configuration. It cannot discover empty
+Set `WHITECIRCLE_ENVIRONMENT_ID` or pass `--whitecircle-environment-id` to check whether active
+conditions reference your chosen environment and any policies. Set `WHITECIRCLE_REGION` to `eu` or
+`us` to match the workspace hosting region, regardless of your country. A local `.env` file is not
+loaded automatically; pass it to Docker with `--env-file .env`. Keep the API key in Cloud secret settings.
+The check returns counts, without listing account configuration. It cannot discover empty
 environments or verify that a policy judges an assistant response. Follow the
 [White Circle cookbook](cookbooks/halo-whitecircle-cookbook.md) to configure scoring.
 
