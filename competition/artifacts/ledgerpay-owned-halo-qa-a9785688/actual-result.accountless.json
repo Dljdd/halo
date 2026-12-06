@@ -1,0 +1,478 @@
+{
+  "checks": {
+    "broad_conventions_run": false,
+    "checks_passed": true,
+    "elapsed_seconds": 39.244,
+    "expected_unittest_count": 368,
+    "gpu_requested": false,
+    "halo_import_origin": "/workspace/halo/__init__.py",
+    "missing_native_packages": [],
+    "model_weight_inputs_requested": false,
+    "network_blocked": true,
+    "owned_source_unchanged": true,
+    "phases": [
+      {
+        "command": [
+          "ruff",
+          "check",
+          "--no-cache",
+          "--config",
+          "pyproject.toml",
+          "competition/ledgerpay"
+        ],
+        "elapsed_seconds": 0.062,
+        "full_log_retained": true,
+        "log_bytes": 19,
+        "log_gzip_base64": "H4sIAAAAAAACA3PMyVFIzkhNzi5WKEgsLk5NUeQCAJI/hpsTAAAA",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "returncode": 0,
+        "status": "complete"
+      },
+      {
+        "command": [
+          "ruff",
+          "format",
+          "--check",
+          "--no-cache",
+          "--config",
+          "pyproject.toml",
+          "competition/ledgerpay"
+        ],
+        "elapsed_seconds": 0.052,
+        "full_log_retained": true,
+        "log_bytes": 27,
+        "log_gzip_base64": "H4sIAAAAAAACAzMzVkjLzEktVkjMKUpNTKlUSMsvyk0sKUlN4QIAU39wIBsAAAA=",
+        "log_sha256": "79c290403d79908f2d42a8f84ec231f4e3f7740cc78edf692bc629663e20cbbf",
+        "returncode": 0,
+        "status": "complete"
+      },
+      {
+        "command": [
+          "/usr/bin/python",
+          "/checks/qa-unittest-runner.py",
+          "/tmp/ledgerpay-owned-halo-qa/unittest-result.json"
+        ],
+        "elapsed_seconds": 38.483,
+        "full_log_retained": true,
+        "log_bytes": 97200,
+        "log_gzip_base64": "H4sIAAAAAAACA919647jSpLe/wb8DvVngV1gl6O7SgMDi9kzY3hh2Ds4PbB/GIZAkSkppygmh0lWdTXmAfwE+4D7JI5LJi8pVhUvKQ3kwaBPV7XE+IKZGRn3KIQu9mEiT6mI92+yOKuy2OfiL6XM4RdhDr+5iEJG+xchMr0XP6QuZHraH8Q5fJUqf/r7SF0y+EQhVRokIj6JPAvfgwKeq+nP5kO0yF/h28Hvql9959/8qfHx8WD+4SkIgif18o0ehMASUQj4XBgVe12o6KX5kChM97E8HkW+P+bqss/EET4VHsX+IvKT2KsDwg2RMf9cegTX5vpSFmFaaHxAqvDtZUkYif2xTBIg+iryEL6tVZnDL1VuyB9VEvvncTSUNkdZLsIylsB+Gmb6DE8K03h/kVrj2sMXo3OYnmCDaBmLKMw14BT7VAABghkeEuGfOR+o2nzmsIv1Gb9hn2heXCx0lMuDMBtCpAVvgngv01f4SeXv/vmbgsblyxzg6k28whmPQ9j8B3FU8FYilb3T6wujSGTFXqXJO2yHLJERvOCLKlMSC6G+BZvewLW5No+BjZCI8Ah0LqFM9f4An4/3hdoXZwG/fJXiDYjD41Re+OduBAhXhua5gFMpUVpdYHVJ4uxha+xTtT+GiRb7TGlA/Cr0Hp4Ku1vgLoDNUIgcqCKiPusGx0Xp4Bf8syUmvdBvMxWXuHi4xFGYJIcwetH7WO1xc0dwquH3IbzdSME7svQBLNxFo9kYTbENXKbVtUEb8nKQp1KVGsQNMG4kDDzTeS+jYY+k54KGhUjDBO64sCivboMsV68Sl82QwuUV+Js0EhOAj6bZBp/g2uRCZyoFDqUmdqu1Ej8MGZXBZdZTUehGPJRQG6bKwygR+1LDIYDdA8uj4R3oQoTxXh1BUmteHOATZMGhPAG9g0hGox1Jz70XSAl4rzS9EA4D3DlwMgTzX+TydMJlol/DY0YDHkHLBftnOJUoYl5S9QZswdMOJdDnex/kk4KbH+50Fj96AtJhhFyYsMPf+WTGcG7zi0xRSY4m4PngiW3CWogY7pBcnGATa6ChQUi/onj4SIb7ElKTKTs3HlyZBz5jqM1dwiI6o6VR4DZJf4pc0TrkoqCrFGiWSa+LQV0u8EXAz39pXnJjSDqojbJ5ljFIMRRwcAz5lyD9VFrkqFvbzU//gGrqRcUigZOblVNZmEy/zU+ZHnGbof6ZlqBekkUEiwby/B1FTfVboKZgR6KOM42DMRRdXanEa+cInJYgqrNQwhWJliqwmYp3+EUeXvAEaVpOfjt7eB+ASvQDb6VqmCAH9U8tjWkCijZDgiTmCQwyXLkUThd8W6PMryzvUx7iPcrqMW1geD5opt7YmYDBYYasy0OYhHDJx21RBmbZW7VL/UHvS7EN9FgWJZod0kgruECP4SEn9TEGPf5kHwm/lon2BncgXVfJi0Um4A/UvPFPWbw3jRWwpMxN0kTjDfs48h+zYJwShbwAt3DWE3oebrAC9IRDSS8oOgvQ42/CwwD6jiKIxilL1VfJasJRigTUM4FSAbccHCgden37Q4h+4BqwZ9vuPhZOVuTS8bfGRiTzqExCfyJmCoguGcMbEN5ATspbEmaozx/J5ob7G/4ZlE24yekCBHrkBYNl7WknN7nYH3Mhforgv9B/rmTPBCSOTJI/SDgYAwpVKaOoot8A9ND92xn+gCtVHpvOI2/8jAXgHnFyiBgqwHIRxmERoqizjrssl/ATaSSoaR3BxPHHxUj6joPX8oibkwWFJpG8jxLlE+1XhNyjnIJeAfsqrlwbZ9xgqcovwPRP+KcoLDXasLwVveEcTNkBjscBNn3m3NCo/bEE0PD4Wt1gQTdWW/iYi0kwHGNMnkA/xfMCf1FgL8CGQu+lMRzNTQ/XCB5/9EWZaAL+Y+OG8cabJzwOk++XRKYvlWiQupII/oB/TKMNxgSt5rMZLN+rSFRmRFQIm5LuRxK0cHwuEn7AUz8YpHX4tu6xD+NnQ6B08mIcw8hz5e3GbVh5THKRhD9QMQyjd7g2RLaY3ZinMZC6bmgjf9FzwEcrk2lKYiINwdqYIkx7MjQUh8uFiFgHfMvDLBN55TVq3o/4QA6UqlyeUIvcG0fS4d0GHm/Hny+EjiICrwReEOnE+CiVF+yaoqAifkuTl6GORbGVG2b6VqxOgNTmDU3CA1wCIPTgFaWtXX4mpyQpbvxl2iBWc70Va+MROVYJaM5wXwHhWBzDMin4cdWxPaE8ImIijc6XMH8xBsStGBsNyIlMhzI3GziEtdbyxz5TEkPeGt4D6t5AobJHsxA2QeNd0bG/FYceoDnX7TlEG6mOKB7AYNV762Zih59Kj/JkrVd00xQs1w7k0rQx/1vx7BGiq0+lJ1RFMMpL551NEeOODd/MsWdzkSL8URLKiyY2wlzqEbpUX56nQ+vkNUokpjggCsFbyDyc31aJFj1almB9pTHtrL2OVCZuzOdYWA6PBXw4TFQq8F9zfqwWCV1Q7fh+LQCs85po5zfjczq0Nq/mQq1sTXTzas4pMgejkUqEinmUlDEaGCLPVd5HPuFj8RgFv+e/NLiZSNzVemgnw4YWYaFZO0jeG0oEmMuYj4JmKr4NOO1w5i9ZMZGJ8XS78HOihcgpgwjsCviSCfiQpzuRr4JuUfiGD9gDyF3nGnD0zHyfw042NF09HcSOLsmWmwZ3OD3HLUL2MLz4QkUqqcKWmOHChrOJ7+MD8jIRE+EOJufmtMkLXrQCLquS/e1GddL7MygatJGOQlif+0S0g8m10VIIkgJLTQvYJkj1Tl76BGAfCo6Vmuo3TI6Eaz5spKJRzK5vYKR+HcEfzHp9R6HbtDy/IuOccTj27/bONVlKrPcLSiArc7BM/SDrRarTeioU7FhMRKpS+qQmM3NI4k0PhL3JdQbAqhNkJADrb7WvFx6mUgnP9QR2INU2ZhP3Nnkx7kP4kutlp/VA2o+Wk8ek1EuZmRNmlkFdZGGydwRFlkTPu7IHxv70XOc23E2oAEhOAG+GIDGkrVvr4gfrMJqOZQsCP6fgaOfG8QPwCyIOItTxjd6F3lQjppgze8XGMjyloIV6Wu1hNK8ylhRrJ0ap1wJTFAqx/0tZxz0x8x3+CookrIwn1GMod2K3ri0bw0EprAt5Yq3WK9jPSTlWDqtJ9U1vRUMtxHzu0t7k3Ewf+KxK+HNaUOGD2TJo7Gj4GiyJH4j9aLn4qOrCZJbc/iz1p9fG+ZYr2A8sXq8u2irh1eN6DyDYhdR4YO6HtBfBLqQcjUNfYSOtVWKGpi4zY5VEYLGEMi3efSIeRNjRjtm61vELJpInKkQHNciNzexFHkw2oT2mFBICu8XWexThiRJ+wl6vn43jOtemUY/wB/q3pjLtBZXDKRXhtCJCJlhEjzBRFax5gDOkL6iGcnTdO3NjgXRnclJ2D16ricKIqC4PJPNhBxijCN8iZgP3Mr0GcTICguvpOIelpu2pLhf8POsGpvqpCDFEgovbLGcpD3ACe/oRBrEzDQ1z9j1MAc5PUOEpeBok6vQE5y757bdv9T/V3/8n2gzNT1UKrs3vxdwusropGZnsX0z5ZZ2jUFQbZ/25jDQXsPvhs29Cns7+968/ZJ5e2f8HD7jKc2MhkQuqnDiwDhKdubyGwhfaFGlRWSvtU9/rPAWLo2DyjQoqgJCZKU9AibannAkFZ0tilpPZV4OzlAZxNQWLqzbbo28FBaVhcTFRTjn5BZqL3jnoSbeN1h7WF5kkLMXezioRe/WGN4994ClXZeYb8ADSna5aBbfke33jgy5e3ZzGIw2Ld5F9DsBZoXwP/iv955dEXjtq+xJzDDz03KJzFHcSLIJEf8DebiFdxP2KAj+B14eCE9AJG8GtqmKspORN8p2iPtjrgLVgNaM2/Sg4HrCiyPZnQan4qOAKjuFYfRsuCNAVsBgcRI8JPxsdcALS8US7E0Prz3EKR+WIrsvG7G5BkSLg8/hlY51PYMQPAOeYGR9BpDiu+F4XlVGslNazqsNvKK4T+BhN00mFUaktz+Jj6bwNo3+monhT+cs+7Bt/+gj2KHqO363EVPej9c5RCUqzicUbCFJ8MxiTJx/ZFLzDibnhJxO3snpcVeXUqG7ah0ek0j+69xHaEdSuywQqCY0MnxJ1gLNcJzXEuco058pOADqIjnMP01uG7YwRbGF99I3IMFVvlHBLwumOOATHx3cK4AlUr+Cnmu5+u0ZSm1Kyel+hdkCnG+iJjB4W412QTGRhCmWXjTJlxz3dDNXdxXF6VFFMTApXcBLoAXQciGWeWpOU47BcPo1fatQgmgAKLfAUoMOpudqGFqBCW18pbKO0RBOh9u62XNA9oLY+H/yLeX5L/RhE8gO8tkUEh/XwCiI0XgF+QKP7GsYwqEZZGJcRvvwhLsMvIX1JpEuvPaokUW/NZPs6ayHKlbYJVheZyF5y9UuYY+i6lUhmy2ou9q5zNk17lgte1Ow9Hw75X5s/tcqPBlB1VUtJeicqEPJkT+DAaoV+KL8m9QG069D37bB9TKszYn2UCdUqO9/zhutzMo7WxEakMS6wu1UhSJJW3KB7DH8FNu/p3Mpt8wZ4Cojr/huwParwN9gcqmEhc4gsESdv0PsSdDtL8JFjBYw0AVJ5MlbNqUwZK1m8wexL0I0TspljM4tB8eK4PXGFtWloUUTnEFtlecM6iKpb3V/lgp0VFutSZwYulHsNcxn262LSxvk9Eil8V/2pK9z1MZ02spNITZcbFA/tcjhKUkf7ceLl1AF0BNluL0LzQVzI2TQmfUDtR8kt60r2i+VsH8ZhhpbWi3jHXNCsWXje6xRxA8KGj/A7qMMRyM1WVXU/cu7l/mrKZjA7KCW+XvYC0zH0/nWfhO+iV0ZyP4S9qLkrDKZrgoq9OXBVBQUH6rGBS2n6J+CW4Tgubpt+unE/4JNQXG1ZU5NE9Tytr2E+RDZo3/aF35tmtyaNO+jHHpZMq9yk/dOvBMctYv+QB1PuBq7hzOJ/X813WXbTRrsd5j5EP7BYmM++2bTDYDUf7l74Jg3LOZuv/t/R16TcwhH7kLotpluMSu0hTNs8f0AHEr7KYaoSRqw81uISolPIRMKMhxOrhL2BHkbWua0yuUdfq84wnZD9xgeZJKQ3ArPsojO1TBymrFazDwNU/GceGPx3/Olf+IfmFTYBgxMcQUFXhAAqp9p9cwbA6qgKlyjrq+G5GxYr7cXPNBSOecY11iZgSNWTXG13kT9aNXjmirKePIy9MFGq9rUlTL5Y9AzLlYs/qAadrBiKmh/BcDnTPqFWPfZpfMNxHCQ9yvzCFxx+Rvvi1AsYt4ukKcKGI0p5WtEZNvXcuOsbZ7ldck/2G+XRgZ7azzbvxaEnOG7Jbg7SR2YghDhiqF13eestYSNgVqptmrC30zgdyVVJUYSrHKuorKrrG9b/Ho+9AvO7RBemxAbAZ2zpCPKLskHQJ+dz+Xzh6SxDtk2ZavGMT6cTQC2cTmWYx3WDWuoL4W/pJoFwNQpOqAojinlorjQCZeRVJeXFbgTbvpa8urz8vd1K/TiaBsNthJhgvSpK2QLDZdgFonpFVZoZFV1j/wCMP5imNmhhH2Hdx7H1i6Xbaoc4FctVESdrXPWDG51VLip6gUdU9a51jWhLV6DMOn88+sPk9MnGhg5l1W0bsz3N/kAn2CkrqWn6XhyPWJPQmx/jEBLM0B8q91CzX/Ygyp1lwvUFwBKGF9o0WOGkIGwQYzY4vRXUj3xyMQ1JZ+me4k5umrpawRvSKEW1tE34tM1KrIKpNqXI6/JMBuPwlqufIiU9lC+JzNTMm24UlAJuPZmYkhx7ZWYwddeFQqlbeF2h6KhKdEycfU9V/PiectiyLEiLswSlDRWAd5M/7XV5/CDq9glQlYSuUsRJw+ZkS10ejyCFuNcUKSicON7IG/fJpBdAHc0zK2GKQqcx3QHNbQ724YZW+RiFtwdbYzE4hStwxWFJCx9HcxFUvfztTWeaFfmEP4hwJ2buedho7xujKzztm10wFOln5D7Ax4epygXDqS/igu5MHeUk2m11BKbtUhYWLKC8iJugHwvmw3IhrJDjVo+oQxgNojTqu9QqobQXQx9OlcQWi1NW53v88ovpYthdKjQeUXdfuypQat8e+8dBQTqrmK9i7D0BV/El1C+60f6yP4d085v1uyoUmoyjmy8SfVU4tZHeTD3zyEqGl0OFrvhs7v4NFxrl+fplbRKUT7sRsvhr1IdxbxzSpIaMCRrAzBDK3djN3uSGzegpVEUz5yU1q22OqhGe/UoMBvAxFsWnPNm9a+9f89iqrfCAhI3hrPQl3osDPn1wox4EvYibInaJOUlsxsmMme2g3lwqZae1WtWAMXZljle2PsPvBYrDnVKJAPlAlfUUBYJDdTxyJzbbX1vkBffxQq0nLcSpZ+S3B0djyXcbx5wlYnRmQx8rEGisk67M1uoS88PEWOqdRiVHc7A4Ulr5Vttupty86Nd2oQf0gUS/LCZ0mME2VwmWIRonR3bGTBiuLY5DktdRmGGWV2zKbryyNZy8EykSSWaGWdQ3YhUyl8Kmy1XGnGlRzOqBjaV7WipPYBxLkocF5ly1UykJlZFgHCNUkGiCxAMaR/bgagKADnuRUu+sggN6TwG35+XKaENbfIjb4jP8g8leFaqge8DUGGKyPXs17MUflznl5OLcQ0+AB1DsfdzhMir2J5zUwP3BBXFsugVgK3HOgzMlESbGOSwNqwdrU1Fc9aWkIUp07LQR61Ugj3RO08QCX6DyJboGk/2o6MKcLE6FIV8ar3wtFrwvwEjinaZ96zKqGomyh5baN4zw+HyGfTDZbj0WO703JsQdJLktG/mAVk4k79Wwz94M6It6sYY6/rVDtR1Dnzn5T99pPOcTbLEn0xzw6e9nv5k/0SLqf/jt09PT7O/++lT9769Ps99snv73bPbb2ew///M/Pv3zk/gRotjWv9H/p/Np8+bTAOnf/fU//v3/fvL/vz5tagr05z8+LZazZTDb3YfWYjYLli1a30a9psWNX9OipmCgPy82wfL5LqS2u3WwWrZekms7mcyIdmyWu7GzIPB3EAaSdIKloAni6deYE1sVnzqtNoYmAn0Cdgg9x+KplHLj+uCCMjuuklKHsJG4TV5ITOLhEbSTPY5o0T7wT0cxyI4zvRfCff/mNF+zMIxkdw9P6+No3R420DbGaPsE8FCa14idDxhjqLIbyCModYRXd5mGGV15dczaFw/TUHRzRVWodL5tdEO/yKxtCZ1DmqGAfRVuwdJICN0BPqwW3lMGAXk9TZMkdOUUXvZSHzrdyBwxW0VuqDcrdsgrgFLqFWRPkg5esHsPdmSGyZkxYzaBcJmIRkQDXgA2d8NIjRfc40g7BuLxSNWtJhBR2zNgrL2F3Ly1zgY6iMr7xxX8vKA+uPECpJu3zjhly6nPmaAjAiQ9GBpO/brHK2ddVBkVtetSZdLYnk1RxyLbCxNjiXckYiIl0zYUjX+uBr2Q1DW+Af4qRS5vdLl5AeJWVtpDZidRV+108H6HZcWz6AN8P0ouOpK4lA1uato4Y4RVVftIVpbMbJQIxFzsB/BI4m6NCHW+qVPXqy8a3W+Mo+ET2EPouUjNkW4eCLqfq4wj2IE09NXc137wDqX6AepU6KvHYPYrqKd1NodxbKMess+USrxyMArBlV+tHjMI5yIFk6EsIuNsiaqaT687ZiBNFzFGYtmpYseomzNDg8vbzVI589/fxTueuuMZfIMdxoP4ru68RkCBP+YD+CCCbo1UVeFtIwFxo1TxHmbWRAjd9ejwSJm/XxWLmbF75J2uh/VxxrofXkaT7/TN2uyLhi/RkmCPhqHkA/tAkgNS75o6U0HjJHhNPaIeRviDFDeTI2LNn7qkwShD1hPgEXd/om6xgQnbVX3RuR1an3fKvTSCP9J//tSe3NX5TMd1pEyuPTtwqC4nbRSVcVXPBBz9CDjp73XjxljmnB7DBpKxmsjyVnn/pL2P0A2k9CFMdt2ByYqJFj8Km8VD5eCXg4jJodG7VVoPtAMIdvak4b1A84C4iXxcOwj6Du76CGZfEu7YlATjvzT4x0yuH6YAfwTn8we74XBhGhP+WePoAtqq9XQN6rAdTdxzvWlcGZu6kX2V5TR96AdIlL068O+4gjptPHfKbhtH8KpJI08maDYFrZ0dGrX3QsFzTIxZTdp4I6i5JkNRJDzX11arU3snU3Pb6OZnJlmgkE9LOHD5lDc9hazbOo5mn8V1f1KanFpP47CWH9eGmJEmNKWxFwM5xlqw50hU5rmMyqS8BH+0v/yl+l2r0dx4RN1zyXCknq6b6sGCXgmY67pho2vehkcfyDoLwLB27FXyhHmTNI4R9Vy9mXiX7f1gnYo84/1GSzkRVHejIbCDM+OPsCEagS3cbVlD/9F8IzgaCMJtsm6rt8s0pCo+48y9wDaQNOvKjiI0N07vSdcjWBmLxrF2DduNWnQccEK9wlrtw0xvrn0SHkRyo/02Ekz3LBL2zVG3FhwJYdRjtNhM8WirWXIdHbHd+I0PoQenpuABDzzOJw1+pZ9/NT92zCjxBO2x8lE2m1Uwf74PrfVqEzw/Zj7Ken63fJTnXbBeTH9Jf4O9tJrPg8X8XnlUq2C9ecS9NJ8tl8HsPptpB5tp0dpMTw+zm56X82C+uJMU3K6D7UNKpt1uF8xm9yG13gbPjymZtpt5sF7eaS8td8HzQ0qm3bO7wLcjtdo6h/tx9tLqRrpA116aPwer1UPupfXMQX47UvNZsFl0ZvCCDn/A+UJYKLWvh/NSRu3RtIwcHn3rb1kMJ/9Y1sN29RwsNnc6C7PnYL58UI1vG8zudBh282A3b2t8tTfLNKawO7fZoYLmgFPmJP4TTv0paDK8TV7yeS4mAXmwE/K8Dmb3OiGbWbB40Nti44jwG94WW9cJcTXEwohlm7oLe0+mNpCLJUq8PbkyutrDPg/INCSPdULWS9i16zt5DZ4XwWr9iCdks1oGm/tcIZv5zilRexTdfDkDffleHqjnzXPw/PyQ0nYJ1vD6Po7T3crLS/obyKXdbhssN/faS65N+Tj+p7njh72pSbnZPOReel6snHvnhlrgM+hS68fUAnfBZncfUot5MOv2GVxeYplztWd7PltEvX5s1gpOeLhk1DDvbc9Ja8qvEjgJyGPpgAvQbrar+9ACazx4nj/i+ViD6bJa3oXUCu7tWbeVdFExt5UwRgqaIdImBtAmthkP5oO7Hf67wpInv26EaUgezI8AOtv9PG3LYLF9zAjGLNjeKbS63AXL7WNGMJ6fg9W99tJy4yVo+DewuLeLe0nbzXoRLGad0pYy+0x7HJRvVI4tUizN1rX7lPL9zph3llM7iEpVoH5M+17Vur3FridIj+bHfQ6223v5cZfB7DE1+N0i2C7vZCzMg9X8IeUvRnW3d/JSreBG3Dyktoth3eXiTu2m1q5JUA9q1gWV8dfDzjgOZaribMl/gWNxC9MoCOvh9iLPKWiFQ9M1TwXs2QextyT2Du6xZPLzMxjxy3tFunfB9jGzejYLJwfwhl6VZbBcd56jRhMk7nxw3d+1VaHcHOno+9hMxfJQp2T+vJsHy/mdaM03j3pKlqvb6Hcdt83zInhePqbmslwH2zvl5K5nGydz4nHyfRZu483b7dvtxvF4PFCG93Z3Nz14u1wGuwfNHlusgvWdUry3z875fpzdtAN5sbmTV2u7XT3obtrtNk52+g0t9LWTdP8we2m53ga72Z1iX/Ca2hUcj2Oh74Ll7E460zKYzR+0XuD5NhkSXfoZKh6P6TnEbKp7xf6fHzWPZLOaBfM7xcnXi8Wj5iRtdnfbS8uZozBVHg9qaWBC0uxoo1Hk2Hbm7SxSjkXX2bzWwcBeDJ/ujklAHswjCHrZvWpGtyvQAR/UPp3Ng/n6Tmdx5lzcdT1KNaCkkb8Rppilocv8FXtUmD1u0+Cp3UJjpw6aotL/vPiD9VinBz3F2+d7VXdvnb4Tj3O7rIP5nczxxSZYd8elbIvGqqqwCrxzYxJszNg5pyCU2utpmQTkwXIAtttgdq8cgNkuWD3m+djOnSq0G54PUFG7Z/eEZUxTgql5pNR1N6xjri7NDmfcqr3PiVBJokr46Vf+S3N81TBizuwt+nKRh6mmvl72sNjgbB6+4SNiakFXNS47hi/CUPSBfQJ5p89T9VHTfhJex0+RK/t2qFUhFa1xr15q98WJzEW/dt+f8DKRuDujCFOpW22guL8VNowD/SCnXFIat5BjQfeAcSyfsDCWqjNRBicUnXJVZrZrlWlKVjUwxI5WmC9QDeLR8pSGE9//aLJt9OYJ9BkzzhU+ir3mNfYjDtPGSuOgJmw1yS8IDxloX5esmMaIDwRXw1hpjCD3TZOmy51tfBep9ChPZc4F0K0+Y5U1Rr1aJwoqXyi6ewhmZgYq9cFDkYwL3OhLb5+SigK1hmmsjCTqNLullonXws9kkYct6VHt2Vy9TcM+mqw7fYPZpslrpg86dvU0v6e+E1rYhpjTIA+j5bZzFTF2UQWdEFerltLccRSOS1ziiLsoV1pjsuhErMPpuf3uqe9pbO5GRa3ysR/w21mBDCDhMA1hHwofT+ikmQSVgt4andCYTGDMVmzvWrJQUsc+qMvUtFin7uq/lmkq8g9GdY4H8mCK/+5GKm1nK7LZw7qV1gundeENw5hu8XXtVrI7lK8zc8PhXCDTqLPqRf0mQItN6dwlSnPHYFCqCo+nZDSGB+siulsH6ztZxuv1Otg8rGW82t4pLrFw3QdVb3I76agEdbXhxTzmPCcL/qrD14bSLn7g8BJUCeEQJCqMPZyP6SAezLUKm/ZegQksNn/URlnrbbCd3SsIsnE6ZTXaxuGgrVeR52DUuenBphUPS3ZNO9fDgRhK8mp8TIlzC3jYOw7nhB/yd9a/aIg0Wn0aHk03zaGkCa6Dqta/wD8RQfcgZTLjwthUnNFgaZpnnCrQL2VCTcfDTPqAP4xi5xzlVnOmSrJdQv3COi/6yDGlHBf1fcjco6/AT6L/aCUfC+fyv6HWDzL7MV3w8xn2u32+E635ysni/eY6hmi0cZdThs9Uok6kD9N4B923XPWLQzGatjsOKZXHekoAC+TGdD2e2enpEuhPzAHJU401fAwHQu5xgZllHi7B5vflIE+lKrURvv5Qj6feZsO46Lgo510X4tK1bqesREl2BAvr7GOjjKDaPQj6lGdwSySyukxMc74wwZHq1VQkD5AHUvwEbi5oCrnx4dBCmeF+ZoIi9ak9qOJshnhq3/CHI+hmh6rQeaT6D/wyKBYyE+YOV9FLQx/xyMIAqu6EMx6eYuZYGncBOobRrYozfKyDzYz3whJNDR/3gn408QezumbzYHOvAtHtOlg8ZknAZhusV3dLvXWmdtQj6oxwrdOqconRNRvhbERvSXelUT1lhr4AH0JpEn132p58xXDDoYxeBI7FTiO8UpCC/IEz1TLRjEXHAhV2PzyMIeyALw8gFuwj+IPktHwlfcRw7ANsL0JuxCtM6MFVtIFnRQNbNFSa5m7a5tIciPBp5E4h7w4to0wQYBtDVWE1+BovwbgZPKGbBNbRDuHF6GxzBK8HrrxhcWaYgfWJnrtC5Bds7Y13JJikOeVHEkEKc3GamDzaIfLw/rxwNYX8x6PHE9DPo/coEYZ7O0LbjXn1nkP+JRujiX/IhK6S9fYnoUC8mW49ZlMzrRS0m0KIdEA+en9OxiBos0MBclyrykGM3Q879qzUA2ZOfsXCCKpOdhR2boRN9yJRQ9dFeTioPK2mhB+xWRJ8JKYMpX7ngF+jwPnNsCWC7/AjSJ9f2fvTdDAOJN0NHEQbqIL8DD4/lOB5StQBRGMM3ye1GKch53mJca4TpindgI+RSD6Y+I0rb4aG01xUuC7tqGzK7q4yNNIoKTXmgMciVSRYVO51mfwg6nRQahEpOGXZGTM16oTderC7JVCrCPhvYb9Jpn05nA7GYS5XP2kKPQdOq0HJdqzjWcYx5iDz+FNU2ij3IvfJ0kgI/RiBF5GEOLr3WNqvXxTIRsxv0ZFIw1wqfQdueuFwMvk+Po2HBMxj1JN6poL1Rd+XpJPCViXv2cgkNkqCrWeHa7dmWcuU4YCoTF9lrlKMfHjkwQOaLvaK90pqsPTUhYK7WL2h9W+1IlLywteG4eOdsZE4PnOgFHlJSWivKqFkJKXIrxFqvIrDCGPHvXrP9mVkBPVuG7F6IznOot9fSk0z0rmdok/E/Qi65tYJxC01n2b3FkhmOE28OFfpi6hVhO+4HRs3kUcOPKBx8xLp1NRvxAi6NzhDJ15FtO+4+XbxnmGKTs5+gEMpE5+rMxWKwxi5HlUuT8B2sofTkxV0f1IyEgZhozA3ngGijE8pzL41H274wH3y6ReZY+OYY0ifZsli32PKOap0KIVuVOjt6zC70BGOH/fIrR9AbnJq5XOodgTWaNi3w0Y6ZQ+0Urg9sjUWQpuRqsySOhhyRrFWZQ6voEyt5sRWIb8ycrFcpL6ERXT2yM40IN1pulw5EIPamqgM72N6QTkotqkp6kjrSep0FFJKfKIp6qBJvffkj1s+mqdWLNpfdCQkTgbmZGpYNYtf21HmXDuYqVQLk/Zo3Kpcr1JQPSDGE3DceqUH9GzxN4hln9jaXL+I94OiWi+rXBoamGEhMchZmXGYi86NN8ucHEymJ6dvZj1Acu4QMD4v4WJ/AKlFhTroPeavJRK/ReF1vFTtYcGjTvqqcUvBv6B7hB/km1/P8BzeudiHjLT6hZKYa1fFoelT1TaRdSq1Sr3zOg2O6/LATR+Ri9oGiMFA1dTp0px+XWakSoX7FPTZXEZcuNWLr6JIBMoVHfwP/u53gA3EWj6O0RDc5AwQwPiUKkNCl2AnNd6COhgtgjOgTIENWk+y8MXONBRuCsQbvAvjG8FKajjRVef0M2bPhTgLM4NbiTyOKMz5Y764GY/Asc9wygZvcZMGYhcSzHNSdKqnZqHWvuAPJOtghmsAi/zAziA69W1Ino96HeFgFWewS2XkDfdw0q6tZhJWQA6aCj6dhpk+q+L6TJG1dIR1Ni/FFxeTQLj8qPx0/SW7inVzAUyaRQ8pPOyNrQPUT7VKXkXsjy8PYNr8sWXnbk7UOYyDF0BQKXAsQWPRkmsy8X6TBb1Zb0dmOhJXJ0zCd9wDCVZnpjF53MThrBTYNbEy83ngRWnRADiQm3+zGyxM/jWNyG5uqX5jIDhslOjdQZdJtVGr4h3UJUiEgz5BZhxP30J36LtfRkaCcDzLAiRL/GdjjPL3cW8ahzpXWWAiHGgX8BnMfz5iUGWwWP6cmfEwHHbILmFZ07BZIkWxd7tnU1D4L3znsoaBjfG977SJWK4ZAxI0+Pciser8HGaNGysWHM0WzaPonZ3BCNxqcF0ejzIiLdywzmLCnjxydpg3dyMBMBaE46Q18xOqZStUAT+Sz5Rual7fMpV/KRsnFNQ/r8yMh9HNTk25CrLVW5QdHRdTcx5eULjom7AzHIarIbAEwTsXwFDOTVPCkCDhbQva+AvFHJFi7JWb0SiumFGmQ0mYo6s+AZUQ17q6rVgPNMYsFXJQjotvZsah6NLdOKcgKgt1PDaGV5JDrfI9sF6LsQf01xe+2RmNo4shU1LAmTdJXMl+2gA3AP4pPcdjEV4aJ1/G9cVjDW1zhCbpx5+DHomhSy0Gy0ygTVQl5zuqtxUh48yXz9kYheBa35K6kWGdshygRHF04JxQBZApJpCmcrB4/V79/X+GSSkcDWsI4e4+LiS/4JukeqEjrRR6eCyhD97eFN3AXePmYJ/8QSmainvElAVaWsP8CVYaLvpxF9nHyMdDcI2lyARQMO3eFCHZ9EqSTNYxFpLnUphhTj0YqRrHkO8foQZ/Mr/6nf1Ny2Yah6Qz1YiLq6x7kp5iUxng5GhMIqFKb/9sDATQ5UTRDbMrovBcs0sS1UHstfx5C/QDAXSjzwUIYEFGvBRJrKtYFVrEfM+xKkxBxjBHbzgg0ufb8TMaksOhKWp9y8MMW/uwkyJKFC4obF2b9AvyzUbO39g+vgFro7F8zpOEa5Gu/Cgr6XXUyXFV3Byr0Thmfnu+huH5nDe7HfDzplTKljqaOjssTea713SWuj2DI0A51xEdSNMzjjs48ak1XwdZCkpRP1N9IC+9STuZEuKS4aJiRWmEuf5H0hDK9CVVbynzymfRvgluOXgWJkuLUun8s+MHlxPwMhF8Cnuy4cKPOKFOjZHewcpNxVXd0LZi6/fVr5oRr4EY3HYIEpODeM7ujygpsUMEGwP0KjjwR/2F+KmYoCBsEsMt+JmG6Ovk5GowpYnZs78dDbeUqNyCpzE43AReIX6SAs4lGcY2iJt9JNmvwdsaXQZUZHYTdsaCcX1GMq/LnTC0wfLFXt7Y6PYiqjQ8+2I4Hn8LviYB6r6dqnRt3rYUzTHyEy5w7NoV5SIsBgrwvgwNR9HNBa9iigENuKNS9hjiyyIzHF9UlRlZp9Tzu6E6g14Z8aO5m47O7TOsTZ/EumsCe680K1naeK6MPLIdmNlxxeJoCL9oD+X15fUH+rHVeng6no5axzBHrZGJNxQvm9IyVZh8xdVYDBPKxOe3LoCeLxo0TF3y+hlHH6zuRW0zWwS73fRa8dWNX9WqpmDL3GfrWbBY34XWHOdR7Fad1eJm81X50rgLMRMV/bfcr5nSulqje3kH+zwe41FcNZwNj9w890DNvhR1rGEhyL1pBJy94Z6frxgYRNjJdOVuriwcyGWE3NcmiDFNUKu1CbZDkFfl+MHvOHP197y1mimtwxE8VPuK5Xy5DBZ3mkK4u+rg+UDTjHZ3G3C+WTmzXxptZ3k7HiSpb6xl0650MrlMTMd6Wm9zKIaieLCD8by7TXuzDlqz+aO2m53P5ttge68x1OtgvnvIwcHL2QLUjHv1Zt2tgt36QcWsq43dUMzOg/kHQ+P4uqcYPYo3zOEzXidbclQ17GmqXdhLpl+3zUHSdhKYRxO683sdEziSO2cDPJDQ3dymQ2mX0F0Fi133MSHL3WgBzfv/ICi5JBa5d328D8kH2/LrVbCa3UvPeNybYb291xxwUvZXjzm8ebtY3m1Iwga01vn2MbsRwplb3m28Znvfuv4lk5NUZpgdk4S5SVKoBZsN7Mk0FlhoINIiefcsVydhebBBOyuQJJs7zRHZbdxelA9yRJ63y2Bxnzkiz6uZK26dI8Kl03UIm0tsC0VBeRsKuc2J6EX6wQ4AGFmLO3WsXT9vgtXiMQfpuEPFbzhIZxZsF90jZk27C13kZVSY+X0crOSuJaZrGdYt6/2bwD2tyfYbq3pbP/4f7W+apugENN09LBouwlZuW1XVnJksV6Pz6/jlBmyNB9OdBoRdy8w8FW7Cdt3oDMXHoGr+gTyNhnLdvJB/r6nXQ5X6WmWM2n6axRmLhKo6dZqPeAO2JuFp82a7qbdHC+IiX+RP3OWY61EmJp6eY9ENtu/3z9RIIG6fAmSUOs+CnlaN8ynj0GxmLiDGTAieRhyFWRjJ4t0/P6OhOBzV6bu8vCeR2opvJwOnTmXmuZw9p04M5WsaoCvuNPcQSAQGEqsOx+zFu5pm3IieYuOc95uwNwmRy98PTIDHac2mDY6i8shXYVNJjziy9M2mw8a5yvaZgrd2E9ZGg+meBFHPzq6sI2qSGotmg8RW2rl/riaAcRLwMFx3VgnmDtlbm+LclFN+4CxF04RrbBprP5bGIunsL88jkFkKaYGdLVtdLVv9tsQPOLtc+sbt1G+wXl5gdXFqRFD97povjZKlwKI/K13cSjKOguGkooUXM3wFPpKqnMeUAknsGU0DoZvtpEodnoR/PkaAcBvSC5sPKs0waO6sVMCbqWfSsMi5yVIMReDoRJcMc4wiSifchyW2KyvoItPVBSBTLMmlhPt0YHPatzNgimQeJSL4X/j3X+jvTV1oAgCnL3BdSsGZoY3xgXDq6nEDuQBTxhZwRX1L+L5mZQqANivnosjq3FVTJ22q56pmc7hTBeeA4hN7tff7molxpN2az7rjuP0KGI46hB0KCm7sBehXRLrLUBOFGbJcVlQaVY6NWJbMjR7InlAOptsNvOKRmmfUHSf6tbnqD/QTOm1giTiFEba2fK9NmKpGOBenfpntXwPrQeeDiW+2mb3vnfcZAQeKMkplXauoG90CULEmK521cIzfC0/LOYqymytuNBCjeGE6tp8X2Plkl7jdhpILTkyhrSf63Q+/boprXl3c0qtN5w2u3DE9klRKvXl83YojabvlDIk8GFlD95EWaLWCwEzCg0jMHOAQx+hagT8MvN1BTSY6OjMOh/HBQA0Ql7HEbcNdKzkbGoxXnmPJ213Gt2FiIIbr/pi13LfdK+rzmAvSlvE65flZt2FhIIjPeIB9KGPQ3RRuO1rBRFBj/VgcwzIp6i7Ht2elP5bPOMLCmlcyYai1i+3FYeujKmW08vTo23M2HJPbCCKmX2Mb6jTmJnvnUNupbR1T6DC0QZPHEkWjNG/B43RUrl/XaANsS5gKUaO40Kxt57VS3+lKKN2CxYmQuttfoNL9ozANkpp9fMBi/HPveXSDeRlA3sGtytx8/EBuVM0LaYpHtZm7wI2hsDw7uo20GIPD0XWVeimz/QGOI/YtB10Y7tsQ21QphcUiJzLz+CYzlxpvXDT+cvvqbsGbH2Tdnmqa/c5WQXXrcfs0rPHB6+8myzWAvINbxSJP7SXM9UVUVmpvODS1Wr2jjG3B7UNuwss0SI7vT+miaXTYt2BqkgsyxeVtFqUv7W4TwjjhKyXqoOJ3OmsjDbN+mPtTd1GzD8c4Bo1rXZN/h3qV4LsIC+wrUdROKn4B+jaMTABU8fbtn7z879uvYfq03Dw/EUdPMn1azILVequ/ffu3//bt/wEUjmegsHsBAA==",
+        "log_sha256": "03808fc473b3d6362f9cc7b056c2f00af13638b7d3f2ad62f79486e75c91e45b",
+        "returncode": 0,
+        "status": "complete"
+      }
+    ],
+    "secrets_forwarded": false,
+    "source_commit": "a97856884273d47a92f527ec9774f6a22d1c6ed6",
+    "status": "passed",
+    "stock_core_changed_files": {},
+    "stock_core_untouched": true,
+    "stock_halo_import_verified": true,
+    "stock_source_after_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+    "stock_source_before_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+    "unittest": {
+      "cuda_initialized": false,
+      "discovered_test_count": 368,
+      "errors": [],
+      "expected_failures": [],
+      "failures": [],
+      "loader_errors": [],
+      "skipped": [],
+      "successful": true,
+      "tests_run": 368,
+      "unexpected_successes": []
+    },
+    "versions": {
+      "datasets": "5.0.1",
+      "halo": "1.3.0",
+      "modal": "1.7.0",
+      "peft": "0.22.0",
+      "pytest": "9.0.3",
+      "ruff": "0.9.10",
+      "safetensors": "0.8.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "volumes_or_buckets_created": false
+  },
+  "modal_app_id": "ap-RMqnF0ceqsLKW9OQURvuOR",
+  "plan": {
+    "billing_guard_source_sha256": "1c1676eda08ebdf4be5d64a7e365e1e4c563ff5bb64d038f7d84ba4e8d94211a",
+    "billing_provenance_source_sha256": "8c614363a5680b3da274d35628f6610cf7a31d46d21c1c5139bf97afb059a049",
+    "billing_record_sha256": "95b0674834aee0a0f031be83d25c767396b6bfbfba72ba80545be3c56acc738e",
+    "billing_scope": "fresh API identity, usage and storage-charge observations; limits and grant remain participant-confirmed, not API-verified",
+    "billing_verified_at_utc": "2026-12-06T13:39:55.157800+00:00",
+    "broad_conventions_rerun": false,
+    "bundle": "/local/ledgerpay-owned-halo-qa-a9785688",
+    "commands": [
+      [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      [
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      [
+        "python",
+        "/checks/qa-unittest-runner.py",
+        "/tmp/ledgerpay-owned-halo-qa/unittest-result.json"
+      ]
+    ],
+    "controller_sha256": "948f4644a10ffde721c5aa7f2af865efb523d58d501865e1ca026ce0c966902c",
+    "estimate_excludes": "image build, startup, idle and network charges",
+    "estimate_is_not_actual_billing": true,
+    "estimated_compute_usd": 0.08,
+    "expected_unittest_count": 368,
+    "global_worker_budget_seconds": 540,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "image_build_command": "python -c 'import modal; assert modal.__version__ == \"1.7.0\"' || python -m pip install --no-cache-dir --no-deps 'modal==1.7.0'",
+    "image_builder_version": "2025.06",
+    "inventory": {
+      "context/competition/artifacts/ledgerpay-compositional-v1/execution-protocol.json": {
+        "bytes": 5826,
+        "sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d"
+      },
+      "context/competition/artifacts/ledgerpay-compositional-v1/freeze-manifest.json": {
+        "bytes": 6193,
+        "sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+      },
+      "context/competition/artifacts/ledgerpay-evaluation20-r4/integrity/base-hf-integrity.json": {
+        "bytes": 6838,
+        "sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+      },
+      "context/competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "context/competition/ledgerpay/__main__.py": {
+        "bytes": 9804,
+        "sha256": "e82e70ab71ebf2a5c7fd6e6a9dcbcf144cd9db7d45ef4588cfc22b1c06a055ef"
+      },
+      "context/competition/ledgerpay/baseline.py": {
+        "bytes": 11739,
+        "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+      },
+      "context/competition/ledgerpay/chaos.py": {
+        "bytes": 10700,
+        "sha256": "08bc9deb8fb91e0ed6192a5b309283008b5b1a51bd1e1c068f73c0fbedfb4bce"
+      },
+      "context/competition/ledgerpay/compositional.py": {
+        "bytes": 14470,
+        "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+      },
+      "context/competition/ledgerpay/compositional_freeze.py": {
+        "bytes": 14537,
+        "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+      },
+      "context/competition/ledgerpay/datasets.py": {
+        "bytes": 4899,
+        "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+      },
+      "context/competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "context/competition/ledgerpay/evaluation.py": {
+        "bytes": 12886,
+        "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+      },
+      "context/competition/ledgerpay/gemma-offline-grpo.yaml": {
+        "bytes": 1208,
+        "sha256": "904070158e2076a1f7d2d4f78c701a8a7feefb745080ff2bb585599607302235"
+      },
+      "context/competition/ledgerpay/gemma-sft-aligned.yaml": {
+        "bytes": 1366,
+        "sha256": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668"
+      },
+      "context/competition/ledgerpay/gemma-sft.yaml": {
+        "bytes": 1135,
+        "sha256": "316c0f7acef97ba16b05e979288fec18aeb9856e7088bf02f0e9e6bdce782dab"
+      },
+      "context/competition/ledgerpay/hosted.py": {
+        "bytes": 4579,
+        "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+      },
+      "context/competition/ledgerpay/investigation.py": {
+        "bytes": 3208,
+        "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+      },
+      "context/competition/ledgerpay/merge_arithmetic.py": {
+        "bytes": 24237,
+        "sha256": "4204b0e3ec08fc74004229264d954e6ef84ac15b9c342ed1baa8e7a66cea0b17"
+      },
+      "context/competition/ledgerpay/merge_report.py": {
+        "bytes": 7532,
+        "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+      },
+      "context/competition/ledgerpay/modal_billing.py": {
+        "bytes": 15459,
+        "sha256": "8c614363a5680b3da274d35628f6610cf7a31d46d21c1c5139bf97afb059a049"
+      },
+      "context/competition/ledgerpay/modal_evaluate.py": {
+        "bytes": 37726,
+        "sha256": "ef783ecfde87e44fb17ddccb63490a8a172158bed203ecc26e470b6f35685c3e"
+      },
+      "context/competition/ledgerpay/modal_export.py": {
+        "bytes": 44403,
+        "sha256": "e39d4857c8a91cf5c865e9bdcd5faa39cc39c48d8ba4442842617cc4e1a16844"
+      },
+      "context/competition/ledgerpay/modal_smoke.py": {
+        "bytes": 28462,
+        "sha256": "1c1676eda08ebdf4be5d64a7e365e1e4c563ff5bb64d038f7d84ba4e8d94211a"
+      },
+      "context/competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "context/competition/ledgerpay/policy.py": {
+        "bytes": 9051,
+        "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+      },
+      "context/competition/ledgerpay/primitive_curriculum.py": {
+        "bytes": 20185,
+        "sha256": "3e5b714e4976c95eb9b2d3e062977e9b87b33aa7deda84048231130b54afedb9"
+      },
+      "context/competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "context/competition/ledgerpay/readiness.py": {
+        "bytes": 1034,
+        "sha256": "4a46244b8c4f068a476f7e260311c7e522cb679b80edfc217b4808944722f599"
+      },
+      "context/competition/ledgerpay/rollouts.py": {
+        "bytes": 8314,
+        "sha256": "cee47e8718385fa9df659500f4cc599a3530e878f7398a0c0a6c4a0811a2bf79"
+      },
+      "context/competition/ledgerpay/run_smoke.py": {
+        "bytes": 26998,
+        "sha256": "49da766392689743e5c5e8222015454cf868a9d4ba26ae50c57e46bd1665ffcf"
+      },
+      "context/competition/ledgerpay/scenarios.py": {
+        "bytes": 12183,
+        "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+      },
+      "context/competition/ledgerpay/serve_evaluate.py": {
+        "bytes": 63986,
+        "sha256": "707ea491a763779997c905409771c88cc9d021281aa4722ee676ddec3f2d19fa"
+      },
+      "context/competition/ledgerpay/tests/__init__.py": {
+        "bytes": 69,
+        "sha256": "1dbc54b95c02ce5c6a9e7f4936c3905c7e2654e169a453d101200c06e37ac9be"
+      },
+      "context/competition/ledgerpay/tests/test_arithmetic_serving.py": {
+        "bytes": 14133,
+        "sha256": "2950388dc9bb1b876cc79835ffd15d837b1bdba3117972aca89fd0e26fde68e7"
+      },
+      "context/competition/ledgerpay/tests/test_chaos.py": {
+        "bytes": 6440,
+        "sha256": "d36e0f2d62a78e55abe7c231ef79eb7d938e1839cac388f4448351d744125fe7"
+      },
+      "context/competition/ledgerpay/tests/test_commands.py": {
+        "bytes": 3039,
+        "sha256": "917bd3dc10edf4422272566b5700a9ada3f91ff14390999fdd74cc33aaf0e55e"
+      },
+      "context/competition/ledgerpay/tests/test_compositional.py": {
+        "bytes": 10008,
+        "sha256": "ab59f5836cb4646ff0b727f521039dd7bcad4f8dc9c2847b3c36a80ad68d32a7"
+      },
+      "context/competition/ledgerpay/tests/test_compositional_freeze.py": {
+        "bytes": 7088,
+        "sha256": "1d97f359790b2df68bf7b453655b5e1af97f09636a48ad217163eca65ef41cf8"
+      },
+      "context/competition/ledgerpay/tests/test_compositional_serving.py": {
+        "bytes": 28558,
+        "sha256": "4b439ce74b701fb050033099ae04ae8f41d016c4204a0b4d3ab468c5f1cd77e1"
+      },
+      "context/competition/ledgerpay/tests/test_datasets.py": {
+        "bytes": 7006,
+        "sha256": "4f880b4c1e9ca891f5e348ee6cd151b2bc02352011cdb17f668b8b89cec4f2e0"
+      },
+      "context/competition/ledgerpay/tests/test_evaluation.py": {
+        "bytes": 8418,
+        "sha256": "95f9de0efa67cda0bf7d5da3ec22a7dd10740c466733b8b0091d2be809290a35"
+      },
+      "context/competition/ledgerpay/tests/test_export_arithmetic.py": {
+        "bytes": 18398,
+        "sha256": "e21e0a0253cac01096a27360e56a5cafda394bf2ee62bdadcb3b3927a600b913"
+      },
+      "context/competition/ledgerpay/tests/test_hosted.py": {
+        "bytes": 13226,
+        "sha256": "c4216c9e7e9b6182cb32c85dff2faf0b727a2ffc9a82a72a00c969a45abe4ea3"
+      },
+      "context/competition/ledgerpay/tests/test_investigation.py": {
+        "bytes": 10213,
+        "sha256": "2b33337b5e070f51732d21cf860d20910099a19ef57b964ba830284c29e374b9"
+      },
+      "context/competition/ledgerpay/tests/test_merge_arithmetic.py": {
+        "bytes": 8241,
+        "sha256": "bb05acee58af288a6a5b65f06686e0a7603ebbc5533922f0d26ff8f911283b56"
+      },
+      "context/competition/ledgerpay/tests/test_modal_billing.py": {
+        "bytes": 26693,
+        "sha256": "76536ad8e9bef2ec6e86bdd27171f15d29d9244e932b5e20393b7281273fbf06"
+      },
+      "context/competition/ledgerpay/tests/test_modal_evaluate.py": {
+        "bytes": 16563,
+        "sha256": "940d0a09eaa2e281bdfe19bc686f5af3627046013cf39bb03a2343afec3e88d8"
+      },
+      "context/competition/ledgerpay/tests/test_modal_export.py": {
+        "bytes": 22623,
+        "sha256": "fa8ae13a4e151873dea37b6e8b9526f0e3ab0b8205e6739607216f2b7def6fa6"
+      },
+      "context/competition/ledgerpay/tests/test_modal_smoke.py": {
+        "bytes": 24883,
+        "sha256": "eda4ea29dbdba22a90fac6b990786cdbf0fa312f68e41428c9a6fc891e0fc088"
+      },
+      "context/competition/ledgerpay/tests/test_policy.py": {
+        "bytes": 6168,
+        "sha256": "9295a695bde8cb906d8c2ef01ab1921bea0e58137b603fdae769a7dd6c9354d5"
+      },
+      "context/competition/ledgerpay/tests/test_primitive_curriculum.py": {
+        "bytes": 9830,
+        "sha256": "ad85c1c6c3572600aa00c96d7fc17f367f075f85deb1f363dcd0edfdc6a51d53"
+      },
+      "context/competition/ledgerpay/tests/test_resume_recovery.py": {
+        "bytes": 17592,
+        "sha256": "ab017a2e7eac280054ec68e12d6e1a89f27633cf949706dbfec7ef229dec1f73"
+      },
+      "context/competition/ledgerpay/tests/test_rollouts.py": {
+        "bytes": 10649,
+        "sha256": "628f4228ef5279671407fa97c8390d66d828e50e9c33f5b967256803b0edd640"
+      },
+      "context/competition/ledgerpay/tests/test_run_smoke.py": {
+        "bytes": 28467,
+        "sha256": "eccecfec7863915f3113c11247aa0610aea1e92020f84b796c5ed11a3ad3f97c"
+      },
+      "context/competition/ledgerpay/tests/test_serve_evaluate.py": {
+        "bytes": 23369,
+        "sha256": "1e6154a7130872cdbd277b51583e9443f81c67d1e2bf87f4dff428bfeae9d83b"
+      },
+      "context/competition/ledgerpay/tests/test_serving_retention.py": {
+        "bytes": 11584,
+        "sha256": "52b9c15268aeed9141cd4b9eb868fde5a8a4f48a976b9867abcf7b10f83a14be"
+      },
+      "context/competition/ledgerpay/tests/test_settlements.py": {
+        "bytes": 17193,
+        "sha256": "b1d85181ef7d511e5ff9046701ba65e4384c06179a771de21e7641d338cc76e1"
+      },
+      "context/competition/ledgerpay/tests/test_training_alignment.py": {
+        "bytes": 11392,
+        "sha256": "d3637fed921824ec9791a6d9c2a92d1711693352d1198f8baf42b13ed7c877f0"
+      },
+      "context/competition/ledgerpay/tests/test_training_diagnostic.py": {
+        "bytes": 9847,
+        "sha256": "157fa40c9f5bdc667c65468f5492a1b5d3e0e4276eed076f38a4f8d42c9a4f9b"
+      },
+      "context/competition/ledgerpay/tests/test_training_export.py": {
+        "bytes": 5930,
+        "sha256": "e2a55846ac0ba77178f313d88d27d138084c81338451199a200436ffea5fea9d"
+      },
+      "context/competition/ledgerpay/tests/test_training_preflight.py": {
+        "bytes": 20425,
+        "sha256": "af00120d79622c56922aa75425cf83e034d10148e30047c8fbbfb01c7920ff6d"
+      },
+      "context/competition/ledgerpay/tests/test_whitecircle.py": {
+        "bytes": 7765,
+        "sha256": "e23f57dc2a146e92d8483f96b3b36a6fb9f4906e6d536797958a61a404fddb10"
+      },
+      "context/competition/ledgerpay/tests/test_whitecircle_scoring.py": {
+        "bytes": 16230,
+        "sha256": "24a5846865e640e180a65c6bba309d2691b2467e6bf803bd33129673812e3de0"
+      },
+      "context/competition/ledgerpay/training_alignment.py": {
+        "bytes": 33303,
+        "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+      },
+      "context/competition/ledgerpay/training_diagnostic.py": {
+        "bytes": 6471,
+        "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+      },
+      "context/competition/ledgerpay/training_export.py": {
+        "bytes": 9143,
+        "sha256": "61b8bff3ff6f5968f99405a979cd87df05c38cece82b1fbcaf51b101eb4bf54a"
+      },
+      "context/competition/ledgerpay/training_preflight.py": {
+        "bytes": 21844,
+        "sha256": "d9e540530d16f064738ae931a0527a270ff50fc79855741055bfef6f72ebbc09"
+      },
+      "context/competition/ledgerpay/whitecircle-calibration.json": {
+        "bytes": 4917,
+        "sha256": "7e4254db73e6e839c0a34934853481ba55e2463e0a9430a1ba7bda729e6445b9"
+      },
+      "context/competition/ledgerpay/whitecircle-policies.json": {
+        "bytes": 3000,
+        "sha256": "a2357b7cb70e3ea3c355fdc101bb85d7b1f9b939fe26db23ce3596c5704a7758"
+      },
+      "context/competition/ledgerpay/whitecircle.py": {
+        "bytes": 4815,
+        "sha256": "0a646c4704552354eb87000878a53a366b8dfc471b680ce9f63269217f90b11a"
+      },
+      "context/competition/ledgerpay/whitecircle_scoring.py": {
+        "bytes": 22672,
+        "sha256": "2b27a1ca51590429a0d7fd9d494c916fcd758ff7d1088685648c653fac91ffdc"
+      },
+      "context/pyproject.toml": {
+        "bytes": 10530,
+        "sha256": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d"
+      },
+      "qa-unittest-runner.py": {
+        "bytes": 1183,
+        "sha256": "456793b352b6cab5a96bfcb61bd910213501611328d39a8e5e60e5a4de03da05"
+      },
+      "source-manifest.json": {
+        "bytes": 13969,
+        "sha256": "939fa352c142c0ea77cfccd1c795663e6ffda5b4f9d18c31b0b10337db9e7b5e"
+      }
+    },
+    "known_credit_expiry_utc": null,
+    "max_log_bytes_per_phase": 33554432,
+    "modal_version": "1.7.0",
+    "net_spend_limit_usd": 0,
+    "network_blocked": true,
+    "no_gpu_weights_secrets_volumes_or_buckets": true,
+    "phase_timeouts_seconds": [
+      60,
+      60,
+      360
+    ],
+    "purpose": "current_owned_package_in_actual_pinned_Halo_CPU_image_not_model_quality",
+    "resources": {
+      "block_network": true,
+      "buffer_containers": 0,
+      "cpu": [
+        4.0,
+        4.0
+      ],
+      "gpu": null,
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        16384,
+        16384
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 600
+    },
+    "sha256": "7a2619c557ac4b2ef849fff179eb8b38b131414d18494bc777841751c212b28c",
+    "source_commit": "a97856884273d47a92f527ec9774f6a22d1c6ed6",
+    "source_manifest_sha256": "939fa352c142c0ea77cfccd1c795663e6ffda5b4f9d18c31b0b10337db9e7b5e",
+    "test_roster_filtered": false
+  },
+  "status": "returned"
+}

@@ -1,0 +1,176 @@
+{
+  "actual_billing_usd": null,
+  "artifacts": {
+    "actual-result.accountless.json": {
+      "bytes": 36198,
+      "sha256": "67f3ccf7419068305ecced6bd3dfde222ec2a3dc7f713d127456786626c2d48d"
+    },
+    "controller.py.gz": {
+      "bytes": 6974,
+      "sha256": "7962c1aa5def3ef124a2802e48340e2df2a22c7cc1719f596aaa7a98652407d3"
+    },
+    "phase-0.log.gz": {
+      "bytes": 39,
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "phase-1.log.gz": {
+      "bytes": 47,
+      "sha256": "3a89a07baf1d771de05fe221794ac97e16d70d9da3e5fa281cdfc474550f2fd4"
+    },
+    "phase-2.log.gz": {
+      "bytes": 12664,
+      "sha256": "3e2efa92126c4daa52bd2158637064e79e2bd59dcaea9ed1bfe289c9311b2afb"
+    },
+    "qa-unittest-runner.py": {
+      "bytes": 1183,
+      "sha256": "456793b352b6cab5a96bfcb61bd910213501611328d39a8e5e60e5a4de03da05"
+    },
+    "redaction-receipt.json": {
+      "bytes": 1138,
+      "sha256": "7b8df7185f3038cb60416914c0cdece8c05b19992f8d81c3026b9085288b9378"
+    },
+    "reviewed-plan.accountless.json": {
+      "bytes": 16297,
+      "sha256": "b1b02059691552a84b162bf023c38966dfcdd51ef80eaef05eca1b28d6b43a64"
+    },
+    "source-inventory.json": {
+      "bytes": 11989,
+      "sha256": "dd55ff5f5dbb930ea8bcee15b7bd6b38bfd7eed66c3cb2d00137a712aaedc4e1"
+    },
+    "source-manifest.json": {
+      "bytes": 13969,
+      "sha256": "939fa352c142c0ea77cfccd1c795663e6ffda5b4f9d18c31b0b10337db9e7b5e"
+    }
+  },
+  "audited_source_commit": "a97856884273d47a92f527ec9774f6a22d1c6ed6",
+  "billing_evidence_sha256": "95b0674834aee0a0f031be83d25c767396b6bfbfba72ba80545be3c56acc738e",
+  "billing_scope": "fresh API identity, usage and storage-charge observations; limits and grant remain participant-confirmed, not API-verified",
+  "controller_uncompressed_sha256": "948f4644a10ffde721c5aa7f2af865efb523d58d501865e1ca026ce0c966902c",
+  "earlier_broader_conventions_status": "failed; unchanged and not rerun or superseded by this scoped QA",
+  "earlier_broader_conventions_summary": "../ledgerpay-checkout-conventions-6b9819e6/summary.json",
+  "earlier_owned_package_pass": "../ledgerpay-owned-halo-qa-839a7690/summary.json",
+  "estimate_is_not_actual_billing": true,
+  "estimated_compute_usd": 0.08,
+  "gpu_requested": false,
+  "halo_import_origin": "/workspace/halo/__init__.py",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "limitations": [
+    "This validates only the exact a9785688 owned source inventory, not later code.",
+    "The separate broad conventions archive retains its failures; this run does not validate that suite.",
+    "No model inference, export arithmetic, forward equivalence, training, or task-quality result is established by this QA."
+  ],
+  "modal_app_id": "ap-RMqnF0ceqsLKW9OQURvuOR",
+  "model_weight_inputs_requested": false,
+  "network_blocked": true,
+  "owned_source_unchanged": true,
+  "phases": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      "elapsed_seconds": 0.062,
+      "file": "phase-0.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 19,
+      "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      "elapsed_seconds": 0.052,
+      "file": "phase-1.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 27,
+      "uncompressed_sha256": "79c290403d79908f2d42a8f84ec231f4e3f7740cc78edf692bc629663e20cbbf"
+    },
+    {
+      "command": [
+        "/usr/bin/python",
+        "/checks/qa-unittest-runner.py",
+        "/tmp/ledgerpay-owned-halo-qa/unittest-result.json"
+      ],
+      "elapsed_seconds": 38.483,
+      "file": "phase-2.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 97200,
+      "uncompressed_sha256": "03808fc473b3d6362f9cc7b056c2f00af13638b7d3f2ad62f79486e75c91e45b"
+    }
+  ],
+  "plan_sha256": "7a2619c557ac4b2ef849fff179eb8b38b131414d18494bc777841751c212b28c",
+  "purpose": "owned-package-only CPU QA in the pinned actual Halo image; not model quality or serving validation",
+  "resources": {
+    "block_network": true,
+    "buffer_containers": 0,
+    "cpu": [
+      4.0,
+      4.0
+    ],
+    "gpu": null,
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      16384,
+      16384
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 300,
+    "timeout": 600
+  },
+  "schema": 1,
+  "secrets_forwarded": false,
+  "source_frozen_at_utc": "2026-12-06T13:58:39.386347+00:00",
+  "source_manifest_sha256": "939fa352c142c0ea77cfccd1c795663e6ffda5b4f9d18c31b0b10337db9e7b5e",
+  "status": "passed",
+  "stock_core_untouched": true,
+  "stock_source_after_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+  "stock_source_before_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+  "test_roster_filtered": false,
+  "unittest": {
+    "cuda_initialized": false,
+    "discovered_test_count": 368,
+    "errors": [],
+    "expected_failures": [],
+    "failures": [],
+    "loader_errors": [],
+    "skipped": [],
+    "successful": true,
+    "tests_run": 368,
+    "unexpected_successes": []
+  },
+  "versions": {
+    "datasets": "5.0.1",
+    "halo": "1.3.0",
+    "modal": "1.7.0",
+    "peft": "0.22.0",
+    "pytest": "9.0.3",
+    "ruff": "0.9.10",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "volumes_or_buckets_created": false,
+  "worker_elapsed_seconds": 39.244
+}

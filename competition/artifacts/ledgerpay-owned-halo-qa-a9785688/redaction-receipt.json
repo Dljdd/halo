@@ -1,0 +1,29 @@
+{
+  "execution_source_and_result_fields_changed": false,
+  "full_phase_log_bytes_changed": false,
+  "original_plan_file": {
+    "bytes": 16423,
+    "sha256": "cc099c4f2cc0cb18993bc0c549f39111bfa58000b3b4c2ad9c838ef8aab4cf7d"
+  },
+  "original_result_file": {
+    "bytes": 36324,
+    "sha256": "d6690aa692d30adb327f685669d06af8b7624da1e3b3c3ef6960263b6456e85d"
+  },
+  "original_reviewed_plan_sha256": "7a2619c557ac4b2ef849fff179eb8b38b131414d18494bc777841751c212b28c",
+  "raw_billing_record_or_account_api_response_archived": false,
+  "redactions_apply_to": [
+    "reviewed-plan.accountless.json",
+    "actual-result.accountless.json"
+  ],
+  "removed_plan_fields": {
+    "billing_file": {
+      "original_value_sha256": "8c804d1d0b18e4854a1e5fd1a224d5cf094841c84ff82ebf6ac73d26d7c81a64",
+      "reason": "account identifier or private local receipt path omitted from public-safe archive"
+    },
+    "workspace": {
+      "original_value_sha256": "6502b3fb63b99ce41d71313c680fbe47da9e1d1a33ad45991892c36a3a89d3ea",
+      "reason": "account identifier or private local receipt path omitted from public-safe archive"
+    }
+  },
+  "schema": 1
+}
