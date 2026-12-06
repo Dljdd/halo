@@ -1,0 +1,11 @@
+{
+  "below_65536": true,
+  "deserialized_with_exact_staged_helpers_and_pinned_leaf": true,
+  "jobs_created": 0,
+  "network": "disabled",
+  "payload_sha256": "a275d4212a849a1cc2b5976c26490a0d9cd603a2dfaed9c91882d7a716e50add",
+  "required_arithmetic": true,
+  "schema": 1,
+  "sdk": "1.7.0",
+  "serialized_worker_bytes": 53835
+}

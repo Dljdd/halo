@@ -1,0 +1,8 @@
+{
+  "arithmetic_verified": true,
+  "numerical_forward_equivalence_established": false,
+  "path": "/ledgerpay-gemma-export-mixed-100-r1",
+  "serving_verified": false,
+  "structural_verified": true,
+  "volume": "ledgerpay-private-exports"
+}

@@ -1,0 +1,79 @@
+{
+  "audit_inputs": {
+    "base_integrity_review": {
+      "bytes": 6838,
+      "path": "/workspace/competition/artifacts/ledgerpay-evaluation20-r4/integrity/base-hf-integrity.json",
+      "sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+    },
+    "checker": {
+      "bytes": 24908,
+      "path": "/workspace/competition/ledgerpay/merge_arithmetic.py",
+      "sha256": "bd35ff8515f8d684d17d0c57797366d19390610a4158da0416091333a73701b0"
+    },
+    "validator": {
+      "bytes": 7532,
+      "path": "/workspace/competition/ledgerpay/merge_report.py",
+      "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    }
+  },
+  "billing_api_observed_at_utc": "2026-12-06T15:18:24.186706+00:00",
+  "billing_credit_lower_bound_usd": 160,
+  "billing_free_headroom_gib": 700,
+  "bundle": "/local/ledgerpay-export-mixed-100-inputs",
+  "bundle_sha256": "e42f37cd96bd57c734809405ace019290543de3de9300de24b3239e43818e1ef",
+  "checker_sha256": "bd35ff8515f8d684d17d0c57797366d19390610a4158da0416091333a73701b0",
+  "checkpoint_inventory_sha256": "045686b491b74b0c091c4e890f66e3cc59ee39909a5a3c70e0ecf5002989ff9c",
+  "chunk_mib": 16,
+  "expected_step": 100,
+  "old_aligned100_r3_untouched": true,
+  "output_path": "/artifacts/ledgerpay-gemma-export-mixed-100-r1",
+  "output_volume": "ledgerpay-private-exports",
+  "plan_sha256": "2292e99b2dd773ede2e98961c1d8ef878c4e2c693eb94d489b48fa31837472a3",
+  "provider_jobs_started": false,
+  "required_arithmetic": true,
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 1800
+  },
+  "runtime_code_changed": false,
+  "schema": 1,
+  "sdk_serialization": {
+    "below_65536": true,
+    "deserialized_with_exact_staged_helpers_and_pinned_leaf": true,
+    "jobs_created": 0,
+    "network": "disabled",
+    "payload_sha256": "a275d4212a849a1cc2b5976c26490a0d9cd603a2dfaed9c91882d7a716e50add",
+    "required_arithmetic": true,
+    "schema": 1,
+    "sdk": "1.7.0",
+    "serialized_worker_bytes": 53835
+  },
+  "serialization_scope": "Exact four staged package helpers plus the independently hash-bound fifth merge_report leaf. Fully source-free/four-only deserialization is intentionally unsupported by-reference; no validator was embedded by value.",
+  "shared_merge_audit_seconds": 1500,
+  "source_checkpoint": "/source/ledgerpay-gemma-mixed-100/checkpoint-100",
+  "source_identity_requirement": "Four reviewed exact Halo/PEFT source pins are checked before merge and in the final proof; no provider preflight executed by this plan preparation.",
+  "source_run": "ledgerpay-gemma-mixed-100",
+  "source_volume": "ledgerpay-private-mixed-aligned",
+  "status": "prepared_only_no_execution",
+  "training_bundle_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "training_gpu_config_sha256": "84b79b3fc390cec5317bb2e586087fae64d7d8101dc4de4c59260c340477bafb",
+  "training_recipe_and_runtime_proof_bound": true,
+  "training_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f"
+}

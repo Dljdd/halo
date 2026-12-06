@@ -1,0 +1,41 @@
+{
+  "completion_callback_sha256": "33fffc2f52126bc54d5682adc93eb415861beff1858b3824661867e588e5bc27",
+  "environment": "main",
+  "files": {
+    "arithmetic-audit.json": {
+      "bytes": 494247,
+      "sha256": "b5edfada7295aa0f47f07f638e5b643088578e75781031201ba3457a86b0eba4"
+    },
+    "arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    "checkpoint-metadata.json": {
+      "bytes": 57622,
+      "sha256": "7684cec7822d5db7646731da62acd50f6d968983d2042179fe636c35f7d98272"
+    },
+    "merged/model.safetensors.index.json": {
+      "bytes": 103158,
+      "sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+    },
+    "pre-arithmetic-provenance.json": {
+      "bytes": 222102,
+      "sha256": "9b3498839a7b6e3af28c5a8cbfae545362f8f1d391a3d15031f9dfade8bcf3d7"
+    },
+    "provenance.json": {
+      "bytes": 773446,
+      "sha256": "305064a91d22079bc0efbd36e254b57901629c3989fd8173485101b8642ea851"
+    }
+  },
+  "metadata_validation_passed": true,
+  "model_weights_downloaded": false,
+  "plan_sha256": "2292e99b2dd773ede2e98961c1d8ef878c4e2c693eb94d489b48fa31837472a3",
+  "reviewed_plan_file_sha256": "b295d9b2b799680a48aaa8a8d40b767719ff0b0316ab1cdcb0520f21f681eee6",
+  "run": "/ledgerpay-gemma-export-mixed-100-r1",
+  "schema": 1,
+  "scope": "exactly six bounded export metadata files; no weight reads",
+  "steps": 100,
+  "total_bytes": 1651548,
+  "volume_id": "vo-tafSBVnxUssquIv4PoawNB",
+  "workspace": "dylanmoraes1502"
+}

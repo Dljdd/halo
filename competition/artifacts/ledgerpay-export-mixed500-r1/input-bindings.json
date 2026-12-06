@@ -1,0 +1,240 @@
+{
+  "active_development_metrics_read": false,
+  "canonical_provenance_source": {
+    "byte_equal_to_downloaded_provenance": true,
+    "bytes": 773399,
+    "path": "/tmp/ledgerpay-export-mixed-500-provenance.json",
+    "sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+  },
+  "excluded_content": [
+    "model weights or weight shards",
+    "Arrow/training rows",
+    "tokenizer assets",
+    "raw development/final evaluation outputs",
+    "optimizer/RNG pickle bytes"
+  ],
+  "inputs": [
+    {
+      "archive_file": "metadata/provenance.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 773399,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/provenance.json",
+      "source_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+    },
+    {
+      "archive_file": "metadata/checkpoint-metadata.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 258067,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/checkpoint-metadata.json",
+      "source_sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1"
+    },
+    {
+      "archive_file": "metadata/arithmetic-audit.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 494205,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/arithmetic-audit.json",
+      "source_sha256": "49268479cdfca25e176e401190af5f392537e9fa3475d6d9e9e0f3b255e0101c"
+    },
+    {
+      "archive_file": "metadata/arithmetic-source-preflight.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 973,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/arithmetic-source-preflight.json",
+      "source_sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    {
+      "archive_file": "metadata/pre-arithmetic-provenance.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 222097,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/pre-arithmetic-provenance.json",
+      "source_sha256": "c7e2fa11f9faa87bc24e5ec38f53f9de0b8d16788aafd5d0930a0cddfdf64013"
+    },
+    {
+      "archive_file": "metadata/merged/model.safetensors.index.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 103158,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/merged/model.safetensors.index.json",
+      "source_sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+    },
+    {
+      "archive_file": "metadata-inspection-receipt.json",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 1553,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-r1-metadata/download-review.json",
+      "source_sha256": "e9c087850498b0f24cb09b87b51e065a019e436c7114faeb51e217753f9e15b0"
+    },
+    {
+      "archive_file": "reviewed-plan.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 218406,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-reviewed-plan.json",
+      "source_sha256": "e02ff8927d3a382cad6899c449b7b74a9582e748908ac9ad1494084487ae3655"
+    },
+    {
+      "archive_file": "provider-callback.json",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 239,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-result.json",
+      "source_sha256": "844ac492ecb841162fa2b17cbf0241617499a803429fff5812aca285bcf7ba0b"
+    },
+    {
+      "archive_file": "prelaunch-plan-review.json",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 2112,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-plan-review.json",
+      "source_sha256": "8955e1c157117189ad430e327e7039cd3f30093001876e1e8c70be5ca24b708a"
+    },
+    {
+      "archive_file": "dry-command.txt",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 763,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-dry-command.txt",
+      "source_sha256": "58856de8ea5899825c1c39c1953a77c713998573719dc62e6f9dc849c67b7683"
+    },
+    {
+      "archive_file": "execute-command.txt",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 841,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-execute-command.txt",
+      "source_sha256": "82778260152887b3d59dd460b57d1cd09c962c7f0b6af7be18137d246c9640a3"
+    },
+    {
+      "archive_file": "controller-command.txt",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 877,
+      "source_file": "/tmp/ledgerpay-export-mixed-500-controller-command.txt",
+      "source_sha256": "3b26ab8feee92eb9725c2740f6c019d163502104d5362cc8406b4c2b6e91019f"
+    },
+    {
+      "archive_file": "source/fetch-export-metadata-executed.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 9537,
+      "source_file": "/tmp/ledgerpay-fetch-mixed-export-metadata.py",
+      "source_sha256": "d531d8ddddfd239aad8100a2128fcf02cd2535a6f29c2057ce094a88cea90f39"
+    },
+    {
+      "archive_file": "source/__init__.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 75,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/competition/ledgerpay/__init__.py",
+      "source_sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    {
+      "archive_file": "source/model_reference.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 170,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/competition/ledgerpay/model_reference.py",
+      "source_sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    {
+      "archive_file": "source/run_smoke.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 26631,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/competition/ledgerpay/run_smoke.py",
+      "source_sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+    },
+    {
+      "archive_file": "source/training_preflight.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 22788,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/competition/ledgerpay/training_preflight.py",
+      "source_sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    {
+      "archive_file": "source/arithmetic-audit.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 24908,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/arithmetic-audit.py",
+      "source_sha256": "bd35ff8515f8d684d17d0c57797366d19390610a4158da0416091333a73701b0"
+    },
+    {
+      "archive_file": "source/base-integrity-review.json.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 6838,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/base-integrity-review.json",
+      "source_sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+    },
+    {
+      "archive_file": "source/merge_report.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 7532,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-proof-staged-inputs/competition/ledgerpay/merge_report.py",
+      "source_sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    },
+    {
+      "archive_file": "source/modal_export.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 45258,
+      "source_file": "/workspace/halo-mixed-export-proof-artifacts/competition/ledgerpay/modal_export.py",
+      "source_sha256": "1179e32ff9f77daabaaf15b1ac12873c9bc9071036044633f21d03dfef9cf55b"
+    },
+    {
+      "archive_file": "source/modal_smoke.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 30051,
+      "source_file": "/workspace/halo-mixed-export-proof-artifacts/competition/ledgerpay/modal_smoke.py",
+      "source_sha256": "7aa6bec50ca644d36ed521f0b745f1cf38ed62d0ebc2ed9a10823522586923ea"
+    },
+    {
+      "archive_file": "source/serve_evaluate.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 65123,
+      "source_file": "/workspace/halo-mixed-export-proof-artifacts/competition/ledgerpay/serve_evaluate.py",
+      "source_sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+    },
+    {
+      "archive_file": "sdk-true-staging-proof.json",
+      "deterministic_gzip": false,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 326,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-sdk-true-staging-proof.json",
+      "source_sha256": "c9e798b12acdc2237fae0331caebfa34bfcc845f410d06813ff51427cc8bd229"
+    },
+    {
+      "archive_file": "source/sdk-true-staging-proof.py.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 1463,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-sdk-true-staging-proof.py",
+      "source_sha256": "3388c0b5a474312f9c585c7c90575f2df782c51a7873d0047c9d8a0f2931acd1"
+    },
+    {
+      "archive_file": "sdk-true-staging-proof.log.gz",
+      "deterministic_gzip": true,
+      "original_raw_bytes_retained": true,
+      "source_bytes": 413,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-sdk-true-staging-proof.log",
+      "source_sha256": "ab34bde034b8cee16788ce32684e6c1b586302bff4f1c76cf0303453a933bd53"
+    }
+  ],
+  "metadata_compression_note": "Gzip decompresses to exact original bytes; raw hashes preserve all nested reviewed-plan and audit/snapshot bindings. Original workspace/resource identifiers and reviewed billing metadata are retained, with no credential values.",
+  "metadata_fetch_source_note": "The executed100 source SHA63724dd4 is preserved. The500 source SHAd531d8dd adds only stage.chmod(0o755) after temporary-directory mode0700; no metadata file bytes change.",
+  "new_api_jobs_or_checker_runs_during_archive": 0,
+  "schema": 1,
+  "sdk_attempt_history": "The initial fully source-free/four-helper assumption was an offline isolation attempt. The required fifth staged validation leaf is intentional. This was not an actual provider deployment failure; the final exact five-source offline proof passed with 53835 bytes.",
+  "six_raw_metadata_files_kept_exact": true
+}
