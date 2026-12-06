@@ -34,7 +34,7 @@ from competition.ledgerpay.training_diagnostic import (
     development_scenarios,
     verify_frozen_development,
 )
-from competition.ledgerpay.training_preflight import MODEL, REVISION, check_comparison
+from competition.ledgerpay.training_preflight import ALIGNED_EXPORT_STEPS, MODEL, REVISION, check_comparison
 
 SEEDS = (101, 202, 303)
 TRAINED_ALIAS = "ledgerpay-trained"
@@ -196,7 +196,7 @@ def _volume_descendant(path: Path, trusted_mount: Path) -> Path:
 
 def build_aligned_training_validator():
     """Return one pure, by-value validator shared by aligned export and serving review."""
-    model, revision = MODEL, REVISION
+    model, revision, approved_steps = MODEL, REVISION, ALIGNED_EXPORT_STEPS
 
     def validate(reviewed: dict, source_run: str) -> dict:
         if (
@@ -223,10 +223,13 @@ def build_aligned_training_validator():
         files = reviewed["files"]
         metadata, recipe = reviewed["metadata"], reviewed["recipe"]
         proof, manifest = reviewed["alignment_proof"], reviewed["alignment_manifest"]
+        steps = recipe.get("max_steps")
+        if type(steps) is not int or steps not in approved_steps:
+            raise ValueError("Aligned export requires an approved integer SFT step count")
         expected = {
             "model_name_or_path": model,
             "model_revision": revision,
-            "max_steps": 100,
+            "max_steps": steps,
             "test_size": None,
             "force_chat_template": True,
             "train_on_last_assistant_only": True,
@@ -243,7 +246,7 @@ def build_aligned_training_validator():
         if any(
             recipe.get(key) != value or type(recipe.get(key)) is not type(value) for key, value in expected.items()
         ):
-            raise ValueError("Aligned export requires the pinned 100-step SFT recipe")
+            raise ValueError("Aligned export requires the pinned approved-step SFT recipe")
         output = Path(recipe.get("output_dir", ""))
         template = Path(recipe.get("chat_template", ""))
         if output.name != "checkpoints" or output.parent.name != source_run or template.name != "gemma-aligned.jinja":
@@ -255,7 +258,8 @@ def build_aligned_training_validator():
             or metadata.get("method") != "sft-aligned"
             or type(metadata.get("steps")) is not int
             or metadata["steps"] != recipe["max_steps"]
-            or metadata.get("commands") != [launch, [*launch, f"--resume_from_checkpoint={output / 'checkpoint-99'}"]]
+            or metadata.get("commands")
+            != [launch, [*launch, f"--resume_from_checkpoint={output / f'checkpoint-{steps - 1}'}"]]
             or metadata.get("alignment_runtime_proof") != proof
         ):
             raise ValueError("Aligned training completion or resume provenance is invalid")
@@ -387,6 +391,16 @@ def verify_required_arithmetic(provenance: dict) -> dict | None:
         raise ValueError("Arithmetic requirement must be an explicit boolean")
     if required["required"] is False:
         return None
+    training = build_aligned_training_validator()(plan.get("training_provenance"), plan.get("source_run"))
+    expected_step = training["recipe"]["max_steps"]
+    checkpoint_step = provenance.get("source_checkpoint", {}).get("global_step")
+    if (
+        type(plan.get("expected_step")) is not int
+        or plan["expected_step"] != expected_step
+        or type(checkpoint_step) is not int
+        or checkpoint_step != expected_step
+    ):
+        raise ValueError("Arithmetic report step differs from the validated aligned training recipe")
     validator = required.get("inputs", {}).get("validator", {})
     validator_path = Path(__file__).with_name("merge_report.py")
     if validator.get("sha256") != _sha(validator_path) or validator.get("bytes") != validator_path.stat().st_size:
@@ -413,7 +427,7 @@ def verify_required_arithmetic(provenance: dict) -> dict | None:
         audit.get("report"),
         model=MODEL,
         revision=REVISION,
-        checkpoint_step=100,
+        checkpoint_step=expected_step,
         base_receipt_sha256=receipt_sha,
         structural_snapshot_sha256=audit["structural_snapshot_sha256"],
     )
@@ -484,36 +498,37 @@ def verify_arithmetic_sidecars(
         raise ValueError("Arithmetic audit tensor keys differ from the reviewed merged model index")
 
 
-def verify_aligned_candidate(provenance: dict) -> None:
-    """Require the explicitly reviewed completed aligned SFT100 checkpoint and validator bytes."""
+def verify_aligned_candidate(provenance: dict) -> int:
+    """Return the approved recipe step after validating completed aligned export provenance."""
     if not isinstance(provenance, dict) or not isinstance(provenance.get("plan"), dict):
         raise ValueError("Aligned candidate requires complete export provenance")
     plan = provenance["plan"]
     checkpoint = provenance.get("source_checkpoint", {})
     source_run = plan.get("source_run")
+    training = build_aligned_training_validator()(plan.get("training_provenance"), source_run)
+    expected_step = training["recipe"]["max_steps"]
     if (
         provenance.get("status") != "complete"
         or plan.get("model") != MODEL
         or plan.get("revision") != REVISION
         or plan.get("method") != "sft-aligned"
         or type(plan.get("expected_step")) is not int
-        or plan["expected_step"] != 100
-        or plan.get("source_checkpoint") != f"/source/{source_run}/checkpoint-100"
+        or plan["expected_step"] != expected_step
+        or plan.get("source_checkpoint") != f"/source/{source_run}/checkpoint-{expected_step}"
         or plan.get("export_ready") is not True
         or not isinstance(checkpoint, dict)
         or checkpoint.get("passed") is not True
         or type(checkpoint.get("global_step")) is not int
-        or checkpoint["global_step"] != 100
+        or checkpoint["global_step"] != expected_step
         or plan.get("aligned_validator_source_sha256") != _sha(Path(__file__))
     ):
-        raise ValueError("Compositional candidate must be a reviewed pinned aligned checkpoint-100 export")
+        raise ValueError("Aligned candidate must match its reviewed approved-step recipe and checkpoint")
     expected_plan = {key: value for key, value in plan.items() if key != "sha256"}
     if (
         plan.get("sha256")
         != hashlib.sha256(json.dumps(expected_plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     ):
         raise ValueError("Aligned export plan digest is invalid")
-    build_aligned_training_validator()(plan.get("training_provenance"), source_run)
     inventory = plan.get("checkpoint_inventory", {})
     files = inventory.get("files", {})
     if (
@@ -534,6 +549,7 @@ def verify_aligned_candidate(provenance: dict) -> None:
             raise ValueError("Aligned candidate checkpoint inventory has an invalid size or digest")
 
     verify_required_arithmetic(provenance)
+    return expected_step
 
 
 def copy_verified_model(
@@ -552,10 +568,8 @@ def copy_verified_model(
         raise ValueError("Merged provenance must be a regular local file")
     provenance = json.loads(provenance_path.read_text())
     if checkpoint_mode not in ("sft", "sft-aligned"):
-        raise ValueError("Select the legacy SFT20 or explicitly aligned SFT100 checkpoint mode")
-    if checkpoint_mode == "sft-aligned":
-        verify_aligned_candidate(provenance)
-    expected_step = 100 if checkpoint_mode == "sft-aligned" else 20
+        raise ValueError("Select the legacy SFT20 or explicitly aligned checkpoint mode")
+    expected_step = verify_aligned_candidate(provenance) if checkpoint_mode == "sft-aligned" else 20
     plan, merged = provenance.get("plan", {}), provenance.get("merged", {})
     files = merged.get("files", {})
     if (
@@ -989,7 +1003,9 @@ def run(args) -> dict:
     compositional = benchmark == COMPOSITIONAL_BENCHMARK
     candidate_method = getattr(args, "candidate_method", "sft")
     if candidate_method not in ("sft", "sft-aligned") or (compositional and candidate_method != "sft-aligned"):
-        raise ValueError("Select the legacy SFT20 or explicit aligned SFT100 candidate; new final requires aligned")
+        raise ValueError(
+            "Select the legacy SFT20 or explicit approved-step aligned candidate; new final requires aligned"
+        )
     if development and args.regression_jsonl is not None:
         raise ValueError("Training-family development cannot include a regression canary")
     output, scratch = args.output, args.scratch_root
@@ -1007,7 +1023,7 @@ def run(args) -> dict:
         "trained_model": TRAINED_ALIAS,
     }
     if candidate_method == "sft-aligned":
-        status.update(candidate_method=candidate_method, expected_checkpoint_step=100)
+        status.update(candidate_method=candidate_method, expected_checkpoint_step=None)
     if compositional:
         status.update(benchmark=benchmark)
     if development:
@@ -1051,6 +1067,10 @@ def run(args) -> dict:
                 trusted_mount=MERGED_MOUNT,
                 **({"checkpoint_mode": "sft-aligned"} if candidate_method == "sft-aligned" else {}),
             )
+            if candidate_method == "sft-aligned":
+                status["expected_checkpoint_step"] = status["merged_model"]["export_provenance"]["plan"][
+                    "expected_step"
+                ]
             os.environ["NO_PROXY"] = "127.0.0.1,localhost,::1"
             os.environ["no_proxy"] = os.environ["NO_PROXY"]
             environment = server_environment(scratch)

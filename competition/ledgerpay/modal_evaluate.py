@@ -34,7 +34,7 @@ from competition.ledgerpay.training_diagnostic import (
 from competition.ledgerpay.training_diagnostic import (
     verify_frozen_development,
 )
-from competition.ledgerpay.training_preflight import MODEL, REVISION
+from competition.ledgerpay.training_preflight import ALIGNED_EXPORT_STEPS, MODEL, REVISION
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
 RESOURCE_PARAMETERS = (
@@ -213,7 +213,9 @@ def evaluation_plan(
         raise ValueError("Use distinct named private model and reports Volumes")
     compositional = benchmark == COMPOSITIONAL_BENCHMARK
     if candidate_method not in ("sft", "sft-aligned") or (compositional and candidate_method != "sft-aligned"):
-        raise ValueError("Select the legacy SFT20 or explicit aligned SFT100 candidate; new final requires aligned")
+        raise ValueError(
+            "Select the legacy SFT20 or explicit approved-step aligned candidate; new final requires aligned"
+        )
     inventory = build_input_reader(purpose, benchmark)(bundle)
     if compositional:
         compositional_batches(bundle / "frozen_eval_manifest.json", bundle / "execution_protocol.json")
@@ -235,6 +237,7 @@ def evaluation_plan(
         expiry = billing["applicable_compute_credit_expires_at_utc"]
         if expiry is not None and datetime.fromisoformat(expiry) <= datetime.now(UTC) + timedelta(seconds=4200):
             raise ValueError("Credits must remain active through startup and evaluation")
+    expected_step = None if candidate_method == "sft-aligned" else 20
     review = json.loads(export_review.read_text()) if export_review is not None else None
     if review is not None:
         if not isinstance(review, dict) or any(
@@ -243,8 +246,9 @@ def evaluation_plan(
             raise ValueError("Export review must contain the complete provenance object")
         exported, merged = review.get("plan", {}), review.get("merged", {})
         if candidate_method == "sft-aligned":
-            verify_aligned_candidate(review)
-        expected_step = 100 if candidate_method == "sft-aligned" else 20
+            expected_step = verify_aligned_candidate(review)
+            if type(expected_step) is not int or expected_step not in ALIGNED_EXPORT_STEPS:
+                raise ValueError("Aligned checkpoint step is not an approved validated recipe step")
         unhashed = {key: value for key, value in exported.items() if key != "sha256"}
         if (
             review.get("status") != "complete"
@@ -353,7 +357,7 @@ def evaluation_plan(
         "billing_verification_scope": "manual evidence; provider billing not API-verified",
     }
     if candidate_method == "sft-aligned":
-        plan.update(candidate_method=candidate_method, expected_checkpoint_step=100)
+        plan.update(candidate_method=candidate_method, expected_checkpoint_step=expected_step)
     if compositional:
         plan.update(benchmark=benchmark)
     if purpose == DEVELOPMENT_PURPOSE:
@@ -601,7 +605,7 @@ def make_evaluation_worker(
                 raise ValueError("Runtime did not complete the base-versus-trained comparison")
             if benchmark == COMPOSITIONAL_BENCHMARK and (
                 summary.get("benchmark") != benchmark
-                or summary.get("expected_checkpoint_step") != 100
+                or summary.get("expected_checkpoint_step") != plan.get("expected_checkpoint_step")
                 or summary.get("comparison", {}).get("seeds") != [71001, 71002, 71003]
                 or summary.get("comparison", {}).get("case_count_per_model") != 216
                 or summary.get("comparison", {}).get("unique_case_count_per_model") != 72
@@ -609,7 +613,8 @@ def make_evaluation_worker(
             ):
                 raise ValueError("Runtime summary differs from the reviewed compositional final contract")
             if candidate_method == "sft-aligned" and (
-                summary.get("candidate_method") != candidate_method or summary.get("expected_checkpoint_step") != 100
+                summary.get("candidate_method") != candidate_method
+                or summary.get("expected_checkpoint_step") != plan.get("expected_checkpoint_step")
             ):
                 raise ValueError("Runtime summary differs from the reviewed aligned candidate")
             if purpose == DEVELOPMENT_PURPOSE and (

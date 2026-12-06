@@ -367,17 +367,20 @@ Both models answer these same 24 unique questions at the three new seeds. Report
 and 72 episodes per model; these are not 72 independent questions or a full MMLU evaluation.
 
 The candidate must be a standalone stock-merged aligned SFT checkpoint. Its reviewed export must
-identify `method: sft-aligned`, the actual source run, `expected_step: 100`, completed checkpoint 100,
-and the four training sidecars: metadata, executed recipe, alignment runtime proof and alignment
-manifest. The shared validator checks the completed train/resume commands, case-disjoint splits,
+identify `method: sft-aligned`, the actual source run and an integer `expected_step` of 100 or 500.
+The completed checkpoint must have that same step. Include all four training sidecars: metadata,
+executed recipe, alignment runtime proof and alignment manifest. The shared validator checks the completed train/resume commands, case-disjoint splits,
 pinned tokenizer/template identities and actual native completion-label proof. The export plan also
 pins that validator's source bytes. Generate the export and evaluation plans after integrating the
-final serving code; a stale validator hash is rejected.
+final serving code; a stale validator hash is rejected. The executed recipe, training metadata,
+checkpoint directory and arithmetic report must agree on the approved step. Resume must name
+the immediately preceding checkpoint, 99 or 499. A dry plan without an export review records
+`expected_checkpoint_step: null` and remains unready; it cannot infer a 500-step candidate.
 
 Before choosing that candidate, run the existing model-blind TRAIN-only development pair with
 `--purpose training_family_development_only --candidate-method sft-aligned` and a freshly source-frozen
 development bundle. This evaluates the same 36 development cases at seed 61001, accepts only the
-reviewed aligned checkpoint 100, and remains explicitly non-final. Its bundle contains no final
+reviewed aligned checkpoint 100 or 500, and remains explicitly non-final. Its bundle contains no final
 manifest, fixtures, execution protocol or canary. Omitting the candidate flag preserves the existing
 checkpoint-20 development default. Candidate provenance selection and benchmark selection are separate.
 
