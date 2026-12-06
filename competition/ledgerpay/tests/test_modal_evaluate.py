@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -227,18 +227,43 @@ class ModalEvaluationTests(unittest.TestCase):
             (reports / "summary.json").write_text(json.dumps({"status": "complete", "comparison_complete": True}))
             (reports / "comparison.json").write_text("{}")
             if fail:
+                (reports / "summary.json").write_text('{"status":"failed","comparison_complete":false}')
+                for name in (
+                    "server-base.log",
+                    "server-trained.log",
+                    "serving-identity-base.json",
+                    "serving-identity-trained.json",
+                ):
+                    (reports / name).write_text(f"Failure diagnostic in {name}\n")
                 raise subprocess.CalledProcessError(1, args[0])
 
         with (
             patch("competition.ledgerpay.modal_evaluate.Path", side_effect=path),
             patch("competition.ledgerpay.modal_evaluate.shutil.disk_usage", return_value=Mock(free=256 * 1024**3)),
             patch("competition.ledgerpay.modal_evaluate.subprocess.run", side_effect=command) as child,
+            redirect_stderr(io.StringIO()),
         ):
             if fail or oversized or filesystem:
                 with self.assertRaises(RuntimeError):
                     make_evaluation_worker(volume)(plan)
                 self.assertFalse(destination.exists())
                 self.assertTrue(Path(str(destination) + "-failure-artifacts/metadata.json").is_file())
+                if fail:
+                    failure = destination.with_name(destination.name + "-failure-artifacts")
+                    self.assertEqual(
+                        {
+                            "metadata.json",
+                            "train.log",
+                            "server-base.log",
+                            "server-trained.log",
+                            "summary.json",
+                            "serving-identity-base.json",
+                            "serving-identity-trained.json",
+                        },
+                        {path.name for path in failure.iterdir()},
+                    )
+                    self.assertEqual("failed", json.loads((failure / "summary.json").read_text())["status"])
+                    self.assertIn("Failure diagnostic in server-base.log", (failure / "server-base.log").read_text())
             else:
                 result = make_evaluation_worker(volume)(plan)
                 self.assertTrue(result["comparison_complete"])

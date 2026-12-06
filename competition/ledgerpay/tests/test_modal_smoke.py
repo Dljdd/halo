@@ -370,6 +370,8 @@ class ModalSmokeTests(unittest.TestCase):
             build_failure_writer()(run, destination, Mock(), TimeoutError())
         failure = destination.with_name("run-failure-artifacts")
         self.assertLessEqual(sum(path.stat().st_size for path in failure.iterdir()), 1024**2)
+        for name in ("train.log", "resume.log"):
+            self.assertLessEqual((failure / name).stat().st_size, 384 * 1024)
         self.assertIn("CUDA out of memory", (failure / "train.log").read_text())
         self.assertTrue(json.loads((failure / "metadata.json").read_text())["runner_metadata_unreadable"])
         (run / "resume.log").unlink()
@@ -377,6 +379,82 @@ class ModalSmokeTests(unittest.TestCase):
         with redirect_stderr(io.StringIO()):
             build_failure_writer()(run, self.root / "durable/other", Mock(), ValueError())
         self.assertFalse((self.root / "durable/other-failure-artifacts/resume.log").exists())
+
+    def test_selected_nested_diagnostics_share_a_bounded_redacted_tail_pool(self):
+        run = self.root / "failed"
+        run.mkdir()
+        selected = (
+            "train.log",
+            "reports/server-base.log",
+            "reports/server-trained.log",
+            "reports/summary.json",
+            "reports/serving-identity-base.json",
+            "reports/serving-identity-trained.json",
+        )
+        secret = "private-diagnostic-credential-sentinel"
+        for relative in selected:
+            path = run / relative
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(
+                "padding line with Unicode \u20ac\n" * 30000
+                + f"\nDiagnostic failure in {path.name}: {secret}\n"
+                + "Authorization: Bearer unlisted-token\nhttps://example.com/trace?key=unlisted-query\n"
+            )
+        (run / "reports/unchecked.log").write_text("must-not-be-copied")
+        (run / "metadata.json").write_text(json.dumps({"status": "failed", "environment": secret}))
+        destination = self.root / "durable/run"
+        volume, stderr = Mock(), io.StringIO()
+        with patch.dict(os.environ, {"HF_TOKEN": secret}), redirect_stderr(stderr):
+            build_failure_writer(selected)(run, destination, volume, RuntimeError())
+        failure = destination.with_name("run-failure-artifacts")
+        self.assertEqual(
+            {"metadata.json", *(Path(name).name for name in selected)}, {p.name for p in failure.iterdir()}
+        )
+        tails = [failure / Path(name).name for name in selected]
+        self.assertLessEqual(sum(path.stat().st_size for path in tails), 768 * 1024)
+        self.assertLess(sum(path.stat().st_size for path in failure.iterdir()), 1024**2)
+        for path in tails:
+            self.assertGreater(path.stat().st_size, 120 * 1024)
+            self.assertLessEqual(path.stat().st_size, 128 * 1024)
+            self.assertIn(f"Diagnostic failure in {path.name}", path.read_text())
+        persisted = "".join(path.read_text() for path in failure.iterdir()) + stderr.getvalue()
+        for value in (secret, "unlisted-token", "unlisted-query", "must-not-be-copied", "environment"):
+            self.assertNotIn(value, persisted)
+        volume.commit.assert_called_once_with()
+
+    def test_diagnostic_selection_rejects_unsafe_paths_and_colliding_flat_names(self):
+        for selected in (
+            (),
+            ("/tmp/secret",),
+            ("../secret",),
+            ("reports/../secret",),
+            ("reports//server.log",),
+            ("reports/.secret",),
+            ("train.log", "reports/train.log"),
+            ("reports/metadata.json",),
+            tuple(f"log-{index}.log" for index in range(9)),
+        ):
+            with self.subTest(selected=selected), self.assertRaises(ValueError):
+                build_failure_writer(selected)
+
+    def test_selected_diagnostics_skip_file_and_parent_symlinks(self):
+        run, outside = self.root / "failed", self.root / "outside"
+        run.mkdir()
+        outside.mkdir()
+        (outside / "server.log").write_text("outside-secret")
+        (run / "reports").symlink_to(outside, target_is_directory=True)
+        (run / "alias.log").symlink_to(outside / "server.log")
+        (run / "train.log").write_text("retained local failure\n")
+        destination = self.root / "durable/run"
+        with redirect_stderr(io.StringIO()):
+            build_failure_writer(("train.log", "reports/server.log", "alias.log"))(
+                run, destination, Mock(), RuntimeError()
+            )
+        failure = destination.with_name("run-failure-artifacts")
+        self.assertEqual({"metadata.json", "train.log"}, {path.name for path in failure.iterdir()})
+        self.assertIn("retained local failure", (failure / "train.log").read_text())
+        with self.assertRaisesRegex(ValueError, "symlinked run"):
+            build_failure_writer()(run / "reports", self.root / "durable/alias", Mock(), RuntimeError())
 
     def test_partial_success_copy_is_removed_before_committing_failure_diagnostics(self):
         def partial_copy(source, destination, **kwargs):

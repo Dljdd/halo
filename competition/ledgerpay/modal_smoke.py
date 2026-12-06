@@ -56,11 +56,37 @@ BILLING_KEYS = frozenset(
 )
 
 
-def build_failure_writer():
+def build_failure_writer(diagnostic_files: tuple[str, ...] = ("train.log", "resume.log")):
     """Build a by-value diagnostics callback without capturing credential values."""
+    if (
+        not isinstance(diagnostic_files, tuple)
+        or not 1 <= len(diagnostic_files) <= 8
+        or any(
+            not isinstance(name, str)
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", name)
+            or any(part.startswith(".") for part in name.split("/"))
+            for name in diagnostic_files
+        )
+        or len({Path(name).name for name in diagnostic_files}) != len(diagnostic_files)
+        or any(Path(name).name == "metadata.json" for name in diagnostic_files)
+    ):
+        raise ValueError("Diagnostics require one to eight safe relative paths with unique non-metadata basenames")
+    tail_bytes = min(384 * 1024, 768 * 1024 // len(diagnostic_files))
 
     def persist_failure(run: Path, destination: Path, volume, exception: Exception) -> None:
         """Persist only sanitized metadata and bounded log tails, then preserve the caller's failure."""
+        if run.is_symlink():
+            raise ValueError("Failure diagnostics cannot read a symlinked run directory")
+        canonical_run = run.resolve()
+
+        def regular_file(name):
+            path = run
+            for part in Path(name).parts:
+                path = path / part
+                if path.is_symlink():
+                    return None
+            return path if path.is_file() and path.resolve().is_relative_to(canonical_run) else None
+
         secrets = tuple(
             value
             for name in (
@@ -88,8 +114,8 @@ def build_failure_writer():
             return re.sub(r"(?i)(https?://)[^/\s]+@", r"\1[REDACTED]@", text)
 
         metadata = {"status": "failed", "training_verified": False, "worker_error_type": type(exception).__name__}
-        source = run / "metadata.json"
-        if source.is_file() and not source.is_symlink() and source.stat().st_size <= 65536:
+        source = regular_file("metadata.json")
+        if source is not None and source.stat().st_size <= 65536:
             try:
                 raw = json.loads(source.read_text())
                 if isinstance(raw, dict):
@@ -112,20 +138,19 @@ def build_failure_writer():
             except (OSError, ValueError):
                 metadata["runner_metadata_unreadable"] = True
         files = {"metadata.json": redact(json.dumps(metadata, indent=2, sort_keys=True)) + "\n"}
-        for name in ("train.log", "resume.log"):
-            path = run / name
-            if not path.is_file() or path.is_symlink():
+        for relative in diagnostic_files:
+            path = regular_file(relative)
+            if path is None:
                 continue
             with path.open("rb") as stream:
-                offset = max(0, path.stat().st_size - 384 * 1024)
+                offset = max(0, path.stat().st_size - tail_bytes)
                 stream.seek(offset)
-                data = stream.read(384 * 1024)
+                data = stream.read(tail_bytes)
             if offset:
                 data = data.split(b"\n", 1)[1] if b"\n" in data else b""
+            name = path.name
             files[name] = (
-                redact(data.decode("utf-8", errors="replace"))
-                .encode()[-384 * 1024 :]
-                .decode("utf-8", errors="replace")
+                redact(data.decode("utf-8", errors="replace")).encode()[-tail_bytes:].decode("utf-8", errors="ignore")
             )
             sys.stderr.write(f"Sanitized {name} tail:\n{files[name][-8192:]}\n")
         failure = destination.with_name(destination.name + "-failure-artifacts")

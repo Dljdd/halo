@@ -284,7 +284,17 @@ def build_provenance_verifier():
 
 
 def make_evaluation_worker(volume):
-    inspect_inputs, persist_failure = build_input_reader(), build_failure_writer()
+    inspect_inputs = build_input_reader()
+    persist_failure = build_failure_writer(
+        (
+            "train.log",
+            "reports/server-base.log",
+            "reports/server-trained.log",
+            "reports/summary.json",
+            "reports/serving-identity-base.json",
+            "reports/serving-identity-trained.json",
+        )
+    )
     verify_provenance = build_provenance_verifier()
 
     def worker(plan: dict) -> dict:
