@@ -1,0 +1,15 @@
+{
+  "below_65536": true,
+  "implementation_status": "measurement prototype only, no repository edits; owner must implement source-reviewed staged top-level module",
+  "network": "disabled",
+  "new_module_bytes": 6586,
+  "new_module_path": "/measure/ledgerpay_arithmetic_report_staged.py",
+  "new_module_sha256": "c5b54406fa9931e8d1646538032614305a6bc480288f064046fe153dca8e84a5",
+  "original_serialized_worker_bytes": 68860,
+  "positive_fixture_and_3_mutations_same_results": true,
+  "remote_jobs": 0,
+  "saved_bytes": 15928,
+  "sdk": "1.7.0",
+  "structurally_equivalent_top_level_validator_worker_bytes": 52932,
+  "unchanged_function_body": true
+}

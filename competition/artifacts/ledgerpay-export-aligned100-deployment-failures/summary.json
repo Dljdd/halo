@@ -1,0 +1,51 @@
+{
+  "app_metadata_observed_at_utc": "2026-12-06T13:42:56.608612+00:00",
+  "arithmetic_audit_executed": false,
+  "attempt_specific_billed_cost_usd": null,
+  "attempt_specific_metered_cost_usd": null,
+  "attempts": [
+    {
+      "app_id": "ap-BraMa7hAlaH6kd7RhHGgzH",
+      "app_stopped_observed": true,
+      "client_result_bytes": 0,
+      "detailed_error_captured": false,
+      "error_type": "InvalidError",
+      "kind": "initial_cli",
+      "server_serialized_function_bytes": null
+    },
+    {
+      "app_id": "ap-TZdiqYv0JJtXgmkQnTRsKR",
+      "app_stopped_observed": true,
+      "error_type": "InvalidError",
+      "failure_stage": "FunctionCreate during App.run initialization",
+      "kind": "diagnostic_retry",
+      "retry_computed_plan_sha256_logged": false,
+      "retry_plan_reconstructed_by_wrapper": true,
+      "server_limit_bytes": 65536,
+      "server_serialized_function_bytes": 68903
+    }
+  ],
+  "cost_scope": "No per-attempt cost measurement was captured. No worker/model computation executed; deployment/image/client costs are not inferred to be zero. Concurrent CPU QA was separately observed.",
+  "model_merge_executed": false,
+  "new_model_artifact_produced": false,
+  "notes": [
+    "The server diagnostic measured 68903 bytes; the offline reproduction measured 68860 bytes. Both values are preserved and are not treated as identical.",
+    "The staging prototype is measurement evidence, not the deployed/reviewed code fix.",
+    "The initial CLI captured only generic InvalidError; the diagnostic retry captured the concrete serialized-function limit error.",
+    "No original files were rewritten. Full logs and source bytes are deterministically compressed with original size/hash receipts."
+  ],
+  "offline_measurement": {
+    "implementation_status": "measurement prototype only, no repository edits; owner must implement source-reviewed staged top-level module",
+    "network": "disabled",
+    "original_serialized_worker_bytes": 68860,
+    "positive_fixture_and_three_mutations_match": true,
+    "prototyped_worker_bytes": 52932,
+    "provider_jobs": 0,
+    "saved_bytes": 15928
+  },
+  "reviewed_plan_sha256": "bdaf0efe2c101d4a9da0495df5172b55eb2e10ca14a82daf67e71cff96eebc16",
+  "run_name": "ledgerpay-gemma-export-aligned-100-r1",
+  "schema": 1,
+  "status": "both_deployment_attempts_failed_before_worker_execution",
+  "worker_execution_performed": false
+}

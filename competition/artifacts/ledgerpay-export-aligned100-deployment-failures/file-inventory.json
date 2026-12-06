@@ -1,0 +1,98 @@
+{
+  "files": {
+    "app-metadata/after-both-attempts.json.gz": {
+      "archived_bytes": 657,
+      "archived_sha256": "62bcbafaf2ab5497cc2e12dd49abd3c3a3c4b53b69f466c040cab757f793539c",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 2291,
+      "original_path": "/tmp/ledgerpay-mixed-billing-after-cleanup/app-states-r2.json",
+      "original_sha256": "bab11676156e7f82bc8983880c0fdbdec0f90c0396d948440f00c9a2bd434f3b"
+    },
+    "app-metadata/after-initial-attempt.json.gz": {
+      "archived_bytes": 639,
+      "archived_sha256": "564af31e13dbc0cc5ab3f665a5bd9995daaaf485c2fa70cd16124923fe3f8940",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 2064,
+      "original_path": "/tmp/ledgerpay-mixed-billing-after-cleanup/app-states.json",
+      "original_sha256": "b3bc7b83a89ad8fe6d978c0a593cfbf83d837e3020a978cf674f410eeb621ff4"
+    },
+    "diagnostic/debug-wrapper.py.gz": {
+      "archived_bytes": 530,
+      "archived_sha256": "eb5900ceba91fcdc946562931e71a85306d30f66cc54573de6ae7773bd7aee3f",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 962,
+      "original_path": "/tmp/ledgerpay-debug-export-deployment.py",
+      "original_sha256": "6b6e83b7dee0fa4ad8cc26ba2762c7105057d02d9c9eae27e849a548183f71ce"
+    },
+    "diagnostic/deployment-debug.log.gz": {
+      "archived_bytes": 884,
+      "archived_sha256": "556a777c0df8c3a1d7614af8bd5a063d20b8805e70dedef000da25d81cb09e34",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 2301,
+      "original_path": "/tmp/ledgerpay-export-aligned100-deployment-debug.log",
+      "original_sha256": "01ea58c7087acc2634c326e73d122ae5a81b2e5763714720ee0b25535ee22cac"
+    },
+    "execute-command.txt": {
+      "archived_bytes": 888,
+      "archived_sha256": "5ead90109137d2f9409c3b3cd026e84757c3ad2d9a4ee3ca40ca7a4471c910b4",
+      "complete_not_truncated": true,
+      "gzip_mtime": null,
+      "original_bytes": 888,
+      "original_path": "/tmp/ledgerpay-export-aligned100-execute-command.txt",
+      "original_sha256": "5ead90109137d2f9409c3b3cd026e84757c3ad2d9a4ee3ca40ca7a4471c910b4"
+    },
+    "initial/client-result.empty": {
+      "archived_bytes": 0,
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete_not_truncated": true,
+      "gzip_mtime": null,
+      "original_bytes": 0,
+      "original_path": "/tmp/ledgerpay-export-aligned100-result.json",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial/client.log.gz": {
+      "archived_bytes": 89,
+      "archived_sha256": "d16f5161ae03d0fc9dd4be6d9f2770761045055b329e8e39313d38fdc2a0c6d2",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 78,
+      "original_path": "/tmp/ledgerpay-export-aligned100-client.log",
+      "original_sha256": "ad4ff53d09604fba85197643e755e45bc410a813476d5b8fc78935aa71a56d68"
+    },
+    "offline/closure-measurement.json": {
+      "archived_bytes": 649,
+      "archived_sha256": "cd1ed50a9248c5d56d21f46c02c06430bb6c964c2da36e4d2e097d396eb4aef5",
+      "complete_not_truncated": true,
+      "gzip_mtime": null,
+      "original_bytes": 649,
+      "original_path": "/tmp/ledgerpay-export-closure-measure/measurement.json",
+      "original_sha256": "cd1ed50a9248c5d56d21f46c02c06430bb6c964c2da36e4d2e097d396eb4aef5"
+    },
+    "offline/validator-staging-prototype.py.gz": {
+      "archived_bytes": 2346,
+      "archived_sha256": "1ef74cf117bfbc9fb747a3037a2dec350622e7c91c6fa79c6ad2af76c03dfb6e",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 6586,
+      "original_path": "/tmp/ledgerpay-export-closure-measure/ledgerpay_arithmetic_report_staged.py",
+      "original_sha256": "c5b54406fa9931e8d1646538032614305a6bc480288f064046fe153dca8e84a5"
+    },
+    "reviewed-plan.json.gz": {
+      "archived_bytes": 43377,
+      "archived_sha256": "1d7bf2680b60fc63d09e9d9d4d978003b6d6123153321253aced611cf3871179",
+      "complete_not_truncated": true,
+      "gzip_mtime": 0,
+      "original_bytes": 117385,
+      "original_path": "/tmp/ledgerpay-export-aligned100-reviewed-plan.json",
+      "original_sha256": "f2bee3905cdff9812136e178dd76de35e5d08a1cbccc883c512a6ba833d6fe7a"
+    }
+  },
+  "generic_credential_pattern_matches": 0,
+  "known_credential_value_matches": 0,
+  "model_weights_or_dataset_payloads_included": false,
+  "schema": 1
+}
