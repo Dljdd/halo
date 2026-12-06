@@ -6,7 +6,8 @@ pinned by its Linux amd64 digest. It uploads only the reviewed input bundle;
 it does not upload the checkout or alter Halo's dependencies.
 
 The adapter has offline coverage. A successful remote training run is still
-required before reporting training or resume results.
+required before reporting training or resume results. Submission is restricted
+to competition credits, with no out-of-pocket spending authorized.
 
 ## Account and credits
 
@@ -34,12 +35,70 @@ does not specify a credit-code redemption API or current redemption control;
 use the competition's redemption instructions and the authenticated billing UI.
 The [billing guide](https://modal.com/docs/guide/billing) currently requires a
 payment method on file. Verify that the competition credit actually appears
-before authorizing compute.
+before authorizing compute. An unset spend limit does not satisfy the gate:
+the account must show an explicitly configured $0 net spend limit.
 
 The pinned model is public. No Hugging Face secret is required by default.
 If authenticated downloads are needed, create a workspace Modal Secret with
 `HF_TOKEN` using its secure UI, then pass its resource name with `--hf-secret`.
 No API keys are copied from the local environment into the job.
+
+## Record the credits-only checks
+
+Execution requires a manually verified billing record. Check the authenticated
+workspace and token identity, active compute credits, expiry, current cycle
+usage, explicit $0 net spend limit and free Volume storage allowance. Record
+only facts verified in the account, within one hour before submission. The
+workspace expected for this project is `dylanmoraes1502`; use the actual verified
+workspace if account ownership changes.
+
+Create a local JSON file outside the input bundle using these exact fields.
+The `null` values below are intentionally incomplete: this template cannot
+authorize a launch. Fill them from the account; unknown credit expiry or free
+storage headroom must remain unresolved and prevents execution.
+
+```json
+{
+  "schema": 1,
+  "verification_method": "manual_modal_usage_and_billing",
+  "workspace": "dylanmoraes1502",
+  "verified_at_utc": null,
+  "token_workspace_verified": null,
+  "compute_credit_active": null,
+  "compute_credit_applicable": null,
+  "applicable_compute_credit_remaining_usd": null,
+  "applicable_compute_credit_expires_at_utc": null,
+  "net_spend_limit_usd": null,
+  "net_spend_limit_explicitly_set": null,
+  "usage_limit_usd": null,
+  "cycle_usage_usd": null,
+  "free_volume_storage_headroom_gib": null,
+  "storage_overage_usd": null,
+  "artifact_cleanup_planned_within_hours": null
+}
+```
+
+Use ISO 8601 UTC timestamps ending in `Z` or `+00:00`, numbers for money,
+GiB and hours, and JSON booleans for verified checks. The gate requires at
+least $10 of applicable remaining credits and $10 of remaining cycle usage
+allowance. The usage limit must not exceed applicable credits. Credits must
+expire after the planned 40-minute startup and execution window. The $10
+reserve is a planning threshold, not a provider-enforced job spending cap.
+
+Verify at least 2 GiB of remaining free Volume storage, no storage overage and
+a plan to download and remove this run's stored artifacts within 24 hours.
+The worker rejects a completed artifact directory larger than 2 GiB, including
+its plan, before copying it to the Volume. This allowance is intended for the
+small two-step attention-LoRA checkpoint and optimizer state; a larger save
+fails the storage guard. Existing files are not deleted on a copy failure.
+Stopping compute alone does not remove stored files or stop storage charges.
+
+These checks validate a participant's manual record. They do not call provider
+billing or identity APIs, establish the applicable terms of a credit grant,
+guarantee that another workload cannot consume credits or storage, or replace
+Modal's billing enforcement. Only proceed after the account's $0 limit and
+free storage coverage are verified for this workload. Keep other workloads
+and storage changes out of the reviewed allowance until artifacts are removed.
 
 ## Review the exact job
 
@@ -64,6 +123,20 @@ an App or Volume, authenticating, uploading files or starting compute. Review
 the complete JSON, including `plan.sha256`. The hash covers the bundle bytes,
 backend source, resource limits, destination names and command. A changed plan
 requires a fresh review.
+
+Without a billing record, this command remains usable and reports
+`credits_only_ready: false`. Once all billing checks are verified, generate
+a new plan with the same command plus:
+
+```bash
+  --workspace dylanmoraes1502 \
+  --billing-evidence /absolute/private/path/modal-billing-evidence.json
+```
+
+The plan includes and hashes that record. Submission re-reads it, checks
+freshness and compares the full reviewed plan before importing the Modal SDK.
+An invalid, stale or missing record prevents execution. The worker checks
+freshness and remaining credit lifetime again before starting training.
 
 The job requests one H200, 8 CPU cores, 128 GiB RAM and 256 GiB ephemeral disk.
 CPU and RAM requests are also set as hard limits. The function execution timeout
@@ -99,6 +172,8 @@ python -m competition.ledgerpay.modal_smoke \
   --bundle /absolute/path/to/reviewed-bundle \
   --run-name ledgerpay-gemma-smoke-01 \
   --volume ledgerpay-private-smoke \
+  --workspace dylanmoraes1502 \
+  --billing-evidence /absolute/private/path/modal-billing-evidence.json \
   --expected-plan-sha256 REVIEWED_PLAN_SHA256
 ```
 

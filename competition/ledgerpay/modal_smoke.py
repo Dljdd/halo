@@ -9,36 +9,123 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import UTC, datetime, timedelta
+from math import isfinite
 from pathlib import Path
 
 from competition.ledgerpay.run_smoke import build_plan, bundle_inventory
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
-RESOURCES = {
-    "gpu": "H200",
-    "cpu": (8.0, 8.0),
-    "memory": (131072, 131072),
-    "ephemeral_disk": 262144,
-    "timeout": 1800,
-    "startup_timeout": 600,
-    "retries": 0,
-    "max_containers": 1,
-    "min_containers": 0,
-    "buffer_containers": 0,
-    "scaledown_window": 2,
-    "single_use_containers": True,
-    "include_source": False,
-    "serialized": True,
-}
+RESOURCE_PARAMETERS = (
+    ("gpu", "H200"),
+    ("cpu", (8.0, 8.0)),
+    ("memory", (131072, 131072)),
+    ("ephemeral_disk", 262144),
+    ("timeout", 1800),
+    ("startup_timeout", 600),
+    ("retries", 0),
+    ("max_containers", 1),
+    ("min_containers", 0),
+    ("buffer_containers", 0),
+    ("scaledown_window", 2),
+    ("single_use_containers", True),
+    ("include_source", False),
+    ("serialized", True),
+)
+BILLING_KEYS = frozenset(
+    {
+        "schema",
+        "verification_method",
+        "workspace",
+        "verified_at_utc",
+        "token_workspace_verified",
+        "compute_credit_active",
+        "compute_credit_applicable",
+        "applicable_compute_credit_remaining_usd",
+        "applicable_compute_credit_expires_at_utc",
+        "net_spend_limit_usd",
+        "net_spend_limit_explicitly_set",
+        "usage_limit_usd",
+        "cycle_usage_usd",
+        "free_volume_storage_headroom_gib",
+        "storage_overage_usd",
+        "artifact_cleanup_planned_within_hours",
+    }
+)
 
 
-def modal_plan(bundle: Path, run_name: str, volume: str, hf_secret: str | None = None) -> dict:
+def _utc_timestamp(value: str) -> datetime:
+    if not isinstance(value, str):
+        raise ValueError("Billing timestamps must be verified ISO 8601 UTC strings")
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None or parsed.utcoffset() != timedelta(0):
+        raise ValueError("Billing timestamps must explicitly use UTC")
+    return parsed
+
+
+def billing_evidence(path: Path, workspace: str | None, now: datetime | None = None) -> dict:
+    """Validate a participant's manual record; make no provider billing or identity API claim."""
+    if not path.is_file() or path.stat().st_size > 16384:
+        raise ValueError("Billing evidence must be a JSON file of at most 16 KiB")
+    record = json.loads(path.read_text())
+    if not isinstance(record, dict) or set(record) != BILLING_KEYS:
+        raise ValueError("Billing evidence must contain exactly the documented fields")
+    if type(record["schema"]) is not int or record["schema"] != 1:
+        raise ValueError("Unsupported billing evidence schema")
+    if record["verification_method"] != "manual_modal_usage_and_billing":
+        raise ValueError("Billing verification must identify its manual source")
+    if not workspace or record["workspace"] != workspace or not re.fullmatch(r"[\w.-]{1,64}", workspace, re.ASCII):
+        raise ValueError("Billing workspace must match the explicitly reviewed token workspace")
+    for key in (
+        "token_workspace_verified",
+        "compute_credit_active",
+        "compute_credit_applicable",
+        "net_spend_limit_explicitly_set",
+    ):
+        if record[key] is not True:
+            raise ValueError("Token workspace, applicable active credits and explicit spend limit must be verified")
+    numeric = (
+        "applicable_compute_credit_remaining_usd",
+        "net_spend_limit_usd",
+        "usage_limit_usd",
+        "cycle_usage_usd",
+        "free_volume_storage_headroom_gib",
+        "storage_overage_usd",
+        "artifact_cleanup_planned_within_hours",
+    )
+    if any(type(record[key]) not in (int, float) or not isfinite(record[key]) or record[key] < 0 for key in numeric):
+        raise ValueError("Billing amounts must be finite nonnegative numbers")
+    credit, usage = record["applicable_compute_credit_remaining_usd"], record["usage_limit_usd"]
+    if record["net_spend_limit_usd"] != 0 or record["storage_overage_usd"] != 0:
+        raise ValueError("Credits-only execution requires explicit zero net spend and no storage overage")
+    if credit < 10 or usage > credit or usage - record["cycle_usage_usd"] < 10:
+        raise ValueError("Applicable credits and remaining usage allowance must cover the $10 smoke reserve")
+    if record["free_volume_storage_headroom_gib"] < 2 or not 0 < record["artifact_cleanup_planned_within_hours"] <= 24:
+        raise ValueError("Verify 2 GiB free storage headroom and plan artifact cleanup within 24 hours")
+    now = now or datetime.now(UTC)
+    age = now - _utc_timestamp(record["verified_at_utc"])
+    if age < timedelta(0) or age > timedelta(hours=1):
+        raise ValueError("Billing evidence must be no more than one hour old and not from the future")
+    if _utc_timestamp(record["applicable_compute_credit_expires_at_utc"]) <= now + timedelta(seconds=2400):
+        raise ValueError("Applicable credits must remain active beyond the planned startup and execution window")
+    return record
+
+
+def modal_plan(
+    bundle: Path,
+    run_name: str,
+    volume: str,
+    hf_secret: str | None = None,
+    billing_file: Path | None = None,
+    workspace: str | None = None,
+) -> dict:
     """Validate local inputs without importing Modal, authenticating or creating account resources."""
     names = [volume] + ([hf_secret] if hf_secret is not None else [])
     if any(not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}", name) for name in names):
         raise ValueError("Volume and secret must be Modal resource names")
     inventory = bundle_inventory(bundle)
     build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"))
+    record = billing_evidence(billing_file, workspace) if billing_file is not None else None
     command = [
         "python",
         "-m",
@@ -60,7 +147,14 @@ def modal_plan(bundle: Path, run_name: str, volume: str, hf_secret: str | None =
         "backend_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "image": IMAGE,
         "image_builder_version": "2025.06",
-        "resources": RESOURCES,
+        "resources": dict(RESOURCE_PARAMETERS),
+        "workspace": workspace,
+        "billing_evidence_file": str(billing_file.resolve(strict=True)) if billing_file is not None else None,
+        "billing_evidence": record,
+        "credits_only_ready": record is not None,
+        "billing_verification_scope": "manual participant record; provider billing and identity not API-verified",
+        "smoke_credit_reserve_usd": 10,
+        "max_durable_artifact_bytes": 2 * 1024**3,
         "run_name": run_name,
         "volume": volume,
         "volume_version": 2,
@@ -83,6 +177,14 @@ def modal_plan(bundle: Path, run_name: str, volume: str, hf_secret: str | None =
 def _make_worker(volume):
     # Serialize this closure by value; the full checkout is never a Modal source mount.
     def worker(plan: dict) -> dict:
+        record = plan["billing_evidence"]
+        if not plan["credits_only_ready"] or not record:
+            raise ValueError("Fresh credits-only billing evidence is required")
+        now = datetime.now(UTC)
+        verified = datetime.fromisoformat(record["verified_at_utc"])
+        expiry = datetime.fromisoformat(record["applicable_compute_credit_expires_at_utc"])
+        if not timedelta(0) <= now - verified <= timedelta(hours=1) or expiry <= now + timedelta(seconds=1800):
+            raise ValueError("Billing evidence became stale or credit expiry is too close during startup")
         scratch = Path("/tmp/ledgerpay-smoke")
         scratch.mkdir(parents=True, exist_ok=True)
         if shutil.disk_usage(scratch).free < plan["minimum_free_local_disk_gib"] * 1024**3:
@@ -106,8 +208,12 @@ def _make_worker(volume):
             raise ValueError("Completed artifact inventory differs from the runner contract")
         if any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in release.rglob("*")):
             raise ValueError("Completed artifacts must contain only regular files and directories")
+        plan_json = json.dumps(plan, indent=2, sort_keys=True) + "\n"
+        artifact_bytes = sum(path.stat().st_size for path in release.rglob("*") if path.is_file())
+        if artifact_bytes + len(plan_json.encode()) > plan["max_durable_artifact_bytes"]:
+            raise ValueError("Completed artifacts exceed the reviewed free-storage allowance; inspect job logs")
         shutil.copytree(release, destination)
-        (destination / "modal-plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
+        (destination / "modal-plan.json").write_text(plan_json)
         volume.commit()
         return {"training_verified": True, "volume": plan["volume"], "path": f"/{plan['run_name']}"}
 
@@ -118,9 +224,19 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
     """Submit only after matching the full reviewed plan and staging its allowlisted inputs."""
     if bundle_inventory(Path(plan["bundle"])) != plan["bundle_inventory"]:
         raise ValueError("Input bundle differs from the reviewed Modal plan")
-    actual = modal_plan(Path(plan["bundle"]), plan["run_name"], plan["volume"], plan["hf_secret"])
+    actual = modal_plan(
+        Path(plan["bundle"]),
+        plan["run_name"],
+        plan["volume"],
+        plan["hf_secret"],
+        Path(plan["billing_evidence_file"]) if plan["billing_evidence_file"] else None,
+        plan["workspace"],
+    )
     if actual != plan or actual["sha256"] != expected_plan_sha256:
         raise ValueError("Inputs or backend differ from the reviewed Modal plan")
+    plan = actual
+    if not plan["credits_only_ready"]:
+        raise ValueError("Execution requires fresh reviewed credits-only billing evidence")
     if not all(os.environ.get(name) for name in ("MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET")):
         raise ValueError("Add MODAL_TOKEN_ID and MODAL_TOKEN_SECRET through secure environment settings")
     os.environ["MODAL_IMAGE_BUILDER_VERSION"] = plan["image_builder_version"]
@@ -149,8 +265,10 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             secrets=(
                 [modal.Secret.from_name(plan["hf_secret"], required_keys=["HF_TOKEN"])] if plan["hf_secret"] else []
             ),
-            **RESOURCES,
+            **dict(RESOURCE_PARAMETERS),
         )(_make_worker(volume))
+        if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
+            raise ValueError("Billing evidence changed before submission")
         with app.run():
             return function.remote(plan)
 
@@ -161,11 +279,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--volume", required=True)
     parser.add_argument("--hf-secret")
+    parser.add_argument("--billing-evidence", type=Path)
+    parser.add_argument("--workspace")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--expected-plan-sha256")
     args = parser.parse_args(argv)
     try:
-        plan = modal_plan(args.bundle, args.run_name, args.volume, args.hf_secret)
+        plan = modal_plan(
+            args.bundle, args.run_name, args.volume, args.hf_secret, args.billing_evidence, args.workspace
+        )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan}
         else:
