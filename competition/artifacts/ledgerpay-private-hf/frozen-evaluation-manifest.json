@@ -1,0 +1,41 @@
+{
+  "case_count": 72,
+  "cases_per_seed": 24,
+  "contracts": {
+    "101": {
+      "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+      "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "protocol_version": 2,
+      "scenarios_sha256": "c63ddaed93790d9466b8e728bc9db9390430e0f753ea3e90d27fe6177408c128"
+    },
+    "202": {
+      "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+      "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "protocol_version": 2,
+      "scenarios_sha256": "0ee985062412c49804ff2d128748bb5a81618dfa638013e981b7c9860bec2050"
+    },
+    "303": {
+      "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+      "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "protocol_version": 2,
+      "scenarios_sha256": "29f782d117514e0d2e0453e7ea6274dd2b499c53b81e44cfe2034f260c1b7032"
+    }
+  },
+  "files": {
+    "frozen_eval_cases.jsonl": "c70d5be514100cce3b529fe09c1a5683944a76945307dbb66f5d4229f2d67aaf",
+    "frozen_eval_fixtures.jsonl": "188d79ed9f8557cd0f6b75b09a1a99dc41848df39030dd8aa3a0506cc36649c0"
+  },
+  "protocol_version": 2,
+  "purpose": "frozen_three_seed_evaluation_contract; evaluator_fixtures_never_model_input",
+  "seeds": [
+    101,
+    202,
+    303
+  ]
+}

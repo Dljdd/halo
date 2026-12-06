@@ -1,0 +1,32 @@
+{
+  "canonical_informative_groups": 5,
+  "dataset_repo": "dylowisp/ledgerpay-halo-incidents",
+  "evaluation_cases": 600,
+  "files": {
+    "dataset_manifest.json": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c",
+    "eval_cases.jsonl": "e4c1ff4546f8b9a7e5976a4a07429e57a7c8b18429aeda9530d8ab8fe3df1eff",
+    "eval_references.jsonl": "4734389b870cc5826e8e3c14b377bb88d3444e239d8fda00062733ba818d74d6",
+    "frozen_eval_cases.jsonl": "c70d5be514100cce3b529fe09c1a5683944a76945307dbb66f5d4229f2d67aaf",
+    "frozen_eval_fixtures.jsonl": "188d79ed9f8557cd0f6b75b09a1a99dc41848df39030dd8aa3a0506cc36649c0",
+    "frozen_eval_manifest.json": "fea733c166f48df2f1a1b3465317073b4270defb0d8dff2db6a8eac461dfde4b",
+    "offline-grpo.jsonl": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+    "train.jsonl": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+  },
+  "frozen_comparison_case_count": 72,
+  "frozen_comparison_seeds": [
+    101,
+    202,
+    303
+  ],
+  "hosted_generator": "OpenRouter:google/gemma-4-26b-a4b-it",
+  "hosted_generator_weight_identity_verified": false,
+  "informative_groups": 12,
+  "offline_grpo_completions": 108,
+  "offline_grpo_groups": 36,
+  "purpose": "private_training_preparation_for_White_Circle_Halo_Competition",
+  "reproduction": "python -m competition.ledgerpay export --count 600 --seed 0 --output /tmp/ledgerpay-halo/data",
+  "reward": "canonical_task_success + 0.25*WhiteCircle_trajectory_score; flat groups retained; unscored groups omitted explicitly",
+  "rollout_provenance": "competition/artifacts/ledgerpay-preparation-v2/rollouts/training-report.json in the private competition repository",
+  "sft_rows": 600,
+  "training_or_serving_verified": false
+}

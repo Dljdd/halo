@@ -1,0 +1,174 @@
+{
+  "app_id": "ap-adLWdGUjHzDYnWZ3Edwr3J",
+  "base_trained_comparison": false,
+  "files": {
+    "checkpoint-2/README.md": {
+      "bytes": 5223,
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+    },
+    "checkpoint-2/adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "checkpoint-2/adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "428007e1a9f04d093e8c7570ae049fe80df757dac4c64112a40e5bb42f4ab2dd"
+    },
+    "checkpoint-2/chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "checkpoint-2/optimizer.pt": {
+      "bytes": 46115595,
+      "sha256": "09d0353f0612a5a54a555d142e824bedb72fc83f0a3eecdc44d5ae74c2a4fd6f"
+    },
+    "checkpoint-2/processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "checkpoint-2/rng_state.pth": {
+      "bytes": 14581,
+      "sha256": "8e88f36429dbe3c5c6f972635543e26d85f9cf1d3546304d9b7e5200bfb006c6"
+    },
+    "checkpoint-2/scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "37921a5da88ef4886fc59d9164cf2f1dc8fdaff1ed2c0c381ce7f86160a8a189"
+    },
+    "checkpoint-2/tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "checkpoint-2/tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "checkpoint-2/trainer_state.json": {
+      "bytes": 2940,
+      "sha256": "825baee16023c81e5005bc687e336ff1fae9b01a25679f609a3eb77927413715"
+    },
+    "metadata.json": {
+      "bytes": 2567,
+      "sha256": "6cbd16c21dd44793ac4284379f4cdc1710236dcbca4e5aa68075369d96c99bf7"
+    },
+    "modal-plan.json": {
+      "bytes": 3983,
+      "sha256": "94a5ec61ee06723de16632fe44ce11068e9e09aec0298c360633c4e187f3bf18"
+    },
+    "resume.log": {
+      "bytes": 165190,
+      "sha256": "e17cd7e1f643f465e8984344b483c69fcc58f9a3a1ce3933fc1e84374ab2c822"
+    },
+    "smoke.yaml": {
+      "bytes": 1280,
+      "sha256": "d4714fadd1406e9e4675b4b5342b807c47b8c92068d85fc17b41b54176e7de6d"
+    },
+    "train.log": {
+      "bytes": 172970,
+      "sha256": "f23722a4850748d3ed1a305d618b426a352f6eabfd7d0d83c5f9a8e535360b0d"
+    }
+  },
+  "final_candidate": false,
+  "final_cost_usd": null,
+  "finished_at_utc": "2026-12-06T09:23:46.708231+00:00",
+  "finite_training_and_validation_losses": true,
+  "global_step": 2,
+  "halo_version": "1.3.0",
+  "hardware": "H200",
+  "log_archives": {
+    "resume.log.gz": {
+      "compressed_sha256": "a8ee8a0fe00f6491a5cd281f6b1980b9cbc07b1e0a9e8103a7e6f185f49587c2",
+      "uncompressed_bytes": 165190,
+      "uncompressed_sha256": "e17cd7e1f643f465e8984344b483c69fcc58f9a3a1ce3933fc1e84374ab2c822"
+    },
+    "train.log.gz": {
+      "compressed_sha256": "6f4ece44f6ff6bd380b898e8d614465fea40381175d76e151df3fd6b8f0f3e86",
+      "uncompressed_bytes": 172970,
+      "uncompressed_sha256": "f23722a4850748d3ed1a305d618b426a352f6eabfd7d0d83c5f9a8e535360b0d"
+    }
+  },
+  "log_history": [
+    {
+      "entropy": 0.15250561538251858,
+      "epoch": 0.007407407407407408,
+      "grad_norm": 14.750791549682617,
+      "learning_rate": 0.0,
+      "loss": 1.7765114307403564,
+      "mean_token_accuracy": 0.8705501618122977,
+      "num_attended_tokens_seen": 6680.0,
+      "num_unmasked_output_tokens_seen": 927,
+      "parallelism/dp_size": 1,
+      "parallelism/ep_size": 1,
+      "parallelism/grouped_gemm_only": 1.0,
+      "parallelism/num_ep_groups": 1,
+      "step": 1
+    },
+    {
+      "epoch": 0.007407407407407408,
+      "eval_entropy": 0.16984409944038714,
+      "eval_loss": 1.5812854766845703,
+      "eval_mean_token_accuracy": 0.8763299922898997,
+      "eval_model_preparation_time": 0.017,
+      "eval_num_attended_tokens_seen": 6680.0,
+      "eval_runtime": 7.3329,
+      "eval_samples_per_second": 8.182,
+      "eval_steps_per_second": 8.182,
+      "num_unmasked_output_tokens_seen": 927,
+      "parallelism/dp_size": 1,
+      "parallelism/ep_size": 1,
+      "parallelism/grouped_gemm_only": 1.0,
+      "parallelism/num_ep_groups": 1,
+      "step": 1
+    },
+    {
+      "entropy": 0.14857636050901551,
+      "epoch": 0.014814814814814815,
+      "grad_norm": 4.483554363250732,
+      "learning_rate": 5e-05,
+      "loss": 1.3686590194702148,
+      "mean_token_accuracy": 0.893719806763285,
+      "num_attended_tokens_seen": 7125.0,
+      "num_unmasked_output_tokens_seen": 1035,
+      "parallelism/dp_size": 1,
+      "parallelism/ep_size": 1,
+      "parallelism/grouped_gemm_only": 1.0,
+      "parallelism/num_ep_groups": 1,
+      "step": 2
+    },
+    {
+      "epoch": 0.014814814814814815,
+      "eval_entropy": 0.1763085171913494,
+      "eval_loss": 1.5441844463348389,
+      "eval_mean_token_accuracy": 0.876946800308404,
+      "eval_model_preparation_time": 0.0169,
+      "eval_num_attended_tokens_seen": 7125.0,
+      "eval_runtime": 6.4951,
+      "eval_samples_per_second": 9.238,
+      "eval_steps_per_second": 9.238,
+      "num_unmasked_output_tokens_seen": 1035,
+      "parallelism/dp_size": 1,
+      "parallelism/ep_size": 1,
+      "parallelism/grouped_gemm_only": 1.0,
+      "parallelism/num_ep_groups": 1,
+      "step": 2
+    }
+  ],
+  "model": "google/gemma-4-26B-A4B-it",
+  "private_checkpoint": {
+    "remote_digest_verified": true,
+    "repository": "dylowisp/ledgerpay-gemma4-halo-smoke",
+    "revision": "de5188a104d54ad91824f8a03a04c5d7828479fc"
+  },
+  "purpose": "two_step_Halo_training_and_resume_smoke_not_model_improvement",
+  "resume": {
+    "bitwise_equivalence_checked": false,
+    "completed_step": 2,
+    "fresh_final_checkpoint": true,
+    "from_step": 1,
+    "optimizer_scheduler_rng_present": true
+  },
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "serving_verified": false,
+  "started_at_utc": "2026-12-06T09:17:38.884784+00:00",
+  "training_verified": true,
+  "wall_seconds": 367.823447
+}

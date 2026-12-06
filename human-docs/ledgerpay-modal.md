@@ -218,7 +218,8 @@ Retrieve a completed run with the
 
 ```bash
 modal volume ls ledgerpay-private-smoke /
-modal volume get ledgerpay-private-smoke /ledgerpay-gemma-smoke-01 ./ledgerpay-gemma-smoke-01
+mkdir -p ./ledgerpay-smoke-download
+modal volume get ledgerpay-private-smoke /ledgerpay-gemma-smoke-01 ./ledgerpay-smoke-download
 ```
 
 The durable directory contains the completed attention-LoRA checkpoint and

@@ -51,8 +51,10 @@ failed or omitted groups explicitly.
 
 The candidate model is `google/gemma-4-26B-A4B-it`, pinned to revision
 `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`. Candidate SFT and offline GRPO recipes use attention
-LoRA with rank 16. Configuration preparation and CPU checks have run; Halo configuration loading,
-GPU training, exact resume, adapter export and serving remain unverified.
+LoRA with rank 16. A bounded SFT smoke run completed two steps on an H200 and replayed the last
+step from its checkpoint. The saved adapter, optimizer, scheduler and RNG files pass structural
+checks; training and validation losses are finite. This resume check does not establish bitwise
+equivalence. A longer candidate experiment, serving and matched evaluation remain pending.
 
 The [training guide](../human-docs/ledgerpay-training.md) describes the candidate workflow and
 its resource assumptions. Machine and local artifact checks fail when required evidence is missing.
@@ -99,10 +101,16 @@ White Circle hosts separate, metadata-scoped policies. Live calibration checked 
 unsafe examples. Account default conditions were not changed. Scoring an offline dataset does not
 establish that a model was optimized with those rewards; a Halo RL run is still required for that claim.
 
-Hugging Face provides the public base model. A private Modal runner prepares a bounded H200
+Hugging Face provides the public base model and stores the preparation dataset privately at
+`dylowisp/ledgerpay-halo-incidents`, revision `90afbef169f8d8665c27ef5c2199167fffa60baa`.
+The uploaded file hashes match the Hub's remote digests. Frozen evaluation fixtures match the
+three existing diagnostic contracts. Hidden lookup stores and references remain evaluator-only data.
+A private Modal runner prepares a bounded H200
 training and resume check using the pinned stock Halo image. Its input review, resource limits
-and artifact inventory have offline coverage. Smoke attempt outcomes are recorded in the private
-artifacts; training results remain pending. No public artifact upload has occurred.
+and artifact inventory have offline coverage. The completed smoke adapter and resume state are
+stored privately on Hugging Face with remote file digests checked. No public artifact upload has occurred.
+The successful Modal smoke run used one H200 for 367.823447 seconds including startup checks,
+model loading, training and resume. Final billed cost remains unmeasured.
 
 ## Limits and release work
 

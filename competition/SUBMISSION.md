@@ -4,7 +4,7 @@
 
 - Track: ft-gemma
 - Model: google/gemma-4-26B-A4B-it
-- Best-use tracks: openrouter
+- Best-use tracks: openrouter, modal
 - Team lead: @Dljdd
 - Development branch: work. The planned final public branch is work; final code has not been published.
 
@@ -22,7 +22,8 @@ recipes, hardware and checkpoint checks, a bounded stock-Halo smoke runner and a
 
 ## Result
 
-No model improvement has been measured. The historical pilot remains in
+No model improvement has been measured. A bounded SFT smoke run and checkpoint resume succeeded;
+serving and the final model comparison remain pending. The historical pilot remains in
 `competition/artifacts/ledgerpay-hosted`. Current diagnostics, reward collection and preparation
 checks are in `competition/artifacts/ledgerpay-preparation-v2`. They do not compare a pinned base
 model with a Halo-trained checkpoint. The manifest's model-improvement fields remain empty.
@@ -43,8 +44,8 @@ OpenRouter served hosted diagnostics and candidate generation; its usage and cos
 retained in the artifact summaries. White Circle scored fictional trajectories under separate,
 metadata-scoped policies. No Halo RL run has used those rewards yet.
 Modal handles bounded stock-Halo smoke attempts, with outcomes recorded in artifacts.
-Hugging Face provides the public base
-model. No model, dataset or writeup has been publicly released.
+Hugging Face provides the public base model and stores the preparation dataset privately.
+No model, dataset or writeup has been publicly released.
 
 ## What it builds on
 
@@ -53,8 +54,8 @@ additional published work reused remains pending.
 
 ## Limits
 
-The incidents are synthetic. Production payment reliability, training, checkpoint resume,
-export, serving and matched model improvement remain unverified.
+The incidents are synthetic. Production payment reliability, the final training candidate,
+serving and matched model improvement remain unverified.
 
 ## Acknowledgment
 

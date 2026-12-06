@@ -1,0 +1,56 @@
+{
+  "checked_at_utc": "2026-12-06T09:33:14.691454+00:00",
+  "files": {
+    "README.md": {
+      "bytes": 5223,
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "428007e1a9f04d093e8c7570ae049fe80df757dac4c64112a40e5bb42f4ab2dd"
+    },
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "optimizer.pt": {
+      "bytes": 46115595,
+      "sha256": "09d0353f0612a5a54a555d142e824bedb72fc83f0a3eecdc44d5ae74c2a4fd6f"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "sha256": "8e88f36429dbe3c5c6f972635543e26d85f9cf1d3546304d9b7e5200bfb006c6"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "37921a5da88ef4886fc59d9164cf2f1dc8fdaff1ed2c0c381ce7f86160a8a189"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "trainer_state.json": {
+      "bytes": 2940,
+      "sha256": "825baee16023c81e5005bc687e336ff1fae9b01a25679f609a3eb77927413715"
+    }
+  },
+  "private": true,
+  "public_upload": false,
+  "purpose": "private_two_step_resume_checkpoint_storage",
+  "remote_integrity_verified": true,
+  "repository": "dylowisp/ledgerpay-gemma4-halo-smoke",
+  "revision": "de5188a104d54ad91824f8a03a04c5d7828479fc",
+  "uploaded": true
+}

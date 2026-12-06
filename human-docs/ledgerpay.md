@@ -129,7 +129,8 @@ reward adapter is not wired to this custom metadata scope.
 ## Prepare training
 
 The candidate SFT and offline GRPO recipes use pinned `google/gemma-4-26B-A4B-it` attention LoRA.
-Neither has been loaded by Halo or tested on GPUs. Follow the [LedgerPay training guide](ledgerpay-training.md)
+A bounded SFT smoke run and checkpoint resume completed; serving and model improvement remain unverified.
+Follow the [LedgerPay training guide](ledgerpay-training.md)
 for machine checks, the bounded smoke/resume job, adapter export and serving, and matched evaluation.
 For credit-funded compute, use the [Modal runner guide](ledgerpay-modal.md) to review the job and
 verify billing limits before submission.

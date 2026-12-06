@@ -1,6 +1,9 @@
 # LedgerPay Gemma investigation adapter
 
-Draft model card for the White Circle Halo Competition. No trained adapter exists yet.
+Draft model card for the White Circle Halo Competition. A private smoke adapter exists at
+`dylowisp/ledgerpay-gemma4-halo-smoke`, revision `de5188a104d54ad91824f8a03a04c5d7828479fc`.
+It completed two SFT steps and a checkpoint-resume check on an H200. The final candidate,
+serving verification and model-improvement comparison remain pending.
 
 ## Base and planned method
 

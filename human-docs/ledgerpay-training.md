@@ -1,8 +1,9 @@
 # LedgerPay training preparation
 
-The Gemma recipes are candidates. Neither recipe has been parsed by a full Halo installation, loaded
-on a GPU, trained, resumed, merged, or served. You need a GPU run and a matched base/trained comparison
-before claiming a post-training result. The [LedgerPay guide](ledgerpay.md) owns the simulator and data
+The Gemma recipes are experiments. A bounded SFT smoke run and checkpoint resume completed on an
+H200; serving and final model evaluation remain unverified. Offline GRPO has not run on a GPU.
+You need completed training and a matched base/trained comparison before claiming model improvement.
+The [LedgerPay guide](ledgerpay.md) owns the simulator and data
 export commands.
 For Modal compute, follow the [bounded Modal runner](ledgerpay-modal.md). It adds input review and
 credit checks to the smoke job described here. Hugging Face Jobs is an alternative compute backend.
@@ -35,7 +36,7 @@ memory, 256 GB RAM, and 3 TB disk. Its published rate is $0.083333 per minute, a
 [current pricing](https://huggingface.co/docs/hub/jobs-pricing). A single attempt with
 a 30-minute timeout budgets about $2.50 of compute, or a two-hour timeout about $10. Storage and
 other services are separate. These are cost estimates, not charges or a prediction of run duration.
-No job has been submitted. Use a positive prepaid balance and a token with Jobs permission, and keep
+No Hugging Face Job has been submitted. Use a positive prepaid balance and a token with Jobs permission, and keep
 artifact uploads private until you authorize final publication.
 
 ## Check access and inputs
