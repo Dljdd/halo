@@ -1,3 +1,14 @@
+---
+base_model: google/gemma-4-26B-A4B-it
+library_name: peft
+pipeline_tag: text-generation
+license: apache-2.0
+language:
+- en
+tags:
+- halo-competition
+- lora
+---
 # LedgerPay Gemma investigation adapter
 
 Draft model card for the White Circle Halo Competition. The private candidate is
@@ -25,7 +36,10 @@ They concern training families and do not establish held-out task improvement.
 All 600 rows passed the [actual Halo collator check](artifacts/ledgerpay-collator-proof/result.json).
 Assistant actions and EOS remain supervised; system, user and padding tokens remain masked.
 The resumed checkpoint has adapter, optimizer, scheduler and RNG state. The replay succeeded,
-but bitwise equality was not tested. Offline GRPO remains a separate unexecuted experiment.
+but bitwise equality was not tested. A separate fresh-base two-step offline GRPO/resume smoke
+also completed with stored canonical and White Circle rewards and positive finite gradients.
+Its private archive is `dylowisp/ledgerpay-gemma4-halo-rl-smoke`, revision
+`6015b2fd973a4d45b1e28d807708169347b1bf47`. It is not this primary SFT candidate or a quality-gain claim.
 
 ## Loading and evaluation
 
@@ -49,7 +63,8 @@ It has no authorization to initiate, retry, refund or route a real payment.
 ## Required completion before publication
 
 Add the measured base/trained results and regressions, completed serving proof and final cost
-accounting. Confirm publication and the applicable model and dataset licenses. The base model's
-terms continue to apply to the adapter and any merged checkpoint.
+accounting. The pinned base card declares Apache 2.0 and links its
+[Gemma 4 license](https://ai.google.dev/gemma/docs/gemma_4_license). The base model's terms
+continue to apply to the adapter and any merged checkpoint. Publication awaits participant review.
 
 The adapter and dataset remain private until participant review.

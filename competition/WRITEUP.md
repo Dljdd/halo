@@ -80,6 +80,26 @@ The [training guide](../human-docs/ledgerpay-training.md) describes the candidat
 its resource assumptions. Machine and local artifact checks fail when required evidence is missing.
 They do not certify that a model was trained or that it can be served.
 
+### Separate reward-training smoke
+
+A separate fresh-base adapter completed two offline GRPO steps and resumed from checkpoint one
+on an H200. It is not the primary SFT candidate. The objective uses stored canonical task rewards
+plus 0.25 times the White Circle audit score, with DAPO and quantile-normalized advantages.
+Of 36 collected groups, 12 have varying rewards: five vary on canonical success and seven only
+on the audit score. Stock Halo drops the 24 flat groups for training. Its fixed split retains
+11 informative training groups and one validation group.
+
+The [actual CPU preparation proof](artifacts/ledgerpay-rl-cpu-proof/README.md) checks all 108
+candidates, the real split, advantages, token boundaries and collator masks. It reports zero
+truncation or ownership mismatches. The CPU-only proof explicitly selects CPU argument validation;
+the executed GPU recipe keeps bf16 and has no CPU override. Both optimizer steps recorded finite
+losses and positive gradient norms. The [GPU evidence](artifacts/ledgerpay-modal-rl-smoke-01/summary.json)
+retains the original and resumed logs separately. Wall time was 350.811024 seconds. This establishes
+that stored audit rewards reached an actual Halo training run, not improved model quality.
+
+The complete checkpoint is private at `dylowisp/ledgerpay-gemma4-halo-rl-smoke`, revision
+`6015b2fd973a4d45b1e28d807708169347b1bf47`, with remote file digests verified.
+
 ## Results
 
 Current measurements are engineering diagnostics and scorer calibration. Historical artifacts
@@ -125,23 +145,37 @@ matched comparison.
 
 OpenRouter serves hosted Gemma diagnostics and candidate generation. Its request traces retain
 generation settings, returned model identifiers, token usage and provider-reported cost.
+The protocol-v2 preparation used 371 requests and $0.04406583658 in reported cost. The historical
+pilot adds 23 requests and $0.00170603978, for 394 recorded requests and $0.04577187636 total.
 
 White Circle hosts separate, metadata-scoped policies. Live calibration checked known safe and
 unsafe examples. Account default conditions were not changed. Scoring an offline dataset does not
-establish that a model was optimized with those rewards; a Halo RL run is still required for that claim.
+alone establish model training; the separate RL smoke above used those stored rewards in Halo.
+The request ledger supports 269 nonoverlapping requests from files and nine additional session
+observations, for 278 known calls. Eight calibration fixtures matched their expected verdicts.
+White Circle did not report a price or cost; its cost remains unknown.
 
 Hugging Face provides the public base model and stores the preparation dataset privately at
 `dylowisp/ledgerpay-halo-incidents`, revision `90afbef169f8d8665c27ef5c2199167fffa60baa`.
 The uploaded file hashes match the Hub's remote digests. Frozen evaluation fixtures match the
 three existing diagnostic contracts. Hidden lookup stores and references remain evaluator-only data.
-Modal ran the two-step smoke, the 20-step candidate and both resume checks on one H200 per job,
+
+Modal ran the two-step SFT smoke, the 20-step SFT candidate, the separate two-step RL smoke and their
+resume checks on one H200 per job,
 plus the actual collator proof and streaming merge on CPU. One earlier request was rejected for
 insufficient ephemeral disk, and the first merge attempt stopped at its source-path check.
 The successful smoke runtime was 367.823447 seconds, including model loading, training and resume.
-At 10:30:46 UTC on 6 December 2026, the cumulative account summary reported $2.03510280 metered
+
+At 11:01:06 UTC on 6 December 2026, the cumulative account summary reported $4.00790414 metered
 usage and $0 billed after credit and network-allowance adjustments. That snapshot includes several
 jobs and is not the final cost of the comparison. Usage is bounded by the workspace's $200 usage
 limit and the participant-confirmed $0 spend limit. No public artifact upload has occurred.
+
+The pinned image also passed 239 LedgerPay tests, Ruff and formatting checks. The first broader
+convention run mixed current checkout tests with the image's older core sources and stopped at
+collection; its [source comparison and logs](artifacts/ledgerpay-halo-cpu-checks-6b9819e6/summary.json)
+are retained. It is not a passing convention check. Training and serving use the pinned image's
+stock code; this project does not modify Halo's core.
 
 Third-party materials are the pinned Gemma base, stock Halo 1.3.0 and vLLM 0.32.0 images, and the
 MIT-licensed MMLU anatomy questions. The canary manifest records source and transformation hashes.

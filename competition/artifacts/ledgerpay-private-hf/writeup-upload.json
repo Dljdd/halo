@@ -1,0 +1,62 @@
+{
+  "app_browser_rendering_verified": false,
+  "checked_at_utc": "2026-12-06T10:50:39.050510+00:00",
+  "created": false,
+  "created_in_this_task": true,
+  "draft_comparison_pending": true,
+  "gpu_hardware_requested": false,
+  "hardware": null,
+  "initial_created_revision": "d80d922545bc0215cd3b263cb1906c65e375e8b5",
+  "local_files": {
+    "README.md": {
+      "bytes": 1400,
+      "sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742"
+    },
+    "index.html": {
+      "bytes": 18539,
+      "sha256": "a49bf3f60c312a2292643c54cb454b7751af739d27933265cc8419da442cf842"
+    }
+  },
+  "local_stage": "/tmp/ledgerpay-private-writeup-stage",
+  "owner_verified": "dylowisp",
+  "private_after_upload": true,
+  "private_before_upload": true,
+  "provider_initialization_note": "Hugging Face created its standard static template. Only index.html and README.md were uploaded; unused style.css and .gitattributes remained byte-identical.",
+  "public_publication": false,
+  "purpose": "private_static_writeup_draft_not_publication",
+  "remote_hash_checks": {
+    "README.md": {
+      "local_sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742",
+      "remote_sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742"
+    },
+    "index.html": {
+      "local_sha256": "a49bf3f60c312a2292643c54cb454b7751af739d27933265cc8419da442cf842",
+      "remote_sha256": "a49bf3f60c312a2292643c54cb454b7751af739d27933265cc8419da442cf842"
+    }
+  },
+  "repo_type": "space",
+  "repository": "dylowisp/ledgerpay-halo-writeup",
+  "requested_hardware": null,
+  "revision": "3c26b83459bfd38d7de7be85eb8de971240ffc40",
+  "revision_before": "d80d922545bc0215cd3b263cb1906c65e375e8b5",
+  "runtime_stage": "RUNNING",
+  "schema": 1,
+  "sdk": "static",
+  "secret_scan": "no_matches",
+  "secrets_added": false,
+  "source_files": {
+    "README.md": "/workspace/halo-private/competition/writeup/README.md",
+    "index.html": "/workspace/halo-private/competition/writeup/index.html"
+  },
+  "space_url": "https://huggingface.co/spaces/dylowisp/ledgerpay-halo-writeup",
+  "status": "verified_private_draft",
+  "unchanged_provider_template_files": {
+    ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "style.css": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+  },
+  "uploaded": true,
+  "uploaded_files": [
+    "README.md",
+    "index.html"
+  ]
+}

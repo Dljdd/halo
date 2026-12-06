@@ -1,7 +1,8 @@
 # LedgerPay training preparation
 
 The Gemma recipes are experiments. A bounded SFT smoke run and checkpoint resume completed on an
-H200; serving and final model evaluation remain unverified. Offline GRPO has not run on a GPU.
+H200; serving identity and final model evaluation remain unverified. A separate two-step offline
+GRPO/resume smoke also completed on an H200 with positive finite gradients.
 You need completed training and a matched base/trained comparison before claiming model improvement.
 The [LedgerPay guide](ledgerpay.md) owns the simulator and data
 export commands.
@@ -156,8 +157,8 @@ Only after both phases finish does the runner copy the final checkpoint, normali
 and source-hash metadata into `complete-artifacts`. Optional sync verifies the bucket is private
 and uploads that directory alone. The model cache stays local. A timeout or failed preflight does
 not upload incomplete checkpoints. The runner records failure types without printing exception
-payloads or credentials. Its GPU, resume, and private-bucket paths remain untested on actual compute;
-offline fixtures test their control flow. A completed smoke run establishes neither model quality
+payloads or credentials. GPU training and resume were exercised by the recorded SFT and offline RL
+runs; optional private-bucket sync remains untested. A completed smoke run establishes neither model quality
 nor merge/serving compatibility.
 
 ## Merge and evaluate
@@ -220,7 +221,8 @@ preceding-checkpoint resume, fresh final checkpoint requirement, and fixed time 
 GRPO calls stock `scripts/training/grpo/offline.py`, reads rewards from the bundled file, and
 makes no White Circle scoring requests during training. The reviewed Modal hash covers method,
 steps, dataset bytes, and recipe bytes. Keep reward and trajectory provenance in the original
-collection reports. This mode has offline control-flow coverage; actual GPU RL remains unverified.
+collection reports. The [two-step GPU evidence](../competition/artifacts/ledgerpay-modal-rl-smoke-01/summary.json)
+records successful training and resume. The longer 20-step RL recipe and any RL quality gain remain unverified.
 It is an additional experiment and does not change the primary SFT candidate selected before
 held-out evaluation.
 

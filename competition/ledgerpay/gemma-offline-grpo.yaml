@@ -1,4 +1,4 @@
-# Candidate only; no rewards dataset, Halo load, or GPU run has been verified.
+# Twenty-step candidate; a normalized two-step variant was verified on an H200.
 # Derived from examples/grpo/offline/gemma4/offline-grpo-gemma4-26b-a4b-gsm8k.yaml.
 model_name_or_path: google/gemma-4-26B-A4B-it
 model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52

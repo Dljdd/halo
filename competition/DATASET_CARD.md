@@ -1,3 +1,39 @@
+---
+license: apache-2.0
+language:
+- en
+task_categories:
+- text-generation
+configs:
+- config_name: sft
+  data_files:
+  - split: train
+    path: train.jsonl
+- config_name: evaluation_cases
+  data_files:
+  - split: test
+    path: eval_cases.jsonl
+- config_name: evaluation_references
+  data_files:
+  - split: test
+    path: eval_references.jsonl
+- config_name: offline_grpo
+  data_files:
+  - split: train
+    path: offline-grpo.jsonl
+- config_name: frozen_evaluation_cases
+  data_files:
+  - split: test
+    path: frozen_eval_cases.jsonl
+- config_name: frozen_evaluator_fixtures
+  data_files:
+  - split: test
+    path: frozen_eval_fixtures.jsonl
+- config_name: regression_canary
+  data_files:
+  - split: test
+    path: regression/questions.jsonl
+---
 # LedgerPay fictional payment incidents
 
 Private dataset: `dylowisp/ledgerpay-halo-incidents`, revision
@@ -37,7 +73,9 @@ The frozen comparison uses 72 cases across seeds 101, 202 and 303. Offline rewar
 identity is uncontrolled. Collected candidates are not expert demonstrations.
 
 The private Hub card and collection manifests record file hashes, generation commands and rewards.
-Dataset licensing and public release await participant review.
+The generated payment data is prepared for release under Apache 2.0. The third-party
+regression questions retain their MIT license in `regression/LICENSE`. Public release
+and these prepared license notices await participant review.
 
 ## Third-party regression canary
 

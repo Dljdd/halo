@@ -4,7 +4,7 @@
 
 - Track: ft-gemma
 - Model: google/gemma-4-26B-A4B-it
-- Best-use tracks: openrouter, modal
+- Best-use tracks: openrouter, modal, white-circle
 - Team lead: @Dljdd
 - Development branch: work. The planned final public branch is work; final code has not been published.
 
@@ -29,7 +29,10 @@ The historical pilot remains in
 `competition/artifacts/ledgerpay-hosted`. Current diagnostics, reward collection and preparation
 checks are in `competition/artifacts/ledgerpay-preparation-v2`. New training, label and export
 evidence is in `competition/artifacts/ledgerpay-sft20`,
-`competition/artifacts/ledgerpay-collator-proof` and `competition/artifacts/ledgerpay-export20`. The manifest's model-improvement fields remain empty.
+`competition/artifacts/ledgerpay-collator-proof` and `competition/artifacts/ledgerpay-export20`.
+A separate fresh-base two-step offline GRPO/resume smoke used the stored canonical-plus-White-Circle
+rewards, with positive finite gradients. Its evidence is in `competition/artifacts/ledgerpay-modal-rl-smoke-01`;
+it is not the primary SFT candidate or a measured quality gain. The manifest's improvement fields remain empty.
 
 ## How to reproduce
 
@@ -37,18 +40,19 @@ evidence is in `competition/artifacts/ledgerpay-sft20`,
 python -m competition.ledgerpay evaluate --count 24 --seed 0
 ```
 
-This runs the CPU rules baseline. The final model reproduce command is pending.
-See `human-docs/ledgerpay.md` and `human-docs/ledgerpay-training.md` for data export, scoring,
-training preparation and matched evaluation.
+This runs the CPU rules baseline. `human-docs/ledgerpay-reproduction.md` gives the existing
+one-model scorer, three seeds, pinned downloads, stock adapter merge and matched serving flags.
+Anonymous access and final model comparison remain unverified while the assets are private.
 
 ## Platforms used
 
 OpenRouter served hosted diagnostics and candidate generation; its usage and cost reports are
 retained in the artifact summaries. White Circle scored fictional trajectories under separate,
-metadata-scoped policies. No Halo RL run has used those rewards yet.
+metadata-scoped policies; its stored rewards were then used by the separate Halo offline GRPO smoke.
 Modal ran stock-Halo training/resume, CPU collator verification and structural export, with
 failures and outcomes retained in artifacts. Hugging Face provides the public base model and
 stores the preparation dataset and SFT candidate privately at recorded revisions.
+The RL checkpoint and static writeup draft are also stored privately on Hugging Face.
 No model, dataset or writeup has been publicly released.
 
 ## What it builds on
@@ -59,8 +63,8 @@ additional published work reused remains pending.
 ## Limits
 
 The incidents are synthetic. Production payment reliability, serving and matched model
-improvement remain unverified. The private candidate is not yet judge-accessible; public release,
-final candidate selection and final review remain pending.
+improvement remain unverified. The private candidate is not yet judge-accessible; public release
+and final review remain pending. The primary 20-step SFT candidate was selected before scoring held-out families.
 
 ## Acknowledgment
 
