@@ -1,0 +1,72 @@
+{
+  "API_writes": 0,
+  "GPU_jobs": 0,
+  "HF_platform_head_insertions": [
+    {
+      "bytes": 101,
+      "occurrences_removed": 1,
+      "sha256": "9a18494b63a42776872b38d06a4fab8f0c5f4835c28130c0f1577baa12f78146"
+    },
+    {
+      "bytes": 390,
+      "occurrences_removed": 1,
+      "sha256": "613ca1a616cdb10ffc4d5c70ad3c2e6a3084729b67f56f99b5a4276148e06703"
+    }
+  ],
+  "actual_captured_logical_HTTP_GETs": 6,
+  "anonymous_api_metadata_sha256": "69423a75977aff2e528dd5ea1eb0ccae492f1334ba1f4d17caec5d14f029fec9",
+  "authorization_headers_sent": false,
+  "captured_response_time_remains_original": true,
+  "checked_at_utc": "2026-12-06T19:50:08.674899+00:00",
+  "credential_environment_names_present": [],
+  "files": {
+    ".gitattributes": {
+      "bytes": 1519,
+      "captured_anonymous_HTTP_status": 200,
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    "README.md": {
+      "bytes": 742,
+      "captured_anonymous_HTTP_status": 200,
+      "git_blob_sha1": "fb7bff0859e0f8aba29c02848c7246897be98b20",
+      "sha256": "d28782eb97ad6d38997b4e3f84d2816f87ac55566701546930bd55452b7e0222"
+    },
+    "index.html": {
+      "bytes": 31311,
+      "captured_anonymous_HTTP_status": 200,
+      "git_blob_sha1": "9b2fc1bd646b561c47ab733b24a54abd18a690da",
+      "sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95"
+    },
+    "style.css": {
+      "bytes": 388,
+      "captured_anonymous_HTTP_status": 200,
+      "git_blob_sha1": "114adf441e9032febb46bc056b2a8bb651075f0d",
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    }
+  },
+  "live_url": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space/index.html",
+  "method_source_sha256": "7129bb51a9e4263294d9f0bfa5274239038821f9ad884365c0a561d7d10b24ea",
+  "model_quality_calls": 0,
+  "new_network_requests_this_method": 0,
+  "normalized_live_HTML_sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95",
+  "original_strict_failure_receipt_sha256": "96ddc209b887d56bb6cd7eaa31fe14355eacdc5fed6b1adfea1207f2a1f730dd",
+  "other_normalization": false,
+  "primary_results_replaced": false,
+  "private": false,
+  "raw_live_HTML_equals_repository_HTML": false,
+  "raw_live_HTML_sha256": "20aa1ee8fdf5e383c2a35b8f6727dc5d0ac6b907824649fe249dbbc5a9be809c",
+  "repo_id": "dylowisp/ledgerpe-halo-writeup",
+  "repository_HTML_sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95",
+  "revision": "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7",
+  "schema": 1,
+  "sdk": "static",
+  "served_body_exact_match": true,
+  "served_body_sha256": "b014ead1c907202ce05eeec406188c837df91bc0e6740ee80747b6f916b555b4",
+  "source_meta_exact_match": true,
+  "source_sha256": "ef4e1ba41d051ad70232cddec485d8955bd22b862de0d225734520453ebf387d",
+  "static_host_from_API": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space",
+  "status": "passed",
+  "three_asset_anonymous_receipt_sha256": "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c",
+  "verification_mode": "root_approved_prospective_r2_whitelist_applied_offline_to_preserved_actual_r1_anonymous_HTTP200_responses"
+}

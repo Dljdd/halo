@@ -1,0 +1,69 @@
+{
+  "anonymous_public_checks": {
+    "anonymous_evaluator_assets_downloaded_and_hashed": true,
+    "anonymous_requests_have_origin_authorization_header": false,
+    "archive_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+    "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+    "dataset_current_card_head": "78cda8f78d592764620a6f793f2624266fc522c9",
+    "dataset_download_bytes": 18686174,
+    "dataset_downloaded_files": 44,
+    "dataset_revision": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79",
+    "evaluation_revision": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794",
+    "harness_contract_preflight": {
+      "assets_source": "caller_supplied_sha_verified_bytes",
+      "bootstrap_anonymous_dataset_branch_exercised": false,
+      "bootstrap_mode": "staged_archive_check_only",
+      "bootstrap_mount": "/bootstrap:ro",
+      "checkout_mount": "/checkout:ro",
+      "environment": "network_disabled_cpu_container",
+      "model_calls": 0,
+      "preflight": {
+        "canary_unique_question_count": 24,
+        "case_evaluations": 216,
+        "cases_per_pass": 72,
+        "input_sha256": {
+          "execution_protocol.json": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+          "frozen_eval_manifest.json": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+          "regression/questions.jsonl": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+        },
+        "ordered_case_ids_sha256": "fad430065c65c4334bd114edee8b6a8a4a689b1e5cab85999d68e9851e5be16a",
+        "pass_count": 3,
+        "unique_case_count": 72
+      },
+      "scratch_mount": "/scratch",
+      "status": "passed"
+    },
+    "live_writeup_html_sha256": "20aa1ee8fdf5e383c2a35b8f6727dc5d0ac6b907824649fe249dbbc5a9be809c",
+    "matching_public_private_commit": "a2ae86ccfff56739797c803826c2e926cee54501",
+    "model_current_card_head": "6984bb9e0a93e4f28997747448f2a9ea1f7f1361",
+    "model_download_bytes": 23543851,
+    "model_evaluated_revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+    "writeup_revision": "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7",
+    "x_post_verified_from_observed_receipt": false
+  },
+  "final_submission_ready": false,
+  "mode": "published-pending-x",
+  "models_or_gpu_jobs_started": 0,
+  "publication_API_writes": 0,
+  "remaining": [
+    "Actual mandatory X post URL, final_review:true, and matching final push after that update."
+  ],
+  "schema": 1,
+  "security": {
+    "changed_bytes": 28500278,
+    "changed_file_list_sha256": "e0b415944cce9e30b12e86f373857ef96083d87ac5559af927168de48290e518",
+    "changed_files": 1094,
+    "credential_value_matches": 0,
+    "credential_values_scanned": 7,
+    "history_blob_bytes": 30601508,
+    "history_blobs": 1206,
+    "history_stream_sha256": "f8598c5573061aca2bd7ea7690469be7e90b5541483fa0434cae64b3fd543914"
+  },
+  "status": "passed",
+  "structural_checks": {
+    "ack_and_section7_preserved": true,
+    "frozen_runtime_files": 17,
+    "historical_private_packet_verified_against": "e82062266973d66f2ab1c298939d536148572986",
+    "points_preserved": 212
+  }
+}

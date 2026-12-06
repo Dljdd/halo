@@ -1,0 +1,97 @@
+{
+  "API_writes": 0,
+  "GPU_jobs": 0,
+  "authorization_headers_sent": false,
+  "credential_environment_names_present": [],
+  "downloaded_bytes": 67056,
+  "expected_HTML_sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95",
+  "failure_type": "ValueError",
+  "files": {
+    ".gitattributes": {
+      "HTTP_status": 200,
+      "bytes": 1519,
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "matches_reviewed_content_update": true,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    "README.md": {
+      "HTTP_status": 200,
+      "bytes": 742,
+      "git_blob_sha1": "fb7bff0859e0f8aba29c02848c7246897be98b20",
+      "matches_reviewed_content_update": true,
+      "sha256": "d28782eb97ad6d38997b4e3f84d2816f87ac55566701546930bd55452b7e0222"
+    },
+    "index.html": {
+      "HTTP_status": 200,
+      "bytes": 31311,
+      "git_blob_sha1": "9b2fc1bd646b561c47ab733b24a54abd18a690da",
+      "matches_reviewed_content_update": true,
+      "sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95"
+    },
+    "style.css": {
+      "HTTP_status": 200,
+      "bytes": 388,
+      "git_blob_sha1": "114adf441e9032febb46bc056b2a8bb651075f0d",
+      "matches_reviewed_content_update": true,
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    }
+  },
+  "logical_HTTP_GETs": 6,
+  "method_source_sha256": "7643d1e455be9c26eb4fa73e7caed203d5a326d91eec6176383baa56e7e50ac8",
+  "model_calls": 0,
+  "primary_results_replaced": false,
+  "repo_id": "dylowisp/ledgerpe-halo-writeup",
+  "responses": [
+    {
+      "HTTP_status": 200,
+      "bytes": 1294,
+      "final": "https://huggingface.co/api/spaces/dylowisp/ledgerpe-halo-writeup/revision/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7?blobs=true",
+      "requested": "https://huggingface.co/api/spaces/dylowisp/ledgerpe-halo-writeup/revision/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7?blobs=true",
+      "sha256": "69423a75977aff2e528dd5ea1eb0ccae492f1334ba1f4d17caec5d14f029fec9"
+    },
+    {
+      "HTTP_status": 200,
+      "bytes": 1519,
+      "final": "https://huggingface.co/api/resolve-cache/spaces/dylowisp/ledgerpe-halo-writeup/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/.gitattributes?%2Fspaces%2Fdylowisp%2Fledgerpe-halo-writeup%2Fresolve%2F682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7%2F.gitattributes=&etag=%22a6344aac8c09253b3b630fb776ae94478aa0275b%22",
+      "requested": "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup/resolve/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/.gitattributes",
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    {
+      "HTTP_status": 200,
+      "bytes": 742,
+      "final": "https://huggingface.co/api/resolve-cache/spaces/dylowisp/ledgerpe-halo-writeup/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/README.md?%2Fspaces%2Fdylowisp%2Fledgerpe-halo-writeup%2Fresolve%2F682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7%2FREADME.md=&etag=%22fb7bff0859e0f8aba29c02848c7246897be98b20%22",
+      "requested": "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup/resolve/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/README.md",
+      "sha256": "d28782eb97ad6d38997b4e3f84d2816f87ac55566701546930bd55452b7e0222"
+    },
+    {
+      "HTTP_status": 200,
+      "bytes": 31311,
+      "final": "https://huggingface.co/api/resolve-cache/spaces/dylowisp/ledgerpe-halo-writeup/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/index.html?%2Fspaces%2Fdylowisp%2Fledgerpe-halo-writeup%2Fresolve%2F682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7%2Findex.html=&etag=%229b2fc1bd646b561c47ab733b24a54abd18a690da%22",
+      "requested": "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup/resolve/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/index.html",
+      "sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95"
+    },
+    {
+      "HTTP_status": 200,
+      "bytes": 388,
+      "final": "https://huggingface.co/api/resolve-cache/spaces/dylowisp/ledgerpe-halo-writeup/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/style.css?%2Fspaces%2Fdylowisp%2Fledgerpe-halo-writeup%2Fresolve%2F682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7%2Fstyle.css=&etag=%22114adf441e9032febb46bc056b2a8bb651075f0d%22",
+      "requested": "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup/resolve/682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7/style.css",
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    },
+    {
+      "HTTP_status": 200,
+      "bytes": 31802,
+      "final": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space/index.html",
+      "requested": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space/",
+      "sha256": "20aa1ee8fdf5e383c2a35b8f6727dc5d0ac6b907824649fe249dbbc5a9be809c"
+    }
+  ],
+  "revision": "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7",
+  "root_receipt_sha256": {
+    "content-update": "5148e3edfdcc03e6c9403bcf037df498a95763f8e987fa47d77a8b275fd3ebdb",
+    "rename": "7f0782f4de8b0f83b8e0fd583412b6bd0e0c6404c7bf6dd2ddf874dbd6bce9a9",
+    "visibility": "b896541c30c7e37b58aa9f588782bc42bc4444968039120a7f6d5b24bcdae247"
+  },
+  "schema": 1,
+  "source_sha256": "ef4e1ba41d051ad70232cddec485d8955bd22b862de0d225734520453ebf387d",
+  "status": "failed"
+}
