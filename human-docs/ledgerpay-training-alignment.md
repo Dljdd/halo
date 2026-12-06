@@ -28,8 +28,9 @@ for both the base and trained models.
 [gemma-sft-aligned.yaml](../competition/ledgerpay/gemma-sft-aligned.yaml) uses
 Halo's supported `chat_template`, `force_chat_template` and
 `train_on_last_assistant_only` fields. Its assistant marker includes the complete
-role and empty thought-channel prefix, so only the target JSON and terminator
-receive loss. It requires a generated template file and a pre-split dataset;
+role and empty thought-channel prefix. Halo's native padded policy deliberately
+supervises that final actor marker as well as the target JSON and terminator.
+It requires a generated template file and a pre-split dataset;
 the existing bounded runner has not been extended to accept this recipe.
 
 ## Case grouping
@@ -57,8 +58,11 @@ For every selected decision, compare the original template's generation prompt
 with the transformed template's text before the target JSON. Require byte and
 token equality. Verify historical turns remain unchanged. Then use actual Halo
 tokenization and `select_data_collator` with last-assistant-only loss; require
-all target JSON tokens and terminators to receive labels, and all history,
-prefix and padding tokens to stay masked. Exercise both a single-row batch and
+exactly the final actor marker, target JSON and terminator tokens to receive
+labels. All earlier history, user observations and padding must stay masked.
+Derive those boundaries independently from the pristine historical rendering
+and the actor prefix, rather than from collator output. Count actor-marker,
+JSON and terminator supervision separately. Exercise both a single-row batch and
 a padding batch. Save and load the small `DatasetDict` through stock Halo, and
 verify its case IDs, row counts and target actions survive without re-splitting.
 
@@ -66,6 +70,16 @@ The argument-parsing proof may explicitly select `use_cpu: true`. Record that
 as a proof-only override, retain bf16 and hash the unchanged GPU recipe.
 An actual CPU proof result is still required; local unit tests do not establish
 Halo collator or GPU compatibility.
+
+The first CPU attempt incorrectly required the final actor marker to be masked
+and failed that assertion. The native `PADDED_SPAN_POLICY` sets
+`include_marker: true`; no Halo policy change is proposed. The revised proof
+retains the failure and requires the exact native final-assistant span, with
+no allowance for labels on prior context. `verify_runtime_alignment` executes
+that proof in a CPU child with a 180-second limit, pinned metadata assets,
+offline loading and no inherited provider credentials. It checks every row
+against the reconstructed split before token and label validation. A saved
+receipt cannot replace this execution.
 
 ## Future training coverage
 
