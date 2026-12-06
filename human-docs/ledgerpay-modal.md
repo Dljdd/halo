@@ -1,4 +1,4 @@
-# LedgerPay smoke run on Modal
+# LedgerPe smoke run on Modal
 
 This adapter submits the bounded Gemma attention-LoRA runner and
 checkpoint-resume check to one H200. It uses the stock Halo 1.3.0 Hopper image,

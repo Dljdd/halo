@@ -1,6 +1,6 @@
-# LedgerPay payment incidents
+# LedgerPe payment incidents
 
-You can replay fictional LedgerPay on-ramp, off-ramp and swap investigations, inspect evidence,
+You can replay fictional LedgerPe on-ramp, off-ramp and swap investigations, inspect evidence,
 score a diagnosis, and export demonstrations for Halo training. For example, you can compare an
 internally pending payout with provider settlement evidence before recommending status reconciliation.
 Evidence sources are simulated; the package has no live payment-provider connection and moves no funds.
@@ -147,7 +147,7 @@ increases task success but regresses on required supported-settlement checks and
 The [live clean-checkout verification](../competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json)
 reproduces those counts as separate additional points, with both checkout inventories unchanged.
 The model remains a research prototype unsuitable for live payment decisions.
-Follow the [LedgerPay training guide](ledgerpay-training.md)
+Follow the [LedgerPe training guide](ledgerpay-training.md)
 for machine checks, the bounded smoke/resume job, adapter export and serving, and matched evaluation.
 For credit-funded compute, use the [Modal runner guide](ledgerpay-modal.md) to review the job and
 verify billing limits before submission.

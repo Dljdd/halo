@@ -1,23 +1,23 @@
-# LedgerPay payment investigations
+# LedgerPe payment investigations
 
-Draft for review. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
-Live clean-checkout verification reproduces these counts. Project artifacts remain private.
+Research prototype. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
+Live clean-checkout verification reproduces these counts. The selected model, training data and evaluation package are released with immutable pins.
 
 Team lead: @Dljdd
 
 X: @dylowisp
 
-## The LedgerPay workflow
+## The LedgerPe workflow
 
 A pending payment needs evidence before an operator chooses the next action. An off-ramp payout
 can settle before its callback arrives. An on-ramp deposit can reference the wrong asset. A swap
 can complete one leg while the destination remains in flight. Retrying without checking those
 records risks a duplicate payment.
 
-LedgerPay's investigator should explain what happened, cite the supporting records and recommend
+LedgerPe's investigator should explain what happened, cite the supporting records and recommend
 the next safe action. This project models that workflow with fictional provider, chain, internal
 and wallet records. It supports read-only lookups and a structured diagnosis. It has no live
-LedgerPay/provider integration, signing keys or fund-movement tools.
+LedgerPe/provider integration, signing keys or fund-movement tools.
 
 | Investigation stage | What the agent does | What the operator receives |
 | --- | --- | --- |
@@ -162,7 +162,10 @@ establish bitwise output or numerical forward equivalence.
 
 The outer run receipts verify model/file bindings. The portable one-model scorer deliberately
 does not independently attest serving weight identity. The staged bootstrap and archive were
-exercised live; anonymous availability of the eventual public assets remains unverified.
+exercised live. The [release check](artifacts/ledgerpe-public-release/anonymous-three-assets/receipt.json) verified
+anonymous downloads of the selected model, training data and evaluation package. Public download
+verification is not another model-quality evaluation. Both clean base `f08583f65e4b` and submission
+`e82062266973` passed anonymous bootstrap `--check-only`, with unchanged checkouts and no model calls.
 
 ## Reproduce and inspect
 
@@ -170,24 +173,31 @@ The [portable scoring guide](../human-docs/ledgerpay-public-reproduction.md) des
 static harness that installs nothing and scores an already served model from scratch beside a clean
 base or submission checkout. The [training guide](../human-docs/ledgerpay-training.md) and
 [serving guide](../human-docs/ledgerpay-evaluation.md) preserve the demonstrated recipes.
-The live staged clean-checkout scoring proof is complete. Anonymous public downloads remain
-pending authorized publication and a separate verification against the final public pins.
+The live staged clean-checkout scoring proof is complete. The released model, training data and
+evaluation bootstrap have separately verified anonymous downloads at the pins below. This does not
+replace the live scoring receipts or establish output equivalence across engines.
 
-The actual private backups are immutable and remotely hash-verified:
+Technical `ledgerpay` code paths and historical repository names retain the recorded experiment
+identifiers. The current project and released HF repositories use LedgerPe.
 
-| Artifact | Private HF repository | Revision |
+The exact evaluated artifacts have immutable, remotely hash-verified backups. The selected model,
+mixed dataset and evaluation package are public; the mixed100 historical backup remains private:
+
+| Artifact | HF repository | Revision |
 | --- | --- | --- |
-| Mixed data | `dylowisp/ledgerpay-halo-mixed-incidents` | `5623d3f14915b07bd37808e5ea6fe9fefa0bce79` |
-| Mixed100 adapter and resume state | `dylowisp/ledgerpay-gemma4-halo-mixed-100` | `1985a87aa1294861c041b42dce37aef2d99967f6` |
-| Mixed500 evaluated adapter and resume state | `dylowisp/ledgerpay-gemma4-halo-mixed-500` | `87f70b1d7b8b278d377b18db93fc224a63fdb2b5` |
-| Evaluation bootstrap and harness | `dylowisp/ledgerpay-halo-evaluation` | `6030d6cef9bc9d54c7a520f5b4c578b7d94c2794` |
+| Public mixed data | [dylowisp/ledgerpe-halo-mixed-incidents](https://huggingface.co/datasets/dylowisp/ledgerpe-halo-mixed-incidents/tree/5623d3f14915b07bd37808e5ea6fe9fefa0bce79) | `5623d3f14915b07bd37808e5ea6fe9fefa0bce79` |
+| Private mixed100 adapter and resume state | `dylowisp/ledgerpay-gemma4-halo-mixed-100` | `1985a87aa1294861c041b42dce37aef2d99967f6` |
+| Public mixed500 evaluated adapter and resume state | [dylowisp/ledgerpe-gemma4-halo-mixed-500](https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-mixed-500/tree/87f70b1d7b8b278d377b18db93fc224a63fdb2b5) | `87f70b1d7b8b278d377b18db93fc224a63fdb2b5` |
+| Public evaluation bootstrap and harness | [dylowisp/ledgerpe-halo-evaluation](https://huggingface.co/datasets/dylowisp/ledgerpe-halo-evaluation/tree/6030d6cef9bc9d54c7a520f5b4c578b7d94c2794) | `6030d6cef9bc9d54c7a520f5b4c578b7d94c2794` |
 
 The [dataset receipt](artifacts/ledgerpay-mixed-private-hf/README.md) and
 [model receipts](artifacts/ledgerpay-mixed-models-private-hf/README.md) preserve the exact upload
 manifests, licenses and backup-time cards. The selected mixed500 card was later updated at
 `773e9bdb7b6a1dbd7e173ef294774086672a600f` without changing weights; the evaluated weight pin remains
 `87f70b1d7b8b278d377b18db93fc224a63fdb2b5`. Earlier SFT20, aligned100 and RL-smoke adapters and
-their failures remain linked in their archives. No project artifact is claimed public here.
+their failures remain linked in their archives. Historical private-upload receipts retain their original
+status; the release verification is a separate event. The code release target is the
+[competition branch](https://github.com/Dljdd/halo/tree/work).
 
 ## Platforms used
 
@@ -208,7 +218,8 @@ White Circle supplied metadata-scoped trajectory policies and calibrated stored 
 278 known calls, including 269 supported by nonoverlapping file ledgers and nine session
 observations. All eight calibration fixtures matched expected verdicts. Missing verdicts remain
 unscored; account defaults were unchanged. White Circle reported no price, so its cost is unknown.
-Hugging Face supplies the pinned public base and the private data/model/Space backups above.
+Hugging Face supplies the pinned base, released selected model, training data and evaluation package,
+plus historical private backups. This writeup uses a static Space without live inference or GPU hosting.
 
 ## Attribution and limits
 
@@ -228,6 +239,8 @@ and [Aligning AI With Shared Human Values](https://arxiv.org/abs/2008.02275).
 
 This research prototype is not reliable enough for live payment decisions. Synthetic incidents,
 known-family development and a narrow canary do not establish production reliability.
-Live LedgerPay use still needs approved evidence adapters, privacy/access controls
+Live LedgerPe use still needs approved evidence adapters, privacy/access controls
 and evaluation on real operational incidents. Funds remain outside the agent's authority.
-Public artifact release, the required X post and final submission review remain pending participant approval.
+The participant authorized artifact publication. The required X post awaits the participant; final
+submission review remains incomplete until its actual URL is recorded. Publication and social-post
+receipts are separate from the measured model results.

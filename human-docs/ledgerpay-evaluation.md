@@ -1,4 +1,4 @@
-# Evaluate the private merged LedgerPay model
+# Evaluate the private merged LedgerPe model
 
 This driver prepares one private Modal job that serves the pinned base and
 merged checkpoint sequentially on one H200. It compares the frozen payment

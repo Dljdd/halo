@@ -1,14 +1,15 @@
 ---
-title: LedgerPay competition writeup
+title: LedgerPe competition writeup
 sdk: static
 app_file: index.html
 ---
 
-# LedgerPay writeup preview
+# LedgerPe static writeup
 
 This static page renders the [source writeup](../WRITEUP.md). It uses no JavaScript,
-external fonts, analytics, images or live service calls. The draft badge and private
-repository links identify it as a review artifact. Nothing here publishes a Space.
+external fonts, analytics, images or live service calls. Preview rendering uses a
+draft badge and private repository links. Release rendering uses a research-prototype
+badge and the reviewed public code URL. Building files does not publish a Space.
 
 From the repository root, regenerate it with Python 3.12 and `markdown-it-py`, which
 is already included in the Halo image:
@@ -24,13 +25,14 @@ Run it again after changing the source. `--check` returns a nonzero status for a
 stale page. Its HTML metadata records the source file's SHA256.
 
 Relative repository links default to the private `Dljdd/halo-private` work branch.
-For a future approved release, explicitly set the public code URL before building:
+For the participant-approved release, use the explicit release setting:
 
 ```bash
-CODE_REPOSITORY_URL=https://github.com/Dljdd/halo/blob/work python competition/writeup/build.py
+python competition/writeup/build.py --release --code-repository-url https://github.com/Dljdd/halo/blob/work
+python competition/writeup/build.py --release --code-repository-url https://github.com/Dljdd/halo/blob/work --check
 ```
 
-Use the actual final branch when that differs from `work`. The setting changes
-links only. Use the same setting with `--check`. Publication, final source review,
-and approval remain separate steps.
+Release rendering requires the reviewed `Dljdd/halo` work-branch URL and keeps
+the source SHA256 metadata. It changes labels and links, without changing results.
+Publication verification remains a separate recorded step.
 The Space configuration needs no hardware, secret or account settings.

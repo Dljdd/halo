@@ -1,4 +1,4 @@
-# Private CPU export of LedgerPay checkpoints
+# Private CPU export of LedgerPe checkpoints
 
 This adapter runs Halo's stock streaming PEFT merger on CPU. It reads the
 completed attention-LoRA checkpoint from a private Modal Volume and writes a

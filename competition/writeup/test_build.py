@@ -54,6 +54,17 @@ class WriteupBuildTests(unittest.TestCase):
         self.source.write_text(self.source.read_text().replace("Source statement.", "Updated source statement."))
         self.assertNotEqual(first, build_page(self.source, root=self.root))
 
+    def test_release_uses_public_links_and_research_label(self):
+        self.source.write_text("# Writeup\n\n[Guide](../human-docs/guide.md)\n")
+        with self.assertRaises(ValueError):
+            build_page(self.source, root=self.root, release=True)
+        release = build_page(self.source, "https://github.com/Dljdd/halo/blob/work", self.root, release=True)
+        self.assertIn("Research prototype", release)
+        self.assertIn("source-sha256", release)
+        self.assertNotIn("halo-private", release)
+        self.assertNotIn("Draft preview", release)
+        self.assertNotIn("noindex", release)
+
     def test_missing_file_links_and_invalid_local_anchors_fail(self):
         for link in ("../missing.md", "../../outside.md", "#missing"):
             self.source.write_text(f"# Writeup\n\n[Link]({link})\n")

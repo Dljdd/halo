@@ -1,4 +1,4 @@
-# LedgerPay training preparation
+# LedgerPe training preparation
 
 The Gemma recipes remain research experiments. Recorded SFT runs completed training, resume,
 merged H200 serving and matched scoring. The
@@ -7,7 +7,7 @@ has task-count gains with financial and certainty regressions, reproduced by the
 [live clean-checkout verification](../competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json).
 A two-step offline GRPO/resume smoke also completed on an H200 with positive finite gradients.
 Training completion alone does not establish model quality or reliable payment decisions.
-The [LedgerPay guide](ledgerpay.md) owns the simulator and data
+The [LedgerPe guide](ledgerpay.md) owns the simulator and data
 export commands.
 For Modal compute, follow the [bounded Modal runner](ledgerpay-modal.md). It adds input review and
 credit checks to the smoke job described here. Hugging Face Jobs is an alternative compute backend.

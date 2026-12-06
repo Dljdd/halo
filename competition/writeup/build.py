@@ -1,4 +1,4 @@
-"""Build the static draft writeup from its single Markdown source."""
+"""Build the static writeup from its single Markdown source."""
 
 import argparse
 import hashlib
@@ -58,7 +58,9 @@ def _link_target(href: str, source: Path, root: Path, repository_url: str) -> st
     return result + ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
 
 
-def build_page(source: Path, repository_url: str = DEFAULT_REPOSITORY_URL, root: Path = ROOT) -> str:
+def build_page(
+    source: Path, repository_url: str = DEFAULT_REPOSITORY_URL, root: Path = ROOT, *, release: bool = False
+) -> str:
     """Render safe Markdown and resolve repository links; raise for invalid sources or link bases."""
     root, source = root.resolve(), source.resolve()
     parsed = urlsplit(repository_url)
@@ -73,12 +75,14 @@ def build_page(source: Path, repository_url: str = DEFAULT_REPOSITORY_URL, root:
             "CODE_REPOSITORY_URL must be an HTTPS GitHub blob URL without credentials or query parameters"
         )
     repository_url = repository_url.rstrip("/")
+    if release and repository_url != "https://github.com/Dljdd/halo/blob/work":
+        raise ValueError("Release rendering requires the reviewed public work-branch URL")
     if not source.is_relative_to(root):
         raise ValueError("The writeup source must be inside the repository")
     raw = source.read_bytes()
     markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
     tokens = markdown.parse(raw.decode())
-    sections, seen, title = [], set(), "LedgerPay writeup"
+    sections, seen, title = [], set(), "LedgerPe writeup"
     for index, token in enumerate(tokens):
         if token.type == "heading_open":
             label = _plain_text(tokens[index + 1])
@@ -120,31 +124,39 @@ def build_page(source: Path, repository_url: str = DEFAULT_REPOSITORY_URL, root:
         + "</ol>"
     )
     source_url = repository_url + "/" + quote(source.relative_to(root).as_posix(), safe="/")
+    robots = "" if release else '<meta name="robots" content="noindex, nofollow">'
+    description = (
+        "LedgerPe competition research prototype."
+        if release
+        else "LedgerPe competition writeup. Draft for participant review."
+    )
+    badge = "Research prototype" if release else "Draft preview"
+    sidebar_note = "Competition writeup" if release else "Participant review"
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{robots}
 <meta name="referrer" content="no-referrer">
 <meta name="source-sha256" content="{hashlib.sha256(raw).hexdigest()}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="LedgerPay competition writeup. Draft for participant review.">
+<meta name="description" content="{description}">
 <title>{html.escape(title)} | Halo Competition</title>
 <style>{STYLE}</style>
 </head>
 <body>
 <a class="skip-link" href="#writeup">Skip to writeup</a>
 <header class="site-header">
-<a class="brand" href="#writeup" aria-label="LedgerPay writeup"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>LedgerPay</a>
-<div class="header-links"><a class="source-link" href="{html.escape(source_url, quote=True)}">View source</a><span class="badge">Draft preview</span></div>
+<a class="brand" href="#writeup" aria-label="LedgerPe writeup"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>LedgerPe</a>
+<div class="header-links"><a class="source-link" href="{html.escape(source_url, quote=True)}">View source</a><span class="badge">{badge}</span></div>
 </header>
 <main id="writeup" class="layout" tabindex="-1">
-<aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections">{toc}</nav><p class="sidebar-note">Participant review<br><a href="{html.escape(source_url, quote=True)}">Markdown source</a></p></aside>
+<aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections">{toc}</nav><p class="sidebar-note">{sidebar_note}<br><a href="{html.escape(source_url, quote=True)}">Markdown source</a></p></aside>
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile">{toc}</nav></details>
 <article>{body}</article>
 </main>
-<footer class="site-footer"><span>LedgerPay · Halo Competition</span><a href="{html.escape(source_url, quote=True)}">Source writeup</a></footer>
+<footer class="site-footer"><span>LedgerPe · Halo Competition</span><a href="{html.escape(source_url, quote=True)}">Source writeup</a></footer>
 </body>
 </html>
 '''
@@ -156,9 +168,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("index.html"))
     parser.add_argument("--code-repository-url", default=os.environ.get("CODE_REPOSITORY_URL", DEFAULT_REPOSITORY_URL))
     parser.add_argument("--check", action="store_true", help="Fail when the generated page is missing or stale")
+    parser.add_argument("--release", action="store_true", help="Render the approved public research writeup")
     args = parser.parse_args(argv)
     try:
-        page = build_page(args.source, args.code_repository_url)
+        page = build_page(args.source, args.code_repository_url, release=args.release)
         if args.check:
             return 0 if args.output.is_file() and args.output.read_text() == page else 1
         args.output.write_text(page)
