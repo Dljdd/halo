@@ -1,0 +1,25 @@
+{
+  "correction": "The corrected command used test_resume_recovery; all 69 targeted tests passed.",
+  "failed_point_retained": true,
+  "initial_error": "The initial command named nonexistent test_training_recovery.",
+  "rerun_during_archival": false,
+  "runs": [
+    {
+      "errors": 1,
+      "file": "local-targeted-initial-command.log.gz",
+      "status": "failed_import_wrong_module",
+      "tests_run": 57,
+      "uncompressed_bytes": 691,
+      "uncompressed_sha256": "928f86f6aae33f2009095a69e3fda24e113a98f64750c1591afb0f799b522112"
+    },
+    {
+      "errors": 0,
+      "file": "local-targeted-corrected-command.log.gz",
+      "status": "passed",
+      "tests_run": 69,
+      "uncompressed_bytes": 98,
+      "uncompressed_sha256": "49cd09d82249e4946e8be61a05f3e3da99c7c83c254c26c6227fbbf4af29f16e"
+    }
+  ],
+  "scope": "Earlier local cadence-targeted checks; separate from actual Halo native QA."
+}
