@@ -1,0 +1,108 @@
+{
+  "app_id": "ap-7cjvGyhj933WAUHt4NvGNX",
+  "gpu": false,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "probe": {
+    "binary_paths": [
+      {
+        "exists": false,
+        "is_symlink": false,
+        "path": "/usr/bin/python",
+        "resolved": "/usr/bin/python"
+      },
+      {
+        "exists": true,
+        "is_symlink": true,
+        "path": "/usr/bin/python3",
+        "resolved": "/usr/bin/python3.12"
+      },
+      {
+        "exists": false,
+        "is_symlink": false,
+        "path": "/usr/local/bin/python",
+        "resolved": "/usr/local/bin/python"
+      },
+      {
+        "exists": false,
+        "is_symlink": false,
+        "path": "/usr/local/bin/python3",
+        "resolved": "/usr/local/bin/python3"
+      }
+    ],
+    "bootstrap_executable": "/usr/bin/python3",
+    "bootstrap_version": [
+      3,
+      12,
+      3
+    ],
+    "commands": [
+      {
+        "arguments": [
+          "python",
+          "--version"
+        ],
+        "error_type": "FileNotFoundError"
+      },
+      {
+        "arguments": [
+          "python3",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Python 3.12.3\n"
+      },
+      {
+        "arguments": [
+          "python3",
+          "-c"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "VERSION_JSON={\"version\": [3, 12, 3], \"executable\": \"/usr/bin/python3\", \"prefix\": \"/usr\", \"path\": [\"\", \"/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages\", \"/opt/vllm_patches\", \"/opt/nccl_compat\", \"/inputs\", \"/pkg\", \"/root\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"site_packages\": [\"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"], \"sitecustomize\": \"/opt/vllm_patches/sitecustomize.py\", \"modal_version\": \"1.7.0\"}\n"
+      },
+      {
+        "arguments": [
+          "python",
+          "-c"
+        ],
+        "error_type": "FileNotFoundError"
+      }
+    ],
+    "path": "/usr/local/cuda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "platlib": "/usr/local/lib/python3.12/dist-packages",
+    "purelib": "/usr/local/lib/python3.12/dist-packages",
+    "site_packages": [
+      "/usr/local/lib/python3.12/dist-packages",
+      "/usr/lib/python3/dist-packages",
+      "/usr/lib/python3.12/dist-packages"
+    ],
+    "temporary_alias_test": {
+      "arguments": [
+        "python",
+        "-c"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "VERSION_JSON={\"version\": [3, 12, 3], \"executable\": \"/tmp/halo-python-probe/bin/python\", \"prefix\": \"/usr\", \"path\": [\"\", \"/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages\", \"/opt/vllm_patches\", \"/opt/nccl_compat\", \"/inputs\", \"/pkg\", \"/root\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"site_packages\": [\"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"], \"sitecustomize\": \"/opt/vllm_patches/sitecustomize.py\", \"modal_version\": \"1.7.0\"}\n"
+    },
+    "which": {
+      "pip": "/usr/local/bin/pip",
+      "pip3": "/usr/local/bin/pip3",
+      "python": null,
+      "python3": "/usr/bin/python3",
+      "python3.12": "/usr/bin/python3.12"
+    }
+  },
+  "resources": {
+    "cpu": 1,
+    "memory_mib": 4096,
+    "timeout_seconds": 180
+  },
+  "returncode": 0,
+  "sandbox_count": 1,
+  "sandbox_id": "sb-01M95F0C1VMWRXB0Y9B36TWMJV",
+  "stderr_tail": "",
+  "volumes": false,
+  "workspace": "dylanmoraes1502"
+}

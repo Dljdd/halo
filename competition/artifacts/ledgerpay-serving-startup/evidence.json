@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "cpu-python-probe.json": {
+      "bytes": 3945,
+      "sha256": "dd6e019242900f0f5c7eabb961dc9beb6efb63c332fafff50993b396bfe4a081"
+    },
+    "cpu-python-probe.py": {
+      "bytes": 5213,
+      "sha256": "ff009c46179c3e9e778aaae8fd2890e83267efe13f15f72367cef02f9adcde77"
+    },
+    "initial-app-build.log.gz": {
+      "bytes": 2653,
+      "sha256": "065911189e8083bbaa3b2e4d68c1197e4d55b71987938032fdd5778a857123df"
+    },
+    "initial-evaluation-plan.json": {
+      "bytes": 10322,
+      "sha256": "9ae3863ae5ce80b8fca1223bea8cb1df3d048b880306f7012997351608212367"
+    }
+  },
+  "checks": {
+    "each_file_under_10_mb": true,
+    "exact_environment_secret_matches": 0,
+    "generic_token_url_private_key_matches": 0,
+    "gzip_round_trip": true
+  },
+  "cpu_diagnostic": {
+    "app_id": "ap-7cjvGyhj933WAUHt4NvGNX",
+    "confirmed_cause": "python is absent from PATH; existing python3 is Python 3.12.3",
+    "cpu_only": true,
+    "network_blocked": true,
+    "resources": {
+      "cpu": 1,
+      "memory_mib": 4096,
+      "timeout_seconds": 180
+    },
+    "returncode": 0,
+    "sandbox_count": 1,
+    "sandbox_id": "sb-01M95F0C1VMWRXB0Y9B36TWMJV",
+    "temporary_alias_test": "python alias to existing python3 succeeds with the same version and Halo sitecustomize",
+    "volumes_mounted": false
+  },
+  "fix": {
+    "commit": "8d891d67",
+    "description": "Add a missing python alias to the existing serving-image python3 interpreter",
+    "scope": "interpreter discovery only; this artifact does not establish GPU serving or evaluation success"
+  },
+  "initial_attempt": {
+    "app_id": "ap-dqbVrHhuvo8XqpywEM6GF2",
+    "error": "Modal could not determine the Python version of the final serving image",
+    "error_type": "ConflictError",
+    "final_image_id": "im-QfAvVQjVVPh4pp4IqqMGLF",
+    "gpu_inference_started": false,
+    "image_build_completed": true,
+    "observation_source": "final app log and parent-agent inspection of app task state",
+    "reports_created": false,
+    "reviewed_plan_sha256": "f4c06b0358bf4c8080e1a7f08b320041c19f78e9f93ff4d86ce482bb3a4f60b2",
+    "run_name": "ledgerpay-evaluation-20",
+    "worker_started": false
+  },
+  "recorded_at_utc": "2026-12-06T10:43:29.240206+00:00",
+  "scope": "initial serving startup failure and one bounded CPU diagnostic; no model-quality result",
+  "uncompressed_build_log": {
+    "bytes": 7868,
+    "sha256": "8dfa9ca935e91de4a4723e1df7df295ac1bd20234832e4b064504726862f06d5"
+  }
+}
