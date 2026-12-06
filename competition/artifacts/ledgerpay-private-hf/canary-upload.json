@@ -1,0 +1,86 @@
+{
+  "benchmark_scope": "24 unique anatomy questions repeated at three seeds; not full MMLU",
+  "changed_paths_prefix": "regression/",
+  "checked_at_utc": "2026-12-06T10:36:35.709422+00:00",
+  "episodes_per_model": 72,
+  "gpu_or_evaluation_job_launched": false,
+  "original_training_and_frozen_hashes": {
+    "dataset_manifest.json": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c",
+    "frozen_eval_cases.jsonl": "c70d5be514100cce3b529fe09c1a5683944a76945307dbb66f5d4229f2d67aaf",
+    "frozen_eval_fixtures.jsonl": "188d79ed9f8557cd0f6b75b09a1a99dc41848df39030dd8aa3a0506cc36649c0",
+    "frozen_eval_manifest.json": "fea733c166f48df2f1a1b3465317073b4270defb0d8dff2db6a8eac461dfde4b",
+    "train.jsonl": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+  },
+  "owner_verified": "dylowisp",
+  "private_after": true,
+  "private_before": true,
+  "public_upload": false,
+  "purpose": "private_canary_archival_not_publication_or_evaluation_result",
+  "raw_source_archived_for_reproduction_only": true,
+  "raw_source_row_count": 135,
+  "remote_hash_checks": {
+    "regression/CANARY.md": {
+      "remote_sha256": "9e9073d98d664515b6032bb27850f9f173c2cde86f582afdb56c7763d53fc786",
+      "sha256": "9e9073d98d664515b6032bb27850f9f173c2cde86f582afdb56c7763d53fc786"
+    },
+    "regression/LICENSE": {
+      "remote_sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c",
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    "regression/README.md": {
+      "remote_sha256": "665eef35ecd8a89037c1e4f1e1a0d7fd4c154edc04c81cea5634ace2d3e96953",
+      "sha256": "665eef35ecd8a89037c1e4f1e1a0d7fd4c154edc04c81cea5634ace2d3e96953"
+    },
+    "regression/archive_manifest.json": {
+      "remote_sha256": "e3e3e2fa5c07229f40683781f4b752279aadb51f7b0d67bddaa2f1eeac7b591d",
+      "sha256": "e3e3e2fa5c07229f40683781f4b752279aadb51f7b0d67bddaa2f1eeac7b591d"
+    },
+    "regression/license-metadata.json": {
+      "remote_sha256": "8461b1a324719d3f2f035cdf1dfca9aeeeb9ccaa7b65858300a486c9fda1bd61",
+      "sha256": "8461b1a324719d3f2f035cdf1dfca9aeeeb9ccaa7b65858300a486c9fda1bd61"
+    },
+    "regression/manifest.json": {
+      "remote_sha256": "b060e8d999ca741109bdbfb2c06d5fff7a9b7996cd50bbca6f699ad1ef131224",
+      "sha256": "b060e8d999ca741109bdbfb2c06d5fff7a9b7996cd50bbca6f699ad1ef131224"
+    },
+    "regression/prepare.py": {
+      "remote_sha256": "0dee39d9b4a89b804c9caf2c14655e5b555fc95b5aa65036564ffe3a5933a76a",
+      "sha256": "0dee39d9b4a89b804c9caf2c14655e5b555fc95b5aa65036564ffe3a5933a76a"
+    },
+    "regression/questions.jsonl": {
+      "remote_sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd",
+      "sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+    },
+    "regression/source.parquet": {
+      "remote_sha256": "cb88f5920b67ab290dd23a825f8e3826d01d8f48d99ad4931a8b0003a952a211",
+      "sha256": "cb88f5920b67ab290dd23a825f8e3826d01d8f48d99ad4931a8b0003a952a211"
+    }
+  },
+  "repeated_seeds": [
+    101,
+    202,
+    303
+  ],
+  "repository": "dylowisp/ledgerpay-halo-incidents",
+  "revision": "6fcdf41d89efe93fa98726d3efd9f96c4256dcc2",
+  "revision_before": "90afbef169f8d8665c27ef5c2199167fffa60baa",
+  "schema": 1,
+  "secret_scan": "no_matches",
+  "training_and_frozen_files_unchanged": true,
+  "training_revision_preserved": "90afbef169f8d8665c27ef5c2199167fffa60baa",
+  "unique_question_count": 24,
+  "unrelated_files_verified": {
+    ".gitattributes": "9e75dd981de037ec3769f24f790e126bc5a160b6871f510214e68dc70649aeeb",
+    "README.md": "66caa2f2799e0a6ce148a68e4ce48b3be02ecc142f3ef55c151302c5468cb24a",
+    "collection_manifest.json": "13a59b82fb8c1746f0f8068141b781bd8f11495b173bbf5588d56be262c8d791",
+    "dataset_manifest.json": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c",
+    "eval_cases.jsonl": "e4c1ff4546f8b9a7e5976a4a07429e57a7c8b18429aeda9530d8ab8fe3df1eff",
+    "eval_references.jsonl": "4734389b870cc5826e8e3c14b377bb88d3444e239d8fda00062733ba818d74d6",
+    "frozen_eval_cases.jsonl": "c70d5be514100cce3b529fe09c1a5683944a76945307dbb66f5d4229f2d67aaf",
+    "frozen_eval_fixtures.jsonl": "188d79ed9f8557cd0f6b75b09a1a99dc41848df39030dd8aa3a0506cc36649c0",
+    "frozen_eval_manifest.json": "fea733c166f48df2f1a1b3465317073b4270defb0d8dff2db6a8eac461dfde4b",
+    "offline-grpo.jsonl": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+    "train.jsonl": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+  },
+  "uploaded": true
+}

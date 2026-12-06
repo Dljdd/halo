@@ -107,7 +107,9 @@ local scratch before starting.
 The image is pinned to
 `public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db`.
 It contains vLLM 0.32.0 and Halo's serving patches, not the Halo training
-package or stock environment evaluator. The driver installs only Modal 1.7.0
+package or stock environment evaluator. It provides `python3` without a `python`
+executable, which Modal's function registration requires. The driver adds that
+missing alias to the existing interpreter, then installs only Modal 1.7.0
 as described in [Serving with vLLM](modal.md#serving-with-vllm), clears the
 entrypoint, disables development routes and preserves
 `/opt/vllm_patches:/opt/nccl_compat` before `/inputs` in `PYTHONPATH`.

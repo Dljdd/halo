@@ -217,7 +217,10 @@ def evaluation_plan(
         "image": IMAGE,
         "image_builder_version": "2025.06",
         "modal_version": "1.7.0",
-        "image_build_commands": ["python3 -m pip install --no-cache-dir 'modal==1.7.0'"],
+        "image_build_commands": [
+            'if ! command -v python >/dev/null 2>&1; then ln -s "$(command -v python3)" /usr/local/bin/python; fi',
+            "python3 -m pip install --no-cache-dir 'modal==1.7.0'",
+        ],
         "resources": dict(RESOURCE_PARAMETERS),
         "run_name": run_name,
         "model_volume": model_volume,
