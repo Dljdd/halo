@@ -1,0 +1,8 @@
+{
+    "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+    "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+    "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "protocol_version": 2,
+    "scenarios_sha256": "29f782d117514e0d2e0453e7ea6274dd2b499c53b81e44cfe2034f260c1b7032"
+  }

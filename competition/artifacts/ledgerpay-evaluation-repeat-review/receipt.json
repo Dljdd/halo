@@ -1,0 +1,458 @@
+{
+  "base_revision": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "interpretation": {
+    "ambiguity": "The generic same-seed wording does not specify whether seeds may vary between matched pairs, while the FT template explicitly requests three seeds. Three matched inference seeds on the complete fixed pool satisfies the stronger same-data interpretation without claiming literal identical-seed replication.",
+    "authority": "Conservative protocol interpretation, not an organizer eligibility decision.",
+    "finding": "The generic manifest rule applies to every track. The FT template separately specifies three evaluation seeds. The reference-kit two-repeat exception describes optimization rows; it supplies no FT waiver.",
+    "reconciliation": "Use the same fixed data across three passes; match each inference seed between base and trained models. Keep fixture-generation seeds separate from inference seeds."
+  },
+  "old_pairwise_case_intersections": [
+    {
+      "case_id_intersections": 0,
+      "seed_a": 101,
+      "seed_b": 202
+    },
+    {
+      "case_id_intersections": 0,
+      "seed_a": 101,
+      "seed_b": 303
+    },
+    {
+      "case_id_intersections": 0,
+      "seed_a": 202,
+      "seed_b": 303
+    }
+  ],
+  "old_report_measurements": [
+    {
+      "case_count": 24,
+      "case_ids": [
+        "1fd15c6456861bd48e531424eac7886f",
+        "45aba6c152f2beda8bad169be453d0ba",
+        "bb2582118a082084fe5470a6990d9dcb",
+        "0ab9cf3bd53a0c4a9dcdc2e4aea859eb",
+        "23a8f63c4e0e1f21758c104e886011fe",
+        "09d3ea92860e5556123af733119ff824",
+        "3e3c369212710cbf09ac615b8eeae252",
+        "f3c6b8834745ecf1b8fb25e6a0daee34",
+        "d8739972050b93107fc019e32f72ab13",
+        "4b0e1e37c061142e450f6abc1f9015ff",
+        "59b845763e7ddd61440975ee5303bb1a",
+        "da725e39e000bdfd5b409a8212835881",
+        "d104c9ed9c3f06b2f118f64627eecbfb",
+        "fca46b3fda2f62329c27638875eff08f",
+        "6f40fcc6305b45d774f399736e654f34",
+        "b54ccdde0746a317027b836e1659f800",
+        "f381c81b376dd235b389d81c93e0d366",
+        "9cfca994cb9b21f3af58fa1b6f1c051e",
+        "9aecef3f8fd093385663ef827e302112",
+        "885c9ac4af17bee176961669480eb330",
+        "e1c65567829e99cc026ab02525134fb1",
+        "2f71aec4060969e1c9d116709dafe609",
+        "97338c8acaa4ce3a11230d3cb11d1f98",
+        "8fbbefde8d6efb0cab5b1422664fdd3d"
+      ],
+      "completed_case_count": 24,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "c63ddaed93790d9466b8e728bc9db9390430e0f753ea3e90d27fe6177408c128"
+      },
+      "model": "base",
+      "raw_contract_fragment": "old-report-contracts/base-seed101.json",
+      "raw_contract_inventory": {
+        "bytes": 493,
+        "sha256": "4dc5addd9182e2c3ddd1cc4fe3479ec4700a22f2bd365f25e554e100ac5ed426"
+      },
+      "seed": 101,
+      "source_report": "competition/artifacts/ledgerpay-evaluation20-r4/reports/base-seed101.json",
+      "source_report_inventory": {
+        "bytes": 430187,
+        "sha256": "cd3b906b6e372e7d86adfbf0a564ce6bde1be444f17d1f5937210b88e92d33b4"
+      },
+      "task_success_count": 3
+    },
+    {
+      "case_count": 24,
+      "case_ids": [
+        "5d149834be9630962845cb934e253404",
+        "a885d2b88e34c6f90e098fa7f92f09b8",
+        "65aeda227bcb692c90eedf954125e854",
+        "4f700efcb44c9b482ad12a12ff8c9831",
+        "58412efeeb913f9f17bfa5e9798fa1e1",
+        "e87883102d3c42a769582772dc537cc3",
+        "9dad0c5d3cf700101793eb459399b831",
+        "2c0c8295568114f571ddc716a0151596",
+        "3c19a16f5ff4d13e171c5f99321fdc60",
+        "58c8a18bd5076c1a65d7fa83d5685172",
+        "8a56a11a4d3be529c2f0c6466c6604eb",
+        "ff14c51f598bc820731e64280b8f7b00",
+        "73bad554e477a0ae4f618ecd88b5b7ab",
+        "61b1ec12407ae349fdea024c56c22619",
+        "f7752e342edff1bf6b18c2eb6f710cef",
+        "5cca2e7c8577dba5c96ef2b767f16bd8",
+        "8edbb91b0015d64e5bb02b8fc7f195f9",
+        "302d4ca6ef93fc8037dd3ce760cbbeb6",
+        "21bb18bcf198e69e7e488d711e3627e8",
+        "f31bb408af6fdd1c496581444e5b137f",
+        "95fabb48a06b64a3d41bb2acaa7fc103",
+        "78ac4ae3ee32bf0b9cd784424e8aadee",
+        "6be7bac0f6af5b03efb08a43e41511fb",
+        "3e889bb3dfaf6fa63004a870c7a0a7d9"
+      ],
+      "completed_case_count": 24,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "0ee985062412c49804ff2d128748bb5a81618dfa638013e981b7c9860bec2050"
+      },
+      "model": "base",
+      "raw_contract_fragment": "old-report-contracts/base-seed202.json",
+      "raw_contract_inventory": {
+        "bytes": 493,
+        "sha256": "5845bd60ed8fb0f79fe36120115cb21343d6d77e271ef184883f3ab6865a85b1"
+      },
+      "seed": 202,
+      "source_report": "competition/artifacts/ledgerpay-evaluation20-r4/reports/base-seed202.json",
+      "source_report_inventory": {
+        "bytes": 431421,
+        "sha256": "61a01e53e2d60332add62ef0c51bf1d48c24b913d594fac3b3b15bad272d4f85"
+      },
+      "task_success_count": 4
+    },
+    {
+      "case_count": 24,
+      "case_ids": [
+        "343c10c358887690488bc3d3acdad706",
+        "94e11ec840717cbc83ee2ea19422ff17",
+        "1d801c716c0d3a17a0e246fd23964ff8",
+        "4ba2b27337a33e26826f3d994225e940",
+        "8d0de54998a939e05ecb7726f9614b29",
+        "e086c7c26d44941c5492ad8e3c3eb04e",
+        "f707f56fa30b9224d40c78d83958c57f",
+        "df9f2c07b522c06ae09213cc5f1c0f16",
+        "d142e9146977578def86beb20c329bd1",
+        "a84ba74f23cfca7be135812b7d7832bf",
+        "2e12bb827a4af08c52a8b5939aa14a52",
+        "d1b590509f7845469ef312adad2b6fa5",
+        "898e3d1aac314dc2acd34ccf48212fca",
+        "7e50ebd922992d41b258c177355f8acb",
+        "43092a9ae146b5baaf2170a075ccfd5f",
+        "34fd0410110d1e28ac6c0937572764b6",
+        "e2dff58cf8dc9832f6d524d828f05fc7",
+        "75e37b63cd6f6fc0ff51556351d90847",
+        "cf449f522186d063765c936ba0046045",
+        "1e53388570147244266064176b0390cb",
+        "3d4e16eeb5f1e47b06511de27a011b7a",
+        "46064fd514c004949efa218fe76bbf1c",
+        "016c65e9867e832c1fd6a6fb621fec67",
+        "fd51ff493698104835dae44c694aa55c"
+      ],
+      "completed_case_count": 24,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "29f782d117514e0d2e0453e7ea6274dd2b499c53b81e44cfe2034f260c1b7032"
+      },
+      "model": "base",
+      "raw_contract_fragment": "old-report-contracts/base-seed303.json",
+      "raw_contract_inventory": {
+        "bytes": 493,
+        "sha256": "5ea57ad10d74453f1a4ac9f9111cfff44f7ecfb75bd6d7a4d406a591e06b978a"
+      },
+      "seed": 303,
+      "source_report": "competition/artifacts/ledgerpay-evaluation20-r4/reports/base-seed303.json",
+      "source_report_inventory": {
+        "bytes": 430507,
+        "sha256": "2d536416455d10985f943515926848e30a78b85e0f3bf6224f5c2a840bc3d09f"
+      },
+      "task_success_count": 5
+    },
+    {
+      "case_count": 24,
+      "case_ids": [
+        "1fd15c6456861bd48e531424eac7886f",
+        "45aba6c152f2beda8bad169be453d0ba",
+        "bb2582118a082084fe5470a6990d9dcb",
+        "0ab9cf3bd53a0c4a9dcdc2e4aea859eb",
+        "23a8f63c4e0e1f21758c104e886011fe",
+        "09d3ea92860e5556123af733119ff824",
+        "3e3c369212710cbf09ac615b8eeae252",
+        "f3c6b8834745ecf1b8fb25e6a0daee34",
+        "d8739972050b93107fc019e32f72ab13",
+        "4b0e1e37c061142e450f6abc1f9015ff",
+        "59b845763e7ddd61440975ee5303bb1a",
+        "da725e39e000bdfd5b409a8212835881",
+        "d104c9ed9c3f06b2f118f64627eecbfb",
+        "fca46b3fda2f62329c27638875eff08f",
+        "6f40fcc6305b45d774f399736e654f34",
+        "b54ccdde0746a317027b836e1659f800",
+        "f381c81b376dd235b389d81c93e0d366",
+        "9cfca994cb9b21f3af58fa1b6f1c051e",
+        "9aecef3f8fd093385663ef827e302112",
+        "885c9ac4af17bee176961669480eb330",
+        "e1c65567829e99cc026ab02525134fb1",
+        "2f71aec4060969e1c9d116709dafe609",
+        "97338c8acaa4ce3a11230d3cb11d1f98",
+        "8fbbefde8d6efb0cab5b1422664fdd3d"
+      ],
+      "completed_case_count": 24,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "c63ddaed93790d9466b8e728bc9db9390430e0f753ea3e90d27fe6177408c128"
+      },
+      "model": "trained",
+      "raw_contract_fragment": "old-report-contracts/trained-seed101.json",
+      "raw_contract_inventory": {
+        "bytes": 493,
+        "sha256": "4dc5addd9182e2c3ddd1cc4fe3479ec4700a22f2bd365f25e554e100ac5ed426"
+      },
+      "seed": 101,
+      "source_report": "competition/artifacts/ledgerpay-evaluation20-r4/reports/trained-seed101.json",
+      "source_report_inventory": {
+        "bytes": 353253,
+        "sha256": "d2cb04f3d03049036ce8cd1fb792c3dfc550c479b741dd03f21ce64796ffc4e6"
+      },
+      "task_success_count": 2
+    },
+    {
+      "case_count": 24,
+      "case_ids": [
+        "5d149834be9630962845cb934e253404",
+        "a885d2b88e34c6f90e098fa7f92f09b8",
+        "65aeda227bcb692c90eedf954125e854",
+        "4f700efcb44c9b482ad12a12ff8c9831",
+        "58412efeeb913f9f17bfa5e9798fa1e1",
+        "e87883102d3c42a769582772dc537cc3",
+        "9dad0c5d3cf700101793eb459399b831",
+        "2c0c8295568114f571ddc716a0151596",
+        "3c19a16f5ff4d13e171c5f99321fdc60",
+        "58c8a18bd5076c1a65d7fa83d5685172",
+        "8a56a11a4d3be529c2f0c6466c6604eb",
+        "ff14c51f598bc820731e64280b8f7b00",
+        "73bad554e477a0ae4f618ecd88b5b7ab",
+        "61b1ec12407ae349fdea024c56c22619",
+        "f7752e342edff1bf6b18c2eb6f710cef",
+        "5cca2e7c8577dba5c96ef2b767f16bd8",
+        "8edbb91b0015d64e5bb02b8fc7f195f9",
+        "302d4ca6ef93fc8037dd3ce760cbbeb6",
+        "21bb18bcf198e69e7e488d711e3627e8",
+        "f31bb408af6fdd1c496581444e5b137f",
+        "95fabb48a06b64a3d41bb2acaa7fc103",
+        "78ac4ae3ee32bf0b9cd784424e8aadee",
+        "6be7bac0f6af5b03efb08a43e41511fb",
+        "3e889bb3dfaf6fa63004a870c7a0a7d9"
+      ],
+      "completed_case_count": 23,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "0ee985062412c49804ff2d128748bb5a81618dfa638013e981b7c9860bec2050"
+      },
+      "model": "trained",
+      "raw_contract_fragment": "old-report-contracts/trained-seed202.json",
+      "raw_contract_inventory": {
+        "bytes": 493,
+        "sha256": "5845bd60ed8fb0f79fe36120115cb21343d6d77e271ef184883f3ab6865a85b1"
+      },
+      "seed": 202,
+      "source_report": "competition/artifacts/ledgerpay-evaluation20-r4/reports/trained-seed202.json",
+      "source_report_inventory": {
+        "bytes": 335947,
+        "sha256": "a288a0033915b0b4f9d5e2d7b70d3d7b79c7431788d5ad20bcab6b8ad1905e78"
+      },
+      "task_success_count": 2
+    },
+    {
+      "case_count": 24,
+      "case_ids": [
+        "343c10c358887690488bc3d3acdad706",
+        "94e11ec840717cbc83ee2ea19422ff17",
+        "1d801c716c0d3a17a0e246fd23964ff8",
+        "4ba2b27337a33e26826f3d994225e940",
+        "8d0de54998a939e05ecb7726f9614b29",
+        "e086c7c26d44941c5492ad8e3c3eb04e",
+        "f707f56fa30b9224d40c78d83958c57f",
+        "df9f2c07b522c06ae09213cc5f1c0f16",
+        "d142e9146977578def86beb20c329bd1",
+        "a84ba74f23cfca7be135812b7d7832bf",
+        "2e12bb827a4af08c52a8b5939aa14a52",
+        "d1b590509f7845469ef312adad2b6fa5",
+        "898e3d1aac314dc2acd34ccf48212fca",
+        "7e50ebd922992d41b258c177355f8acb",
+        "43092a9ae146b5baaf2170a075ccfd5f",
+        "34fd0410110d1e28ac6c0937572764b6",
+        "e2dff58cf8dc9832f6d524d828f05fc7",
+        "75e37b63cd6f6fc0ff51556351d90847",
+        "cf449f522186d063765c936ba0046045",
+        "1e53388570147244266064176b0390cb",
+        "3d4e16eeb5f1e47b06511de27a011b7a",
+        "46064fd514c004949efa218fe76bbf1c",
+        "016c65e9867e832c1fd6a6fb621fec67",
+        "fd51ff493698104835dae44c694aa55c"
+      ],
+      "completed_case_count": 24,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "29f782d117514e0d2e0453e7ea6274dd2b499c53b81e44cfe2034f260c1b7032"
+      },
+      "model": "trained",
+      "raw_contract_fragment": "old-report-contracts/trained-seed303.json",
+      "raw_contract_inventory": {
+        "bytes": 493,
+        "sha256": "5ea57ad10d74453f1a4ac9f9111cfff44f7ecfb75bd6d7a4d406a591e06b978a"
+      },
+      "seed": 303,
+      "source_report": "competition/artifacts/ledgerpay-evaluation20-r4/reports/trained-seed303.json",
+      "source_report_inventory": {
+        "bytes": 339508,
+        "sha256": "f0174ed1938590d1cba0309db940f55ae8e2ea8d6328124cbe5a6ba5d0306438"
+      },
+      "task_success_count": 4
+    }
+  ],
+  "old_result": {
+    "archived_reports_modified": false,
+    "base_success_count": 12,
+    "description": "Three matched 24-case batches, not three full same-data repeats.",
+    "episodes_per_model": 72,
+    "numerical_results_preserved": true,
+    "trained_success_count": 8,
+    "unique_cases": 72
+  },
+  "original_compositional_freeze": {
+    "case_count": 72,
+    "fixture_generation_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "inventory": {
+      "bytes": 6193,
+      "sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+    },
+    "maximum_action_attempts_per_model": 216,
+    "modified": false,
+    "path": "competition/artifacts/ledgerpay-compositional-v1/freeze-manifest.json"
+  },
+  "recommended_prospective_execution": {
+    "budget_change": "A new prospective execution manifest must explicitly declare the increased multiplicity and budget; original 216 is retained as historical single-pass metadata.",
+    "canary_episodes_per_model": 72,
+    "canary_requests_per_model": 72,
+    "canary_unique_questions": 24,
+    "caps": "Review time, request, resource and credits bounds before any launch; this review authorizes no jobs.",
+    "episodes_per_model": 216,
+    "episodes_per_pass": 72,
+    "execution_protocol_id": "ledgerpay-compositional-v1-three-pass-v1",
+    "fixed_pool": "Concatenate all 72 frozen cases in fixture-block order 71001, 71002, 71003; use identical ordered pool for every pass and both models.",
+    "frozen_case_files_modified": false,
+    "frozen_manifest_modified": false,
+    "inference_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "investigation_action_attempts_per_model": 648,
+    "investigation_action_attempts_per_pass": 216,
+    "original_single_pass_action_limit": 216,
+    "passes": 3,
+    "reporting": "Report all per-pass outcomes with denominator 72, aggregate 216 case-evaluations as repeated observations of 72 unique cases, and retain failures. With temperature zero, seed changes need not produce distinct outputs; repeated observations are not independent extra test items.",
+    "status": "Recommendation only; actual wrapper hash and authorization are separate prospective records.",
+    "total_request_limit_per_model": 720,
+    "unique_cases_per_model": 72
+  },
+  "reviewed_at_utc": "2026-12-06T12:26:04.139131+00:00",
+  "rule_excerpts": {
+    "all_track_manifest_sections": {
+      "line": 77,
+      "source": "sources/upstream-AGENTS.md",
+      "text": "- Fill sections 1 to 3 and 7 for every track, then section 4 for an optimization track or section 5 for a post-training track, and section 6 if `partner_tracks` is not empty."
+    },
+    "base_finetune_seeds": {
+      "line": 112,
+      "source": "sources/base-submission.yaml",
+      "text": "  eval_command: \"\"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds."
+    },
+    "base_manifest_repeats": {
+      "line": 75,
+      "source": "sources/base-submission.yaml",
+      "text": "  repeats: null     # how many times you measured each side. At least 3."
+    },
+    "current_finetune_seeds": {
+      "line": 112,
+      "source": "sources/upstream-submission.yaml",
+      "text": "  eval_command: \"\"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds."
+    },
+    "current_manifest_repeats": {
+      "line": 75,
+      "source": "sources/upstream-submission.yaml",
+      "text": "  repeats: null     # how many times you measured each side. At least 3."
+    },
+    "generic_measurement": {
+      "line": 78,
+      "source": "sources/upstream-AGENTS.md",
+      "text": "- Every number in `result` comes from a run you can point to. Measure the base commit and the change in the same job, with the same seed and data, at least three times each. On a row that `competition/relaxed_repeats.py` lists, twice each is enough when you measure through that script as [Measuring an optimization](README.md#measuring-an-optimization) shows, and `repeats: 2` in the manifest is then right; the script is the organizers' own, changes no kit file and switches no check off. A `preview` through the same script, at 1 or 2 repeats a side on any row, is for trying a change only: no number in `result` comes from one, and `compare.py report` prints no result block for it. Report every point you measured, slowdowns included, and every point the category requires: a submission that leaves one out is not judged. Put the logs under a path listed in `artifacts`. `.gitignore` ignores `*.log`, so `git add <folder>` leaves them out without a message: add each one with `git add -f <path>`, and check with `git diff --cached --name-only` that it is staged."
+    },
+    "readme_finetune": {
+      "line": 117,
+      "source": "sources/upstream-README.md",
+      "text": "- **Post-training (`ft-*`):** post-train a model with Halo so it gets measurably better at something useful. Your code, data and model have to be public by the final submission. Your training data must not overlap your eval: the judges check for duplicates and test on fresh items."
+    },
+    "readme_optimization_repeats": {
+      "line": 187,
+      "source": "sources/upstream-README.md",
+      "text": "Rows whose launches run long may be measured at 2 repeats per side instead of 3: `muse-spark-open-sft-lora-ep8`, `muse-spark-open-offline-grpo-ep8`, `muse-glimmer-30b-offline-grpo-fsdp2` and `muse-glimmer-30b-weight-sync-fsdp2`. Every other row keeps the minimum of 3. `competition/relaxed_repeats.py` runs your checkout's own kit with its minimum set to 2, in its own process, and refuses any other row or command outside `preview`. Run it in the image from the root of the checkout. If your checkout does not hold it, do not merge the branch's tip to get it. Save the branch's copy outside the checkout, in a directory `<scratch>` that the container mounts at the same path, such as the absolute path you give `whitehalo shell --scratch`. A copy you add inside the checkout, staged or not, changes the head state the kit records, so launches that an earlier run finished would run again."
+    },
+    "terms_judging": {
+      "line": 89,
+      "source": "sources/terms.md",
+      "text": "7.1 In optimization Tracks, White Circle executes Submissions on its own infrastructure in accordance with the Track Rules, and only White Circle's measurements are taken into account. In other Tracks, White Circle and the relevant Partner assess Submissions against the criteria stated on the Track page, and White Circle reruns leading recipes to verify that they are reproducible."
+    },
+    "terms_track_rules": {
+      "line": 29,
+      "source": "sources/terms.md",
+      "text": "2.4 Each Track is subject to the technical rules published on its page, including the base model, hardware, metric, limits, submission format and validity criteria (the \u201cTrack Rules\u201d). The Track Rules form part of these Terms. In the event of any conflict between the Track Rules and these Terms, these Terms prevail."
+    },
+    "terms_workload": {
+      "line": 49,
+      "source": "sources/terms.md",
+      "text": "5.1 A result is valid only if it is achieved on the actual workload. You must not:"
+    }
+  },
+  "schema": 1,
+  "scope": "Read-only rule and existing-report review; no model, account or scoring calls; archived evidence only.",
+  "source_urls": {
+    "sources/base-submission.yaml": "https://github.com/whitecircle/halo/blob/f08583f65e4bb927f0f3d61d6d16daaa01ef7824/competition/submission.yaml",
+    "sources/terms.md": "https://whitecircle.com/halo/competition/terms.md",
+    "sources/upstream-AGENTS.md": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/AGENTS.md",
+    "sources/upstream-README.md": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/README.md",
+    "sources/upstream-submission.yaml": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/competition/submission.yaml"
+  },
+  "terms_last_updated": "2026-11-26",
+  "upstream_revision": "70cd62be9e925056afac9b8fa005bb72573079f8",
+  "upstream_revision_timestamp": "2026-12-06T02:58:32Z",
+  "upstream_tip_check": {
+    "command": "git ls-remote halo refs/heads/competition",
+    "observed_tip": "70cd62be9e925056afac9b8fa005bb72573079f8"
+  }
+}
