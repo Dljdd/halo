@@ -141,6 +141,37 @@ class ModalExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_merged_reader()(link, base)
 
+    def test_root_gitattributes_is_hashed_but_other_hidden_files_are_rejected(self):
+        root, base = self.root / "merged", self.root / "base/index.json"
+        merged_fixture(root, base)
+        (root / ".gitattributes").write_text("*.safetensors filter=lfs\n")
+        report = build_merged_reader()(root, base)
+        self.assertEqual(64, len(report["files"][".gitattributes"]["sha256"]))
+        (root / ".env").write_text("offline fixture")
+        with self.assertRaises(ValueError):
+            build_merged_reader()(root, base)
+        (root / ".env").unlink()
+        nested = root / "original_adapter_config/.hidden"
+        nested.mkdir(parents=True)
+        with self.assertRaises(ValueError):
+            build_merged_reader()(root, base)
+        (nested / "file.json").write_text("{}")
+        with self.assertRaises(ValueError):
+            build_merged_reader()(root, base)
+
+    def test_boolean_safetensors_offsets_are_not_certified_as_integers(self):
+        root, base = self.root / "merged", self.root / "base/index.json"
+        merged_fixture(root, base)
+        shard = root / "model-00001-of-00001.safetensors"
+        raw = shard.read_bytes()
+        length = struct.unpack("<Q", raw[:8])[0]
+        header = json.loads(raw[8 : 8 + length])
+        next(iter(header.values()))["data_offsets"] = [False, 2]
+        encoded = json.dumps(header).encode()
+        shard.write_bytes(struct.pack("<Q", len(encoded)) + encoded + raw[8 + length :])
+        with self.assertRaises(ValueError):
+            build_merged_reader()(root, base)
+
     def _worker(self, fail=False, oversized=False):
         plan, checkpoint = self.prepare(billing=True)
         plan["source_checkpoint"] = str(checkpoint)

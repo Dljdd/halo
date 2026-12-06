@@ -104,11 +104,16 @@ def build_merged_reader():
         for item in sorted(root.rglob("*")):
             if item.is_symlink() or not (item.is_file() or item.is_dir()):
                 raise ValueError("Merged output contains a symlink or special file")
+            relative = str(item.relative_to(root))
+            if (
+                (relative != ".gitattributes" and any(part.startswith(".") for part in item.relative_to(root).parts))
+                or (relative == ".gitattributes" and not item.is_file())
+                or "cache" in item.parts
+                or item.suffix in (".pt", ".pth", ".bin")
+            ):
+                raise ValueError("Merged output contains unsupported training state or cache")
             if item.is_dir():
                 continue
-            relative = str(item.relative_to(root))
-            if relative.startswith(".") or "cache" in item.parts or item.suffix in (".pt", ".pth", ".bin"):
-                raise ValueError("Merged output contains unsupported training state or cache")
             if item.name in shards:
                 with item.open("rb") as stream:
                     header_size = struct.unpack("<Q", stream.read(8))[0]
@@ -123,7 +128,11 @@ def build_merged_reader():
                         name in seen
                         or weights.get(name) != item.name
                         or dtype not in ("BF16", "F16", "F32")
+                        or not isinstance(shape, list)
                         or not all(type(size) is int and size > 0 for size in shape)
+                        or not isinstance(span, list)
+                        or len(span) != 2
+                        or not all(type(value) is int and value >= 0 for value in span)
                         or span != [offset, offset + math.prod(shape) * (4 if dtype == "F32" else 2)]
                     ):
                         raise ValueError("Merged tensor header or index coverage is invalid")
