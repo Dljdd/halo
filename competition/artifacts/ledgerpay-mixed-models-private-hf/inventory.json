@@ -1,0 +1,118 @@
+{
+  "files": {
+    "100/NOTICE.txt": {
+      "bytes": 576,
+      "sha256": "bc6cf1c93933319967359cecd67e1748bbb2fd812e26548d4c89d409107b4114"
+    },
+    "100/alignment-proof.json": {
+      "bytes": 4598,
+      "sha256": "624e842fcd48aeaff82763a72fe25392a7b04cfd1c025944b483eff5acc4d55b"
+    },
+    "100/card-at-backup.md.txt": {
+      "bytes": 4164,
+      "sha256": "8995a4ee2324f6b6949b572a0f6c753c2b46d34cfecfe16fa6b52b71eda569f1"
+    },
+    "100/checkpoint-inventory.json": {
+      "bytes": 1629,
+      "sha256": "246c9f78f073b6d3ee67199914c3281a5ddc0f7aaf49250f1d48ac7f1de7da3b"
+    },
+    "100/executed-training-config.yaml": {
+      "bytes": 1439,
+      "sha256": "67ef896351ed2d84d88161e44d7b43ea64b666a177f9a4e2b7d1792592b2971c"
+    },
+    "100/stage-validation.json": {
+      "bytes": 1074,
+      "sha256": "26916a798695b4ebf857f7044062cb0b46f06ada021a8ac88f035a4a562d8aeb"
+    },
+    "100/training-provenance-at-staging.json": {
+      "bytes": 3108,
+      "sha256": "345b08d9ee97f0255d4847b09e6261d1ea771dd6395ab413c94f60a75c2f75f5"
+    },
+    "100/training-review-at-backup.json": {
+      "bytes": 6385,
+      "sha256": "bb28a5765f60909aa7798aead732924a03c55a968ae5e216ab56d8eb7d7c4152"
+    },
+    "100/upload-manifest.json": {
+      "bytes": 3727,
+      "sha256": "0589f63be5a1e1f7ce4e269389988b3a182e5e657218a08a184b50e571fc0135"
+    },
+    "100/upload-receipt.json": {
+      "bytes": 5702,
+      "sha256": "88f39bc5302cd1f1635be1a184b48aee40e97a48b4da48fe24952bbb18304e34"
+    },
+    "500/NOTICE.txt": {
+      "bytes": 576,
+      "sha256": "bc6cf1c93933319967359cecd67e1748bbb2fd812e26548d4c89d409107b4114"
+    },
+    "500/alignment-proof.json": {
+      "bytes": 4598,
+      "sha256": "f9763624f11259c3e50dabdbf7a36261cfbe061ef8c358af22f74b4790477a14"
+    },
+    "500/card-at-backup.md.txt": {
+      "bytes": 4168,
+      "sha256": "c645f512a0fcbf64eba18ab8cbd2f8cba2e8847e0cc1aea55ce9e9987762e295"
+    },
+    "500/checkpoint-inventory.json": {
+      "bytes": 1630,
+      "sha256": "1bdd4dcdf6af2ccb9e3c979046562a4c4c29070fb578b27320e2df1ea0bac9e2"
+    },
+    "500/executed-training-config.yaml": {
+      "bytes": 1440,
+      "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a"
+    },
+    "500/stage-validation.json": {
+      "bytes": 1146,
+      "sha256": "7bf3c033c83e82daaa639c0d22373c182cd957e6db5312cb95fd16a50eae515f"
+    },
+    "500/training-provenance-at-staging.json": {
+      "bytes": 3112,
+      "sha256": "32e55530db1e41426202b95eb4f1b157d077e8bd75516d6283c416f9a6376d2a"
+    },
+    "500/training-review-at-backup.json": {
+      "bytes": 6389,
+      "sha256": "b02ee6487cb910a54be458043487e524ec23c1e29ece7b2339062f589c75376a"
+    },
+    "500/upload-manifest.json": {
+      "bytes": 3728,
+      "sha256": "146a8af4c227ada3395e95fbe17987437c7311cb327c267686fb804991e36367"
+    },
+    "500/upload-receipt.json": {
+      "bytes": 5703,
+      "sha256": "af2a4b42561e4a5a4ed5b4fb1a55fa576c8cb45cf72e27bb52cd86719c56d2f9"
+    },
+    "README.md": {
+      "bytes": 2738,
+      "sha256": "6d50c1e1e1c04a0665f77c0b20a9889c8d174de48037a334d65afbb2166410d8"
+    },
+    "dataset-binding/upload-manifest.json": {
+      "bytes": 7086,
+      "sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f"
+    },
+    "dataset-binding/upload-receipt.json": {
+      "bytes": 10682,
+      "sha256": "918a75bf736f39661c924ea22a065b86e5a643ea63ce4eca4f57f55747a041e9"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "source/code-references.json": {
+      "bytes": 4349,
+      "sha256": "3c6a51c55a7f728f945453871004dd18987f8fe2d72bf4f32c97dfa8423cdedd"
+    },
+    "source/stage-mixed-model.py.gz": {
+      "bytes": 6721,
+      "sha256": "c8f0fa44dee7b713848efc591154a28c64be4727471e8a7d07e7572ab4f82dc0"
+    },
+    "summary.json": {
+      "bytes": 4126,
+      "sha256": "16d4d6b52a936564e40bf15818a1bbba00d460ce80515f66dd32b2284145531a"
+    }
+  },
+  "schema": 1,
+  "self_excluded": true
+}

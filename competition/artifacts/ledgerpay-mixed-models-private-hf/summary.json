@@ -1,0 +1,77 @@
+{
+  "base_model": "google/gemma-4-26B-A4B-it",
+  "base_model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "builder_compression": "gzip with mtime0; decompressed bytes match exact executed builder",
+  "builder_sha256": "dee993a39fe24bf6c1d9ca0dafc9f44d2efd38a818f658c7f3efad824e242e5b",
+  "bundle_inventory_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "card_and_staging_flags_preserved_as_historical_snapshots": true,
+  "dataset_revision": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79",
+  "dataset_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "models": {
+    "100": {
+      "all_local_files_match_manifest_and_verified_remote_receipt": true,
+      "card_sha256": "8995a4ee2324f6b6949b572a0f6c753c2b46d34cfecfe16fa6b52b71eda569f1",
+      "checkpoint_inventory_sha256": "045686b491b74b0c091c4e890f66e3cc59ee39909a5a3c70e0ecf5002989ff9c",
+      "executed_gpu_config_sha256": "84b79b3fc390cec5317bb2e586087fae64d7d8101dc4de4c59260c340477bafb",
+      "global_step": 100,
+      "last_eval_loss": 0.062425386160612106,
+      "last_train_loss": 0.08579692989587784,
+      "loss_scope": "known-family case-disjoint teacher-forced CE; disclosed primitive reuse; not task quality",
+      "model_quality_claimed": false,
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-gemma4-halo-mixed-100",
+      "resumed_from_step": 99,
+      "revision": "1985a87aa1294861c041b42dce37aef2d99967f6",
+      "selection_claimed": false,
+      "upload_file_count": 24,
+      "upload_manifest_sha256": "0589f63be5a1e1f7ce4e269389988b3a182e5e657218a08a184b50e571fc0135",
+      "upload_receipt_sha256": "88f39bc5302cd1f1635be1a184b48aee40e97a48b4da48fe24952bbb18304e34",
+      "verification_methods": {
+        "remote_Git_blob_SHA1_of_manifest_bound_bytes": 19,
+        "remote_LFS_SHA256": 5
+      }
+    },
+    "500": {
+      "all_local_files_match_manifest_and_verified_remote_receipt": true,
+      "card_sha256": "c645f512a0fcbf64eba18ab8cbd2f8cba2e8847e0cc1aea55ce9e9987762e295",
+      "checkpoint_inventory_sha256": "8ca300312cc0933791efc10976b26e4066e8f157a9559630a4bf432fddd8a12c",
+      "executed_gpu_config_sha256": "48ad165feeb67874485714ac4d143cb376e2490b5a985b065332c0fcbf60916e",
+      "global_step": 500,
+      "last_eval_loss": 0.003552383743226528,
+      "last_train_loss": 0.00045820511877536774,
+      "loss_scope": "known-family case-disjoint teacher-forced CE; disclosed primitive reuse; not task quality",
+      "model_quality_claimed": false,
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-gemma4-halo-mixed-500",
+      "resumed_from_step": 499,
+      "revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+      "selection_claimed": false,
+      "upload_file_count": 24,
+      "upload_manifest_sha256": "146a8af4c227ada3395e95fbe17987437c7311cb327c267686fb804991e36367",
+      "upload_receipt_sha256": "af2a4b42561e4a5a4ed5b4fb1a55fa576c8cb45cf72e27bb52cd86719c56d2f9",
+      "verification_methods": {
+        "remote_Git_blob_SHA1_of_manifest_bound_bytes": 19,
+        "remote_LFS_SHA256": 5
+      }
+    }
+  },
+  "new_account_requests_or_remote_jobs_for_archive": false,
+  "purpose": "metadata-only archive of two verified private mixed-data model backups",
+  "quality_numerical_merge_or_selection_claimed": false,
+  "raw_data_Arrow_weights_tokenizer_or_checkpoints_archived": false,
+  "schema": 1,
+  "secret_scan": {
+    "credential_payloads": 0,
+    "exact_present_credential_value_matches": 0,
+    "explanation": "Exact known builder source contains its private-key detection regex literal; this is not a private key. Decompressed source SHA verified before accepting this single literal.",
+    "false_positive_file": "source/stage-mixed-model.py.gz",
+    "reviewed_detector_literal_false_positives": 1,
+    "values_printed": false
+  },
+  "uploader_create_policy": {
+    "exist_ok": false,
+    "private": true
+  },
+  "uploader_sha256": "b5447b951803161e23b7ce72c26aff5c76b20d694b007da9a4c8d0c803286fa5",
+  "validation_scope": "known-family case-disjoint CE; teaching-primitive reuse; no structural-generalization claim"
+}

@@ -1,0 +1,133 @@
+{
+  "checked_at_utc": "2026-12-06T16:18:38.174459+00:00",
+  "existing_repositories_modified": false,
+  "file_count": 24,
+  "files": {
+    "NOTICE.txt": {
+      "bytes": 576,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "bc6cf1c93933319967359cecd67e1748bbb2fd812e26548d4c89d409107b4114"
+    },
+    "README.md": {
+      "bytes": 4168,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "c645f512a0fcbf64eba18ab8cbd2f8cba2e8847e0cc1aea55ce9e9987762e295"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "remote_verification": "remote_LFS_SHA256",
+      "sha256": "18ae6c055a249f0749d187356bf05c7432503df9e830d0330643f839e1febe0c"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "optimizer.pt": {
+      "bytes": 46115851,
+      "remote_verification": "remote_LFS_SHA256",
+      "sha256": "deb3db92dacd8f161e81fd2e57e67bb206353f4c2de4f434373c7c7828611036"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "remote_verification": "remote_LFS_SHA256",
+      "sha256": "9330d44d22f19e7b60d6c3e2832cbe7eef2f8f6c4151512bd629c48887a5a78e"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "remote_verification": "remote_LFS_SHA256",
+      "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "remote_verification": "remote_LFS_SHA256",
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "trainer_state.json": {
+      "bytes": 258067,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1"
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 169389,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab"
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4598,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "f9763624f11259c3e50dabdbf7a36261cfbe061ef8c358af22f74b4790477a14"
+    },
+    "training-evidence/checkpoint-inventory.json": {
+      "bytes": 1630,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "1bdd4dcdf6af2ccb9e3c979046562a4c4c29070fb578b27320e2df1ea0bac9e2"
+    },
+    "training-evidence/dataset-upload-manifest.json": {
+      "bytes": 7086,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f"
+    },
+    "training-evidence/dataset-upload-receipt.json": {
+      "bytes": 10682,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "918a75bf736f39661c924ea22a065b86e5a643ea63ce4eca4f57f55747a041e9"
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 9816,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "f66154d3fbaeb2255c8b57b2ff0d54539ae53eb7fc75652f01edaf02ad8483f4"
+    },
+    "training-evidence/original-checkpoint-README.md": {
+      "bytes": 5223,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1440,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a"
+    },
+    "training-evidence/training-provenance.json": {
+      "bytes": 3112,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "32e55530db1e41426202b95eb4f1b157d077e8bd75516d6283c416f9a6376d2a"
+    },
+    "training-evidence/training-review.json": {
+      "bytes": 6389,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "b02ee6487cb910a54be458043487e524ec23c1e29ece7b2339062f589c75376a"
+    }
+  },
+  "private": true,
+  "publication_performed": false,
+  "repo_id": "dylowisp/ledgerpay-gemma4-halo-mixed-500",
+  "repo_type": "model",
+  "revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+  "source_manifest_sha256": "146a8af4c227ada3395e95fbe17987437c7311cb327c267686fb804991e36367"
+}

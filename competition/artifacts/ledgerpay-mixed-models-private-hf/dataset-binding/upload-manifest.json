@@ -1,0 +1,185 @@
+{
+  "exist_ok": false,
+  "files": {
+    "MANIFEST.json": {
+      "bytes": 6854,
+      "sha256": "183926742c19cb555fbcec1dfe89dfaafcc4cdf75166185ae98caea18e01ce47"
+    },
+    "NOTICE.txt": {
+      "bytes": 833,
+      "sha256": "aa8e8cd8b6e79cf7c31d327333dbadbc8e6acfeceb2ca108dd3f68c4d369cfed"
+    },
+    "README.md": {
+      "bytes": 5407,
+      "sha256": "f217f4cd1997a73fc63bba9ce65a6552743db711a5877ebafb35021852899fd3"
+    },
+    "components/legacy600.jsonl": {
+      "bytes": 2709878,
+      "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+    },
+    "components/primitive479.jsonl": {
+      "bytes": 2018101,
+      "sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "provenance/case-split-manifest.json": {
+      "bytes": 168911,
+      "sha256": "d1690d6cf9e4b4c725e582b081088274afe6a760b45668cd44257a9afe6b2620"
+    },
+    "provenance/code-references.json": {
+      "bytes": 4349,
+      "sha256": "3c6a51c55a7f728f945453871004dd18987f8fe2d72bf4f32c97dfa8423cdedd"
+    },
+    "provenance/composition-receipt.json": {
+      "bytes": 54634,
+      "sha256": "4294a0d912d33a0a17872db979d12b10756a7415e7944d972e5696b30b13a8a5"
+    },
+    "provenance/historical-arrow-export-receipt-v1.json": {
+      "bytes": 172956,
+      "sha256": "078d3a418ab38e7e7978d89183fef9f32700f8c3391948e99400a432fcc98ffe"
+    },
+    "provenance/independent-training-audit.json": {
+      "bytes": 15591,
+      "sha256": "f3f5f11d46f0bfdac547312c62e5d9542761ec174802c2f31d9f6d583a74358e"
+    },
+    "provenance/legacy600-teacher-replay-receipt.json": {
+      "bytes": 2117,
+      "sha256": "6dbca23cf4762e29909923e313efccc6132ab8b1066ed77876fbf967238d305a"
+    },
+    "provenance/package-provenance.json": {
+      "bytes": 1291,
+      "sha256": "69bbb059d576ba7ba59e14f8a50a1dcd992e17316335849b291c5d886602b7c1"
+    },
+    "provenance/runtime-v2-inventory.json": {
+      "bytes": 2890,
+      "sha256": "6ffd24dc10d93a49a29362ae36a8fe60db536c530d33f8bd935aa6ed82a557a0"
+    },
+    "provenance/runtime-v2-stage-receipt.json": {
+      "bytes": 2609,
+      "sha256": "0bed6bd79be3e9ca7c607e7f7caa8f0fd2f6a98b20c5fb21af41ca081f1443f5"
+    },
+    "provenance/source-choice-coverage.json": {
+      "bytes": 748,
+      "sha256": "055b6df3ccf3de766bd44c2b107389d7a4c1661c8bf8c223b58073038988f5cf"
+    },
+    "reproduction/REPRODUCE.md": {
+      "bytes": 2552,
+      "sha256": "d99c25b4c5993bee34e69526e13f74b301a770abb526681663a9c5e1b66e44a8"
+    },
+    "reproduction/compose-training.py": {
+      "bytes": 7481,
+      "sha256": "ed658888683ad6b7fff4cf4dcb299198ce736c567e9b508645a0d855590c0ea6"
+    },
+    "reproduction/source/baseline.py": {
+      "bytes": 11739,
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "reproduction/source/datasets.py": {
+      "bytes": 4899,
+      "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+    },
+    "reproduction/source/evaluation.py": {
+      "bytes": 12886,
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "reproduction/source/investigation.py": {
+      "bytes": 3208,
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "reproduction/source/primitive_curriculum.py": {
+      "bytes": 20185,
+      "sha256": "3e5b714e4976c95eb9b2d3e062977e9b87b33aa7deda84048231130b54afedb9"
+    },
+    "reproduction/source/scenarios.py": {
+      "bytes": 12183,
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "reproduction/source/training_export.py": {
+      "bytes": 9143,
+      "sha256": "61b8bff3ff6f5968f99405a979cd87df05c38cece82b1fbcaf51b101eb4bf54a"
+    },
+    "runtime/aligned-dataset/dataset_dict.json": {
+      "bytes": 29,
+      "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362"
+    },
+    "runtime/aligned-dataset/test/data-00000-of-00001.arrow": {
+      "bytes": 1696608,
+      "sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7"
+    },
+    "runtime/aligned-dataset/test/dataset_info.json": {
+      "bytes": 341,
+      "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+    },
+    "runtime/aligned-dataset/test/state.json": {
+      "bytes": 247,
+      "sha256": "ce9f0028b0709783b3317b592cdbde5f3e00fd79f56cfd1b39107afd76ab8c71"
+    },
+    "runtime/aligned-dataset/train/data-00000-of-00001.arrow": {
+      "bytes": 6709416,
+      "sha256": "085f6c8eb382988a9c052610d06c814a88ed1978ab72044d1315507fbb5f7cf1"
+    },
+    "runtime/aligned-dataset/train/dataset_info.json": {
+      "bytes": 341,
+      "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+    },
+    "runtime/aligned-dataset/train/state.json": {
+      "bytes": 247,
+      "sha256": "c20c6307b83129742f59887c713c50d89d9d55fad5c11edda978eecbcd8117c9"
+    },
+    "runtime/alignment-manifest.json": {
+      "bytes": 169389,
+      "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab"
+    },
+    "runtime/competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "runtime/competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "runtime/competition/ledgerpay/model_reference.py": {
+      "bytes": 170,
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    "runtime/competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "runtime/competition/ledgerpay/run_smoke.py": {
+      "bytes": 26631,
+      "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+    },
+    "runtime/competition/ledgerpay/training_alignment.py": {
+      "bytes": 33303,
+      "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+    },
+    "runtime/competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    "runtime/gemma-aligned.jinja": {
+      "bytes": 18808,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "runtime/gemma-smoke.yaml": {
+      "bytes": 1366,
+      "sha256": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956"
+    },
+    "runtime/source-trajectories.jsonl": {
+      "bytes": 4727979,
+      "sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f"
+    }
+  },
+  "repo_id": "dylowisp/ledgerpay-halo-mixed-incidents",
+  "repo_type": "dataset",
+  "required_private": true,
+  "schema": 1
+}

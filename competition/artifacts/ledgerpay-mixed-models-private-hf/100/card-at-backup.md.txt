@@ -1,0 +1,79 @@
+---
+base_model: google/gemma-4-26B-A4B-it
+base_model_relation: adapter
+library_name: peft
+pipeline_tag: text-generation
+license: apache-2.0
+license_link: https://www.apache.org/licenses/LICENSE-2.0
+language:
+- en
+datasets:
+- dylowisp/ledgerpay-halo-mixed-incidents
+tags:
+- halo-competition
+- trained-with-halo
+- lora
+- sft
+- gemma
+---
+
+# LedgerPay mixed Gemma 100-step attention adapter
+
+Trained with Halo (https://github.com/whitecircle/halo).
+Prepared for the White Circle Halo Competition.
+
+This private backup contains a completed fresh-base 100-step aligned SFT adapter
+and its full saved resume state. The base is `google/gemma-4-26B-A4B-it` at revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`.
+It does not continue an earlier adapter. **Model quality is unmeasured.**
+
+## Recorded training and scope
+
+The executed recipe uses bf16, learning rate `1e-4`, seed 0 and rank-16 attention
+LoRA on `q_proj`, `k_proj`, `v_proj` and `o_proj`. The controller completed
+100 steps, resumed checkpoint 99, restored 230 adapter tensors and
+required a fresh checkpoint 100. Recorded controller wall time is
+1110.806627 seconds. The final training loss is
+0.08579692989587784; validation loss is 0.062425386160612106.
+These are known-family teacher-forced cross-entropy measurements, with disclosed
+teaching-primitive reuse. They do not establish task accuracy or generalization.
+
+The GPU worker's isolated CPU verifier passed all 2,518 decision rows against
+the exact executed GPU recipe: 2,011 training and 507 validation decisions.
+Native loss owns the final assistant marker/prefill, JSON and terminator, while
+prior history and padding are masked. The CPU-only parsing override belongs to
+that verifier; the executed training recipe has bf16 and no `use_cpu` override.
+
+## Exact dataset and checkpoint
+
+The private dataset is pinned to
+[dylowisp/ledgerpay-halo-mixed-incidents@5623d3f14915b07bd37808e5ea6fe9fefa0bce79](https://huggingface.co/datasets/dylowisp/ledgerpay-halo-mixed-incidents/tree/5623d3f14915b07bd37808e5ea6fe9fefa0bce79).
+Its unchanged legacy 600 and primitive 479 sources form 1,079 fictional incidents.
+Whole-case seed42 splitting gives 863 training cases and 216 validation cases.
+Validation lacks `match_deposit` and is not structurally independent. Dataset paths:
+
+- `runtime/source-trajectories.jsonl`: exact visible source SHA256 `7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f`.
+- `runtime/aligned-dataset/`: saved train/test DatasetDict; test is training validation.
+- `runtime/alignment-manifest.json`: runtime split/tokenizer manifest.
+- `provenance/case-split-manifest.json`: original whole-case IDs and source-line hashes.
+- `runtime/gemma-smoke.yaml`: input template; the actual executed config is preserved
+  here as `training-evidence/smoke.yaml`.
+
+Runtime bundle inventory SHA256 is `a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa`. No evaluator reference-fixture
+path is asserted: this mixed dataset ships visible TRAIN sources, not hidden
+training fixtures. No final benchmark items or answers are included.
+
+The adapter/tokenizer/processor/trainer/optimizer/scheduler/RNG checkpoint files
+remain at repository root. The original checkpoint README is preserved in
+[training-evidence/original-checkpoint-README.md](training-evidence/original-checkpoint-README.md).
+Strict sidecars, checkpoint inventory, sanitized review, dataset upload receipt
+and bound dataset manifest are in [training-evidence/](training-evidence/).
+The supplied template records training representation. Matched inference must
+retain the pinned pristine base tokenizer/template and non-thinking production
+conditions consistently across base and trained models.
+
+This is an adapter and resume-state backup. It contains no base weights and
+establishes no serving identity, numerical merge equivalence, bitwise resume
+equivalence or model-quality improvement. See [NOTICE.txt](NOTICE.txt),
+[license notices](licenses/), the
+[base-model terms](https://ai.google.dev/gemma/docs/gemma_4_license), and the
+[pinned base repository](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52).
