@@ -1,0 +1,27 @@
+{
+  "account_create_or_upload_calls": false,
+  "card_sha256": "f217f4cd1997a73fc63bba9ce65a6552743db711a5877ebafb35021852899fd3",
+  "exact_manifest_hash_and_size_check": "passed",
+  "file_count": 44,
+  "license_link_https": "passed",
+  "local_DatasetCard_and_yaml_parse": "passed",
+  "manifest": "/tmp/ledgerpay-halo-mixed-incidents-private-stage-manifest.json",
+  "manifest_sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f",
+  "no_weights_or_checkpoints": "passed",
+  "only_three_TRAIN_jsonl_files": "passed",
+  "original_components_exact_ordered_concat": "passed",
+  "planned_upload_entrypoint": "/tmp/ledgerpay-upload-private-stage.py",
+  "relative_card_links": "passed",
+  "remote_jobs_or_model_requests": false,
+  "repository": "dylowisp/ledgerpay-halo-mixed-incidents",
+  "schema": 1,
+  "secret_value_and_token_pattern_scan": "passed at stage preparation; no secret values printed",
+  "stage": "/tmp/ledgerpay-halo-mixed-incidents-private-stage",
+  "total_bytes": 18686174,
+  "upload_policy": {
+    "exist_ok": false,
+    "private": true,
+    "repo_type": "dataset"
+  },
+  "uploader_unchanged": true
+}

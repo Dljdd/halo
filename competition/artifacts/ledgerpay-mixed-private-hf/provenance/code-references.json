@@ -1,0 +1,68 @@
+{
+  "code_repository": "https://github.com/Dljdd/halo-private",
+  "files": {
+    "competition/ledgerpay/__init__.py": {
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/__init__.py"
+    },
+    "competition/ledgerpay/baseline.py": {
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/baseline.py"
+    },
+    "competition/ledgerpay/datasets.py": {
+      "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/datasets.py"
+    },
+    "competition/ledgerpay/domain.py": {
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/domain.py"
+    },
+    "competition/ledgerpay/evaluation.py": {
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/evaluation.py"
+    },
+    "competition/ledgerpay/investigation.py": {
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/investigation.py"
+    },
+    "competition/ledgerpay/model_reference.py": {
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/model_reference.py"
+    },
+    "competition/ledgerpay/primitive_curriculum.py": {
+      "sha256": "3e5b714e4976c95eb9b2d3e062977e9b87b33aa7deda84048231130b54afedb9",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/primitive_curriculum.py"
+    },
+    "competition/ledgerpay/protocol.py": {
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/protocol.py"
+    },
+    "competition/ledgerpay/run_smoke.py": {
+      "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/run_smoke.py"
+    },
+    "competition/ledgerpay/scenarios.py": {
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/scenarios.py"
+    },
+    "competition/ledgerpay/training_alignment.py": {
+      "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/training_alignment.py"
+    },
+    "competition/ledgerpay/training_export.py": {
+      "sha256": "61b8bff3ff6f5968f99405a979cd87df05c38cece82b1fbcaf51b101eb4bf54a",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/training_export.py"
+    },
+    "competition/ledgerpay/training_preflight.py": {
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b",
+      "url": "https://github.com/Dljdd/halo-private/blob/5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67/competition/ledgerpay/training_preflight.py"
+    }
+  },
+  "model": "google/gemma-4-26B-A4B-it",
+  "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "original_model_license_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+  "prior_primitive479_repository": "dylowisp/ledgerpay-halo-aligned-incidents",
+  "prior_primitive479_revision": "c6ea65e43e737693a52df15269a22db177802eae",
+  "schema": 1,
+  "source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67"
+}

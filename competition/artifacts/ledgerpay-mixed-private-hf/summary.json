@@ -1,0 +1,45 @@
+{
+  "all_44_local_files_match_upload_manifest_and_verified_remote_receipt": true,
+  "card_at_upload_sha256": "f217f4cd1997a73fc63bba9ce65a6552743db711a5877ebafb35021852899fd3",
+  "card_is_exact_upload_time_snapshot": true,
+  "card_relative_links_belong_to_HF_package": true,
+  "decision_rows": 2518,
+  "file_count": 44,
+  "final_benchmark_items_or_answers_archived": false,
+  "historical_staging_uploaded_false_and_UNMEASURED_flags_preserved": true,
+  "new_account_operations_performed_for_this_archive": false,
+  "private": true,
+  "purpose": "metadata-only archive of verified private HF TRAIN dataset upload",
+  "raw_data_Arrow_weights_or_checkpoints_archived": false,
+  "repo_id": "dylowisp/ledgerpay-halo-mixed-incidents",
+  "repo_type": "dataset",
+  "revision": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79",
+  "runtime_bundle_inventory_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "schema": 1,
+  "secret_scan": "passed: exact present credential bindings and token/private-key patterns, values not printed",
+  "source_cases": 1079,
+  "source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "source_manifest_sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f",
+  "source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "split_cases": {
+    "test": 216,
+    "train": 863
+  },
+  "split_decisions": {
+    "test": 507,
+    "train": 2011
+  },
+  "stage_total_bytes": 18686174,
+  "upload_receipt_sha256": "918a75bf736f39661c924ea22a065b86e5a643ea63ce4eca4f57f55747a041e9",
+  "uploader": {
+    "create_repo_exist_ok": false,
+    "create_repo_private": true,
+    "local_path": "/tmp/ledgerpay-upload-private-stage.py",
+    "script_changed": false,
+    "sha256": "b5447b951803161e23b7ce72c26aff5c76b20d694b007da9a4c8d0c803286fa5"
+  },
+  "verification_methods": {
+    "remote_Git_blob_SHA1_of_manifest_bound_bytes": 42,
+    "remote_LFS_SHA256": 2
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "files": {
+    "NOTICE.txt": {
+      "bytes": 833,
+      "sha256": "aa8e8cd8b6e79cf7c31d327333dbadbc8e6acfeceb2ca108dd3f68c4d369cfed"
+    },
+    "README.md": {
+      "bytes": 2143,
+      "sha256": "7513a39a732210b26ee3e187f3ae1d85bb057940f46f324d5bf29af8a34ada9b"
+    },
+    "card-at-upload.md.txt": {
+      "bytes": 5407,
+      "sha256": "f217f4cd1997a73fc63bba9ce65a6552743db711a5877ebafb35021852899fd3"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "provenance/code-references.json": {
+      "bytes": 4349,
+      "sha256": "3c6a51c55a7f728f945453871004dd18987f8fe2d72bf4f32c97dfa8423cdedd"
+    },
+    "provenance/package-provenance-at-staging.json": {
+      "bytes": 1291,
+      "sha256": "69bbb059d576ba7ba59e14f8a50a1dcd992e17316335849b291c5d886602b7c1"
+    },
+    "provenance/runtime-v2-inventory.json": {
+      "bytes": 2890,
+      "sha256": "6ffd24dc10d93a49a29362ae36a8fe60db536c530d33f8bd935aa6ed82a557a0"
+    },
+    "provenance/runtime-v2-stage-receipt.json": {
+      "bytes": 2609,
+      "sha256": "0bed6bd79be3e9ca7c607e7f7caa8f0fd2f6a98b20c5fb21af41ca081f1443f5"
+    },
+    "stage-validation.json": {
+      "bytes": 1134,
+      "sha256": "340684f4464fdd068b272409053a9517f032906c85c5446858bfef0e3d04c8d5"
+    },
+    "summary.json": {
+      "bytes": 1940,
+      "sha256": "5a287d849917c7d7c169dcef5b3ae5200cc7daee138459d4c0ae069496a30dcb"
+    },
+    "upload-manifest.json": {
+      "bytes": 7086,
+      "sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f"
+    },
+    "upload-receipt.json": {
+      "bytes": 10682,
+      "sha256": "918a75bf736f39661c924ea22a065b86e5a643ea63ce4eca4f57f55747a041e9"
+    }
+  },
+  "schema": 1,
+  "self_excluded": true
+}

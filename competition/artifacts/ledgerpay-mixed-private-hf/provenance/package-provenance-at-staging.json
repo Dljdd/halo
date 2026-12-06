@@ -1,0 +1,35 @@
+{
+  "account_operations_performed": false,
+  "account_or_billing_metadata_included": false,
+  "checkpoints_or_model_weights_included": false,
+  "decision_rows": 2518,
+  "final_raw_data_or_answers_included": false,
+  "known_family_primitive_reuse_disclosed": true,
+  "model_quality_claimed": false,
+  "native_runtime_proof_for_mixed_bundle_included": false,
+  "new_repository_policy": {
+    "exist_ok": false,
+    "private": true
+  },
+  "old_evaluation600_or_DEV36_or_canary_rows_included": false,
+  "planned_steps": [
+    100,
+    500
+  ],
+  "repo_type": "dataset",
+  "repository": "dylowisp/ledgerpay-halo-mixed-incidents",
+  "required_visibility": "private",
+  "runtime_bundle_inventory_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "schema": 1,
+  "source_cases": 1079,
+  "source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "train_cases": 863,
+  "train_decisions": 2011,
+  "training_results": "UNMEASURED at stage preparation",
+  "uploaded": false,
+  "uploader_path": "/tmp/ledgerpay-upload-private-stage.py",
+  "uploader_sha256": "b5447b951803161e23b7ce72c26aff5c76b20d694b007da9a4c8d0c803286fa5",
+  "validation_cases": 216,
+  "validation_decisions": 507
+}

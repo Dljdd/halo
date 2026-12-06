@@ -1,0 +1,6 @@
+Fictional LedgerPay dataset records: Apache License 2.0; see licenses/APACHE-2.0.txt.
+Runtime and reproduction code retains the Halo License; see licenses/Halo-LICENSE.txt.
+Halo framework attribution: https://github.com/whitecircle/halo . Prepared for the White Circle Halo Competition.
+The derived Gemma chat template originates in google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52, whose pinned model card declares Apache 2.0.
+Base-model terms and notices: https://ai.google.dev/gemma/docs/gemma_4_license and https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52 . No model weights are distributed here.
+The component sources remain unchanged. No final benchmark items, answers, canary questions, old evaluation rows, credentials or billing records are included.

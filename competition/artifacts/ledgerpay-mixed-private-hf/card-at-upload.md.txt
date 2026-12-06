@@ -1,0 +1,105 @@
+---
+pretty_name: LedgerPay mixed fictional payment investigations
+language:
+- en
+license: apache-2.0
+license_link: https://www.apache.org/licenses/LICENSE-2.0
+task_categories:
+- text-generation
+size_categories:
+- 1K<n<10K
+tags:
+- synthetic
+- finance
+- halo-competition
+- sft
+- gemma
+configs:
+- config_name: aligned-decisions
+  default: true
+  data_files:
+  - split: train
+    path: runtime/aligned-dataset/train/data-*.arrow
+  - split: test
+    path: runtime/aligned-dataset/test/data-*.arrow
+---
+
+# LedgerPay mixed fictional payment investigations
+
+This private dataset stage is prepared for the **White Circle Halo Competition**.
+It contains invented payment incidents for read-only investigation of on-ramps,
+off-ramps and swaps, with no real customer transactions. It concatenates the
+unchanged legacy 600 TRAIN trajectories and the audited filtered 479 primitive
+TRAIN trajectories, in that order. Both original [components](components/) are
+included; no new examples or replacement rows were generated.
+
+| Saved split | Source cases | Decision rows |
+| --- | ---: | ---: |
+| `train` | 863 | 2,011 |
+| `test` (training validation) | 216 | 507 |
+| Total | 1,079 | 2,518 |
+
+Seed 42 splits whole cases before expansion. Exact cases and decision prefixes
+do not cross splits. All eight safe action labels remain in training;
+validation has no `match_deposit` examples. `resubmit_payment` is never an expert
+target. This validation is **known-family, case-disjoint teacher-forced CE**;
+it is not structurally independent or a generalization benchmark. The independent
+[TRAIN audit](provenance/independent-training-audit.json) discloses intentional
+primitive reuse across components: one original and two supplemental normalized
+signature intersections involve 200 legacy and six primitive cases. Unique case
+IDs therefore do not mean 1,079 independent causal problems. Clearance against
+the frozen final pool composes unchanged prior aggregate receipts; no final
+items or answers are included here.
+
+## Model inputs and identity
+
+The exact [runtime bundle](runtime/) contains a saved DatasetDict, visible source
+trajectories, split manifest, aligned Gemma template, recipe and seven helpers.
+Each Arrow row contains only `prompt`: visible history ending in one target JSON
+action. The native Halo loss owns the final assistant marker/prefill, JSON and
+terminator; earlier history and padding are masked. Load with
+`datasets.load_from_disk("runtime/aligned-dataset")`; `test_size: null` preserves
+the saved split. Original full trajectories under [components](components/) are
+provenance, not an additional training split.
+
+| Content | SHA256 |
+| --- | --- |
+| [Combined source](runtime/source-trajectories.jsonl) | `7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f` |
+| [Legacy 600](components/legacy600.jsonl) | `22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791` |
+| [Filtered 479](components/primitive479.jsonl) | `a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94` |
+| Runtime v2 inventory | `a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa` |
+
+The runtime retains byte-identical source, Arrow, Jinja and template recipe from
+the first mixed export. Only `run_smoke.py` changes in v2: the 500-step plan
+evaluates every 100 steps, while the 100-step plan evaluates every ten. Historical
+[Arrow export evidence](provenance/historical-arrow-export-receipt-v1.json) retains
+its original helper hashes; the [v2 stage receipt](provenance/runtime-v2-stage-receipt.json)
+and [inventory](provenance/runtime-v2-inventory.json) bind the actual shipped helpers.
+
+## Training status and limitations
+
+Two fresh-base experiments of **100 and 500 steps are planned and UNMEASURED**
+in this upload-time card. Both use this same dataset and pinned
+`google/gemma-4-26B-A4B-it` revision
+`4d7ae4984b7db7de8f8457170b3f1a419ee76d52`, LR `1e-4`, seed 0 and attention LoRA
+rank 16. The saved recipe's `max_steps: 100` is a template; the controller emits
+the actual per-run config. Arrow/source semantic equality is verified for all
+2,518 decisions. This stage establishes no executed native mask proof for this
+mixed bundle, training completion, model-quality improvement, serving identity
+or numerical merge equivalence. Per-run runtime proof and measured evaluation
+remain required. No checkpoint or model weights are included.
+
+## Reproduction, licenses and attribution
+
+See [reproduction instructions](reproduction/REPRODUCE.md), exact [code references](provenance/code-references.json)
+and [composition receipt](provenance/composition-receipt.json). The earlier 479
+component remains pinned privately at
+[`dylowisp/ledgerpay-halo-aligned-incidents@c6ea65e`](https://huggingface.co/datasets/dylowisp/ledgerpay-halo-aligned-incidents/tree/c6ea65e43e737693a52df15269a22db177802eae).
+No existing private repository is modified by preparation of this stage.
+
+Fictional records use [Apache 2.0](licenses/APACHE-2.0.txt). Shipped Halo code
+retains the [Halo License](licenses/Halo-LICENSE.txt). See [NOTICE.txt](NOTICE.txt),
+the [base-model terms](https://ai.google.dev/gemma/docs/gemma_4_license), and the
+[pinned base repository](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52).
+This package contains no final benchmark raw data, old EVAL600 rows, canary,
+rollout rewards, account credentials or billing information.
