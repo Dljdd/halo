@@ -1,0 +1,262 @@
+"""Offline smoke planning, local-storage guards and subprocess lifecycle checks."""
+
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from competition.ledgerpay.run_smoke import (
+    CONFIG_KEYS,
+    _run_phase,
+    build_plan,
+    bundle_inventory,
+    main,
+    run_smoke,
+    sync_completed,
+    verify_local_scratch,
+)
+from competition.ledgerpay.tests.test_training_preflight import _checkpoint
+from competition.ledgerpay.training_preflight import MODEL, REVISION
+
+
+class SmokeRunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.bundle = self.root / "inputs"
+        self.bundle.mkdir()
+        config = {key: None for key in CONFIG_KEYS}
+        config.update(
+            model_name_or_path=MODEL,
+            model_revision=REVISION,
+            expert_parallel_size=1,
+            use_peft=True,
+            bf16=True,
+            lora_r=16,
+            attn_implementation="sdpa",
+            packing=False,
+            max_length=4096,
+            per_device_train_batch_size=1,
+            per_device_eval_batch_size=1,
+            lora_target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+            assistant_message_template="<|turn>model\n",
+            train_on_completions_only=True,
+        )
+        (self.bundle / "gemma-smoke.yaml").write_text(json.dumps(config))
+        row = {"prompt": [{"role": "user", "content": "case"}, {"role": "assistant", "content": "action"}]}
+        (self.bundle / "train.jsonl").write_text((json.dumps(row) + "\n") * 10)
+        package = self.bundle / "competition/ledgerpay"
+        package.mkdir(parents=True)
+        for name in ("run_smoke.py", "training_preflight.py"):
+            (package / name).write_text("# Offline bundle fixture")
+        self.halo = self.root / "stock"
+        (self.halo / "scripts/training").mkdir(parents=True)
+        (self.halo / "scripts/training/sft.py").write_text("# Offline fixture, no trainer")
+
+    def test_dry_run_is_read_only_and_starts_no_child_or_api(self):
+        out = io.StringIO()
+        with (
+            redirect_stdout(out),
+            patch("competition.ledgerpay.run_smoke.subprocess.Popen") as child,
+            patch("competition.ledgerpay.run_smoke.HfApi") as api,
+        ):
+            result = main(["--bundle", str(self.bundle), "--scratch", str(self.root), "--dry-run"])
+        self.assertEqual(0, result)
+        child.assert_not_called()
+        api.assert_not_called()
+        plan = json.loads(out.getvalue())["plan"]
+        self.assertFalse(Path(plan["output"]).exists())
+        self.assertEqual(2, plan["config"]["max_steps"])
+        self.assertFalse(plan["config"]["push_to_hub"])
+        self.assertTrue(plan["commands"][1][-1].endswith("checkpoint-1"))
+        self.assertNotIn("HF_TOKEN", plan["environment"])
+
+    def test_documented_module_entrypoint_works_outside_the_bundle_directory(self):
+        package = self.bundle / "competition/ledgerpay"
+        source = Path(__file__).resolve().parents[1]
+        for name in ("run_smoke.py", "training_preflight.py", "__init__.py"):
+            shutil.copy2(source / name, package / name)
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "competition.ledgerpay.run_smoke",
+                "--bundle",
+                str(self.bundle),
+                "--scratch",
+                str(self.root),
+                "--dry-run",
+            ],
+            cwd=self.root,
+            env={**os.environ, "PYTHONPATH": str(self.bundle)},
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        self.assertTrue(json.loads(result.stdout)["dry_run"])
+        self.assertFalse((self.root / "ledgerpay-gemma-smoke").exists())
+
+    def test_manifest_changes_and_unexpected_paths_fail(self):
+        digest = bundle_inventory(self.bundle)["sha256"]
+        (self.bundle / "train.jsonl").write_text((self.bundle / "train.jsonl").read_text() + "\n")
+        with self.assertRaisesRegex(ValueError, "SHA256"):
+            build_plan(self.bundle, self.root, "run", self.halo, digest)
+        (self.bundle / ".env").write_text("not a real credential")
+        with self.assertRaisesRegex(ValueError, "hidden path"):
+            bundle_inventory(self.bundle)
+
+    def test_core_overrides_symlinks_and_missing_configs_fail(self):
+        target = self.bundle / "halo"
+        target.mkdir()
+        with self.assertRaisesRegex(ValueError, "Halo override"):
+            bundle_inventory(self.bundle)
+        target.rmdir()
+        target.symlink_to(self.halo, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            bundle_inventory(self.bundle)
+        target.unlink()
+        (self.bundle / "gemma-smoke.yaml").unlink()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            build_plan(self.bundle, self.root, "run", self.halo)
+
+    def test_network_filesystem_is_rejected_before_gpu_preflight(self):
+        mountinfo = self.root / "mountinfo"
+        mountinfo.write_text(f"1 0 0:1 / / rw - overlay overlay rw\n2 1 0:2 / {self.root} rw - fuse.hf_bucket hf rw\n")
+        with self.assertRaisesRegex(ValueError, "local disk"):
+            verify_local_scratch(self.root, mountinfo)
+        mountinfo.write_text("1 0 0:1 / / rw - ext4 /dev/sda rw\n")
+        self.assertEqual("ext4", verify_local_scratch(self.root, mountinfo))
+
+    def test_real_run_requires_reviewed_hash_and_existing_fresh_directory(self):
+        with redirect_stderr(io.StringIO()), patch("competition.ledgerpay.run_smoke.run_smoke") as run:
+            self.assertEqual(1, main(["--bundle", str(self.bundle)]))
+        run.assert_not_called()
+        (self.root / "run").mkdir()
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            build_plan(self.bundle, self.root, "run", self.halo)
+
+    def test_invalid_token_is_rejected_before_child_logs_can_expose_it(self):
+        plan = build_plan(self.bundle, self.root, "run", self.halo)
+        with (
+            patch.dict("os.environ", {"HF_TOKEN": "private-sentinel\n"}),
+            patch("competition.ledgerpay.run_smoke._run_phase") as phase,
+            self.assertRaisesRegex(ValueError, "invalid header") as error,
+        ):
+            run_smoke(plan)
+        phase.assert_not_called()
+        self.assertNotIn("private-sentinel", str(error.exception))
+        self.assertFalse(Path(plan["output"]).exists())
+
+    def test_preflight_failure_writes_metadata_and_never_trains_or_uploads(self):
+        plan = build_plan(self.bundle, self.root, "run", self.halo)
+        with (
+            patch("competition.ledgerpay.run_smoke.machine_report", return_value={"cuda": {"passed": False}}),
+            patch("competition.ledgerpay.run_smoke._run_phase") as phase,
+            patch("competition.ledgerpay.run_smoke.sync_completed") as sync,
+            self.assertRaisesRegex(ValueError, "Runtime preflight"),
+        ):
+            run_smoke(plan, bucket="owner/bucket")
+        phase.assert_not_called()
+        sync.assert_not_called()
+        metadata = json.loads((Path(plan["output"]) / "metadata.json").read_text())
+        self.assertEqual("failed", metadata["status"])
+        self.assertFalse(metadata["training_verified"])
+
+    def test_timeout_terminates_entire_process_group_even_if_parent_exits(self):
+        process = Mock(pid=123, returncode=0)
+        process.wait.side_effect = [subprocess.TimeoutExpired(["halo"], 1), 0, 0]
+        with (
+            patch("competition.ledgerpay.run_smoke.subprocess.Popen", return_value=process),
+            patch("competition.ledgerpay.run_smoke.os.killpg") as kill,
+            self.assertRaises(subprocess.TimeoutExpired),
+        ):
+            _run_phase(["halo"], self.halo, {}, self.root / "log", 1)
+        self.assertEqual(2, kill.call_count)
+
+    def test_success_needs_a_fresh_resumed_checkpoint_and_syncs_only_curated_artifacts(self):
+        plan = build_plan(self.bundle, self.root, "run", self.halo)
+        output = Path(plan["output"])
+
+        def phase(command, root, environment, log, remaining):
+            log.write_text("Offline subprocess fixture, not a training log")
+            (output / "checkpoints").mkdir(exist_ok=True)
+            for step in (1, 2):
+                path = output / f"checkpoints/checkpoint-{step}"
+                if not path.exists():
+                    _checkpoint(path)
+                    (path / "trainer_state.json").write_text(json.dumps({"global_step": step}))
+                    for name in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+                        (path / name).write_bytes(b"offline fixture")
+
+        with (
+            patch("competition.ledgerpay.run_smoke.machine_report", return_value={"cuda": {"passed": True}}),
+            patch("competition.ledgerpay.run_smoke._run_phase", side_effect=phase),
+            patch("competition.ledgerpay.run_smoke.sync_completed") as sync,
+            patch("competition.ledgerpay.run_smoke._private_bucket_api"),
+        ):
+            result = run_smoke(plan, bucket="owner/bucket")
+        self.assertEqual("complete", result["status"])
+        release = sync.call_args.args[0]
+        self.assertTrue((release / "checkpoint-2/trainer_state.json").is_file())
+        self.assertFalse((release / "cache").exists())
+        self.assertFalse((release / "checkpoint-1").exists())
+        self.assertTrue((output / "initial-checkpoint-2").is_dir())
+
+    def test_zero_exit_without_new_resumed_checkpoint_is_failure(self):
+        plan = build_plan(self.bundle, self.root, "run", self.halo)
+        output = Path(plan["output"])
+
+        def phase(command, root, environment, log, remaining):
+            log.write_text("Offline subprocess fixture")
+            if "--resume_from_checkpoint=" in " ".join(command):
+                return
+            (output / "checkpoints").mkdir()
+            for step in (1, 2):
+                path = output / f"checkpoints/checkpoint-{step}"
+                _checkpoint(path)
+                (path / "trainer_state.json").write_text(json.dumps({"global_step": step}))
+                for name in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+                    (path / name).write_bytes(b"offline fixture")
+
+        with (
+            patch("competition.ledgerpay.run_smoke.machine_report", return_value={"cuda": {"passed": True}}),
+            patch("competition.ledgerpay.run_smoke._run_phase", side_effect=phase),
+            patch("competition.ledgerpay.run_smoke.sync_completed") as sync,
+            patch("competition.ledgerpay.run_smoke._private_bucket_api"),
+            self.assertRaises(FileNotFoundError),
+        ):
+            run_smoke(plan, bucket="owner/bucket")
+        sync.assert_not_called()
+
+    def test_public_bucket_never_receives_an_upload(self):
+        api = Mock()
+        api.bucket_info.return_value.private = False
+        with (
+            patch("competition.ledgerpay.run_smoke.HfApi", return_value=api),
+            self.assertRaisesRegex(ValueError, "must be private"),
+        ):
+            sync_completed(self.root, "owner/bucket", "run")
+        api.sync_bucket.assert_not_called()
+
+    def test_private_bucket_sync_is_prefix_scoped_and_never_deletes(self):
+        api = Mock()
+        api.bucket_info.return_value.private = True
+        with patch("competition.ledgerpay.run_smoke.HfApi", return_value=api):
+            sync_completed(self.root, "owner/bucket", "run")
+        api.bucket_info.assert_called_once_with(bucket_id="owner/bucket")
+        api.sync_bucket.assert_called_once_with(
+            source=str(self.root), dest="hf://buckets/owner/bucket/run", delete=False
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

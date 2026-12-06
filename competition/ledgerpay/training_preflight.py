@@ -73,6 +73,7 @@ def _messages(value: object) -> bool:
 
 def check_dataset(path: Path, method: str) -> dict:
     rows = 0
+    informative = 0
     with path.open() as stream:
         for line in stream:
             row = json.loads(line)
@@ -85,7 +86,6 @@ def check_dataset(path: Path, method: str) -> dict:
                 completions, rewards = row.get("completions"), row.get("rewards")
                 if (
                     not isinstance(completions, list)
-                    or len(completions) < 2
                     or not all(
                         _messages(completion) and len(completion) == 1 and completion[0]["role"] == "assistant"
                         for completion in completions
@@ -93,15 +93,17 @@ def check_dataset(path: Path, method: str) -> dict:
                     or not isinstance(rewards, list)
                     or len(rewards) != len(completions)
                     or not all(type(reward) in (int, float) and math.isfinite(reward) for reward in rewards)
-                    or len(set(rewards)) < 2
                 ):
-                    raise ValueError(
-                        "Offline GRPO needs single-assistant completions with finite, differing rewards per group"
-                    )
+                    raise ValueError("Offline GRPO needs single-assistant completions with finite rewards per group")
+                informative += len(completions) >= 2 and len(set(rewards)) > 1
             rows += 1
-    if rows < 10:
+    usable = rows if method == "sft" else informative
+    if usable < 10:
         raise ValueError("Candidate test_size=0.1 requires at least ten rows before token filtering")
-    return {"passed": True, "row_count": rows, "token_lengths_checked": False}
+    result = {"passed": True, "row_count": rows, "usable_row_count": usable, "token_lengths_checked": False}
+    if method == "offline-grpo":
+        result.update(informative_group_count=informative, degenerate_group_count=rows - informative)
+    return result
 
 
 def _file(path: Path) -> bool:
@@ -190,6 +192,16 @@ def _evaluation(path: Path, model: str) -> dict:
         or not math.isfinite(report["request_parameters"]["temperature"])
     ):
         raise ValueError("Evaluation must identify the requested model, held-out split, seed and request parameters")
+    contract = report.get("evaluation_contract")
+    hashes = {"scenarios_sha256", "evaluation_sha256", "protocol_sha256", "domain_sha256", "investigation_sha256"}
+    if (
+        not isinstance(contract, dict)
+        or set(contract) != hashes | {"protocol_version"}
+        or type(contract.get("protocol_version")) is not int
+        or contract["protocol_version"] != 2
+        or not all(isinstance(contract[key], str) and re.fullmatch(r"[0-9a-f]{64}", contract[key]) for key in hashes)
+    ):
+        raise ValueError("Evaluation must identify protocol 2 and the complete data/scorer source hashes")
     rows, aggregate = report.get("cases"), report.get("aggregate")
     if not isinstance(rows, list) or not rows or not isinstance(aggregate, dict):
         raise ValueError("Evaluation must contain cases and aggregate metrics")
@@ -244,6 +256,8 @@ def check_comparison(base_paths: list[Path], trained_paths: list[Path], base_mod
             raise ValueError("Each base/trained pair must use one different matching seed")
         if [row["case_id"] for row in base["cases"]] != [row["case_id"] for row in trained["cases"]]:
             raise ValueError("Base/trained reports must score identical ordered case IDs")
+        if base["evaluation_contract"] != trained["evaluation_contract"]:
+            raise ValueError("Base/trained evaluation data or scorer contracts differ")
         if {key: value for key, value in base["request_parameters"].items() if key != "model"} != {
             key: value for key, value in trained["request_parameters"].items() if key != "model"
         }:

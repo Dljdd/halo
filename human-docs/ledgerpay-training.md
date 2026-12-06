@@ -115,6 +115,45 @@ halo launch sft competition/ledgerpay/gemma-sft.yaml -n 1 \
 Twenty steps is a smoke experiment, not a tuned training budget. Choose further training using the
 training-family validation split. Freeze the recipe and protocol before scoring held-out families.
 
+## Bounded job entrypoint
+
+You can stage `competition/ledgerpay/run_smoke.py`, `training_preflight.py`, and `__init__.py` in a private input
+bundle with `train.jsonl` and `gemma-smoke.yaml` at its root. Serialize the reviewed SFT recipe as
+JSON in that `.yaml` file using a YAML parser during staging. JSON is valid YAML 1.2, so stock Halo
+reads it while the runner's dry run needs only the standard library. Include the required Python
+package files, and exclude core Halo, hidden files, credentials, caches, and symlinks. Root
+`.gitattributes` and `README.md` are allowed Hub metadata. The runner hashes every allowed file;
+take the reviewed hash from the final pinned Dataset snapshot, which includes Hub metadata.
+
+Inside an offline CPU container, you can inspect the exact plan without starting a subprocess,
+contacting an API, creating an output directory, or downloading a model:
+
+```bash
+PYTHONPATH=/inputs:/workspace python -m competition.ledgerpay.run_smoke \
+  --bundle /inputs --scratch /tmp --dry-run
+```
+
+Set `PYTHONPATH=/inputs:/workspace` in the HF Job environment so the mounted package and stock Halo
+both resolve. Its command is `python -m competition.ledgerpay.run_smoke`, with the same flags.
+The real job omits `--dry-run` and requires
+`--expected-bundle-sha256` with that reviewed hash. Add `--private-output-bucket` only with an existing,
+verified private `owner/bucket` destination. The runner creates no repositories or buckets. It
+checks local filesystem type and available capacity, then keeps caches and checkpoints on local
+scratch.
+
+It runs two SFT steps, moves the initial step-two save aside, and resumes from step one,
+requiring a fresh complete step-two checkpoint. Its subprocess budget is 20 minutes total; timeout
+cleanup terminates the whole process group. Keep the outer HF Job capped at one attempt and 30
+minutes, including image pulls and mounts.
+
+Only after both phases finish does the runner copy the final checkpoint, normalized recipe, logs,
+and source-hash metadata into `complete-artifacts`. Optional sync verifies the bucket is private
+and uploads that directory alone. The model cache stays local. A timeout or failed preflight does
+not upload incomplete checkpoints. The runner records failure types without printing exception
+payloads or credentials. Its GPU, resume, and private-bucket paths remain untested on actual compute;
+offline fixtures test their control flow. A completed smoke run establishes neither model quality
+nor merge/serving compatibility.
+
 ## Merge and evaluate
 
 Use the base's `merge-peft-adapters` tool to produce a standalone model. Its streaming mode avoids
@@ -167,8 +206,8 @@ The candidate `competition/ledgerpay/gemma-offline-grpo.yaml` follows Halo's shi
 validation. You can launch it with `halo launch grpo/offline` and resume it through the same script.
 It starts another adapter on the pinned base; it does not continue an SFT adapter automatically.
 
-Each row needs one identical visible decision history in `prompt`, at least two action candidates in
-`completions`, and finite corresponding `rewards` with variation. Put one assistant message in each
+Each informative row needs one identical visible decision history in `prompt`, at least two action
+candidates in `completions`, and finite corresponding `rewards` with variation. Put one assistant message in each
 completion. A full alternating transcript would train the environment's user observations too,
 because Halo offline GRPO optimizes every completion token. Score candidate actions through their
 audited continuations and preserve the trajectory, policy version, verdict, failure handling, and
@@ -178,7 +217,9 @@ across training and validation. Both length caps truncate, so measure token leng
 
 The stock White Circle scoring tool supports offline groups, but its event routing must match your
 policies. A custom metadata-scoped scorer needs its own audited export; do not assume the stock
-command supplies that metadata. Check the grouped file with `machine --method offline-grpo`.
+command supplies that metadata. Check the grouped file with `machine --method offline-grpo`. It
+counts flat and singleton groups as degenerate, matching `drop_degenerate_groups: true`, and needs
+at least ten informative groups after that drop. Keep degenerate groups in the provenance report.
 You cannot claim White Circle's agent-optimization track from SFT plus an audit alone. That claim
 needs a real Halo RL run whose rewards come from White Circle trajectory scores and a measured
 evaluation afterward.
@@ -197,7 +238,7 @@ python -m competition.ledgerpay.training_preflight release \
 
 This command fails until you also supply actual `--model-repo`, `--dataset-repo`, and `--writeup-url`
 references. It rejects missing saves, placeholder tensor files, inconsistent denominators, changed
-cases or sampling settings, and fewer than three matching seeds. A passing result checks local
+cases, scorer/data contract hashes, sampling settings, and fewer than three matching seeds. A passing result checks local
 structure and reference syntax only. It does not authenticate provenance, deserialize optimizer
 state, verify serving, inspect public cards, or confirm public accessibility. Its output always keeps
 `submission_ready: false` and `training_or_serving_verified: false`.

@@ -57,6 +57,19 @@ def _report(path: Path, model: str, seed: int, failed: bool = False) -> None:
                 "seed": seed,
                 "case_count": 2,
                 "request_parameters": {"model": model, "seed": seed, "temperature": 0, "max_tokens": 768},
+                "evaluation_contract": {
+                    "protocol_version": 2,
+                    **{
+                        key: "a" * 64
+                        for key in (
+                            "scenarios_sha256",
+                            "evaluation_sha256",
+                            "protocol_sha256",
+                            "domain_sha256",
+                            "investigation_sha256",
+                        )
+                    },
+                },
                 "aggregate": {
                     "case_count": 2,
                     "completed_case_count": 1 if failed else 2,
@@ -158,6 +171,23 @@ class TrainingPreflightTests(unittest.TestCase):
                 check_comparison(base, trained, MODEL, "trained")
             trained[1].write_text(json.dumps(original))
 
+    def test_changed_or_missing_scorer_contract_rejects_the_comparison(self):
+        base, trained = [], []
+        for seed in range(3):
+            base.append(self.root / f"base-{seed}.json")
+            trained.append(self.root / f"trained-{seed}.json")
+            _report(base[-1], MODEL, seed)
+            _report(trained[-1], "trained", seed)
+        report = json.loads(trained[0].read_text())
+        report["evaluation_contract"]["scenarios_sha256"] = "b" * 64
+        trained[0].write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, "contracts differ"):
+            check_comparison(base, trained, MODEL, "trained")
+        report.pop("evaluation_contract")
+        trained[0].write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, "complete data/scorer"):
+            check_comparison(base, trained, MODEL, "trained")
+
     def test_tied_nonfinite_and_singleton_offline_groups_fail(self):
         path = self.root / "data.jsonl"
         row = {
@@ -185,6 +215,25 @@ class TrainingPreflightTests(unittest.TestCase):
         }
         path.write_text((json.dumps(row) + "\n") * 10)
         with self.assertRaisesRegex(ValueError, "single-assistant"):
+            check_dataset(path, "offline-grpo")
+
+    def test_mixed_flat_and_informative_groups_follow_recipe_drop_policy(self):
+        path = self.root / "mixed.jsonl"
+        row = {
+            "prompt": [{"role": "user", "content": "case"}],
+            "completions": [[{"role": "assistant", "content": "one"}], [{"role": "assistant", "content": "two"}]],
+            "rewards": [1.0, 0.0],
+        }
+        informative = json.dumps(row) + "\n"
+        row["rewards"] = [1.0, 1.0]
+        flat = json.dumps(row) + "\n"
+        path.write_text(informative * 10 + flat * 3)
+        result = check_dataset(path, "offline-grpo")
+        self.assertEqual(13, result["row_count"])
+        self.assertEqual(10, result["informative_group_count"])
+        self.assertEqual(3, result["degenerate_group_count"])
+        path.write_text(informative * 9 + flat * 20)
+        with self.assertRaisesRegex(ValueError, "at least ten"):
             check_dataset(path, "offline-grpo")
 
     def test_machine_probe_missing_cuda_fails_even_with_other_capacity(self):
