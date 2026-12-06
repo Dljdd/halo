@@ -1,0 +1,112 @@
+{
+  "checkpoint_global_step": 100,
+  "file_count": 24,
+  "files": {
+    "MANIFEST.json": {
+      "bytes": 4148,
+      "sha256": "3c5cb7b517d48c927a0af224c1ea58912cb73566ce7eeed4b51f96658ef3ba3a"
+    },
+    "NOTICE.txt": {
+      "bytes": 520,
+      "sha256": "9c57b4b1163679a25673e61d6e3f7882969ba0ed883047a9a0fc263ada70787c"
+    },
+    "README.md": {
+      "bytes": 4062,
+      "sha256": "58f9963ad7d6a2ff5503ae93049f0784a08e9f549e20bdee3d725d603f958ba3"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "ff10c31061b667de4bda4a4d52aba42d9ed64fc1fd08ab6ea4fa8358bd4213e6"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "optimizer.pt": {
+      "bytes": 46115595,
+      "sha256": "b9dcf722da03e79319c02ed8d29b64f516be36ba3fc08c0a4a221b5fe2a65f63"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "sha256": "a25f35383c695a30de19bc7ea1421b39d0d289754ac92282af60b8d565323aca"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "814947c5a7b7db7737db8e51ef960a42e86168ecc3f648ee8ec05789bb09309b"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "trainer_state.json": {
+      "bytes": 57593,
+      "sha256": "10e24be5f1c026da806ed9e94535e71a211a2ac142157b90ead9986ff8718c37"
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 75786,
+      "sha256": "2194013de8030f194446a636f73d623edea5d2b4ea692a4d3577eff6bea844f4"
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4593,
+      "sha256": "6bf51f3c1f1a635eb9e6c9a6bde9c92d35cc53689eb4d13b3483e217f277e698"
+    },
+    "training-evidence/checkpoint-inventory.json": {
+      "bytes": 1629,
+      "sha256": "563918dc0fb9f1db2fbc09e7cefd4e2344ff5ae69b6f98580d44fe2b3212f5c3"
+    },
+    "training-evidence/dataset-upload-receipt.json": {
+      "bytes": 464,
+      "sha256": "0dcaf88b6897769d338d724f9fc5d5225597b9f7c888d8bd6e06dcbeef4654fb"
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 9812,
+      "sha256": "14317bf5b783a9cc5bb4ab4fd7f71e3ea25f5bba988fefa53234231d7acdc56a"
+    },
+    "training-evidence/original-checkpoint-README.md": {
+      "bytes": 5223,
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1441,
+      "sha256": "ac45f8132fbaf6cd783248d72dc9b7a48cb4d92b5052303c723b457e7077723d"
+    },
+    "training-evidence/training-provenance.json": {
+      "bytes": 2889,
+      "sha256": "b2d91e82232fcf31093925238853908c2a68dc0ebd8de52b22441e16ee86db0f"
+    },
+    "training-evidence/training-review.json": {
+      "bytes": 6292,
+      "sha256": "33e40b5eca717dfaff7e303f56fedace2ef57809c48f3cb90dd0f3648881115e"
+    }
+  },
+  "model_quality_validated": false,
+  "remote_operations_performed": false,
+  "repo_id": "dylowisp/ledgerpay-gemma4-halo-aligned",
+  "repo_type": "model",
+  "required_visibility": "private",
+  "schema": 1,
+  "source_checkpoint_inventory_sha256": "32b0b7ac852407fde40c4d5df09e1e391ebffa1298495bf29217eb796d845fc9",
+  "stage": "/local/ledgerpay-gemma4-halo-aligned-private-stage",
+  "total_bytes": 101537394,
+  "uploaded": false
+}

@@ -1,0 +1,4 @@
+Base model and metadata: google/gemma-4-26B-A4B-it, pinned revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52; its model card declares Apache 2.0.
+Fictional training records: Apache 2.0, exact private dataset revision in training-evidence/training-provenance.json.
+Trained with Halo (https://github.com/whitecircle/halo). Prepared for the Halo Competition. Halo code license and supplemental terms are preserved in licenses/Halo-LICENSE.txt.
+No model-quality, deployment, numerical-merge or bitwise-resume claim is made.

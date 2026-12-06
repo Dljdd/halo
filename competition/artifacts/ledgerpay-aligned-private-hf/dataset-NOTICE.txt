@@ -1,0 +1,4 @@
+Fictional dataset records: Apache License 2.0.
+Reproduction and runtime code originates in the Halo competition checkout and retains the Halo License in licenses/Halo-LICENSE.txt.
+The derived Gemma chat template originates in google/gemma-4-26B-A4B-it at the pinned revision, whose model card declares Apache 2.0.
+No model weights, account credentials, final benchmark fixtures or excluded training row are included.

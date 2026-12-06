@@ -1,0 +1,115 @@
+---
+pretty_name: LedgerPay aligned fictional payment investigations
+language:
+- en
+license: apache-2.0
+task_categories:
+- text-generation
+size_categories:
+- 1K<n<10K
+tags:
+- synthetic
+- finance
+- halo-competition
+- sft
+- gemma
+configs:
+- config_name: aligned-decisions
+  default: true
+  data_files:
+  - split: train
+    path: runtime/aligned-dataset/train/data-*.arrow
+  - split: test
+    path: runtime/aligned-dataset/test/data-*.arrow
+---
+
+# LedgerPay aligned fictional payment investigations
+
+This private training package contains 479 fictional payment incidents and
+1,118 expert decisions for the Halo Competition. Records use invented opaque
+identifiers, assets and networks. They contain no real customer transactions.
+The task is read-only investigation and evidence-grounded diagnosis, covering
+on-ramps, off-ramps and swaps.
+
+| Saved split | Source cases | Decision rows |
+| --- | ---: | ---: |
+| `train` | 383 | 888 |
+| `test` — training validation | 96 | 230 |
+| Total | 479 | 1,118 |
+
+The saved `test` split is training validation. It contains no frozen final
+benchmark cases. Seed 42 splits whole cases before decision expansion, with
+no case shared between splits. All eight safe action labels remain in
+training: `reconcile_status`, `investigate_rejection`, `monitor_destination`,
+`verify_provider_history`, `verify_chain_finality`, `fund_gas`, `match_deposit`
+and `escalate`. Validation has no `match_deposit` examples; this limitation is
+retained explicitly. `resubmit_payment` is never an expert target.
+
+## Contents and model inputs
+
+[`runtime/`](runtime/) is the exact frozen training bundle. Its saved Arrow
+dataset has only a `prompt` field: visible system/user/assistant history ending
+in one target assistant JSON action. Earlier observations and actions remain
+context. The recipe uses last-assistant-only loss with Halo's native policy:
+the final actor marker, JSON and terminator receive labels; all earlier
+history and padding are masked.
+
+[`references/training-fixtures.jsonl`](references/training-fixtures.jsonl)
+contains evaluator-owned evidence stores and expected answers for these same
+479 training cases. It is excluded from the model rows and viewer configs.
+It contains no final-test fixtures or answers.
+
+The runtime bundle also holds the exact case split manifest, generated Gemma
+template, JSON-serialized recipe and seven runtime helper files. Load the
+saved DatasetDict directly with `datasets.load_from_disk("runtime/aligned-dataset")`.
+The recipe's `test_size: null` preserves these splits. The full dataset package
+adds references and provenance around the runtime bundle; its file manifest
+therefore differs from the runtime bundle inventory hash.
+
+## Exact data identity
+
+| Content | SHA256 |
+| --- | --- |
+| [479 visible source trajectories](runtime/source-trajectories.jsonl) | `a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94` |
+| [479 training fixtures](references/training-fixtures.jsonl) | `d84fbfbd82b7d6152c68643f19fb851b7ad7e782e77e5e525c8cad1a4abcf234` |
+| Strict runtime bundle inventory | `203e4278b0cdf0049f1e85bacda2c97b04b5ad5fceeb5d80487ded10048cf5c0` |
+
+The generator originally produced 480 cases. A custodian supplied one
+training-ID exclusion after a stronger normalized-overlap check. Both source
+and fixture files retain every remaining line byte and its order. No row was
+rewritten or replaced. The raw 480-case data and excluded row are absent.
+Its original coverage receipt is retained as historical provenance, with its
+original pre-audit flags. The later [independent aggregate audit](provenance/independent-training-audit.json)
+clears the actual 479 files: all teacher replays and public-interface teacher
+reproductions pass, with zero identifier or normalized-structure overlap.
+
+This is a new dataset identity. It does not include the previous 600-case
+dataset, its evaluation files, old rollout data or any model checkpoint.
+Existing private dataset and model repositories are unchanged.
+
+## Scope of validation
+
+The [full CPU proof](provenance/cpu-alignment-proof.json) checks every decision
+through stock Halo rendering, tokenization and native label ownership.
+Maximum sequence length is 2,083 tokens under the 4,096-token cap. Both
+single-row and padded batches have zero ownership mismatches. The proof uses
+public pinned tokenizer/configuration metadata, with no model weights,
+forward/backward passes, generation or scoring API requests.
+
+The prospective recipe targets a fresh `google/gemma-4-26B-A4B-it` base at
+revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`. It does not continue the
+previous SFT adapter. This package establishes training-data integrity and
+format checks. It makes no model-quality, deployment or numerical merge claim.
+
+## Reproduction and licensing
+
+[Reproduction instructions](reproduction/REPRODUCE.md), exact generator/filter
+code, immutable receipts and [pinned code references](provenance/code-references.json)
+identify how the 479-case source and case-grouped Arrow export were produced.
+No final benchmark items, account credentials or billing records are included.
+
+Fictional dataset records are licensed under Apache 2.0. See
+[`licenses/APACHE-2.0.txt`](licenses/APACHE-2.0.txt). Shipped Halo reproduction
+and runtime code retains the [Halo License](licenses/Halo-LICENSE.txt).
+The original pinned Gemma model card declares Apache 2.0 for its metadata and
+template; see [NOTICE.txt](NOTICE.txt) for attribution.

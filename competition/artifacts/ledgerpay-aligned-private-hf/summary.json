@@ -1,0 +1,36 @@
+{
+  "later_evaluation_or_primary_card_updates_require_separate_revision": true,
+  "model_quality_at_model_upload": "UNMEASURED",
+  "no_new_api_calls_for_archive": true,
+  "no_weights_optimizer_tokenizer_binary_raw_jsonl_or_arrow_in_git": true,
+  "purpose": "immutable_private_upload_time_metadata_snapshots",
+  "schema": 1,
+  "snapshots": {
+    "dataset": {
+      "all_local_payload_hashes_and_receipt_entries_verified": true,
+      "card_sha256": "313e84526b02cba19d026b04d244d2ce925dc72d61982ef19d22ee51f19f0df8",
+      "existing_repositories_modified": false,
+      "file_count": 38,
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-halo-aligned-incidents",
+      "repo_type": "dataset",
+      "revision": "c6ea65e43e737693a52df15269a22db177802eae",
+      "total_bytes": 6726125,
+      "upload_manifest_sha256": "e74c17ad6e95f0eb13e1aca97e94e6fc777bb87d1cdd312e1d6be7d226f027cc",
+      "upload_receipt_sha256": "5d4f9ad1856796a88c08af7051eae0387bfcf75c49e713f002d8c3ec5b4e8591"
+    },
+    "model": {
+      "all_local_payload_hashes_and_receipt_entries_verified": true,
+      "card_sha256": "58f9963ad7d6a2ff5503ae93049f0784a08e9f549e20bdee3d725d603f958ba3",
+      "existing_repositories_modified": false,
+      "file_count": 24,
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-gemma4-halo-aligned",
+      "repo_type": "model",
+      "revision": "9ecbb76870b37ce923e46fb25260294688edf6e1",
+      "total_bytes": 101537394,
+      "upload_manifest_sha256": "c2db46b182c01eedbfb5c5bfc4c010cf3e367fdabe1eff53791691dac95001e3",
+      "upload_receipt_sha256": "898d44b4d7b35c1cbf40c8aa7e14ed3d60bed832853b43d9f601545ddabf5a52"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 1612,
+      "sha256": "12350d3cd23831a9569cbcc6026e8397f1974c33954629c6c0699df29fa220c8"
+    },
+    "dataset-NOTICE.txt": {
+      "bytes": 417,
+      "sha256": "995765f85b45d02819e3861fe188608c018021f3015082892b7419db2e662671"
+    },
+    "dataset-card-upload-time.md.txt": {
+      "bytes": 5454,
+      "sha256": "313e84526b02cba19d026b04d244d2ce925dc72d61982ef19d22ee51f19f0df8"
+    },
+    "dataset-upload-manifest.json": {
+      "bytes": 6272,
+      "sha256": "e74c17ad6e95f0eb13e1aca97e94e6fc777bb87d1cdd312e1d6be7d226f027cc"
+    },
+    "dataset-upload-receipt.json": {
+      "bytes": 9244,
+      "sha256": "5d4f9ad1856796a88c08af7051eae0387bfcf75c49e713f002d8c3ec5b4e8591"
+    },
+    "model-NOTICE.txt": {
+      "bytes": 520,
+      "sha256": "9c57b4b1163679a25673e61d6e3f7882969ba0ed883047a9a0fc263ada70787c"
+    },
+    "model-card-upload-time.md.txt": {
+      "bytes": 4062,
+      "sha256": "58f9963ad7d6a2ff5503ae93049f0784a08e9f549e20bdee3d725d603f958ba3"
+    },
+    "model-upload-manifest.json": {
+      "bytes": 4027,
+      "sha256": "c2db46b182c01eedbfb5c5bfc4c010cf3e367fdabe1eff53791691dac95001e3"
+    },
+    "model-upload-receipt.json": {
+      "bytes": 5664,
+      "sha256": "898d44b4d7b35c1cbf40c8aa7e14ed3d60bed832853b43d9f601545ddabf5a52"
+    },
+    "summary.json": {
+      "bytes": 1657,
+      "sha256": "3f0706bc02064c0abab568b65f53e6e78d70c194a020ee57fb1bc64d16c393d7"
+    }
+  },
+  "schema": 1
+}
