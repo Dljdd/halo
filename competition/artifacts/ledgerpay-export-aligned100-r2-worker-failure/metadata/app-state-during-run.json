@@ -1,0 +1,76 @@
+{
+  "all_apps_inactive": false,
+  "apps": [
+    {
+      "description": "ledgerpay-export-ledgerpay-gemma-export-aligned-100-r2",
+      "environment": "main",
+      "id": "ap-LLmxHtnn8WJbuEORus6Ql2",
+      "inactive": false,
+      "running_tasks": 1,
+      "state": 1
+    },
+    {
+      "description": "ledgerpay-current-owned-halo-cpu-qa",
+      "environment": "main",
+      "id": "ap-V6Cp2lQRH1KKus4Lq4YAnB",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-export-ledgerpay-gemma-export-aligned-100-r1",
+      "environment": "main",
+      "id": "ap-TZdiqYv0JJtXgmkQnTRsKR",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-export-ledgerpay-gemma-export-aligned-100-r1",
+      "environment": "main",
+      "id": "ap-BraMa7hAlaH6kd7RhHGgzH",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-aligned-100",
+      "environment": "main",
+      "id": "ap-ONGn30ZNsxZ60QoNynRRXs",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-alignment-full-cpu-proof",
+      "environment": "main",
+      "id": "ap-z8NU71IZaGQFdj8NnaP4Gf",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-alignment-cpu-proof",
+      "environment": "main",
+      "id": "ap-T43nso7MpO7Vy5ExIjW9B7",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-evaluation-ledgerpay-development-sft20-01",
+      "environment": "main",
+      "id": "ap-4GVKNxq4lfJdYzttjiT5Jp",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    }
+  ],
+  "checked_at_utc": "2026-12-06T13:58:48.711608+00:00",
+  "collector_sha256": "6cc1cb89a742dc10713e88b4f0434df1d3b97b8ac1a6363ef95210e5190a0980",
+  "jobs_started": false,
+  "mutations_performed": false,
+  "purpose": "read_only_app_states_supplement",
+  "schema": 1,
+  "workspace": "dylanmoraes1502"
+}

@@ -1,0 +1,152 @@
+{
+  "files": {
+    "client-result.empty": {
+      "archived_bytes": 0,
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-result.json"
+    },
+    "client.log.gz": {
+      "archived_bytes": 90,
+      "archived_sha256": "3a90e4e48e002f505ad2ab76c1f5b22ec9300edebfbbb82c68d35d9c8b286522",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 78,
+      "original_sha256": "2a0bd917d21284d401f7ed70069f371ec0e8ec8fd449ece1f59c0aaf8ff3b7ff",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-client.log"
+    },
+    "execute-command.txt": {
+      "archived_bytes": 896,
+      "archived_sha256": "ed3b2f19bb5c780d9154a857f6795ed519ae637985eae3ee3378d42b3d28ea48",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 896,
+      "original_sha256": "ed3b2f19bb5c780d9154a857f6795ed519ae637985eae3ee3378d42b3d28ea48",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-execute-command.txt"
+    },
+    "metadata/app-state-during-run.json": {
+      "archived_bytes": 2104,
+      "archived_sha256": "f7f98e3ed058213a2946e97973434f19d53ac10f303d26817f834659ced55172",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 2104,
+      "original_sha256": "f7f98e3ed058213a2946e97973434f19d53ac10f303d26817f834659ced55172",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-app-states.json"
+    },
+    "metadata/failure-files-provider-list.json": {
+      "archived_bytes": 1384,
+      "archived_sha256": "d838a406386f7391354508d61517a4ca8d34ac34f4af30a0bbdd0acbbde0a3b1",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 1384,
+      "original_sha256": "d838a406386f7391354508d61517a4ca8d34ac34f4af30a0bbdd0acbbde0a3b1",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-list.json"
+    },
+    "metadata/worker-container.json": {
+      "archived_bytes": 228,
+      "archived_sha256": "b105ff40f8efcb0474e06cdf4d0e0b9eb67bc28ac0ddc127d0e65b0894f1a1cb",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 228,
+      "original_sha256": "b105ff40f8efcb0474e06cdf4d0e0b9eb67bc28ac0ddc127d0e65b0894f1a1cb",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-containers.json"
+    },
+    "reviewed-plan.json.gz": {
+      "archived_bytes": 43440,
+      "archived_sha256": "7939ec0266c463739026f365a4e6ae760dcb4f71f5b1b6e9c2302495725dadbf",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 117609,
+      "original_sha256": "842f8f571e204525cde60e53cdf08a12571f51a43907efbcf64ce4d1db5c5102",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-reviewed-plan.json"
+    },
+    "source/merge_arithmetic-a9785688.py.gz": {
+      "archived_bytes": 7335,
+      "archived_sha256": "9d08cf89f48d42f83ba1063582291ad829de410fbc4aab84aa179c19acccf1b4",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 24237,
+      "original_sha256": "4204b0e3ec08fc74004229264d954e6ef84ac15b9c342ed1baa8e7a66cea0b17",
+      "original_source": "git:a9785688:competition/ledgerpay/merge_arithmetic.py"
+    },
+    "worker-live-capture.empty": {
+      "archived_bytes": 0,
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-worker-live.log"
+    },
+    "worker/arithmetic-audit.json": {
+      "archived_bytes": 341,
+      "archived_sha256": "7ea283d7e2141be2fd5741e991ba323702f3750c4320574e01fd4ffca8c718a8",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 341,
+      "original_sha256": "7ea283d7e2141be2fd5741e991ba323702f3750c4320574e01fd4ffca8c718a8",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-audit.json"
+    },
+    "worker/arithmetic-audit.log.gz": {
+      "archived_bytes": 310,
+      "archived_sha256": "a805dc313271ff967c2a244e95b30e19ec64b5e0aac770ad29c6b8cbc61eb541",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 663,
+      "original_sha256": "b8a3e9a5275f2e1dc231da4bdbbcdfbef3bc152ba3ba91d31173d4264fd87473",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-audit.log"
+    },
+    "worker/arithmetic-failure-inventory.json": {
+      "archived_bytes": 541,
+      "archived_sha256": "20217752f1d23f21a4bdb0b0ad19abfc596e123c911d41e76a45dfad3712ee59",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 541,
+      "original_sha256": "20217752f1d23f21a4bdb0b0ad19abfc596e123c911d41e76a45dfad3712ee59",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-failure-inventory.json"
+    },
+    "worker/arithmetic-source-preflight.json": {
+      "archived_bytes": 973,
+      "archived_sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 973,
+      "original_sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-source-preflight.json"
+    },
+    "worker/metadata.json": {
+      "archived_bytes": 171,
+      "archived_sha256": "8252c3342577b56c0f91f89faf3b48fda04f57e30a55a80b845f9bc80bc5fb9f",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 171,
+      "original_sha256": "8252c3342577b56c0f91f89faf3b48fda04f57e30a55a80b845f9bc80bc5fb9f",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/metadata.json"
+    },
+    "worker/pre-arithmetic-provenance.json.gz": {
+      "archived_bytes": 44445,
+      "archived_sha256": "a699797c46e922fd2e46ff6f18b33d8d75022bf33dbe8d3cc9453425162dd1af",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 121300,
+      "original_sha256": "a9b382bf0e13294a99e6f4488ddd414125e9d179447dc3765ea7b13633dd1acf",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/pre-arithmetic-provenance.json"
+    },
+    "worker/train.log.gz": {
+      "archived_bytes": 3211,
+      "archived_sha256": "7b2f910a3f20124ad1684681daeb48dc1a2d7c09528a24fa42427f6ccfcd5fc1",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 16612,
+      "original_sha256": "c15269e0b947e4e085cc51502b78b4e148cc94e26bf0275477a25ad3d0758edf",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r2-failure-artifacts/ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/train.log"
+    }
+  },
+  "generic_credential_pattern_matches": 0,
+  "known_credential_value_matches": 0,
+  "model_or_dataset_payloads_included": false,
+  "schema": 1
+}

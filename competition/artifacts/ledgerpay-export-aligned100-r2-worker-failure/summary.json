@@ -1,0 +1,37 @@
+{
+  "app_id": "ap-LLmxHtnn8WJbuEORus6Ql2",
+  "arithmetic_complete": false,
+  "arithmetic_verified": false,
+  "attempt_specific_billed_cost_usd": null,
+  "attempt_specific_metered_cost_usd": null,
+  "cost_scope": "The CPU worker actually executed. No per-attempt cost measurement is available in this evidence; costs are not assumed zero. Fresh workspace billing is recorded separately.",
+  "failure": {
+    "checker_commit": "a9785688",
+    "checker_sha256": "4204b0e3ec08fc74004229264d954e6ef84ac15b9c342ed1baa8e7a66cea0b17",
+    "chunk_budget_mib": 16,
+    "diagnosis": "An unmodified three-dimensional vision tensor has an axis-zero row larger than the checker chunk guard. This is an incomplete checker run, not evidence of a numeric mismatch.",
+    "reason": "One row exceeds the explicit chunk budget: model.vision_tower.patch_embedder.position_embedding_table",
+    "stage": "raw_digest during arithmetic audit",
+    "type": "ValueError"
+  },
+  "failure_artifacts_written_at_utc": "2026-12-06T14:06:31+00:00",
+  "merged_structural_snapshot_verified": true,
+  "numeric_mismatch_established": false,
+  "numerical_forward_equivalence_established": false,
+  "original_evidence_rewritten": false,
+  "qualifying_model_artifact_exported": false,
+  "reviewed_plan_sha256": "6daf186bc6d6f11821b4e222d40862d8ca385b7db529df07b931a63b763514e5",
+  "run_name": "ledgerpay-gemma-export-aligned-100-r2",
+  "schema": 1,
+  "source_preflight": {
+    "four_exact_source_pins_verified": true,
+    "halo_version": "1.3.0",
+    "peft_version": "0.22.0"
+  },
+  "status": "worker_failure_after_stock_merge_before_complete_arithmetic_proof",
+  "stock_merge_completed_locally": true,
+  "subsequent_fix_commit": "4d7cf68d",
+  "subsequent_fix_scope": "A separate later checker fix; it does not rewrite or qualify this failed attempt. A future run must independently complete the full proof.",
+  "weights_in_this_archive": false,
+  "worker_started_at_utc": "2026-12-06T13:58:40+00:00"
+}

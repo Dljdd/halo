@@ -1,0 +1,19 @@
+{
+  "arithmetic_verified": false,
+  "files": {
+    "arithmetic-audit.json": {
+      "bytes": 341,
+      "sha256": "7ea283d7e2141be2fd5741e991ba323702f3750c4320574e01fd4ffca8c718a8"
+    },
+    "arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    "pre-arithmetic-provenance.json": {
+      "bytes": 121300,
+      "sha256": "a9b382bf0e13294a99e6f4488ddd414125e9d179447dc3765ea7b13633dd1acf"
+    }
+  },
+  "status": "failed",
+  "unavailable": {}
+}

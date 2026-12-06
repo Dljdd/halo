@@ -1,0 +1,9 @@
+{
+  "preflight": {},
+  "runner": {
+    "status": "arithmetic_audit"
+  },
+  "status": "failed",
+  "training_verified": false,
+  "worker_error_type": "CalledProcessError"
+}

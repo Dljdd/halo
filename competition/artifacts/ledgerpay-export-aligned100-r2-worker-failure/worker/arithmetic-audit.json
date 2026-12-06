@@ -1,0 +1,10 @@
+{
+  "arithmetic_verified": false,
+  "complete": false,
+  "error_type": "ValueError",
+  "message": "One row exceeds the explicit chunk budget: model.vision_tower.patch_embedder.position_embedding_table",
+  "numerical_forward_equivalence_established": false,
+  "purpose": "merge_tensor_arithmetic_audit",
+  "schema": 1,
+  "status": "failed"
+}
