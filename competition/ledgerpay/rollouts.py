@@ -108,7 +108,9 @@ def generate_rollouts(
             )
             attempts += 1
             try:
-                raw = policy.complete(deepcopy(messages), seed=sample_seed, temperature=temperature)
+                raw = policy.complete(
+                    deepcopy(messages), seed=sample_seed, temperature=temperature, case_id=scenario.case.case_id
+                )
             except (ValueError, OSError, HTTPException) as exc:
                 group["failure"] = exc.kind if isinstance(exc, PolicyFailure) else "model_request_failed"
                 break

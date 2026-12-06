@@ -124,7 +124,10 @@ class ChatPolicy:
         *,
         seed: int | None = None,
         temperature: float | None = None,
+        case_id: str | None = None,
     ) -> str:
+        if case_id is not None and (not isinstance(case_id, str) or not case_id):
+            raise ValueError("case_id must be a nonempty string")
         parameters = self.parameters
         if seed is not None:
             if isinstance(seed, bool) or not isinstance(seed, int):
@@ -157,7 +160,7 @@ class ChatPolicy:
         )
         trace = {
             "request_index": len(self._request_traces) + 1,
-            "case_id": self._case_id,
+            "case_id": self._case_id if case_id is None else case_id,
             "requested_model": self.model,
             "protocol_version": PROTOCOL_VERSION,
             "returned_model": None,

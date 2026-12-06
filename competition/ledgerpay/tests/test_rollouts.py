@@ -59,6 +59,7 @@ class RolloutTests(unittest.TestCase):
         requests = [json.loads(call.args[0].data) for call in opener.open.call_args_list]
         self.assertEqual(requests[0]["messages"], requests[1]["messages"])
         self.assertEqual(row["prompt"], requests[0]["messages"])
+        self.assertTrue(all(trace["case_id"] == self.scenario.case.case_id for trace in report["request_traces"]))
         for hidden in ("required_evidence", "evidence_store", '"family"', '"expected"'):
             self.assertNotIn(hidden, json.dumps(row["prompt"]))
         self.assertEqual("canonical_only", report["reward"]["mode"])
@@ -168,6 +169,14 @@ class RolloutTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 policy.complete([], **kwargs)
         self.assertEqual(0, policy.usage["request_count"])
+
+    def test_direct_completion_case_identifier_is_only_trace_metadata(self):
+        opener = _opener(["raw response"])
+        policy = ChatPolicy("https://example.com/v1", "m", request_limit=1)
+        with patch("competition.ledgerpay.policy.build_opener", return_value=opener):
+            policy.complete([], case_id="case-a")
+        self.assertEqual("case-a", policy.request_traces[0]["case_id"])
+        self.assertNotIn("case_id", json.loads(opener.open.call_args.args[0].data))
 
 
 if __name__ == "__main__":
