@@ -213,6 +213,17 @@ generates a separate rewards dataset; the recipe has no GPU validation.
 You can launch it with `halo launch grpo/offline` and resume it through the same script.
 It starts another adapter on the pinned base; it does not continue an SFT adapter automatically.
 
+For the bounded runner, serialize that recipe as `gemma-smoke.yaml` and include
+`offline-grpo.jsonl` instead of `train.jsonl`. Select `--method offline-grpo` on the runner or
+Modal CLI. The default method is SFT. Both methods support the same two-step or 20-step budgets,
+preceding-checkpoint resume, fresh final checkpoint requirement, and fixed time limits. Offline
+GRPO calls stock `scripts/training/grpo/offline.py`, reads rewards from the bundled file, and
+makes no White Circle scoring requests during training. The reviewed Modal hash covers method,
+steps, dataset bytes, and recipe bytes. Keep reward and trajectory provenance in the original
+collection reports. This mode has offline control-flow coverage; actual GPU RL remains unverified.
+It is an additional experiment and does not change the primary SFT candidate selected before
+held-out evaluation.
+
 Each informative row needs one identical visible decision history in `prompt`, at least two action
 candidates in `completions`, and finite corresponding `rewards` with variation. Put one assistant message in each
 completion. A full alternating transcript would train the environment's user observations too,

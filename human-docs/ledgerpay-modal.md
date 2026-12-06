@@ -117,7 +117,9 @@ and storage changes out of the reviewed allowance until artifacts are removed.
 Prepare the bundle described in the smoke runner documentation. Its only code
 files are `competition/ledgerpay/__init__.py`, `run_smoke.py` and
 `training_preflight.py`, alongside the JSON-serialized `gemma-smoke.yaml`,
-`train.jsonl` and optional allowlisted manifests. Hidden files, caches, symlinks,
+`train.jsonl` and optional allowlisted manifests. For `--method offline-grpo`, supply only
+`offline-grpo.jsonl` as the dataset and serialize the offline GRPO recipe into
+`gemma-smoke.yaml`. Mixed datasets or fields from the other method are rejected. Hidden files, caches, symlinks,
 Halo overrides and unexpected files are rejected.
 
 From the private checkout, generate a plan:
@@ -142,6 +144,13 @@ submitting the plan. The step count is part of its hash. That mode resumes from
 checkpoint 19, requires a newly saved checkpoint 20, and persists only checkpoint
 20 with the logs and metadata. The 20-minute training/resume budget and 30-minute
 function limit stay the same; selecting more steps does not extend either limit.
+
+The default method is `sft`. Select `--method offline-grpo` during both plan generation and
+submission for the separate RL experiment. The method is hashed with its input data and recipe,
+and the controller uses stock Halo's offline entrypoint without generating or scoring new
+completions. Its data check requires at least ten informative groups and keeps flat groups in
+the source bundle for provenance; Halo drops them under the required recipe setting.
+GPU RL compatibility and results remain unverified until an actual reviewed run succeeds.
 
 Without a billing record, this command remains usable and reports
 `credits_only_ready: false`. Once all billing checks are verified, generate

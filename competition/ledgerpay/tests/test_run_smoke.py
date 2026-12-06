@@ -14,6 +14,7 @@ from unittest.mock import Mock, patch
 
 from competition.ledgerpay.run_smoke import (
     CONFIG_KEYS,
+    OFFLINE_CONFIG_KEYS,
     _run_phase,
     build_plan,
     bundle_inventory,
@@ -60,6 +61,31 @@ class SmokeRunnerTests(unittest.TestCase):
         self.halo = self.root / "stock"
         (self.halo / "scripts/training").mkdir(parents=True)
         (self.halo / "scripts/training/sft.py").write_text("# Offline fixture, no trainer")
+
+    def offline_bundle(self):
+        path = self.bundle / "gemma-smoke.yaml"
+        config = {key: value for key, value in json.loads(path.read_text()).items() if key in OFFLINE_CONFIG_KEYS}
+        config.update(
+            loss_type="dapo",
+            advantage_method="quantile_norm",
+            drop_degenerate_groups=True,
+            initial_min_log_prob=-0.5,
+            max_prompt_length=4096,
+            max_completion_length=4096,
+            use_chunked_grpo_logprobs=True,
+            kl_beta=0.0,
+            learning_rate=5e-6,
+        )
+        path.write_text(json.dumps(config))
+        (self.bundle / "train.jsonl").unlink()
+        row = {
+            "prompt": [{"role": "user", "content": "visible history"}],
+            "completions": [[{"role": "assistant", "content": "one"}], [{"role": "assistant", "content": "two"}]],
+            "rewards": [1.0, 0.0],
+        }
+        (self.bundle / "offline-grpo.jsonl").write_text((json.dumps(row) + "\n") * 10)
+        (self.halo / "scripts/training/grpo").mkdir()
+        (self.halo / "scripts/training/grpo/offline.py").write_text("# Offline fixture, no trainer")
 
     def test_dry_run_is_read_only_and_starts_no_child_or_api(self):
         out = io.StringIO()
@@ -285,6 +311,96 @@ class SmokeRunnerTests(unittest.TestCase):
             {"checkpoint-20", "smoke.yaml", "train.log", "resume.log", "metadata.json"},
             {path.name for path in release.iterdir()},
         )
+
+    def test_offline_plan_uses_exact_recipe_and_stock_entrypoint(self):
+        self.offline_bundle()
+        plan = build_plan(self.bundle, self.root, "rl", self.halo, method="offline-grpo")
+        self.assertEqual("offline-grpo", plan["method"])
+        self.assertEqual([str(self.bundle / "offline-grpo.jsonl")], plan["config"]["dataset"])
+        self.assertEqual([sys.executable, "scripts/training/grpo/offline.py"], plan["commands"][0][:2])
+        self.assertEqual(
+            OFFLINE_CONFIG_KEYS | {"push_to_hub", "trust_remote_code", "generate_eval_examples"}, set(plan["config"])
+        )
+        self.assertFalse(plan["config"]["generate_eval_examples"])
+        self.assertTrue(plan["config"]["drop_degenerate_groups"])
+        self.assertNotIn("rewards", plan["config"])
+        path = self.bundle / "gemma-smoke.yaml"
+        config = json.loads(path.read_text())
+        config["drop_degenerate_groups"] = False
+        path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(ValueError, "candidate"):
+            build_plan(self.bundle, self.root, "bad-rl", self.halo, method="offline-grpo")
+        config["drop_degenerate_groups"] = True
+        config["packing"] = False
+        path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(ValueError, "complete candidate"):
+            build_plan(self.bundle, self.root, "mixed-recipe", self.halo, method="offline-grpo")
+
+    def test_method_specific_data_is_required_and_ambiguous_bundles_fail(self):
+        with self.assertRaisesRegex(ValueError, "missing"):
+            build_plan(self.bundle, self.root, "missing-rl", self.halo, method="offline-grpo")
+        self.offline_bundle()
+        (self.bundle / "train.jsonl").write_text("must not be selected")
+        with self.assertRaisesRegex(ValueError, "only the selected"):
+            build_plan(self.bundle, self.root, "ambiguous", self.halo, method="offline-grpo")
+        with self.assertRaisesRegex(ValueError, "sft or offline-grpo"):
+            build_plan(self.bundle, self.root, "online", self.halo, method="online-grpo")
+
+    def test_offline_grpo_cli_dry_run_never_calls_a_provider(self):
+        self.offline_bundle()
+        out = io.StringIO()
+        with (
+            redirect_stdout(out),
+            patch("competition.ledgerpay.run_smoke.subprocess.Popen") as child,
+            patch("competition.ledgerpay.run_smoke.HfApi") as api,
+        ):
+            result = main(
+                ["--bundle", str(self.bundle), "--scratch", str(self.root), "--method", "offline-grpo", "--dry-run"]
+            )
+        self.assertEqual(0, result)
+        self.assertEqual("offline-grpo", json.loads(out.getvalue())["plan"]["method"])
+        child.assert_not_called()
+        api.assert_not_called()
+
+    def test_offline_grpo_reuses_resume_and_artifact_guards_for_both_budgets(self):
+        self.offline_bundle()
+        data = self.bundle / "offline-grpo.jsonl"
+        original_data = data.read_bytes()
+        for steps in (2, 20):
+            plan = build_plan(self.bundle, self.root, f"rl-{steps}", self.halo, steps=steps, method="offline-grpo")
+            output = Path(plan["output"])
+            commands = []
+
+            def phase(command, root, environment, log, remaining, *, commands=commands, output=output, steps=steps):
+                commands.append(command)
+                self.assertEqual("scripts/training/grpo/offline.py", command[1])
+                log.write_text("Offline fixture; no Halo execution")
+                (output / "checkpoints").mkdir(exist_ok=True)
+                if len(commands) == 2:
+                    self.assertFalse((output / f"checkpoints/checkpoint-{steps}").exists())
+                for step in (steps - 1, steps):
+                    path = output / f"checkpoints/checkpoint-{step}"
+                    if not path.exists():
+                        _checkpoint(path)
+                        (path / "trainer_state.json").write_text(json.dumps({"global_step": step}))
+                        for name in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+                            (path / name).write_bytes(b"offline fixture")
+
+            with (
+                self.subTest(steps=steps),
+                patch(
+                    "competition.ledgerpay.run_smoke.machine_report", return_value={"dataset": {"passed": True}}
+                ) as preflight,
+                patch("competition.ledgerpay.run_smoke._run_phase", side_effect=phase),
+            ):
+                result = run_smoke(plan)
+            preflight.assert_called_once_with(data, self.root, "offline-grpo", True)
+            self.assertEqual("offline-grpo", result["method"])
+            self.assertTrue(commands[1][-1].endswith(f"checkpoint-{steps - 1}"))
+            self.assertTrue((output / f"initial-checkpoint-{steps}").is_dir())
+            self.assertTrue((output / f"complete-artifacts/checkpoint-{steps}/trainer_state.json").is_file())
+            self.assertFalse((output / f"complete-artifacts/checkpoint-{steps - 1}").exists())
+        self.assertEqual(original_data, data.read_bytes())
 
     def test_public_bucket_never_receives_an_upload(self):
         api = Mock()

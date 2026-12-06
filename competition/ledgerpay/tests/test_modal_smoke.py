@@ -51,7 +51,7 @@ class ModalSmokeTests(unittest.TestCase):
         path.write_text(json.dumps(record))
         return path
 
-    def plan(self, billing=False, steps=2):
+    def plan(self, billing=False, steps=2, method="sft"):
         return modal_plan(
             self.bundle,
             "offline-modal",
@@ -60,6 +60,7 @@ class ModalSmokeTests(unittest.TestCase):
             self.billing_file() if billing else None,
             "offline-workspace",
             steps=steps,
+            method=method,
         )
 
     def test_dry_run_never_imports_modal_or_starts_a_process(self):
@@ -120,6 +121,18 @@ class ModalSmokeTests(unittest.TestCase):
         reviewed = self.plan(billing=True, steps=20)
         reviewed["steps"] = 2
         with self.assertRaisesRegex(ValueError, "reviewed"):
+            submit(reviewed, reviewed["sha256"])
+
+    def test_offline_method_is_hashed_forwarded_and_cannot_be_changed_after_review(self):
+        sft = self.plan()
+        test_run_smoke.SmokeRunnerTests.offline_bundle(self)
+        offline = self.plan(method="offline-grpo")
+        self.assertEqual("offline-grpo", offline["method"])
+        self.assertEqual(["--method", "offline-grpo"], offline["command"][-2:])
+        self.assertNotEqual(sft["sha256"], offline["sha256"])
+        reviewed = self.plan(billing=True, method="offline-grpo")
+        reviewed["method"] = "sft"
+        with self.assertRaises(ValueError):
             submit(reviewed, reviewed["sha256"])
 
     def test_missing_auth_or_review_never_submits(self):
@@ -217,8 +230,8 @@ class ModalSmokeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan()
 
-    def _worker_run(self, failure=False, extra=False, oversized=False, unknown_expiry=False, steps=2):
-        plan = self.plan(billing=True, steps=steps)
+    def _worker_run(self, failure=False, extra=False, oversized=False, unknown_expiry=False, steps=2, method="sft"):
+        plan = self.plan(billing=True, steps=steps, method=method)
         if unknown_expiry:
             plan["billing_evidence"]["applicable_compute_credit_expires_at_utc"] = None
             plan["credit_expiry_status"] = "unknown"
@@ -275,6 +288,10 @@ class ModalSmokeTests(unittest.TestCase):
 
     def test_twenty_step_worker_persists_checkpoint_twenty(self):
         self._worker_run(steps=20)
+
+    def test_offline_worker_persists_only_the_selected_final_checkpoint(self):
+        test_run_smoke.SmokeRunnerTests.offline_bundle(self)
+        self._worker_run(steps=20, method="offline-grpo")
 
     def test_worker_accepts_explicitly_unknown_credit_expiry(self):
         self._worker_run(unknown_expiry=True)

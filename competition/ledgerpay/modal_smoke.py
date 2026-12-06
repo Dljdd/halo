@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 from math import isfinite
 from pathlib import Path
 
-from competition.ledgerpay.run_smoke import TRAINING_STEPS, build_plan, bundle_inventory
+from competition.ledgerpay.run_smoke import TRAINING_METHODS, TRAINING_STEPS, build_plan, bundle_inventory
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 RESOURCE_PARAMETERS = (
@@ -206,13 +206,14 @@ def modal_plan(
     workspace: str | None = None,
     *,
     steps: int = 2,
+    method: str = "sft",
 ) -> dict:
     """Validate local inputs without importing Modal, authenticating or creating account resources."""
     names = [volume] + ([hf_secret] if hf_secret is not None else [])
     if any(not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}", name) for name in names):
         raise ValueError("Volume and secret must be Modal resource names")
     inventory = bundle_inventory(bundle)
-    build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"), steps=steps)
+    build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"), steps=steps, method=method)
     record = billing_evidence(billing_file, workspace) if billing_file is not None else None
     command = [
         "python",
@@ -231,6 +232,8 @@ def modal_plan(
     ]
     if steps != 2:
         command.extend(["--steps", str(steps)])
+    if method != "sft":
+        command.extend(["--method", method])
     plan = {
         "bundle": str(bundle.resolve(strict=True)),
         "bundle_inventory": inventory,
@@ -254,6 +257,7 @@ def modal_plan(
         "max_durable_artifact_bytes": 2 * 1024**3,
         "run_name": run_name,
         "steps": steps,
+        "method": method,
         "volume": volume,
         "volume_version": 2,
         "artifact_path": f"/artifacts/{run_name}",
@@ -347,6 +351,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         Path(plan["billing_evidence_file"]) if plan["billing_evidence_file"] else None,
         plan["workspace"],
         steps=plan["steps"],
+        method=plan["method"],
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256:
         raise ValueError("Inputs or backend differ from the reviewed Modal plan")
@@ -394,6 +399,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--steps", type=int, choices=TRAINING_STEPS, default=2)
+    parser.add_argument("--method", choices=TRAINING_METHODS, default="sft")
     parser.add_argument("--volume", required=True)
     parser.add_argument("--hf-secret")
     parser.add_argument("--billing-evidence", type=Path)
@@ -410,6 +416,7 @@ def main(argv: list[str] | None = None) -> int:
             args.billing_evidence,
             args.workspace,
             steps=args.steps,
+            method=args.method,
         )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan}

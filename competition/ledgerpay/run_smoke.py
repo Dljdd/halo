@@ -1,4 +1,4 @@
-"""Plan or run bounded stock Halo SFT and replay its final step from the preceding save."""
+"""Plan bounded stock Halo training and replay its final step from the preceding save."""
 
 import argparse
 import hashlib
@@ -64,11 +64,40 @@ CONFIG_KEYS = frozenset(
         "pad_token",
     }
 )
+OFFLINE_CONFIG_KEYS = (
+    CONFIG_KEYS
+    - {
+        "conversation_field",
+        "train_on_completions_only",
+        "packing",
+        "max_length",
+        "assistant_message_template",
+        "pad_token",
+    }
+) | {
+    "loss_type",
+    "advantage_method",
+    "drop_degenerate_groups",
+    "initial_min_log_prob",
+    "max_prompt_length",
+    "max_completion_length",
+    "use_chunked_grpo_logprobs",
+    "kl_beta",
+}
 ROOT_FILES = frozenset(
-    {"train.jsonl", "gemma-smoke.yaml", "dataset_manifest.json", "bundle_manifest.json", ".gitattributes", "README.md"}
+    {
+        "train.jsonl",
+        "offline-grpo.jsonl",
+        "gemma-smoke.yaml",
+        "dataset_manifest.json",
+        "bundle_manifest.json",
+        ".gitattributes",
+        "README.md",
+    }
 )
 PACKAGE_FILES = frozenset({"__init__.py", "run_smoke.py", "training_preflight.py"})
 TRAINING_STEPS = (2, 20)
+TRAINING_METHODS = ("sft", "offline-grpo")
 
 
 def bundle_inventory(bundle: Path) -> dict:
@@ -100,19 +129,31 @@ def bundle_inventory(bundle: Path) -> dict:
 
 
 def build_plan(
-    bundle: Path, scratch: Path, run_name: str, halo_root: Path, expected_hash: str | None = None, *, steps: int = 2
+    bundle: Path,
+    scratch: Path,
+    run_name: str,
+    halo_root: Path,
+    expected_hash: str | None = None,
+    *,
+    steps: int = 2,
+    method: str = "sft",
 ) -> dict:
     if type(steps) is not int or steps not in TRAINING_STEPS:
         raise ValueError("Training steps must be 2 or 20")
+    if method not in TRAINING_METHODS:
+        raise ValueError("Training method must be sft or offline-grpo")
     inventory = bundle_inventory(bundle)
+    data_name = "train.jsonl" if method == "sft" else "offline-grpo.jsonl"
     required_files = {
-        "train.jsonl",
+        data_name,
         "gemma-smoke.yaml",
         "competition/ledgerpay/run_smoke.py",
         "competition/ledgerpay/training_preflight.py",
     }
     if not required_files <= set(inventory["files"]):
         raise ValueError("Input bundle is missing the runner, preflight, data or config")
+    if set(inventory["files"]) & {"train.jsonl", "offline-grpo.jsonl"} != {data_name}:
+        raise ValueError("Input bundle must contain only the selected method's dataset")
     if expected_hash is not None and expected_hash != inventory["sha256"]:
         raise ValueError("Input bundle SHA256 differs from the reviewed plan")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_name):
@@ -120,10 +161,11 @@ def build_plan(
     bundle, scratch, halo_root = bundle.resolve(strict=True), scratch.resolve(strict=True), halo_root.resolve()
     if not scratch.is_dir() or scratch.is_relative_to(bundle):
         raise ValueError("Scratch must be an existing directory outside the input bundle")
-    data, config_path = bundle / "train.jsonl", bundle / "gemma-smoke.yaml"
-    check_dataset(data, "sft")
+    data, config_path = bundle / data_name, bundle / "gemma-smoke.yaml"
+    check_dataset(data, method)
     config = json.loads(config_path.read_text())
-    if not isinstance(config, dict) or set(config) != CONFIG_KEYS:
+    keys = CONFIG_KEYS if method == "sft" else OFFLINE_CONFIG_KEYS
+    if not isinstance(config, dict) or set(config) != keys:
         raise ValueError("Smoke config must be the complete candidate recipe serialized as JSON in a .yaml file")
     required = {
         "model_name_or_path": MODEL,
@@ -133,14 +175,29 @@ def build_plan(
         "bf16": True,
         "lora_r": 16,
         "attn_implementation": "sdpa",
-        "packing": False,
-        "max_length": 4096,
         "per_device_train_batch_size": 1,
         "per_device_eval_batch_size": 1,
         "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
-        "assistant_message_template": "<|turn>model\n",
-        "train_on_completions_only": True,
     }
+    required.update(
+        {
+            "packing": False,
+            "max_length": 4096,
+            "assistant_message_template": "<|turn>model\n",
+            "train_on_completions_only": True,
+        }
+        if method == "sft"
+        else {
+            "loss_type": "dapo",
+            "advantage_method": "quantile_norm",
+            "drop_degenerate_groups": True,
+            "initial_min_log_prob": -0.5,
+            "max_prompt_length": 4096,
+            "max_completion_length": 4096,
+            "use_chunked_grpo_logprobs": True,
+            "kl_beta": 0.0,
+        }
+    )
     if any(config.get(key) != value or type(config.get(key)) is not type(value) for key, value in required.items()):
         raise ValueError("Smoke config differs from the pinned single-GPU Gemma attention-LoRA candidate")
     output = scratch / run_name
@@ -161,7 +218,13 @@ def build_plan(
         push_to_hub=False,
         trust_remote_code=False,
     )
-    launch = ["halo", "launch", "sft", str(generated), "-n", "1"]
+    if method == "offline-grpo":
+        config["generate_eval_examples"] = False
+    launch = (
+        ["halo", "launch", "sft", str(generated), "-n", "1"]
+        if method == "sft"
+        else [sys.executable, "scripts/training/grpo/offline.py", str(generated)]
+    )
     return {
         "bundle": str(bundle),
         "inventory": inventory,
@@ -169,6 +232,7 @@ def build_plan(
         "output": str(output),
         "halo_root": str(halo_root),
         "config": config,
+        "method": method,
         "commands": [launch, [*launch, f"--resume_from_checkpoint={output / f'checkpoints/checkpoint-{steps - 1}'}"]],
         "environment": {
             "HF_HOME": str(output / "cache/hf"),
@@ -243,6 +307,9 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
     steps = plan["config"]["max_steps"]
     if type(steps) is not int or steps not in TRAINING_STEPS:
         raise ValueError("Training steps must be 2 or 20")
+    method = plan["method"]
+    if method not in TRAINING_METHODS:
+        raise ValueError("Training method must be sft or offline-grpo")
     token = os.environ.get("HF_TOKEN", "")
     if token and (
         not token.isascii()
@@ -250,7 +317,8 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
     ):
         raise ValueError("HF_TOKEN contains invalid header characters")
     root, output = Path(plan["halo_root"]), Path(plan["output"])
-    if not (root / "scripts/training/sft.py").is_file() or root.is_relative_to(Path(plan["bundle"])):
+    script = "scripts/training/sft.py" if method == "sft" else "scripts/training/grpo/offline.py"
+    if not (root / script).is_file() or root.is_relative_to(Path(plan["bundle"])):
         raise ValueError("Halo root must be the image's stock checkout outside the input bundle")
     filesystem = verify_local_scratch(Path(plan["scratch"]))
     output.mkdir()
@@ -263,6 +331,7 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
         "source": plan["inventory"],
         "commands": plan["commands"],
         "steps": steps,
+        "method": method,
         "filesystem": filesystem,
         "training_verified": False,
         "served_or_merged_verified": False,
@@ -272,9 +341,7 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
     _save_json(output / "smoke.yaml", plan["config"])
     began = time.monotonic()
     try:
-        metadata["preflight"] = machine_report(
-            Path(plan["bundle"]) / "train.jsonl", Path(plan["scratch"]), "sft", True
-        )
+        metadata["preflight"] = machine_report(Path(plan["config"]["dataset"][0]), Path(plan["scratch"]), method, True)
         if not all(check["passed"] for check in metadata["preflight"].values()):
             raise ValueError("Runtime preflight failed")
         if bucket is not None:
@@ -318,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--halo-root", type=Path, default=Path("/workspace"))
     parser.add_argument("--run-name", default="ledgerpay-gemma-smoke")
     parser.add_argument("--steps", type=int, choices=TRAINING_STEPS, default=2)
+    parser.add_argument("--method", choices=TRAINING_METHODS, default="sft")
     parser.add_argument("--expected-bundle-sha256")
     parser.add_argument("--private-output-bucket")
     parser.add_argument("--dry-run", action="store_true")
@@ -326,7 +394,13 @@ def main(argv: list[str] | None = None) -> int:
         if not args.dry_run and not args.expected_bundle_sha256:
             raise ValueError("A real run requires the reviewed bundle SHA256")
         plan = build_plan(
-            args.bundle, args.scratch, args.run_name, args.halo_root, args.expected_bundle_sha256, steps=args.steps
+            args.bundle,
+            args.scratch,
+            args.run_name,
+            args.halo_root,
+            args.expected_bundle_sha256,
+            steps=args.steps,
+            method=args.method,
         )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan, "private_output_bucket": args.private_output_bucket}
