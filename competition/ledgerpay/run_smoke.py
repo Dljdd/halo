@@ -404,7 +404,8 @@ def _prepare_resume_recovery(plan: dict, metadata: dict, verified: dict[int, dic
     preceding = output / f"checkpoints/checkpoint-{steps - 1}"
     try:
         if (
-            reader(preceding) == verified[steps - 1]
+            steps - 1 in verified
+            and reader(preceding) == verified[steps - 1]
             and check_checkpoint(preceding, resume=True)["global_step"] == steps - 1
         ):
             checkpoints[f"checkpoint-{steps - 1}"] = preceding
@@ -530,12 +531,12 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
             if name == "resume":
                 (output / f"checkpoints/checkpoint-{steps}").rename(output / f"initial-checkpoint-{steps}")
             _run_phase(command, root, environment, output / f"{name}.log", remaining)
-            for step in (steps - 1, steps):
+            recovery_phase = name == "train" and method == "sft-aligned" and steps == 100
+            for step in (steps, steps - 1) if recovery_phase else (steps - 1, steps):
                 if check_checkpoint(output / f"checkpoints/checkpoint-{step}", resume=True)["global_step"] != step:
                     raise ValueError("Completed checkpoint step differs from the requested smoke step")
-            if name == "train" and method == "sft-aligned" and steps == 100:
-                reader = build_checkpoint_inventory_reader()
-                verified = {step: reader(output / f"checkpoints/checkpoint-{step}") for step in (steps - 1, steps)}
+                if recovery_phase:
+                    verified[step] = build_checkpoint_inventory_reader()(output / f"checkpoints/checkpoint-{step}")
         metadata.update(status="complete", training_verified=True, finished_at=datetime.now(UTC).isoformat())
         release = output / "complete-artifacts"
         release.mkdir()
@@ -552,9 +553,15 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
             sync_completed(release, bucket, output.name)
             metadata["private_bucket_sync_completed"] = True
     except Exception as exc:
+        failed_phase = metadata["status"]
         metadata.update(status="failed", error_type=type(exc).__name__)
         if verified and metadata.get("training_verified") is False:
-            metadata.update(status="resume_failed", initial_training_verified=True, resume_verified=False)
+            metadata.update(
+                status="resume_failed",
+                initial_training_verified=True,
+                resume_verified=False,
+                failed_phase=failed_phase,
+            )
             try:
                 _prepare_resume_recovery(plan, metadata, verified)
             except Exception as recovery_error:
