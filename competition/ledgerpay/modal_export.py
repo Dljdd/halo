@@ -14,6 +14,7 @@ import tempfile
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from competition.ledgerpay.modal_billing import SCOPE as MIXED_BILLING_SCOPE
 from competition.ledgerpay.modal_smoke import IMAGE, billing_evidence, build_failure_writer
 from competition.ledgerpay.run_smoke import bundle_inventory
 from competition.ledgerpay.serve_evaluate import build_aligned_training_validator
@@ -317,7 +318,9 @@ def export_plan(
         "environment": {"PYTHONPATH": "/inputs:/workspace", "HALO_IN_CONTAINER": "1", "PYTHONDONTWRITEBYTECODE": "1"},
         "estimated_30_minute_compute_usd": 0.700128,
         "cost_excludes": "startup, image build, storage and network charges",
-        "billing_verification_scope": "manual evidence; provider billing not API-verified",
+        "billing_verification_scope": MIXED_BILLING_SCOPE
+        if record and record["schema"] == 2
+        else "manual evidence; provider billing not API-verified",
         "structural_verified": False,
         "serving_verified": False,
     }
@@ -332,6 +335,10 @@ def export_plan(
                 Path(__file__).with_name("serve_evaluate.py").read_bytes()
             ).hexdigest(),
         )
+    if record and record["schema"] == 2:
+        plan["billing_provenance_source_sha256"] = hashlib.sha256(
+            Path(__file__).with_name("modal_billing.py").read_bytes()
+        ).hexdigest()
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 

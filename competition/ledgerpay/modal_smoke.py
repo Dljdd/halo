@@ -13,6 +13,7 @@ from datetime import UTC, datetime, timedelta
 from math import isfinite
 from pathlib import Path
 
+from competition.ledgerpay.modal_billing import METHOD, PROVENANCE_KEYS, SCOPE, validate_mixed_evidence
 from competition.ledgerpay.run_smoke import ALIGNED_TRAINING_STEPS, TRAINING_METHODS, build_plan, bundle_inventory
 from competition.ledgerpay.training_preflight import build_checkpoint_inventory_reader
 
@@ -175,16 +176,24 @@ def _utc_timestamp(value: str) -> datetime:
 
 
 def billing_evidence(path: Path, workspace: str | None, now: datetime | None = None) -> dict:
-    """Validate a participant's manual record; make no provider billing or identity API claim."""
+    """Validate documented manual or mixed evidence without making an API-limit verification claim."""
     if not path.is_file() or path.stat().st_size > 16384:
         raise ValueError("Billing evidence must be a JSON file of at most 16 KiB")
     record = json.loads(path.read_text())
-    if not isinstance(record, dict) or set(record) != BILLING_KEYS:
+    if not isinstance(record, dict) or set(record) not in (BILLING_KEYS, BILLING_KEYS | PROVENANCE_KEYS):
         raise ValueError("Billing evidence must contain exactly the documented fields")
-    if type(record["schema"]) is not int or record["schema"] != 1:
+    if type(record["schema"]) is not int or record["schema"] not in (1, 2):
         raise ValueError("Unsupported billing evidence schema")
-    if record["verification_method"] != "manual_modal_usage_and_billing":
-        raise ValueError("Billing verification must identify its manual source")
+    mixed = record["schema"] == 2 and record["verification_method"] == METHOD
+    if not (
+        (
+            record["schema"] == 1
+            and record["verification_method"] == "manual_modal_usage_and_billing"
+            and set(record) == BILLING_KEYS
+        )
+        or (mixed and set(record) == BILLING_KEYS | PROVENANCE_KEYS)
+    ):
+        raise ValueError("Billing verification must identify its documented schema and source")
     if not workspace or record["workspace"] != workspace or not re.fullmatch(r"[\w.-]{1,64}", workspace, re.ASCII):
         raise ValueError("Billing workspace must match the explicitly reviewed token workspace")
     for key in (
@@ -220,6 +229,10 @@ def billing_evidence(path: Path, workspace: str | None, now: datetime | None = N
     expiry = record["applicable_compute_credit_expires_at_utc"]
     if expiry is not None and _utc_timestamp(expiry) <= now + timedelta(seconds=2400):
         raise ValueError("Applicable credits must remain active beyond the planned startup and execution window")
+    if mixed:
+        if path.is_symlink():
+            raise ValueError("Mixed billing evidence must be a regular file")
+        validate_mixed_evidence(record, path, workspace)
     return record
 
 
@@ -278,7 +291,9 @@ def modal_plan(
             else "known"
         ),
         "credits_only_ready": record is not None,
-        "billing_verification_scope": "manual participant record; provider billing and identity not API-verified",
+        "billing_verification_scope": SCOPE
+        if record and record["schema"] == 2
+        else "manual participant record; provider billing and identity not API-verified",
         "smoke_credit_reserve_usd": 10,
         "max_durable_artifact_bytes": 2 * 1024**3,
         "resume_failure_recovery": method == "sft-aligned" and steps == 100,
@@ -299,6 +314,10 @@ def modal_plan(
         "runtime_preflight_performed": False,
         "training_verified": False,
     }
+    if record and record["schema"] == 2:
+        plan["billing_provenance_source_sha256"] = hashlib.sha256(
+            Path(__file__).with_name("modal_billing.py").read_bytes()
+        ).hexdigest()
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 

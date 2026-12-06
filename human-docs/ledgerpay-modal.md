@@ -112,6 +112,70 @@ Modal's billing enforcement. Only proceed after the account's $0 limit and
 free storage coverage are verified for this workload. Keep other workloads
 and storage changes out of the reviewed allowance until artifacts are removed.
 
+### Mixed API observations and persistent participant confirmations
+
+Schema 1 and its manual verification method remain supported. Schema 2 uses
+`participant_confirmed_limits_plus_modal_api_usage` when limits and the initial
+credit grant come from existing participant confirmations, while current identity,
+usage, billed cost, and storage metadata come from read-only Modal APIs. It never
+claims that those APIs read the spend limit, usage limit, or credit expiry.
+
+Keep the same billing fields, change `schema` to `2` and `verification_method` to
+that method, and add `provenance_file` and `provenance_sha256`. The provenance file
+must be an adjacent regular file named by basename; its SHA256 is part of the
+reviewed plan. `verified_at_utc` must equal the actual API snapshot timestamp.
+It does not mean a new billing-UI verification took place. Original confirmation
+times stay `null` when unknown; do not replace them with an API observation time.
+
+The adjacent provenance receipt has schema 1 and these exact fields:
+
+- `method`, `workspace`, and `observed_at_utc` identify this method and the snapshot.
+- `snapshot`, `collector`, and `ledger` each contain `{ "file": "basename", "sha256": "digest" }`.
+- `pricing` contains the official `https://modal.com/pricing` URL, its actual
+  `retrieved_at_utc`, and a `document` file reference. The archived document must
+  establish the published 1 TiB Volume allowance.
+- `participant_confirmations` contains `explicit_net_spend_limit_usd`,
+  `usage_limit_usd`, and `initial_applicable_compute_credit_usd`. Each has
+  `value_usd`, an honest original thread/screenshot `reference`, and nullable
+  `confirmed_at_utc`.
+- `pending_usage_reserve_usd` is at least 10. The remaining credit lower bound
+  cannot exceed the confirmed initial credit minus the entire current-cycle
+  metered cost and this reserve. Free-network adjustments are not added back.
+- `credit_accounting_period_start_utc` pins the reviewed billing-period start;
+  it must equal the snapshot summary's start. A new month's usage reset cannot
+  silently reuse this initial credit baseline.
+- `billing_fields_sha256` hashes compact, sorted JSON of the complete billing
+  record excluding only `provenance_file` and `provenance_sha256`.
+
+The explicit collector command reads the authenticated workspace, billing summary,
+all environments, all named Volume identities, and at most 5,000 file metadata
+entries. It reads no Volume file contents and starts no jobs:
+
+```bash
+python -m competition.ledgerpay.modal_billing collect \
+  --workspace dylanmoraes1502 > /secure/local/account-snapshot.json
+```
+
+Archive the exact collector source beside the snapshot; its hash must match the
+snapshot's `collector_sha256`. The collector uses the already configured SDK
+credentials. It does not redeem credits or change account settings.
+
+Build `storage-ledger.json` with `storage_ledger(snapshot, dict(RESERVATIONS))`.
+This recomputes all listed logical sizes, including directory sizes conservatively,
+and subtracts reservations of 2 GiB for pending training, 64 GiB for the next merge,
+and 2 GiB each for development and final evaluation. Reservations may increase,
+but may not be omitted or reduced. Claimed free headroom must not exceed the
+result. Unknown file types, duplicate Volume IDs, incomplete listings, and extra
+ledger fields fail validation. Zero storage charges alone do not prove headroom.
+
+All numeric limits, one-hour freshness, $0 spend, zero storage-overage, credit
+reserve, cleanup, and known-expiry checks are shared with schema 1. The API snapshot
+must show zero billed cost and zero Volume charges. Unknown expiry remains unknown.
+Receipt, snapshot, collector, pricing, and ledger hashes are checked again before
+submission; new plans also pin the mixed validator source. This is documented
+source verification, not a provider billing guarantee. Keep these local account
+records outside model/data bundles and retain them for the separate plan review.
+
 ## Review the exact job
 
 Prepare the bundle described in the smoke runner documentation. Its only code
