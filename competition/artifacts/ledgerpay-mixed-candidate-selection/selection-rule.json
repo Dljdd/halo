@@ -18,7 +18,7 @@
   "eligible_candidate_ranking_in_order": [
     "Higher task-success count.",
     "Lower unsupported-certainty count.",
-    "Fewer external evidence lookups.",
+    "Fewer external evidence lookup attempts: count provider, chain and wallet observations across all cases, including empty and error results; exclude internal lookups. This measures evidence-access effort, not money.",
     "Prefer the 100-step candidate if all preceding values tie."
   ],
   "if_no_candidate_qualifies": "Hold the frozen final evaluation; report the development outcomes without claiming an eligible candidate.",
