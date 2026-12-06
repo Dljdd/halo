@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "bytes": 2671,
+      "git_blob_sha1": "52c995a30135a844fed1299cb36d8951aa16692f",
+      "sha256": "641fbd7b21eb97c64986bd2ee0c2421366cff0628b27e4083c47d6f5aecb4a77",
+      "url": "https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/entrypoints/launchers/api_server/routers.py"
+    },
+    {
+      "bytes": 1745,
+      "git_blob_sha1": "64b7cdeb2fb0db8822525ba9f482ec3b8d73c381",
+      "sha256": "06af82ff18d062d0b4035c27c8454fd2062ae758df1ee4b7053aaa7f0d411901",
+      "url": "https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/entrypoints/serve/dev/server_info/api_router.py"
+    }
+  ],
+  "observation": "API router registration adds development routes only under VLLM_SERVER_DEV_MODE; server_info is a development route",
+  "scope": "upstream router source references; full source is not copied",
+  "version": "v0.32.0"
+}

@@ -1,0 +1,81 @@
+{
+  "app_id": "ap-Qmc4zuE6ZyQBFzf7gz6L69",
+  "gpu": false,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "network_blocked": true,
+  "probe": {
+    "commands": [
+      {
+        "phase": "entrypoint_import",
+        "returncode": 0,
+        "stderr_tail": "W1206 10:48:23.403000 3 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'\n",
+        "stdout_tail": "ENTRYPOINT_IMPORT_OK\n"
+      },
+      {
+        "phase": "entrypoint_help",
+        "returncode": 1,
+        "stderr_tail": "W1206 10:48:34.555000 10 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'\n/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py:24: DeprecationWarning: `vllm.entrypoints.openai.api_server` is deprecated and will likely beunsupported in a future version. Use the corresponding function from `vllm.entrypoints.launchers` instead.\n  warnings.warn(\n/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py:51: DeprecationWarning: The `python -m vllm.entrypoints.openai.api_server` command is deprecated and may be removed in a future release. Please use `vllm server` instead.\n  warnings.warn(\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py\", line 59, in <module>\n    main()\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 227, in main\n    parser = make_arg_parser(parser)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/cli_args.py\", line 465, in make_arg_parser\n    parser = AsyncEngineArgs.add_cli_args(parser)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 3204, in add_cli_args\n    parser = EngineArgs.add_cli_args(parser)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 1616, in add_cli_args\n    logging_config_kwargs = get_kwargs(VllmConfig)[\"logging_config\"]\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 447, in get_kwargs\n    return copy.deepcopy(_compute_kwargs(cls))\n                         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 344, in _compute_kwargs\n    default = default.default_factory()  # type: ignore[call-arg]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/config/device.py\", line 55, in __post_init__\n    raise RuntimeError(\nRuntimeError: Failed to infer device type, please set the environment variable `VLLM_LOGGING_LEVEL=DEBUG` to turn on verbose logging to help debug the issue.\n",
+        "stdout_tail": ""
+      },
+      {
+        "argparse_result": {
+          "exception_type": "RuntimeError",
+          "exit_code": null,
+          "parsed": false
+        },
+        "phase": "exact_argument_parse",
+        "returncode": 2,
+        "stderr_tail": "W1206 10:48:45.307000 17 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/cli_args.py\", line 465, in make_arg_parser\n    parser = AsyncEngineArgs.add_cli_args(parser)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 3204, in add_cli_args\n    parser = EngineArgs.add_cli_args(parser)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 1616, in add_cli_args\n    logging_config_kwargs = get_kwargs(VllmConfig)[\"logging_config\"]\n                            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 447, in get_kwargs\n    return copy.deepcopy(_compute_kwargs(cls))\n                         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py\", line 344, in _compute_kwargs\n    default = default.default_factory()  # type: ignore[call-arg]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/config/device.py\", line 55, in __post_init__\n    raise RuntimeError(\nRuntimeError: Failed to infer device type, please set the environment variable `VLLM_LOGGING_LEVEL=DEBUG` to turn on verbose logging to help debug the issue.\n",
+        "stdout_tail": "ARGPARSE_JSON={\"parsed\": false, \"exception_type\": \"RuntimeError\", \"exit_code\": null}\n"
+      }
+    ],
+    "engine_started": false,
+    "exact_server_arguments": [
+      "--model",
+      "google/gemma-4-26B-A4B-it",
+      "--tokenizer",
+      "google/gemma-4-26B-A4B-it",
+      "--tokenizer-revision",
+      "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "--served-model-name",
+      "google/gemma-4-26B-A4B-it",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "19001",
+      "--dtype",
+      "bfloat16",
+      "--max-model-len",
+      "8192",
+      "--max-num-seqs",
+      "1",
+      "--max-num-batched-tokens",
+      "8192",
+      "--gpu-memory-utilization",
+      "0.9",
+      "--moe-backend",
+      "triton",
+      "--seed",
+      "0",
+      "--generation-config",
+      "vllm",
+      "--default-chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--disable-log-requests",
+      "--revision",
+      "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+    ],
+    "model_downloads_attempted": false
+  },
+  "resources": {
+    "cpu": 1,
+    "memory_mib": 8192,
+    "timeout_seconds": 180
+  },
+  "returncode": 0,
+  "sandbox_count": 1,
+  "sandbox_id": "sb-01M95FFNS2GV4X4SJWF7NHAP9V",
+  "stderr_tail": "",
+  "volumes": false,
+  "workspace": "dylanmoraes1502"
+}

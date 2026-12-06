@@ -1,0 +1,147 @@
+{
+  "checks": {
+    "each_file_under_10_mb": true,
+    "exact_environment_secret_matches": 0,
+    "generic_token_url_private_key_matches": 0,
+    "gzip_round_trips": true
+  },
+  "cpu_cli_diagnostic": {
+    "app_id": "ap-Qmc4zuE6ZyQBFzf7gz6L69",
+    "cpu_only": true,
+    "entrypoint_import_succeeded": true,
+    "limitation": "CPU device detection prevented parser construction; this did not validate exact flags or establish R2 GPU failure cause",
+    "network_blocked": true,
+    "parser_exception": "Failed to infer device type",
+    "parser_exception_type": "RuntimeError",
+    "sandbox_count": 1,
+    "sandbox_id": "sb-01M95FFNS2GV4X4SJWF7NHAP9V",
+    "volumes_mounted": false
+  },
+  "r2": {
+    "app_id": "ap-lws2QB5ea4oCtsu874QOLn",
+    "app_id_source": "parent-agent observation",
+    "failure_metadata": null,
+    "model_generation_requests": 0,
+    "observed_failure": "base serving process exited before readiness",
+    "reviewed_plan_sha256": "f5899eb4eb444077de7de89e8086a3fd1df652ef21a829a437b4a46da6a5d8a6",
+    "root_cause": "unknown; server-base.log was not retained for this attempt",
+    "run_name": "ledgerpay-evaluation-20-r2"
+  },
+  "r3": {
+    "app_id": null,
+    "app_id_source": "not present in supplied failure artifacts",
+    "comparison_complete": false,
+    "conclusion": "base server loaded and responded to model listing; required server_info readiness route was unavailable",
+    "model_generation_requests": 0,
+    "observed_http": {
+      "GET /server_info?config_format=json": 404,
+      "GET /v1/models": 200
+    },
+    "retained_summary_failure": {
+      "message": "HTTP Error 404: Not Found",
+      "type": "HTTPError"
+    },
+    "reviewed_plan_sha256": "94253982eac19d629273d50e499f15fbfec03099eaed7b997bc39fdbcb1587f0",
+    "run_name": "ledgerpay-evaluation-20-r3",
+    "server_dev_mode": "0",
+    "status": "readiness_contract_failed"
+  },
+  "recorded_at_utc": "2026-12-06T11:20:30.011570+00:00",
+  "scope": "R2 and R3 failed evaluation setup plus one CPU CLI diagnostic; no model-quality results or ongoing retry outcome",
+  "source_bytes": {
+    "cpu-cli-probe.json": {
+      "bytes": 6627,
+      "sha256": "2617e8ce753ce72a2da58224234d0082866d41701540974c60365ab0597e2e51"
+    },
+    "cpu-cli-probe.py": {
+      "bytes": 5368,
+      "sha256": "b55cfce9e8358e53611644809bcab59536d9bd26c00f58237c7ca4601ae7f9ba"
+    },
+    "r2/app-final.log.gz": {
+      "bytes": 7072,
+      "sha256": "39d5e1df60c9275747f4957c88dc127fa67e110d6cd81a6a53a7ac89cb3b1808"
+    },
+    "r2/plan.json": {
+      "bytes": 10446,
+      "sha256": "746853155af3ec4b677e4da3e5ec7db5f3e83c34f0d711f60aba101784b4105f"
+    },
+    "r2/train.log.gz": {
+      "bytes": 811,
+      "sha256": "28de158cc07b14770ddd08d1c508f35993fd8cb8a0b18dce2749e7d485e92862"
+    },
+    "r3/metadata.json": {
+      "bytes": 100,
+      "sha256": "abc3b14cc9e6d2cf01e87d3e77d42be913a536cef85a65c8cb06290285cec10a"
+    },
+    "r3/plan.json": {
+      "bytes": 10446,
+      "sha256": "b9078d317f80d89d4e0c2b77d9d9d908bddf4d53156c41c232251d31ee48264e"
+    },
+    "r3/server-base.log.gz": {
+      "bytes": 25860,
+      "sha256": "531163f7666fc43dbcefc9a97c0acb762d7e8cef1a3de019f7bc1100e53b1294"
+    },
+    "r3/serving-identity-base.json": {
+      "bytes": 1146,
+      "sha256": "f888b133ec758907d833db26194c8730be5d32bb00f781e9fa44ef0de69132b3"
+    },
+    "r3/summary.json": {
+      "bytes": 17983,
+      "sha256": "0abd2853aaab9d6b33a17801625a046502385449b4f2bf1d58fad722a47ca8f7"
+    },
+    "r3/train.log.gz": {
+      "bytes": 1852,
+      "sha256": "f05bf16d704f79582f0a818c0ed73fa1c97d28a4429d59ca1345d104ef04663d"
+    }
+  },
+  "stored_artifacts": {
+    "cpu-cli-probe.json": {
+      "bytes": 6627,
+      "sha256": "2617e8ce753ce72a2da58224234d0082866d41701540974c60365ab0597e2e51"
+    },
+    "cpu-cli-probe.py": {
+      "bytes": 5368,
+      "sha256": "b55cfce9e8358e53611644809bcab59536d9bd26c00f58237c7ca4601ae7f9ba"
+    },
+    "r2/app-final.log.gz": {
+      "bytes": 1959,
+      "sha256": "905aca27d108a169404722105a1f07e9412587472a57ec178649633d6aefd8e4"
+    },
+    "r2/plan.json": {
+      "bytes": 10446,
+      "sha256": "746853155af3ec4b677e4da3e5ec7db5f3e83c34f0d711f60aba101784b4105f"
+    },
+    "r2/train.log.gz": {
+      "bytes": 362,
+      "sha256": "617801177a5afc8b345930ef6d5fa9b19232c4b05bd8e272df6d34ffe248fae2"
+    },
+    "r3/metadata.json": {
+      "bytes": 100,
+      "sha256": "abc3b14cc9e6d2cf01e87d3e77d42be913a536cef85a65c8cb06290285cec10a"
+    },
+    "r3/plan.json": {
+      "bytes": 10446,
+      "sha256": "b9078d317f80d89d4e0c2b77d9d9d908bddf4d53156c41c232251d31ee48264e"
+    },
+    "r3/server-base.log.gz": {
+      "bytes": 7065,
+      "sha256": "573770c37082058a94719fa360a090ec35df4eaa3e6b925c357323ccb3ac9391"
+    },
+    "r3/serving-identity-base.json": {
+      "bytes": 1146,
+      "sha256": "f888b133ec758907d833db26194c8730be5d32bb00f781e9fa44ef0de69132b3"
+    },
+    "r3/summary.json": {
+      "bytes": 17983,
+      "sha256": "0abd2853aaab9d6b33a17801625a046502385449b4f2bf1d58fad722a47ca8f7"
+    },
+    "r3/train.log.gz": {
+      "bytes": 640,
+      "sha256": "2983afee69b38326a037f94f7e4d24b6f7afb67c3766c264b5c15bf7ee1d5b77"
+    },
+    "upstream-references.json": {
+      "bytes": 857,
+      "sha256": "dbd760e748ef4fb41f9b1adba3c9ca9b74ee40a848824e9c7d4e966f16444a00"
+    }
+  }
+}
