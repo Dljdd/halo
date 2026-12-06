@@ -19,7 +19,14 @@ try:
 except ImportError:
     HfApi = None
 
-from competition.ledgerpay.training_preflight import MODEL, REVISION, check_checkpoint, check_dataset, machine_report
+from competition.ledgerpay.training_preflight import (
+    MODEL,
+    REVISION,
+    check_checkpoint,
+    check_dataset,
+    machine_report,
+    verify_aligned_runtime,
+)
 
 CONFIG_KEYS = frozenset(
     {
@@ -97,10 +104,16 @@ ROOT_FILES = frozenset(
 )
 PACKAGE_FILES = frozenset({"__init__.py", "run_smoke.py", "training_preflight.py"})
 TRAINING_STEPS = (2, 20)
-TRAINING_METHODS = ("sft", "offline-grpo")
+ALIGNED_TRAINING_STEPS = (2, 20, 100)
+TRAINING_METHODS = ("sft", "offline-grpo", "sft-aligned")
+ALIGNED_CONFIG_KEYS = CONFIG_KEYS | {"chat_template", "force_chat_template", "train_on_last_assistant_only"}
+ALIGNED_ROOT_FILES = frozenset(
+    {"gemma-smoke.yaml", "gemma-aligned.jinja", "alignment-manifest.json", "source-trajectories.jsonl"}
+)
+ALIGNED_PACKAGE_FILES = PACKAGE_FILES | {"training_alignment.py", "domain.py", "protocol.py"}
 
 
-def bundle_inventory(bundle: Path) -> dict:
+def bundle_inventory(bundle: Path, method: str = "sft") -> dict:
     """Hash an allowlisted, regular-file-only input bundle; refuse core overrides and secret-file paths."""
     if bundle.is_symlink() or not bundle.is_dir():
         raise ValueError("Input bundle must be an existing regular directory")
@@ -112,13 +125,33 @@ def bundle_inventory(bundle: Path) -> dict:
             and any(part.startswith(".") or part in ("halo", "__pycache__") for part in relative.parts)
         ):
             raise ValueError("Bundle contains a symlink, hidden path, cache or Halo override")
+        if (
+            method == "sft-aligned"
+            and path.is_dir()
+            and str(relative)
+            not in (
+                "aligned-dataset",
+                "aligned-dataset/train",
+                "aligned-dataset/test",
+                "competition",
+                "competition/ledgerpay",
+            )
+        ):
+            raise ValueError("Aligned bundle contains an unsupported directory")
         if path.is_dir():
             continue
-        allowed = str(relative) in ROOT_FILES or (
-            relative.parts[:2] == ("competition", "ledgerpay")
-            and len(relative.parts) == 3
-            and path.name in PACKAGE_FILES
+        roots = ALIGNED_ROOT_FILES if method == "sft-aligned" else ROOT_FILES
+        packages = ALIGNED_PACKAGE_FILES if method == "sft-aligned" else PACKAGE_FILES
+        allowed = str(relative) in roots or (
+            relative.parts[:2] == ("competition", "ledgerpay") and len(relative.parts) == 3 and path.name in packages
         )
+        if method == "sft-aligned":
+            allowed |= str(relative) == "aligned-dataset/dataset_dict.json" or bool(
+                re.fullmatch(
+                    r"aligned-dataset/(train|test)/(state\.json|dataset_info\.json|data-\d{5}-of-\d{5}\.arrow)",
+                    str(relative),
+                )
+            )
         if not path.is_file() or not allowed or path.stat().st_size > 10_000_000:
             raise ValueError("Bundle contains an unsupported path or a file over 10 MB")
         files[str(relative)] = {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
@@ -138,21 +171,24 @@ def build_plan(
     steps: int = 2,
     method: str = "sft",
 ) -> dict:
-    if type(steps) is not int or steps not in TRAINING_STEPS:
-        raise ValueError("Training steps must be 2 or 20")
     if method not in TRAINING_METHODS:
-        raise ValueError("Training method must be sft or offline-grpo")
-    inventory = bundle_inventory(bundle)
-    data_name = "train.jsonl" if method == "sft" else "offline-grpo.jsonl"
+        raise ValueError("Training method must be sft or offline-grpo; aligned training uses sft-aligned")
+    if type(steps) is not int or steps not in (ALIGNED_TRAINING_STEPS if method == "sft-aligned" else TRAINING_STEPS):
+        raise ValueError("Training steps must be 2 or 20; only sft-aligned also permits 100")
+    inventory = bundle_inventory(bundle, method)
+    data_name = {"sft": "train.jsonl", "offline-grpo": "offline-grpo.jsonl", "sft-aligned": "aligned-dataset"}[method]
     required_files = {
         data_name,
         "gemma-smoke.yaml",
         "competition/ledgerpay/run_smoke.py",
         "competition/ledgerpay/training_preflight.py",
     }
+    if method == "sft-aligned":
+        required_files.remove(data_name)
+        required_files |= ALIGNED_ROOT_FILES | {f"competition/ledgerpay/{name}" for name in ALIGNED_PACKAGE_FILES}
     if not required_files <= set(inventory["files"]):
         raise ValueError("Input bundle is missing the runner, preflight, data or config")
-    if set(inventory["files"]) & {"train.jsonl", "offline-grpo.jsonl"} != {data_name}:
+    if method != "sft-aligned" and set(inventory["files"]) & {"train.jsonl", "offline-grpo.jsonl"} != {data_name}:
         raise ValueError("Input bundle must contain only the selected method's dataset")
     if expected_hash is not None and expected_hash != inventory["sha256"]:
         raise ValueError("Input bundle SHA256 differs from the reviewed plan")
@@ -164,7 +200,7 @@ def build_plan(
     data, config_path = bundle / data_name, bundle / "gemma-smoke.yaml"
     check_dataset(data, method)
     config = json.loads(config_path.read_text())
-    keys = CONFIG_KEYS if method == "sft" else OFFLINE_CONFIG_KEYS
+    keys = {"sft": CONFIG_KEYS, "offline-grpo": OFFLINE_CONFIG_KEYS, "sft-aligned": ALIGNED_CONFIG_KEYS}[method]
     if not isinstance(config, dict) or set(config) != keys:
         raise ValueError("Smoke config must be the complete candidate recipe serialized as JSON in a .yaml file")
     required = {
@@ -186,7 +222,7 @@ def build_plan(
             "assistant_message_template": "<|turn>model\n",
             "train_on_completions_only": True,
         }
-        if method == "sft"
+        if method in ("sft", "sft-aligned")
         else {
             "loss_type": "dapo",
             "advantage_method": "quantile_norm",
@@ -198,6 +234,16 @@ def build_plan(
             "kl_beta": 0.0,
         }
     )
+    if method == "sft-aligned":
+        required.update(
+            test_size=None,
+            dataset=["/inputs/aligned-dataset"],
+            conversation_field="prompt",
+            chat_template="/inputs/gemma-aligned.jinja",
+            force_chat_template=True,
+            train_on_last_assistant_only=True,
+            assistant_message_template="<|turn>model\n<|channel>thought\n<channel|>",
+        )
     if any(config.get(key) != value or type(config.get(key)) is not type(value) for key, value in required.items()):
         raise ValueError("Smoke config differs from the pinned single-GPU Gemma attention-LoRA candidate")
     output = scratch / run_name
@@ -218,11 +264,13 @@ def build_plan(
         push_to_hub=False,
         trust_remote_code=False,
     )
+    if method == "sft-aligned":
+        config["chat_template"] = str(bundle / "gemma-aligned.jinja")
     if method == "offline-grpo":
         config["generate_eval_examples"] = False
     launch = (
         ["halo", "launch", "sft", str(generated), "-n", "1"]
-        if method == "sft"
+        if method in ("sft", "sft-aligned")
         else [sys.executable, "scripts/training/grpo/offline.py", str(generated)]
     )
     return {
@@ -301,15 +349,55 @@ def _run_phase(command: list[str], root: Path, environment: dict, log: Path, rem
             raise subprocess.CalledProcessError(process.returncode, command)
 
 
+def _alignment_failure(exception: ValueError) -> dict | None:
+    diagnostics = getattr(exception, "diagnostics", None)
+    if not isinstance(diagnostics, dict) or set(diagnostics) not in (
+        {"schema", "passed", "error_type", "failure_frames"},
+        {"schema", "passed", "error_type", "failure_frames", "reason"},
+    ):
+        return None
+    if (
+        type(diagnostics["schema"]) is not int
+        or diagnostics["schema"] != 1
+        or diagnostics["passed"] is not False
+        or not isinstance(diagnostics["error_type"], str)
+        or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,79}", diagnostics["error_type"])
+        or (
+            "reason" in diagnostics
+            and (
+                not isinstance(diagnostics["reason"], str) or not re.fullmatch(r"[a-z_]{1,80}", diagnostics["reason"])
+            )
+        )
+        or not isinstance(diagnostics["failure_frames"], list)
+        or len(diagnostics["failure_frames"]) > 8
+    ):
+        return None
+    for frame in diagnostics["failure_frames"]:
+        if (
+            not isinstance(frame, dict)
+            or set(frame) != {"filename", "function", "line"}
+            or type(frame["line"]) is not int
+            or not 1 <= frame["line"] <= 99_999_999
+            or any(
+                not isinstance(frame[key], str)
+                or not 1 <= len(frame[key]) <= limit
+                or any(ord(character) < 32 or ord(character) == 127 for character in frame[key])
+                for key, limit in (("filename", 256), ("function", 80))
+            )
+        ):
+            return None
+    return diagnostics if len(json.dumps(diagnostics).encode()) <= 8192 else None
+
+
 def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1200) -> dict:
     if timeout_seconds < 1 or timeout_seconds > 1200:
         raise ValueError("Smoke subprocess budget must be 1 to 1200 seconds total")
     steps = plan["config"]["max_steps"]
-    if type(steps) is not int or steps not in TRAINING_STEPS:
-        raise ValueError("Training steps must be 2 or 20")
     method = plan["method"]
     if method not in TRAINING_METHODS:
-        raise ValueError("Training method must be sft or offline-grpo")
+        raise ValueError("Training method must be sft or offline-grpo; aligned training uses sft-aligned")
+    if type(steps) is not int or steps not in (ALIGNED_TRAINING_STEPS if method == "sft-aligned" else TRAINING_STEPS):
+        raise ValueError("Training steps must be 2 or 20; only sft-aligned also permits 100")
     token = os.environ.get("HF_TOKEN", "")
     if token and (
         not token.isascii()
@@ -317,7 +405,7 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
     ):
         raise ValueError("HF_TOKEN contains invalid header characters")
     root, output = Path(plan["halo_root"]), Path(plan["output"])
-    script = "scripts/training/sft.py" if method == "sft" else "scripts/training/grpo/offline.py"
+    script = "scripts/training/sft.py" if method in ("sft", "sft-aligned") else "scripts/training/grpo/offline.py"
     if not (root / script).is_file() or root.is_relative_to(Path(plan["bundle"])):
         raise ValueError("Halo root must be the image's stock checkout outside the input bundle")
     filesystem = verify_local_scratch(Path(plan["scratch"]))
@@ -344,6 +432,23 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
         metadata["preflight"] = machine_report(Path(plan["config"]["dataset"][0]), Path(plan["scratch"]), method, True)
         if not all(check["passed"] for check in metadata["preflight"].values()):
             raise ValueError("Runtime preflight failed")
+        if method == "sft-aligned":
+            try:
+                proof = verify_aligned_runtime(Path(plan["config"]["dataset"][0]), plan["config"], output / "cache/hf")
+            except ValueError as exc:
+                if (diagnostics := _alignment_failure(exc)) is not None:
+                    _save_json(output / "alignment-proof.json", diagnostics)
+                    metadata["alignment_runtime_proof"] = diagnostics
+                raise
+            if (
+                proof.get("passed") is not True
+                or proof.get("supervision_contract") != "native_final_assistant_marker_json_terminator"
+                or proof.get("decision_rows") != metadata["preflight"]["dataset"]["row_count"]
+                or proof.get("split_row_counts") != metadata["preflight"]["dataset"]["split_row_counts"]
+            ):
+                raise ValueError("Actual aligned runtime mask and prefix proof failed")
+            _save_json(output / "alignment-proof.json", proof)
+            metadata["alignment_runtime_proof"] = proof
         if bucket is not None:
             _private_bucket_api(bucket)
         for command, name in zip(plan["commands"], ("train", "resume"), strict=True):
@@ -365,6 +470,9 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
         shutil.copytree(checkpoint, release / checkpoint.name)
         for name in ("smoke.yaml", "train.log", "resume.log"):
             shutil.copy2(output / name, release / name)
+        if method == "sft-aligned":
+            shutil.copy2(output / "alignment-proof.json", release / "alignment-proof.json")
+            shutil.copy2(Path(plan["bundle"]) / "alignment-manifest.json", release / "alignment-manifest.json")
         _save_json(output / "metadata.json", metadata)
         _save_json(release / "metadata.json", metadata)
         if bucket is not None:
@@ -384,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scratch", type=Path, default=Path("/"))
     parser.add_argument("--halo-root", type=Path, default=Path("/workspace"))
     parser.add_argument("--run-name", default="ledgerpay-gemma-smoke")
-    parser.add_argument("--steps", type=int, choices=TRAINING_STEPS, default=2)
+    parser.add_argument("--steps", type=int, choices=ALIGNED_TRAINING_STEPS, default=2)
     parser.add_argument("--method", choices=TRAINING_METHODS, default="sft")
     parser.add_argument("--expected-bundle-sha256")
     parser.add_argument("--private-output-bucket")

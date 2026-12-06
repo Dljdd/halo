@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 from math import isfinite
 from pathlib import Path
 
-from competition.ledgerpay.run_smoke import TRAINING_METHODS, TRAINING_STEPS, build_plan, bundle_inventory
+from competition.ledgerpay.run_smoke import ALIGNED_TRAINING_STEPS, TRAINING_METHODS, build_plan, bundle_inventory
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 RESOURCE_PARAMETERS = (
@@ -237,7 +237,7 @@ def modal_plan(
     names = [volume] + ([hf_secret] if hf_secret is not None else [])
     if any(not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}", name) for name in names):
         raise ValueError("Volume and secret must be Modal resource names")
-    inventory = bundle_inventory(bundle)
+    inventory = bundle_inventory(bundle, method)
     build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"), steps=steps, method=method)
     record = billing_evidence(billing_file, workspace) if billing_file is not None else None
     command = [
@@ -303,6 +303,7 @@ def modal_plan(
 
 def _make_worker(volume):
     persist_failure = build_failure_writer()
+    persist_aligned_failure = build_failure_writer(("train.log", "resume.log", "alignment-proof.json"))
 
     # Serialize this closure by value; the full checkout is never a Modal source mount.
     def worker(plan: dict) -> dict:
@@ -338,6 +339,8 @@ def _make_worker(volume):
             if metadata.get("status") != "complete" or metadata.get("training_verified") is not True:
                 raise ValueError("Only verified completed artifacts may be persisted")
             expected = {f"checkpoint-{plan['steps']}", "smoke.yaml", "train.log", "resume.log", "metadata.json"}
+            if plan["method"] == "sft-aligned":
+                expected |= {"alignment-proof.json", "alignment-manifest.json"}
             if {path.name for path in release.iterdir()} != expected:
                 raise ValueError("Completed artifact inventory differs from the runner contract")
             if any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in release.rglob("*")):
@@ -356,7 +359,8 @@ def _make_worker(volume):
             try:
                 if created_destination:
                     shutil.rmtree(destination)
-                persist_failure(scratch / plan["run_name"], destination, volume, exc)
+                writer = persist_aligned_failure if plan["method"] == "sft-aligned" else persist_failure
+                writer(scratch / plan["run_name"], destination, volume, exc)
             except Exception as diagnostic_error:
                 sys.stderr.write(f"Failure diagnostics unavailable: {type(diagnostic_error).__name__}\n")
             raise RuntimeError("Smoke worker failed; inspect sanitized failure diagnostics") from None
@@ -366,7 +370,7 @@ def _make_worker(volume):
 
 def submit(plan: dict, expected_plan_sha256: str) -> dict:
     """Submit only after matching the full reviewed plan and staging its allowlisted inputs."""
-    if bundle_inventory(Path(plan["bundle"])) != plan["bundle_inventory"]:
+    if bundle_inventory(Path(plan["bundle"]), plan["method"]) != plan["bundle_inventory"]:
         raise ValueError("Input bundle differs from the reviewed Modal plan")
     actual = modal_plan(
         Path(plan["bundle"]),
@@ -395,7 +399,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             target = staged / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(Path(plan["bundle"]) / relative, target)
-        if bundle_inventory(staged) != plan["bundle_inventory"]:
+        if bundle_inventory(staged, plan["method"]) != plan["bundle_inventory"]:
             raise ValueError("Bundle changed while staging reviewed inputs")
         app = modal.App(f"ledgerpay-smoke-{plan['run_name']}")
         image = (
@@ -423,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--run-name", required=True)
-    parser.add_argument("--steps", type=int, choices=TRAINING_STEPS, default=2)
+    parser.add_argument("--steps", type=int, choices=ALIGNED_TRAINING_STEPS, default=2)
     parser.add_argument("--method", choices=TRAINING_METHODS, default="sft")
     parser.add_argument("--volume", required=True)
     parser.add_argument("--hf-secret")

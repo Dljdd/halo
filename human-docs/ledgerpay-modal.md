@@ -145,6 +145,17 @@ checkpoint 19, requires a newly saved checkpoint 20, and persists only checkpoin
 20 with the logs and metadata. The 20-minute training/resume budget and 30-minute
 function limit stay the same; selecting more steps does not extend either limit.
 
+For the separate aligned experiment, use `--method sft-aligned --steps 100` in both
+plan generation and submission. Follow the exact binary bundle and all-row runtime
+proof requirements in [training preparation](ledgerpay-training.md#explicit-aligned-sft-experiment).
+Aligned planning requires optional `datasets==5.0.1` to read and verify the actual
+Arrow files; it never accepts a manifest as a substitute. The method, source code,
+every shard, recipe, and step count are hashed into the reviewed plan. A failed
+runtime prefix or label proof prevents training. Completed artifacts additionally
+contain `alignment-proof.json` and `alignment-manifest.json`. The same private
+2 GiB artifact cap, 20-minute inner budget, 30-minute function cap, single container,
+no retries, and credits-only billing checks apply.
+
 The default method is `sft`. Select `--method offline-grpo` during both plan generation and
 submission for the separate RL experiment. The method is hashed with its input data and recipe,
 and the controller uses stock Halo's offline entrypoint without generating or scoring new

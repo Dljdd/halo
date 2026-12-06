@@ -161,6 +161,39 @@ payloads or credentials. GPU training and resume were exercised by the recorded 
 runs; optional private-bucket sync remains untested. A completed smoke run establishes neither model quality
 nor merge/serving compatibility.
 
+## Explicit aligned SFT experiment
+
+The separate `--method sft-aligned` mode requires the reviewed
+[alignment contract](ledgerpay-training-alignment.md). It accepts 2, 20, or 100 steps;
+the legacy SFT and offline GRPO modes still accept only 2 or 20. A 100-step run
+saves steps 99 and 100, moves the initial final checkpoint aside, and replays step
+100 from checkpoint 99 before retaining the fresh final checkpoint.
+
+Its input bundle contains `source-trajectories.jsonl`, `gemma-aligned.jinja`,
+`alignment-manifest.json`, the JSON-serialized aligned recipe as `gemma-smoke.yaml`,
+and the actual `aligned-dataset/{train,test}` DatasetDict files. Include only
+`__init__.py`, `run_smoke.py`, `training_preflight.py`, `training_alignment.py`,
+`domain.py`, and `protocol.py` under `competition/ledgerpay`. Each shard and other
+file must be at most 10 MB; use an 8 MB shard target. The entire bundle must be at
+most 100 MB. Extra receipts, fixture answers, credentials, caches, symlinks, and
+Halo overrides are rejected.
+
+Unlike the legacy standard-library dry run, aligned planning requires the pinned
+optional `datasets==5.0.1` SDK. It reconstructs every decision row from unique full
+source trajectories, verifies the whole-case train/test split and manifest hashes,
+and compares actual loaded Arrow rows and their order against that reconstruction.
+`test_size: null` preserves these explicit splits. The reviewed recipe forces the
+derived chat template and trains only the last assistant action in each row.
+
+Before weights or training, execution downloads and hashes only the pinned public
+tokenizer assets and runs the stock loader/collator proof on every row. That proof
+must establish exact production-prefix equality and native supervision of the final
+assistant marker/prefill, JSON, and terminator, with all prior history and padding
+masked. A supplied receipt cannot replace execution. The proof and manifest are
+retained beside completed artifacts. The preflight, proof, training, and resume
+share the existing 1,200-second budget; the Modal function remains capped at 1,800
+seconds. This mode establishes no improvement until matched evaluation succeeds.
+
 ## Merge and evaluate
 
 Use the base's `merge-peft-adapters` tool to produce a standalone model. Its streaming mode avoids

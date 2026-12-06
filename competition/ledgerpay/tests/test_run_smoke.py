@@ -1,5 +1,6 @@
 """Offline smoke planning, local-storage guards and subprocess lifecycle checks."""
 
+import importlib.util
 import io
 import json
 import os
@@ -23,8 +24,8 @@ from competition.ledgerpay.run_smoke import (
     sync_completed,
     verify_local_scratch,
 )
-from competition.ledgerpay.tests.test_training_preflight import _checkpoint
-from competition.ledgerpay.training_preflight import MODEL, REVISION
+from competition.ledgerpay.tests.test_training_preflight import _aligned_bundle, _checkpoint
+from competition.ledgerpay.training_preflight import MODEL, REVISION, check_dataset
 
 
 class SmokeRunnerTests(unittest.TestCase):
@@ -86,6 +87,131 @@ class SmokeRunnerTests(unittest.TestCase):
         (self.bundle / "offline-grpo.jsonl").write_text((json.dumps(row) + "\n") * 10)
         (self.halo / "scripts/training/grpo").mkdir()
         (self.halo / "scripts/training/grpo/offline.py").write_text("# Offline fixture, no trainer")
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_only_explicit_aligned_mode_allows_100_steps_and_null_split(self):
+        with self.assertRaises(ValueError):
+            build_plan(self.bundle, self.root, "ordinary-100", self.halo, steps=100)
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        plan = build_plan(bundle, self.root, "aligned-100", self.halo, steps=100, method="sft-aligned")
+        self.assertEqual(100, plan["config"]["max_steps"])
+        self.assertIsNone(plan["config"]["test_size"])
+        self.assertTrue(plan["config"]["force_chat_template"])
+        self.assertTrue(plan["config"]["train_on_last_assistant_only"])
+        self.assertEqual(str(bundle / "gemma-aligned.jinja"), plan["config"]["chat_template"])
+        self.assertTrue(plan["commands"][1][-1].endswith("checkpoint-99"))
+        self.assertIn("aligned-dataset/train/data-00000-of-00001.arrow", plan["inventory"]["files"])
+        with self.assertRaises(ValueError):
+            bundle_inventory(bundle)
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_aligned_config_and_input_receipts_cannot_weaken_the_loss_contract(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        path = bundle / "gemma-smoke.yaml"
+        original = json.loads(path.read_text())
+        for key, value in (
+            ("test_size", 0.1),
+            ("force_chat_template", False),
+            ("train_on_last_assistant_only", False),
+            ("assistant_message_template", "<|turn>model\n"),
+        ):
+            changed = {**original, key: value}
+            path.write_text(json.dumps(changed))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                build_plan(bundle, self.root, "bad-aligned", self.halo, method="sft-aligned")
+        path.write_text(json.dumps(original))
+        (bundle / "alignment-proof.json").write_text('{"passed":true}')
+        with self.assertRaises(ValueError):
+            build_plan(bundle, self.root, "receipt", self.halo, method="sft-aligned")
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_aligned_100_step_resume_requires_fresh_checkpoint_100_and_actual_proof(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        plan = build_plan(bundle, self.root, "aligned-100", self.halo, steps=100, method="sft-aligned")
+        output = Path(plan["output"])
+        dataset = check_dataset(bundle / "aligned-dataset", "sft-aligned")
+        proof = {
+            "passed": True,
+            "decision_rows": 8,
+            "split_row_counts": {"train": 6, "test": 2},
+            "supervision_contract": "native_final_assistant_marker_json_terminator",
+        }
+        calls = []
+
+        def phase(command, root, environment, log, remaining):
+            calls.append(command)
+            log.write_text("Offline control-flow fixture; no Halo training or proof executed")
+            (output / "checkpoints").mkdir(exist_ok=True)
+            if len(calls) == 2:
+                self.assertFalse((output / "checkpoints/checkpoint-100").exists())
+                self.assertTrue((output / "initial-checkpoint-100").is_dir())
+            for step in (99, 100):
+                checkpoint = output / f"checkpoints/checkpoint-{step}"
+                if not checkpoint.exists():
+                    _checkpoint(checkpoint)
+                    (checkpoint / "trainer_state.json").write_text(json.dumps({"global_step": step}))
+                    for name in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+                        (checkpoint / name).write_bytes(b"offline fixture")
+
+        with (
+            patch("competition.ledgerpay.run_smoke.machine_report", return_value={"dataset": dataset}),
+            patch("competition.ledgerpay.run_smoke.verify_aligned_runtime", return_value=proof) as verifier,
+            patch("competition.ledgerpay.run_smoke._run_phase", side_effect=phase),
+        ):
+            result = run_smoke(plan)
+        self.assertTrue(result["training_verified"])
+        self.assertEqual(2, len(calls))
+        verifier.assert_called_once()
+        release = output / "complete-artifacts"
+        self.assertTrue((release / "checkpoint-100/trainer_state.json").is_file())
+        self.assertTrue((release / "alignment-proof.json").is_file())
+        self.assertTrue((release / "alignment-manifest.json").is_file())
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_failed_or_incomplete_runtime_mask_proof_prevents_any_training(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        dataset = check_dataset(bundle / "aligned-dataset", "sft-aligned")
+        for index, proof in enumerate(({"passed": False}, {"passed": True, "decision_rows": 1})):
+            plan = build_plan(bundle, self.root, f"failed-proof-{index}", self.halo, method="sft-aligned")
+            with (
+                patch("competition.ledgerpay.run_smoke.machine_report", return_value={"dataset": dataset}),
+                patch("competition.ledgerpay.run_smoke.verify_aligned_runtime", return_value=proof),
+                patch("competition.ledgerpay.run_smoke._run_phase") as trainer,
+                self.assertRaises(ValueError),
+            ):
+                run_smoke(plan)
+            trainer.assert_not_called()
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_bounded_runtime_failure_frames_are_saved_without_exception_payload(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        dataset = check_dataset(bundle / "aligned-dataset", "sft-aligned")
+        diagnostics = {
+            "schema": 1,
+            "passed": False,
+            "error_type": "ValueError",
+            "failure_frames": [{"filename": "training_alignment.py", "function": "verify", "line": 10}],
+            "reason": "mask_mismatch",
+        }
+        for index, record in enumerate((diagnostics, {**diagnostics, "message": "unsafe backend text"})):
+            error = ValueError("unsafe backend text")
+            error.diagnostics = record
+            plan = build_plan(bundle, self.root, f"failure-frames-{index}", self.halo, method="sft-aligned")
+            with (
+                patch("competition.ledgerpay.run_smoke.machine_report", return_value={"dataset": dataset}),
+                patch("competition.ledgerpay.run_smoke.verify_aligned_runtime", side_effect=error),
+                patch("competition.ledgerpay.run_smoke._run_phase") as trainer,
+                self.assertRaises(ValueError),
+            ):
+                run_smoke(plan)
+            trainer.assert_not_called()
+            output = Path(plan["output"])
+            metadata_text = (output / "metadata.json").read_text()
+            self.assertNotIn("unsafe backend text", metadata_text)
+            self.assertEqual(index == 0, (output / "alignment-proof.json").exists())
+            if index == 0:
+                self.assertEqual(diagnostics, json.loads((output / "alignment-proof.json").read_text()))
+                self.assertEqual(diagnostics, json.loads(metadata_text)["alignment_runtime_proof"])
 
     def test_dry_run_is_read_only_and_starts_no_child_or_api(self):
         out = io.StringIO()

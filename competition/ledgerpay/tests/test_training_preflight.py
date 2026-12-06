@@ -1,7 +1,10 @@
 """Offline rejection checks for missing hardware, incomplete saves and unmatched evaluations."""
 
+import hashlib
+import importlib.util
 import io
 import json
+import shutil
 import struct
 import tempfile
 import unittest
@@ -22,6 +25,77 @@ from competition.ledgerpay.training_preflight import (
     main,
     model_access,
 )
+
+
+def _aligned_bundle(path: Path) -> Path:
+    """Create genuine small Arrow splits for controller checks, without tokenizer or Halo execution."""
+    from datasets import Dataset, DatasetDict  # noqa: PLC0415 — optional pinned binary-fixture SDK.
+
+    from competition.ledgerpay.tests.test_training_alignment import trajectory  # noqa: PLC0415 — aligned fixture only.
+    from competition.ledgerpay.training_alignment import (  # noqa: PLC0415 — aligned fixture only.
+        PRISTINE_TEMPLATE_SHA256,
+        case_splits,
+        decision_rows,
+        trajectory_case_id,
+    )
+
+    path.mkdir()
+    source = Path(__file__).resolve().parents[1]
+    package = path / "competition/ledgerpay"
+    package.mkdir(parents=True)
+    for name in (
+        "__init__.py",
+        "run_smoke.py",
+        "training_preflight.py",
+        "training_alignment.py",
+        "domain.py",
+        "protocol.py",
+    ):
+        shutil.copyfile(source / name, package / name)
+    shutil.copyfile(source / "gemma-sft-aligned.yaml", path / "gemma-smoke.yaml")
+    (path / "gemma-aligned.jinja").write_text("Offline fixture; actual runtime proof must verify the real template")
+    rows = [trajectory(f"aligned-case-{index}") for index in range(4)]
+    source_path = path / "source-trajectories.jsonl"
+    source_path.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+    splits = case_splits(rows, 1, 42)
+    decisions = {
+        name: [decision for row in cases for decision in decision_rows(row)] for name, cases in splits.items()
+    }
+    DatasetDict({name: Dataset.from_list(values) for name, values in decisions.items()}).save_to_disk(
+        str(path / "aligned-dataset"), max_shard_size="1MB"
+    )
+    manifest = {
+        "schema": 1,
+        "model": MODEL,
+        "revision": REVISION,
+        "datasets_version": "5.0.1",
+        "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "split_seed": 42,
+        "validation_cases": 1,
+        "template_sha256": hashlib.sha256((path / "gemma-aligned.jinja").read_bytes()).hexdigest(),
+        "pristine_template_sha256": PRISTINE_TEMPLATE_SHA256,
+        "tokenizer_files": {
+            "tokenizer.json": "0" * 64,
+            "tokenizer_config.json": "1" * 64,
+            "chat_template.jinja": PRISTINE_TEMPLATE_SHA256,
+        },
+        "splits": {
+            name: {
+                "case_ids": [trajectory_case_id(row) for row in cases],
+                "case_count": len(cases),
+                "row_count": len(decisions[name]),
+                "source_row_sha256": {
+                    trajectory_case_id(row): hashlib.sha256(
+                        json.dumps(row, sort_keys=True, separators=(",", ":")).encode()
+                    ).hexdigest()
+                    for row in cases
+                },
+            }
+            for name, cases in splits.items()
+        },
+    }
+    (path / "alignment-manifest.json").write_text(json.dumps(manifest, sort_keys=True))
+    return path
 
 
 def _checkpoint(path: Path) -> None:
@@ -90,6 +164,10 @@ class TrainingPreflightTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+
+    def test_aligned_validation_fails_closed_without_optional_binary_sdk(self):
+        with patch.dict("sys.modules", {"datasets": None}), self.assertRaisesRegex(ValueError, "datasets==5.0.1"):
+            check_dataset(self.root / "aligned-dataset", "sft-aligned")
 
     def test_missing_release_artifacts_fail_without_claiming_submission_ready(self):
         out = io.StringIO()
@@ -287,6 +365,84 @@ class TrainingPreflightTests(unittest.TestCase):
         result = check_publication_references("https://huggingface.co/spaces/user/report", "user/model", "user/data")
         self.assertTrue(result["passed"])
         self.assertFalse(result["public_access_checked"])
+
+
+@unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires the optional pinned datasets SDK")
+class AlignedDatasetTests(unittest.TestCase):
+    setUp = TrainingPreflightTests.setUp
+
+    def test_actual_arrow_rows_and_whole_case_split_are_verified(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        result = check_dataset(bundle / "aligned-dataset", "sft-aligned")
+        self.assertTrue(result["semantic_arrow_rows_checked"])
+        self.assertEqual({"train": 6, "test": 2}, result["split_row_counts"])
+        self.assertEqual({"train": 3, "test": 1}, result["split_case_counts"])
+        self.assertFalse(result["runtime_mask_proof_executed"])
+
+    def test_real_binary_rows_cannot_be_reordered(self):
+        from datasets import DatasetDict, load_from_disk  # noqa: PLC0415
+
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        data = bundle / "aligned-dataset"
+        loaded = load_from_disk(str(data))
+        DatasetDict({"train": loaded["train"].select(list(reversed(range(6)))), "test": loaded["test"]}).save_to_disk(
+            str(bundle / "replacement")
+        )
+        del loaded
+        shutil.rmtree(data)
+        (bundle / "replacement").rename(data)
+        with self.assertRaisesRegex(ValueError, "Actual Arrow rows or order"):
+            check_dataset(data, "sft-aligned")
+
+    def test_actual_binary_train_rows_cannot_replace_validation_rows(self):
+        from datasets import DatasetDict, load_from_disk  # noqa: PLC0415
+
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        data = bundle / "aligned-dataset"
+        loaded = load_from_disk(str(data))
+        DatasetDict({"train": loaded["train"], "test": loaded["train"].select([0, 1])}).save_to_disk(
+            str(bundle / "replacement")
+        )
+        del loaded
+        shutil.rmtree(data)
+        (bundle / "replacement").rename(data)
+        with self.assertRaisesRegex(ValueError, "Actual Arrow rows or order"):
+            check_dataset(data, "sft-aligned")
+
+    def test_arrow_state_traversal_and_symlink_metadata_fail_before_loading(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        data = bundle / "aligned-dataset"
+        state = data / "train/state.json"
+        original = state.read_text()
+        value = json.loads(original)
+        value["_data_files"] = [{"filename": "../../private.arrow"}]
+        state.write_text(json.dumps(value))
+        with patch("datasets.load_from_disk") as loader, self.assertRaises(ValueError):
+            check_dataset(data, "sft-aligned")
+        loader.assert_not_called()
+        state.unlink()
+        outside = self.root / "outside-state.json"
+        outside.write_text(original)
+        state.symlink_to(outside)
+        with patch("datasets.load_from_disk") as loader, self.assertRaisesRegex(ValueError, "symlink"):
+            check_dataset(data, "sft-aligned")
+        loader.assert_not_called()
+
+    def test_source_and_group_declarations_cannot_be_changed_independently(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        path = bundle / "alignment-manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["splits"]["test"]["case_ids"] = manifest["splits"]["train"]["case_ids"][:1]
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "whole-case split"):
+            check_dataset(bundle / "aligned-dataset", "sft-aligned")
+
+    def test_source_trace_bytes_are_bound_to_the_manifest(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        source = bundle / "source-trajectories.jsonl"
+        source.write_text(source.read_text() + "\n")
+        with self.assertRaisesRegex(ValueError, "differs from its reviewed manifest"):
+            check_dataset(bundle / "aligned-dataset", "sft-aligned")
 
 
 if __name__ == "__main__":

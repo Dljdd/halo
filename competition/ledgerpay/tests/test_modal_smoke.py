@@ -1,6 +1,7 @@
 """Offline checks for the Modal submission boundary and durable artifact inventory."""
 
 import builtins
+import importlib.util
 import io
 import json
 import os
@@ -21,6 +22,7 @@ from competition.ledgerpay.modal_smoke import (
     submit,
 )
 from competition.ledgerpay.tests import test_run_smoke
+from competition.ledgerpay.tests.test_training_preflight import _aligned_bundle
 
 
 class ModalSmokeTests(unittest.TestCase):
@@ -62,6 +64,22 @@ class ModalSmokeTests(unittest.TestCase):
             steps=steps,
             method=method,
         )
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_aligned_100_budget_and_binary_inputs_are_explicitly_reviewed(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        plan = modal_plan(bundle, "aligned-100", "ledgerpay-private", steps=100, method="sft-aligned")
+        self.assertEqual(["--steps", "100", "--method", "sft-aligned"], plan["command"][-4:])
+        self.assertIn("aligned-dataset/test/data-00000-of-00001.arrow", plan["bundle_inventory"]["files"])
+        self.assertEqual(1200, plan["training_timeout_seconds"])
+        self.assertEqual(1800, plan["resources"]["timeout"])
+        self.assertEqual(0, plan["resources"]["retries"])
+        self.assertEqual(1, plan["resources"]["max_containers"])
+        changed = {**plan, "steps": 20}
+        with self.assertRaises(ValueError):
+            submit(changed, plan["sha256"])
+        with self.assertRaises(ValueError):
+            modal_plan(bundle, "bad-default", "ledgerpay-private", steps=100)
 
     def test_dry_run_never_imports_modal_or_starts_a_process(self):
         out = io.StringIO()
