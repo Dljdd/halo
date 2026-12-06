@@ -85,14 +85,19 @@ fresh cases for development before selecting checkpoints or changing settings.
 | `escalate` | Available evidence remains insufficient after useful disclosed lookups or budget exhaustion. |
 
 Cover on-ramps, off-ramps and swaps, with varied assets, amounts, record order and
-identifiers. Include empty or unavailable first observations and teach the
+identifiers. Exercise both provider and chain lookup routes, using the existing
+leg kinds `source_transfer`, `destination_transfer`, `deposit` and `payout`.
+Keep the current output enums. Include empty or unavailable first observations and teach the
 appropriate remaining disclosed lookup. An empty result alone cannot establish
 failure. Include uncertainty at exhausted budgets and distinguish source-leg
 finality from completion of an entire swap. Keep `resubmit_payment` excluded.
 
 Every established per-leg balance needs an explicit numeric target, including
 fully settled legs and source legs of incomplete swaps. Unknown balances stay
-absent. Future grading must require these targets when established, rather than
+absent. Compute fee-adjusted net amounts with integers in the asset's minor
+units, and include multi-leg settlement arrays. A globally unresolved case can
+still establish a balance on an unaffected leg; retain that supported balance
+without inventing amounts for other legs. Future grading must require these targets when established, rather than
 accepting an empty array because the expected array was omitted. Preserve the
 old grader and comparison; version any new scoring contract before measuring a
 changed candidate.
