@@ -1,0 +1,234 @@
+{
+  "all_apps_inactive": true,
+  "all_environment_app_metadata": [
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-aligned-100",
+      "environment": "main",
+      "id": "ap-ONGn30ZNsxZ60QoNynRRXs",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-alignment-full-cpu-proof",
+      "environment": "main",
+      "id": "ap-z8NU71IZaGQFdj8NnaP4Gf",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-alignment-cpu-proof",
+      "environment": "main",
+      "id": "ap-T43nso7MpO7Vy5ExIjW9B7",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-evaluation-ledgerpay-development-sft20-01",
+      "environment": "main",
+      "id": "ap-4GVKNxq4lfJdYzttjiT5Jp",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-alignment-cpu-proof",
+      "environment": "main",
+      "id": "ap-XUWfJGfUBqqXXk7SYt9aM8",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-full-checkout-cpu-conventions",
+      "environment": "main",
+      "id": "ap-rD19tE4t5De21okm0HV9kt",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    }
+  ],
+  "checked_at_utc": "2026-12-06T13:36:05.480589+00:00",
+  "deletion_performed": false,
+  "environment": "main",
+  "expected_old_checkpoint_metadata_sha256": "d83fd50c13f5be1b17b33d6017bd79ab34e1eade0eeb490e56cbb246d38a4dda",
+  "expected_old_provenance_sha256": "c21780b87016b38f312378af3c7f7bc524224348a340e20178dbbf2c97839c49",
+  "jobs_started": false,
+  "other_root_entries": [
+    {
+      "path": "ledgerpay-gemma-export-20-failure-artifacts",
+      "size": 0,
+      "type": 2
+    }
+  ],
+  "provider_content_hashes_recomputed": false,
+  "provider_file_contents_read": false,
+  "purpose": "read_only_old_export_cleanup_verification",
+  "schema": 1,
+  "source_script_sha256": "99726538a5473843ae9192f94b0026209d15251f2298ab6cc45c5e71bfcdea0c",
+  "target": "/ledgerpay-gemma-export-20-r2",
+  "target_directories": [
+    "merged",
+    "merged/original_adapter_config"
+  ],
+  "target_file_bytes": 51644368218,
+  "target_file_count": 23,
+  "target_files": {
+    "checkpoint-metadata.json": 12038,
+    "merged/.gitattributes": 1708,
+    "merged/README.md": 27992,
+    "merged/chat_template.jinja": 18683,
+    "merged/config.json": 3815,
+    "merged/generation_config.json": 208,
+    "merged/model-00001-of-00011.safetensors": 4739268972,
+    "merged/model-00002-of-00011.safetensors": 4876969118,
+    "merged/model-00003-of-00011.safetensors": 4884578534,
+    "merged/model-00004-of-00011.safetensors": 4876969118,
+    "merged/model-00005-of-00011.safetensors": 4884578518,
+    "merged/model-00006-of-00011.safetensors": 4369458206,
+    "merged/model-00007-of-00011.safetensors": 4884578534,
+    "merged/model-00008-of-00011.safetensors": 4369458206,
+    "merged/model-00009-of-00011.safetensors": 4876969070,
+    "merged/model-00010-of-00011.safetensors": 4884578470,
+    "merged/model-00011-of-00011.safetensors": 3964601754,
+    "merged/model.safetensors.index.json": 103158,
+    "merged/original_adapter_config/adapter_config.json": 7742,
+    "merged/processor_config.json": 1689,
+    "merged/tokenizer.json": 32169626,
+    "merged/tokenizer_config.json": 3729,
+    "provenance.json": 9330
+  },
+  "target_metadata": [
+    {
+      "path": "checkpoint-metadata.json",
+      "size": 12038,
+      "type": 1
+    },
+    {
+      "path": "merged",
+      "size": 0,
+      "type": 2
+    },
+    {
+      "path": "merged/.gitattributes",
+      "size": 1708,
+      "type": 1
+    },
+    {
+      "path": "merged/README.md",
+      "size": 27992,
+      "type": 1
+    },
+    {
+      "path": "merged/chat_template.jinja",
+      "size": 18683,
+      "type": 1
+    },
+    {
+      "path": "merged/config.json",
+      "size": 3815,
+      "type": 1
+    },
+    {
+      "path": "merged/generation_config.json",
+      "size": 208,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00001-of-00011.safetensors",
+      "size": 4739268972,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00002-of-00011.safetensors",
+      "size": 4876969118,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00003-of-00011.safetensors",
+      "size": 4884578534,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00004-of-00011.safetensors",
+      "size": 4876969118,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00005-of-00011.safetensors",
+      "size": 4884578518,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00006-of-00011.safetensors",
+      "size": 4369458206,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00007-of-00011.safetensors",
+      "size": 4884578534,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00008-of-00011.safetensors",
+      "size": 4369458206,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00009-of-00011.safetensors",
+      "size": 4876969070,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00010-of-00011.safetensors",
+      "size": 4884578470,
+      "type": 1
+    },
+    {
+      "path": "merged/model-00011-of-00011.safetensors",
+      "size": 3964601754,
+      "type": 1
+    },
+    {
+      "path": "merged/model.safetensors.index.json",
+      "size": 103158,
+      "type": 1
+    },
+    {
+      "path": "merged/original_adapter_config",
+      "size": 0,
+      "type": 2
+    },
+    {
+      "path": "merged/original_adapter_config/adapter_config.json",
+      "size": 7742,
+      "type": 1
+    },
+    {
+      "path": "merged/processor_config.json",
+      "size": 1689,
+      "type": 1
+    },
+    {
+      "path": "merged/tokenizer.json",
+      "size": 32169626,
+      "type": 1
+    },
+    {
+      "path": "merged/tokenizer_config.json",
+      "size": 3729,
+      "type": 1
+    },
+    {
+      "path": "provenance.json",
+      "size": 9330,
+      "type": 1
+    }
+  ],
+  "target_metadata_matches_old_provenance": true,
+  "volume": "ledgerpay-private-exports",
+  "volume_id": "vo-tafSBVnxUssquIv4PoawNB",
+  "workspace": "dylanmoraes1502"
+}

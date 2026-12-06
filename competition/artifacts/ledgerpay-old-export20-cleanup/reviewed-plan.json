@@ -1,0 +1,94 @@
+{
+  "created_at_utc": "2026-12-06T13:31:00.888327+00:00",
+  "deletion_performed": false,
+  "environment": "main",
+  "expected_reclaimed_logical_bytes": 51644368218,
+  "expected_target_directories": [
+    "merged",
+    "merged/original_adapter_config"
+  ],
+  "expected_target_files": {
+    "checkpoint-metadata.json": 12038,
+    "merged/.gitattributes": 1708,
+    "merged/README.md": 27992,
+    "merged/chat_template.jinja": 18683,
+    "merged/config.json": 3815,
+    "merged/generation_config.json": 208,
+    "merged/model-00001-of-00011.safetensors": 4739268972,
+    "merged/model-00002-of-00011.safetensors": 4876969118,
+    "merged/model-00003-of-00011.safetensors": 4884578534,
+    "merged/model-00004-of-00011.safetensors": 4876969118,
+    "merged/model-00005-of-00011.safetensors": 4884578518,
+    "merged/model-00006-of-00011.safetensors": 4369458206,
+    "merged/model-00007-of-00011.safetensors": 4884578534,
+    "merged/model-00008-of-00011.safetensors": 4369458206,
+    "merged/model-00009-of-00011.safetensors": 4876969070,
+    "merged/model-00010-of-00011.safetensors": 4884578470,
+    "merged/model-00011-of-00011.safetensors": 3964601754,
+    "merged/model.safetensors.index.json": 103158,
+    "merged/original_adapter_config/adapter_config.json": 7742,
+    "merged/processor_config.json": 1689,
+    "merged/tokenizer.json": 32169626,
+    "merged/tokenizer_config.json": 3729,
+    "provenance.json": 9330
+  },
+  "old_provenance": {
+    "byte_identical_git_archive": "competition/artifacts/ledgerpay-export20/retry-r2-provenance.json",
+    "file": "/tmp/ledgerpay-export20-r2-provenance.json",
+    "sha256": "c21780b87016b38f312378af3c7f7bc524224348a340e20178dbbf2c97839c49"
+  },
+  "operation": {
+    "delete_volume_object": false,
+    "method": "Volume.remove_file",
+    "recursive": true,
+    "sdk": "modal==1.7.0"
+  },
+  "postconditions": [
+    "Same Volume ID still exists",
+    "Target is absent from the root listing",
+    "Every protected sibling root entry is unchanged",
+    "Write actual deletion result/time and post-action metadata to a new receipt"
+  ],
+  "protected_other_root_entries": [
+    {
+      "path": "ledgerpay-gemma-export-20-failure-artifacts",
+      "size": 0,
+      "type": 2
+    }
+  ],
+  "protected_resources": [
+    "Volume ledgerpay-private-exports itself and every sibling path",
+    "All datasets and all private HF repositories/Spaces",
+    "All original adapters and resumable checkpoints, including ledgerpay-private-smoke",
+    "All raw reports, logs and provenance archived in Git",
+    "New aligned100 HF backup and every new merged-export destination"
+  ],
+  "required_immediately_before_execution": [
+    "Root reviews and approves this exact target, Volume ID and operation",
+    "Rerun the read-only verification immediately before deletion; require unchanged expected target metadata and all Apps inactive",
+    "No new reader/job starts between verification and removal; if snapshot is older than five minutes, refresh it",
+    "Confirm old adapter/base reconstruction sources and new aligned100 backup remain available as root already verified"
+  ],
+  "reviewed_command_lines": [
+    "volume = modal.Volume.from_name(\"ledgerpay-private-exports\", environment_name=\"main\", create_if_missing=False, version=2)",
+    "volume.hydrate()",
+    "assert volume.object_id == \"vo-tafSBVnxUssquIv4PoawNB\"",
+    "volume.remove_file(\"/ledgerpay-gemma-export-20-r2\", recursive=True)"
+  ],
+  "schema": 1,
+  "status": "prepared_for_root_review_not_executed",
+  "target": "/ledgerpay-gemma-export-20-r2",
+  "verification": {
+    "current_content_hashes_recomputed": false,
+    "file": "/tmp/ledgerpay-old-export-cleanup-readonly.json",
+    "observed_at_utc": "2026-12-06T13:29:13.092467+00:00",
+    "provider_file_contents_read": false,
+    "scope": "Exact current path/regular-file/directory/byte-size metadata match; weight digests are preserved archival provenance, not newly recomputed",
+    "sha256": "8781e8d2e032ac1d0c304e1c6bfc6facac4c7366d83431c7e01b4ae9f8f3227b",
+    "source_script": "/tmp/ledgerpay-old-export-cleanup-readonly.py",
+    "source_script_sha256": "99726538a5473843ae9192f94b0026209d15251f2298ab6cc45c5e71bfcdea0c"
+  },
+  "volume": "ledgerpay-private-exports",
+  "volume_id": "vo-tafSBVnxUssquIv4PoawNB",
+  "workspace": "dylanmoraes1502"
+}

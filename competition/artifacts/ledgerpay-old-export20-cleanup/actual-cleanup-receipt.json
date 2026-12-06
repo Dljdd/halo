@@ -1,0 +1,34 @@
+{
+  "after_root_entries": [
+    {
+      "path": "ledgerpay-gemma-export-20-failure-artifacts",
+      "size": 0,
+      "type": 2
+    }
+  ],
+  "approved_plan_sha256": "b0f53441eaf0fc45808709949bb455c7bd5d925683035d59b4b1a9baf9dc2cbf",
+  "before_checked_at_utc": "2026-12-06T13:37:58.343688+00:00",
+  "before_snapshot_sha256": "d721b0a67dca6ca7c4d19a19978c295c4682a2161a0b2e89152df005a05424be",
+  "deletion_performed": true,
+  "deletion_requested": true,
+  "environment": "main",
+  "finished_at_utc": "2026-12-06T13:37:59.081053+00:00",
+  "logical_bytes_requested_for_removal": 51644368218,
+  "other_deletions_requested": false,
+  "postconditions_passed": true,
+  "protected_sibling_entries_unchanged": true,
+  "provider_jobs_started": false,
+  "purpose": "root_approved_single_old_export_cleanup",
+  "remove_call_started_at_utc": "2026-12-06T13:37:58.519305+00:00",
+  "remove_rpc_returned_success": true,
+  "schema": 1,
+  "source_sha256": "1c0b272e4b0a0411f40ca3d6f86f3c0bc5feb33fe008da1fa4c7ecf3b136f79f",
+  "started_at_utc": "2026-12-06T13:37:55.898437+00:00",
+  "status": "completed",
+  "target": "/ledgerpay-gemma-export-20-r2",
+  "target_absent": true,
+  "volume": "ledgerpay-private-exports",
+  "volume_id": "vo-tafSBVnxUssquIv4PoawNB",
+  "volume_retained": true,
+  "workspace": "dylanmoraes1502"
+}
