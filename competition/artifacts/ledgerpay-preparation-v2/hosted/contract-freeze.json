@@ -1,0 +1,31 @@
+{
+  "evaluation_cases_per_seed": 24,
+  "evaluation_seeds": [
+    101,
+    202,
+    303
+  ],
+  "frozen_at_utc": "2026-12-06T08:14:50.525796+00:00",
+  "generation": {
+    "max_tokens": 768,
+    "temperature": 0
+  },
+  "held_out_families": [
+    "chain_reorg",
+    "contradictory_status",
+    "fee_adjusted_settlement",
+    "unmatched_deposit"
+  ],
+  "hosted_model": "google/gemma-4-26b-a4b-it",
+  "limitations": "Hosted provider routing and exact weight identity are uncontrolled. This is not a base-versus-Halo-trained result.",
+  "protocol_version": 2,
+  "purpose": "frozen_hosted_diagnostic_contract_not_training_comparison",
+  "source_sha256": {
+    "baseline": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+    "domain": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "evaluation": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+    "investigation": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+    "protocol": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "scenarios": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+  }
+}

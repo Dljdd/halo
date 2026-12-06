@@ -1,0 +1,122 @@
+{
+  "dry_run": true,
+  "plan": {
+    "bundle": "/inputs",
+    "commands": [
+      [
+        "halo",
+        "launch",
+        "sft",
+        "/tmp/ledgerpay-gemma-smoke/smoke.yaml",
+        "-n",
+        "1"
+      ],
+      [
+        "halo",
+        "launch",
+        "sft",
+        "/tmp/ledgerpay-gemma-smoke/smoke.yaml",
+        "-n",
+        "1",
+        "--resume_from_checkpoint=/tmp/ledgerpay-gemma-smoke/checkpoints/checkpoint-1"
+      ]
+    ],
+    "config": {
+      "assistant_message_template": "<|turn>model\n",
+      "attn_implementation": "sdpa",
+      "bf16": true,
+      "conversation_field": "prompt",
+      "data_seed": 0,
+      "dataloader_num_workers": 0,
+      "dataset": [
+        "/inputs/train.jsonl"
+      ],
+      "eval_steps": 1,
+      "eval_strategy": "steps",
+      "expert_parallel_size": 1,
+      "gradient_accumulation_steps": 4,
+      "gradient_checkpointing": true,
+      "learning_rate": 0.0001,
+      "logging_steps": 1,
+      "lora_alpha": 32,
+      "lora_r": 16,
+      "lora_target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr_scheduler_type": "cosine",
+      "max_length": 4096,
+      "max_steps": 2,
+      "model_name_or_path": "google/gemma-4-26B-A4B-it",
+      "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "moe_balancing": "none",
+      "output_dir": "/tmp/ledgerpay-gemma-smoke/checkpoints",
+      "packing": false,
+      "pad_token": "<pad>",
+      "per_device_eval_batch_size": 1,
+      "per_device_train_batch_size": 1,
+      "push_to_hub": false,
+      "remove_unused_columns": false,
+      "report_to": "none",
+      "save_only_model": false,
+      "save_steps": 1,
+      "save_strategy": "steps",
+      "save_total_limit": 2,
+      "seed": 0,
+      "test_size": 0.1,
+      "train_on_completions_only": true,
+      "trust_remote_code": false,
+      "use_peft": true,
+      "warmup_steps": 2
+    },
+    "environment": {
+      "HALO_DATA_ROOT": "/tmp/ledgerpay-gemma-smoke",
+      "HF_DATASETS_CACHE": "/tmp/ledgerpay-gemma-smoke/cache/datasets",
+      "HF_HOME": "/tmp/ledgerpay-gemma-smoke/cache/hf",
+      "PYTHONPATH": "/inputs:/workspace",
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+      "TMPDIR": "/tmp/ledgerpay-gemma-smoke/tmp"
+    },
+    "halo_root": "/workspace",
+    "inventory": {
+      "files": {
+        "bundle_manifest.json": {
+          "bytes": 614,
+          "sha256": "a77cffa22e2247a1ffaa8be24d35fb0ae23dd244a75ee594e10ae32f61c51924"
+        },
+        "competition/ledgerpay/__init__.py": {
+          "bytes": 75,
+          "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+        },
+        "competition/ledgerpay/run_smoke.py": {
+          "bytes": 14438,
+          "sha256": "9e398c303a7a11841f85775842aa04f929afc225edc124f056e67da0c41ae239"
+        },
+        "competition/ledgerpay/training_preflight.py": {
+          "bytes": 18523,
+          "sha256": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a"
+        },
+        "dataset_manifest.json": {
+          "bytes": 2570,
+          "sha256": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c"
+        },
+        "gemma-smoke.yaml": {
+          "bytes": 1220,
+          "sha256": "c890652c7ec6e81906f2cf01df29d6d59918d62e174b9051727d61bde8584080"
+        },
+        "train.jsonl": {
+          "bytes": 2709878,
+          "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+        }
+      },
+      "sha256": "d8bbc15e6c51387be0e592936429d3a63c6bbddd15fe3c36aea6302db040e498"
+    },
+    "output": "/tmp/ledgerpay-gemma-smoke",
+    "runtime_preflight_performed": false,
+    "scratch": "/tmp",
+    "training_verified": false
+  },
+  "private_output_bucket": null
+}

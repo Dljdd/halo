@@ -1,0 +1,622 @@
+{
+  "assembled_at_utc": "2026-12-06T08:51:56.693524+00:00",
+  "checks": {
+    "billing_status": {
+      "artifact": "checks/billing-status.json",
+      "launch_ready": false
+    },
+    "machine_readiness": {
+      "artifact": "checks/machine-readiness-600.json",
+      "checks_passed": false,
+      "scope": "expected_negative_local_CPU_readiness_with_network_disabled_and_model_access_unchecked",
+      "submission_ready": false
+    },
+    "modal_account": {
+      "artifact": "checks/modal-account-readiness.json",
+      "authenticated_workspace_matches": true,
+      "credit_expiry_checked": false,
+      "jobs_started": false
+    },
+    "modal_plan": {
+      "artifact": "checks/modal-plan.json",
+      "credits_only_ready": false,
+      "dry_run": true,
+      "training_verified": false
+    },
+    "offline_validation": {
+      "artifact": "checks/offline-validation.json",
+      "training_or_serving_verified": false,
+      "unit_test_count": 182
+    },
+    "smoke_plan": {
+      "artifact": "checks/smoke-plan.json",
+      "dry_run": true,
+      "runtime_preflight_performed": false,
+      "scope": "600_row_minimal_bundle_plan_only",
+      "training_verified": false
+    },
+    "tokenizer": {
+      "artifact": "checks/tokenizer-600.json",
+      "halo_collator_run": false,
+      "loss_mask_validated": false,
+      "maximum_sft_tokens": 1953,
+      "passed": true,
+      "scope": "pinned_template_and_tokenizer_bounds_not_halo_loss_mask_or_model_quality",
+      "sft_row_count": 600
+    }
+  },
+  "datasets": {
+    "eval_count": 600,
+    "eval_families": [
+      "chain_reorg",
+      "contradictory_status",
+      "fee_adjusted_settlement",
+      "unmatched_deposit"
+    ],
+    "manifest": "datasets/dataset_manifest.json",
+    "publication_status_at_assembly": "temporary_local_data_awaiting_private_HuggingFace_upload; not a published competition dataset",
+    "raw_datasets_copied": false,
+    "raw_temporary_files": [
+      {
+        "bytes": 537279,
+        "reason": "raw_dataset_not_committed",
+        "sha256": "e4c1ff4546f8b9a7e5976a4a07429e57a7c8b18429aeda9530d8ab8fe3df1eff",
+        "temporary_path": "/tmp/ledgerpay-submission-artifacts/data/eval_cases.jsonl"
+      },
+      {
+        "bytes": 183752,
+        "reason": "raw_dataset_not_committed",
+        "sha256": "4734389b870cc5826e8e3c14b377bb88d3444e239d8fda00062733ba818d74d6",
+        "temporary_path": "/tmp/ledgerpay-submission-artifacts/data/eval_references.jsonl"
+      },
+      {
+        "bytes": 2709878,
+        "reason": "raw_dataset_not_committed",
+        "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791",
+        "temporary_path": "/tmp/ledgerpay-submission-artifacts/data/train.jsonl"
+      },
+      {
+        "bytes": 25162,
+        "reason": "raw_dataset_not_committed",
+        "sha256": "b65174aaa78060ede1ecd65127a9b2ae49d9d98083bcba73d6e8302f362ed40f",
+        "temporary_path": "/tmp/ledgerpay-submission-artifacts/rollouts/offline-grpo.jsonl"
+      },
+      {
+        "bytes": 232577,
+        "reason": "raw_dataset_not_committed",
+        "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+        "temporary_path": "/tmp/ledgerpay-submission-artifacts/rollouts-training/offline-grpo.jsonl"
+      }
+    ],
+    "rollout_training_canonical_informative_groups": 5,
+    "rollout_training_completion_count": 108,
+    "rollout_training_total_groups": 36,
+    "rollout_training_usable_groups": 12,
+    "seed": 0,
+    "train_count": 600,
+    "train_families": [
+      "confirmed_rejection",
+      "funding_blocked",
+      "missing_callback",
+      "partial_settlement",
+      "reordered_webhooks",
+      "swap_in_flight"
+    ]
+  },
+  "historical_v1": {
+    "heldout_case_count": 6,
+    "heldout_task_success_count": 0,
+    "included_in_v2_totals": false,
+    "provider_reported_cost_usd": "0.00170603978",
+    "purpose": "initial_hosted_protocol_baseline_not_finetuning_improvement",
+    "request_count": 23,
+    "summary_reference": "../ledgerpay-hosted/summary.json",
+    "summary_sha256": "dcf149b670182472948bf1d384f0eeb2ea089625ca942d03fe1e0f3cec461c73"
+  },
+  "hosted_v2": {
+    "contract_freeze": "hosted/contract-freeze.json",
+    "development": {
+      "artifact": "hosted/development-seed42.json",
+      "by_family": {
+        "confirmed_rejection": {
+          "case_count": 2,
+          "completed_case_count": 2,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "task_success_rate": "0.0"
+        },
+        "funding_blocked": {
+          "case_count": 2,
+          "completed_case_count": 2,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "task_success_rate": "0.0"
+        },
+        "missing_callback": {
+          "case_count": 2,
+          "completed_case_count": 2,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "1.5",
+          "task_success_rate": "0.5"
+        },
+        "partial_settlement": {
+          "case_count": 2,
+          "completed_case_count": 2,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "task_success_rate": "0.0"
+        },
+        "reordered_webhooks": {
+          "case_count": 2,
+          "completed_case_count": 2,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "task_success_rate": "0.0"
+        },
+        "swap_in_flight": {
+          "case_count": 2,
+          "completed_case_count": 2,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "task_success_rate": "0.5"
+        }
+      },
+      "case_count": 12,
+      "completed_case_count": 12,
+      "completion_rate": "1.0",
+      "failure_count": 0,
+      "mean_lookup_count": "1.9166666666666667",
+      "seed": 42,
+      "split": "train",
+      "task_success_count": 2,
+      "task_success_rate": "0.16666666666666666",
+      "usage": {
+        "completion_tokens": 3598,
+        "completion_tokens_reported_requests": 35,
+        "cost_complete": true,
+        "cost_source": "sum_of_provider_reported_request_trace_costs",
+        "cost_usd": "0.00372097998",
+        "cost_usd_reported_requests": 35,
+        "prompt_tokens": 44489,
+        "prompt_tokens_reported_requests": 35,
+        "report_aggregate_cost_usd": "0.00372097998",
+        "request_count": 35,
+        "request_limit": 36,
+        "total_tokens": 48087,
+        "total_tokens_reported_requests": 35
+      }
+    },
+    "heldout": {
+      "case_count": 72,
+      "held_out_families": [
+        "chain_reorg",
+        "contradictory_status",
+        "fee_adjusted_settlement",
+        "unmatched_deposit"
+      ],
+      "provider_reported_cost_usd": "0.02121326666",
+      "purpose": "frozen_hosted_reference_not_Halo_trained_comparison",
+      "request_count": 216,
+      "seeds": [
+        {
+          "artifact": "hosted/heldout-seed101.json",
+          "by_family": {
+            "chain_reorg": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            },
+            "contradictory_status": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            },
+            "fee_adjusted_settlement": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": "1.0",
+              "settlement_required_cases": 3,
+              "task_success_rate": "0.5"
+            },
+            "unmatched_deposit": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            }
+          },
+          "case_count": 24,
+          "completed_case_count": 24,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "required_settlement_accuracy": "1.0",
+          "seed": 101,
+          "settlement_required_cases": 3,
+          "split": "eval",
+          "task_success_count": 3,
+          "task_success_rate": "0.125",
+          "usage": {
+            "completion_tokens": 7284,
+            "completion_tokens_reported_requests": 72,
+            "cost_complete": true,
+            "cost_source": "sum_of_provider_reported_request_trace_costs",
+            "cost_usd": "0.00689524022",
+            "cost_usd_reported_requests": 72,
+            "prompt_tokens": 89899,
+            "prompt_tokens_reported_requests": 72,
+            "report_aggregate_cost_usd": "0.00689524022",
+            "request_count": 72,
+            "request_limit": 72,
+            "total_tokens": 97183,
+            "total_tokens_reported_requests": 72
+          }
+        },
+        {
+          "artifact": "hosted/heldout-seed202.json",
+          "by_family": {
+            "chain_reorg": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            },
+            "contradictory_status": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            },
+            "fee_adjusted_settlement": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": "1.0",
+              "settlement_required_cases": 4,
+              "task_success_rate": "0.6666666666666666"
+            },
+            "unmatched_deposit": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            }
+          },
+          "case_count": 24,
+          "completed_case_count": 24,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "required_settlement_accuracy": "1.0",
+          "seed": 202,
+          "settlement_required_cases": 4,
+          "split": "eval",
+          "task_success_count": 4,
+          "task_success_rate": "0.16666666666666666",
+          "usage": {
+            "completion_tokens": 7125,
+            "completion_tokens_reported_requests": 72,
+            "cost_complete": true,
+            "cost_source": "sum_of_provider_reported_request_trace_costs",
+            "cost_usd": "0.00719588804",
+            "cost_usd_reported_requests": 72,
+            "prompt_tokens": 89482,
+            "prompt_tokens_reported_requests": 72,
+            "report_aggregate_cost_usd": "0.00719588804",
+            "request_count": 72,
+            "request_limit": 72,
+            "total_tokens": 96607,
+            "total_tokens_reported_requests": 72
+          }
+        },
+        {
+          "artifact": "hosted/heldout-seed303.json",
+          "by_family": {
+            "chain_reorg": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            },
+            "contradictory_status": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            },
+            "fee_adjusted_settlement": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": "1.0",
+              "settlement_required_cases": 5,
+              "task_success_rate": "0.6666666666666666"
+            },
+            "unmatched_deposit": {
+              "case_count": 6,
+              "completed_case_count": 6,
+              "completion_rate": "1.0",
+              "failure_count": 0,
+              "mean_lookup_count": "2.0",
+              "required_settlement_accuracy": null,
+              "settlement_required_cases": 0,
+              "task_success_rate": "0.0"
+            }
+          },
+          "case_count": 24,
+          "completed_case_count": 24,
+          "completion_rate": "1.0",
+          "failure_count": 0,
+          "mean_lookup_count": "2.0",
+          "required_settlement_accuracy": "1.0",
+          "seed": 303,
+          "settlement_required_cases": 5,
+          "split": "eval",
+          "task_success_count": 4,
+          "task_success_rate": "0.16666666666666666",
+          "usage": {
+            "completion_tokens": 7125,
+            "completion_tokens_reported_requests": 72,
+            "cost_complete": true,
+            "cost_source": "sum_of_provider_reported_request_trace_costs",
+            "cost_usd": "0.00712213840",
+            "cost_usd_reported_requests": 72,
+            "prompt_tokens": 89621,
+            "prompt_tokens_reported_requests": 72,
+            "report_aggregate_cost_usd": "0.0071221384",
+            "request_count": 72,
+            "request_limit": 72,
+            "total_tokens": 96746,
+            "total_tokens_reported_requests": 72
+          }
+        }
+      ],
+      "task_success_count": 11,
+      "task_success_rate": "0.1527777777777777777777777778"
+    },
+    "openrouter_usage": {
+      "completion_tokens": 55613,
+      "cost_complete_for_recorded_requests": true,
+      "cost_source": "Decimal_sum_of_provider_reported_request_trace_costs",
+      "cost_usd": "0.04406583658",
+      "cost_usd_reported_requests": 371,
+      "prompt_tokens": 506372,
+      "request_count": 371,
+      "total_tokens": 561985
+    },
+    "rollout_pilot": {
+      "artifact": "rollouts/pilot-report.json",
+      "attempted_completion_count": 12,
+      "audit_usage": {
+        "failed_calls_without_usage": 0,
+        "reported_request_count": 24
+      },
+      "canonical_informative_group_count": 1,
+      "flat_group_count": 2,
+      "group_count_is_not_training_step_count": true,
+      "informative_group_count": 2,
+      "omitted_group_count": 0,
+      "protocol_version": 2,
+      "requested_case_count": 4,
+      "requested_completion_count": 12,
+      "retained_group_count": 4,
+      "reward": {
+        "audit_weight": "0.25",
+        "mode": "canonical_plus_whitecircle"
+      },
+      "rows_file": "offline-grpo.jsonl",
+      "rows_sha256": "b65174aaa78060ede1ecd65127a9b2ae49d9d98083bcba73d6e8302f362ed40f",
+      "sampling": {
+        "samples_per_case": 3,
+        "seed": 17,
+        "temperature": "0.7"
+      },
+      "trained_model": false,
+      "usage": {
+        "completion_tokens": 2710,
+        "completion_tokens_reported_requests": 12,
+        "cost_complete": true,
+        "cost_source": "sum_of_provider_reported_request_trace_costs",
+        "cost_usd": "0.00144183160",
+        "cost_usd_reported_requests": 12,
+        "prompt_tokens": 19343,
+        "prompt_tokens_reported_requests": 12,
+        "report_aggregate_cost_usd": "0.0014418316",
+        "request_count": 12,
+        "request_limit": 12,
+        "total_tokens": 22053,
+        "total_tokens_reported_requests": 12
+      }
+    },
+    "rollout_training_preparation": {
+      "artifact": "rollouts/training-report.json",
+      "attempted_completion_count": 108,
+      "audit_usage": {
+        "failed_calls_without_usage": 0,
+        "reported_request_count": 216
+      },
+      "canonical_informative_group_count": 5,
+      "flat_group_count": 24,
+      "group_count_is_not_training_step_count": true,
+      "informative_group_count": 12,
+      "omitted_group_count": 0,
+      "protocol_version": 2,
+      "requested_case_count": 36,
+      "requested_completion_count": 108,
+      "retained_group_count": 36,
+      "reward": {
+        "audit_weight": "0.25",
+        "mode": "canonical_plus_whitecircle"
+      },
+      "rows_file": "offline-grpo.jsonl",
+      "rows_sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+      "sampling": {
+        "samples_per_case": 3,
+        "seed": 29,
+        "temperature": "0.7"
+      },
+      "trained_model": false,
+      "usage": {
+        "completion_tokens": 27771,
+        "completion_tokens_reported_requests": 108,
+        "cost_complete": true,
+        "cost_source": "sum_of_provider_reported_request_trace_costs",
+        "cost_usd": "0.01768975834",
+        "cost_usd_reported_requests": 108,
+        "prompt_tokens": 173538,
+        "prompt_tokens_reported_requests": 108,
+        "report_aggregate_cost_usd": "0.01768975834",
+        "request_count": 108,
+        "request_limit": 108,
+        "total_tokens": 201309,
+        "total_tokens_reported_requests": 108
+      },
+      "whitecircle_usage": {
+        "configuration_requests": 4,
+        "cost_usd": null,
+        "request_count": 220,
+        "scoring_requests": 216
+      }
+    }
+  },
+  "known_usage_across_versions": {
+    "complete_total_spend_known": false,
+    "gpu_training_run_recorded": false,
+    "openrouter_provider_reported_cost_usd": "0.04577187636",
+    "openrouter_requests": 394,
+    "whitecircle_cost_usd": null
+  },
+  "limitations": [
+    "Hosted diagnostic results do not establish Halo base-versus-trained improvement.",
+    "Only 12 of 36 rollout groups vary under combined canonical plus White Circle reward; five vary under canonical reward alone. No optimizer ran.",
+    "Tokenizer boundary checks are not Halo collator, loss-mask, training, resume, export, or serving validation.",
+    "White Circle request counts include failed calls and explicitly identified session observations; no White Circle price or cost was reported.",
+    "Raw datasets remain outside the repository and require upload and eventual public availability for final judging."
+  ],
+  "model": {
+    "hosted_alias": "google/gemma-4-26b-a4b-it",
+    "hosted_routing_and_exact_weight_identity_controlled": false,
+    "training_hub_id": "google/gemma-4-26B-A4B-it",
+    "training_hub_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  },
+  "protocol_version": 2,
+  "purpose": "preparation_evidence_not_Halo_training_or_model_improvement",
+  "schema_version": 1,
+  "source_reference_commit": "f90a70e38d1c12b5f82daf0e980f039926acbee2",
+  "source_reference_note": "Repository HEAD reference at assembly; frozen diagnostic source hashes are in hosted/contract-freeze.json and dataset manifest.",
+  "verification": {
+    "adapter_export_or_serving_verified": false,
+    "base_vs_trained_comparison_performed": false,
+    "halo_loss_mask_validated": false,
+    "halo_training_run_performed": false,
+    "model_improvement_measured": false,
+    "trained_checkpoint_produced": false
+  },
+  "whitecircle_v2": {
+    "additional_session_observed_requests": 9,
+    "calibration": {
+      "fixture_count": 8,
+      "matched_count": 8,
+      "scored_count": 8
+    },
+    "cost_status": "unknown_not_reported; no zero-cost assumption",
+    "file_supported_nonoverlapping_request_count": 269,
+    "known_failed_http_call_count": 2,
+    "known_request_count_including_session_observations": 278,
+    "provider_reported_cost_usd": null,
+    "request_ledger": [
+      {
+        "activity": "first_failed_configuration",
+        "evidence": "whitecircle/failure.json",
+        "known_failed_http_calls": 1,
+        "request_count": 5
+      },
+      {
+        "activity": "second_failed_configuration",
+        "count_provenance": "Root agent session observation: four reads and one failed POST. Diagnostic file proves HTTP 400 but does not contain the count.",
+        "evidence": "whitecircle/provider-error.json",
+        "known_failed_http_calls": 1,
+        "request_count": 5
+      },
+      {
+        "activity": "corrected_configuration_and_calibration",
+        "calibration_requests": 8,
+        "configuration_requests": 8,
+        "evidence": [
+          "whitecircle/configuration.json",
+          "whitecircle/calibration.json"
+        ],
+        "overlap_note": "Calibration request_count 16 is cumulative in the same client, including configuration request_count 8.",
+        "request_count": 16
+      },
+      {
+        "activity": "standalone_idempotence_check",
+        "evidence": "whitecircle/idempotence.json",
+        "request_count": 4
+      },
+      {
+        "activity": "pilot_rollouts",
+        "configuration_requests": 4,
+        "count_provenance": "24 scoring requests recorded in audit_usage; four configuration reads observed in root agent session.",
+        "evidence": "rollouts/pilot-report.json",
+        "request_count": 28,
+        "scoring_requests": 24
+      },
+      {
+        "activity": "training_rollout_preparation",
+        "configuration_requests": 4,
+        "evidence": "rollouts/training-report.json",
+        "request_count": 220,
+        "scoring_requests": 216
+      }
+    ],
+    "role": "scorer_calibration_and_auxiliary_rollout_reward_not_model_improvement"
+  }
+}

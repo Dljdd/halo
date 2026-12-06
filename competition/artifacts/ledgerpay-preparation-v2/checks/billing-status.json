@@ -1,0 +1,9 @@
+{
+  "blocker": "credit_grant_expiry_not_yet_provided",
+  "credit_balance_usd_shown_in_screenshot": 230,
+  "credit_grant_expiry": null,
+  "explicit_spend_limit_usd_confirmed_by_participant": 0,
+  "launch_ready": false,
+  "scope": "participant_screenshot_and_chat_confirmation_not_provider_limit_API",
+  "usage_limit_usd_shown_in_screenshot": 200
+}

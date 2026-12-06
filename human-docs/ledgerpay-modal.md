@@ -15,7 +15,7 @@ Install the optional Modal client on the submission machine, outside the Halo
 training image:
 
 ```bash
-uv tool install modal
+uv tool install 'modal[api-proxy-support]==1.7.0'
 modal setup
 ```
 
@@ -26,6 +26,13 @@ creates a token through an authenticated browser session. Store its token ID
 and secret as `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` through the Cloud
 environment's secret settings. Do not paste either into chat or command-line
 arguments. The adapter requires these two environment variables when submitting.
+
+For a Cloud HTTP proxy, keep the inherited proxy settings and install the
+client's proxy-support extra. Modal's gRPC dependency loads certifi's CA bundle;
+the Cloud's trusted CA bundle must also be available there. In the standalone
+client container, mount that trusted bundle over certifi's `cacert.pem` as well
+as the system CA path. Keep TLS certificate verification enabled. This affects
+the submission client, not the Halo training image.
 
 `MODAL_CREDIT_CODE` is a billing promotion, not an API credential. This adapter
 does not read or redeem it. Check the account's

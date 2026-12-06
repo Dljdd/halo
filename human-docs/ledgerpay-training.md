@@ -4,6 +4,8 @@ The Gemma recipes are candidates. Neither recipe has been parsed by a full Halo 
 on a GPU, trained, resumed, merged, or served. You need a GPU run and a matched base/trained comparison
 before claiming a post-training result. The [LedgerPay guide](ledgerpay.md) owns the simulator and data
 export commands.
+For Modal compute, follow the [bounded Modal runner](ledgerpay-modal.md). It adds input review and
+credit checks to the smoke job described here. Hugging Face Jobs is an alternative compute backend.
 
 ## Choose the machine
 
@@ -188,12 +190,12 @@ plain assistant text, so you need no native tool parser. Run the same evaluation
 model and each of at least three seeds:
 
 ```bash
-python -m competition.ledgerpay evaluate --policy model --split eval --seed 0 \
-  --count 120 --base-url http://127.0.0.1:8000/v1 --model ledgerpay-trained \
-  --request-limit 360 --output /outputs/ledgerpay/trained-0.json
+python -m competition.ledgerpay evaluate --policy model --split eval --seed 101 \
+  --count 24 --base-url http://127.0.0.1:8000/v1 --model ledgerpay-trained \
+  --request-limit 72 --output /outputs/ledgerpay/trained-101.json
 ```
 
-Repeat for seeds 1 and 2 and for the pinned base. Keep all failures in the denominator. The initial
+Repeat for seeds 202 and 303 and for the pinned base. Keep all failures in the denominator. The initial
 OpenRouter pilot is not this comparison; its hosted weights and inference configuration are not
 proven identical to the checkpoint you train. Record the served revision, merge log, engine identity,
 and every generation setting with the results. Also run a general regression check beyond the
@@ -202,8 +204,9 @@ fictional payment fixtures, as the competition requires.
 ## Optional offline reinforcement learning
 
 The candidate `competition/ledgerpay/gemma-offline-grpo.yaml` follows Halo's shipped Gemma
-[offline GRPO](training-methods/offline-grpo.md) recipe. It has no generated rewards dataset or GPU
-validation. You can launch it with `halo launch grpo/offline` and resume it through the same script.
+[offline GRPO](training-methods/offline-grpo.md) recipe. The [collection command](ledgerpay.md#collect-offline-rewards)
+generates a separate rewards dataset; the recipe has no GPU validation.
+You can launch it with `halo launch grpo/offline` and resume it through the same script.
 It starts another adapter on the pinned base; it does not continue an SFT adapter automatically.
 
 Each informative row needs one identical visible decision history in `prompt`, at least two action
@@ -231,8 +234,8 @@ You can check local files and reference syntax before preparing publication:
 ```bash
 python -m competition.ledgerpay.training_preflight release \
   --checkpoint "$OUT/sft/checkpoint-20" \
-  --baseline "$OUT/base-0.json" "$OUT/base-1.json" "$OUT/base-2.json" \
-  --trained "$OUT/trained-0.json" "$OUT/trained-1.json" "$OUT/trained-2.json" \
+  --baseline "$OUT/base-101.json" "$OUT/base-202.json" "$OUT/base-303.json" \
+  --trained "$OUT/trained-101.json" "$OUT/trained-202.json" "$OUT/trained-303.json" \
   --base-model google/gemma-4-26B-A4B-it --trained-model ledgerpay-trained
 ```
 

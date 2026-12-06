@@ -1,0 +1,5 @@
+{
+  "path": "/api/policy/create",
+  "http_status": 400,
+  "response": "{\"error\":\"Conflicting event_selector_list and legacy content_type/content_type_list targeting\"}"
+}

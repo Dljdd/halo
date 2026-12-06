@@ -1,0 +1,93 @@
+{
+  "assets": {
+    "chat_template.jinja": {
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "source": "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/chat_template.jinja"
+    },
+    "tokenizer.json": {
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "source": "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/tokenizer.json"
+    }
+  },
+  "gpu_used": false,
+  "halo_collator_run": false,
+  "loss_mask_validated": false,
+  "model": "google/gemma-4-26B-A4B-it",
+  "model_weights_loaded": false,
+  "offline_grpo": {
+    "completion_count": 108,
+    "preflight": {
+      "degenerate_group_count": 24,
+      "informative_group_count": 12,
+      "passed": true,
+      "row_count": 36,
+      "token_lengths_checked": false,
+      "usable_row_count": 12
+    },
+    "preflight_source_sha256": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a",
+    "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0"
+  },
+  "passed": true,
+  "reproduction": {
+    "argv": [
+      "/proof/check.py",
+      "--train",
+      "/proof/train.jsonl",
+      "--rl",
+      "/proof/offline-grpo.jsonl",
+      "--template",
+      "/proof/chat_template.jinja",
+      "--tokenizer",
+      "/proof/tokenizer.json",
+      "--max-length",
+      "4096"
+    ],
+    "container": "python:3.12-slim",
+    "jinja2": "3.1.6",
+    "network": "disabled_in_container",
+    "python": "3.12.16",
+    "script_path": "/tmp/ledgerpay-tokenizer-proof.py",
+    "script_sha256": "1bec725fabebb189676ae140091400b8a289c86e0e5689dd8c2c15c9413ba6cd",
+    "tokenizers": "0.22.2"
+  },
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "scope": "pinned_template_and_tokenizer_bounds_not_halo_loss_mask_or_model_quality",
+  "sft": {
+    "assistant_marker_token_ids": [
+      105,
+      4368,
+      107
+    ],
+    "assistant_span_count": 1400,
+    "assistant_span_tokens_including_markers_and_terminators": 131092,
+    "assistant_spans_stop_before_next_role": true,
+    "errors": [],
+    "marker_or_boundary_error_count": 0,
+    "max_length": 4096,
+    "maximum_assistant_body_tokens": 217,
+    "maximum_tokens": 1953,
+    "minimum_assistant_body_tokens": 41,
+    "minimum_tokens": 1277,
+    "render_settings": {
+      "add_generation_prompt": false,
+      "bos_token": "<bos>",
+      "enable_thinking": false,
+      "extensions": [
+        "jinja2.ext.loopcontrols"
+      ],
+      "jinja_lstrip_blocks": true,
+      "jinja_trim_blocks": true,
+      "renderer": "ImmutableSandboxedEnvironment",
+      "tokenizer_add_special_tokens": false
+    },
+    "role_message_counts": {
+      "assistant": 1400,
+      "system": 600,
+      "user": 1400
+    },
+    "row_count": 600,
+    "rows_over_max_length": 0,
+    "train_sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+  },
+  "training_or_serving_verified": false
+}

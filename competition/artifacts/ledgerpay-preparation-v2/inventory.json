@@ -1,0 +1,154 @@
+{
+  "files": [
+    {
+      "bytes": 347,
+      "path": "checks/billing-status.json",
+      "sha256": "96a8f919a963750d69284be80d1ed3553fa1da9aa9a2c57e45b5bd34471547db"
+    },
+    {
+      "bytes": 826,
+      "path": "checks/machine-readiness-600.json",
+      "sha256": "24bbc3b3c38a81e001179b1d53f03a886b0ddd2c293739848e7bf74b685d0de1"
+    },
+    {
+      "bytes": 799,
+      "path": "checks/modal-account-readiness.json",
+      "sha256": "b83cecc0a26a7c79e3a54cdd50f4e92fc348ab372c9ae40bcd6980e61b5ab311"
+    },
+    {
+      "bytes": 3495,
+      "path": "checks/modal-plan.json",
+      "sha256": "e6dedc93d2900b248cae1a88bda8f31e02d0b9abe86e96723aec62e036660da1"
+    },
+    {
+      "bytes": 4892,
+      "path": "checks/offline-validation.json",
+      "sha256": "79e1b7e05f7d52bd5020c1aedc3c9642e5aeee2685a7209033b1d564f466c442"
+    },
+    {
+      "bytes": 3769,
+      "path": "checks/smoke-plan.json",
+      "sha256": "983905c88055e7f7b242be6c9ebdad7a7d1767bda28fca0213c9d9a23945e51f"
+    },
+    {
+      "bytes": 3002,
+      "path": "checks/tokenizer-600.json",
+      "sha256": "6fdc7ac01d8940e684f4fb96027b2857b42364d93dcb50f9278108b591ad0e19"
+    },
+    {
+      "bytes": 2570,
+      "path": "datasets/dataset_manifest.json",
+      "sha256": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c"
+    },
+    {
+      "bytes": 1163,
+      "path": "hosted/contract-freeze.json",
+      "sha256": "df39a9a625eb42a39c3beca24a41f443ec24d9b4c8d67f85b07d1f3c4792e0dc"
+    },
+    {
+      "bytes": 212351,
+      "path": "hosted/development-seed42.json",
+      "sha256": "8215f752ae730a6d21161b68104069d8f3100c54735682b9b7d8952ebb41ff50"
+    },
+    {
+      "bytes": 429804,
+      "path": "hosted/heldout-seed101.json",
+      "sha256": "a79dcd6c68627aa428ae9d36e1ae733402acec21480ba23d8e5df020cc7c99a8"
+    },
+    {
+      "bytes": 427685,
+      "path": "hosted/heldout-seed202.json",
+      "sha256": "93a1f15004102e6a8eb456903bc708d55dcff20c4fdb574edccfaea26cc94c66"
+    },
+    {
+      "bytes": 428519,
+      "path": "hosted/heldout-seed303.json",
+      "sha256": "535fe5316f5fc9f3bdf3f900cee175b8bd2a064024d29d9d0f983c6b0180bf86"
+    },
+    {
+      "bytes": 94723,
+      "path": "rollouts/pilot-report.json",
+      "sha256": "2da55dd400ac38c5b84e64e20cd3af0dfce40aa696f508775c10b67873757cfc"
+    },
+    {
+      "bytes": 841660,
+      "path": "rollouts/training-report.json",
+      "sha256": "3ac2db9cd30b9b433e4c95e6184ca07d2b15d2c41334f88039403023b7717a98"
+    },
+    {
+      "bytes": 22590,
+      "path": "summary.json",
+      "sha256": "834a8b7b843d64c15486937e3e11e76cc330545559dbdd78eebec09a6f8ef2e7"
+    },
+    {
+      "bytes": 2421,
+      "path": "whitecircle/calibration.json",
+      "sha256": "273aff16eee0ad0c2d7f2c5fde2288e601861cf49f6a24305b0523551c9d7714"
+    },
+    {
+      "bytes": 262,
+      "path": "whitecircle/configuration.json",
+      "sha256": "bc3acaea4485ef46e01e5e3030bbeec0a2b05a90aa68f54f5f1ae8c95913bdad"
+    },
+    {
+      "bytes": 93,
+      "path": "whitecircle/failure.json",
+      "sha256": "99e2f4bd878f7c1e3fa369f9afe461dba639c57a27ca0c8bf200398e5e650406"
+    },
+    {
+      "bytes": 237,
+      "path": "whitecircle/idempotence.json",
+      "sha256": "df4be3b4276539f95ddc363d04da8d161ac5b030a724e6d3e263a012ae01abea"
+    },
+    {
+      "bytes": 174,
+      "path": "whitecircle/provider-error.json",
+      "sha256": "5238dd2615d959d26badba76727670dd130eea2347f93193010b87d8a1e55dac"
+    }
+  ],
+  "inventory_note": "This inventory lists every assembled file except itself. It covers preparation evidence only.",
+  "raw_datasets_excluded": [
+    {
+      "bytes": 537279,
+      "reason": "raw_dataset_not_committed",
+      "sha256": "e4c1ff4546f8b9a7e5976a4a07429e57a7c8b18429aeda9530d8ab8fe3df1eff",
+      "temporary_path": "/tmp/ledgerpay-submission-artifacts/data/eval_cases.jsonl"
+    },
+    {
+      "bytes": 183752,
+      "reason": "raw_dataset_not_committed",
+      "sha256": "4734389b870cc5826e8e3c14b377bb88d3444e239d8fda00062733ba818d74d6",
+      "temporary_path": "/tmp/ledgerpay-submission-artifacts/data/eval_references.jsonl"
+    },
+    {
+      "bytes": 2709878,
+      "reason": "raw_dataset_not_committed",
+      "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791",
+      "temporary_path": "/tmp/ledgerpay-submission-artifacts/data/train.jsonl"
+    },
+    {
+      "bytes": 25162,
+      "reason": "raw_dataset_not_committed",
+      "sha256": "b65174aaa78060ede1ecd65127a9b2ae49d9d98083bcba73d6e8302f362ed40f",
+      "temporary_path": "/tmp/ledgerpay-submission-artifacts/rollouts/offline-grpo.jsonl"
+    },
+    {
+      "bytes": 232577,
+      "reason": "raw_dataset_not_committed",
+      "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+      "temporary_path": "/tmp/ledgerpay-submission-artifacts/rollouts-training/offline-grpo.jsonl"
+    }
+  ],
+  "schema_version": 1,
+  "validation": {
+    "all_files_under_10_MB": true,
+    "container": "python:3.12-slim",
+    "copied_bytes_match_sources": "collection_reports_preserved_exactly; checks_and_summary_additions_are_derived",
+    "exact_environment_credentials_scanned": 6,
+    "generic_credential_patterns_scanned": 6,
+    "json_parse": "passed",
+    "network": "none",
+    "no_symlinks": true,
+    "secret_scan": "no_matches"
+  }
+}

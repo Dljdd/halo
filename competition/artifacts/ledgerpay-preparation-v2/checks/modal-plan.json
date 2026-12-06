@@ -1,0 +1,103 @@
+{
+  "dry_run": true,
+  "plan": {
+    "artifact_path": "/artifacts/ledgerpay-gemma-smoke-01",
+    "backend_source_sha256": "0bc04ac7f1b53aa9f8ed62c5cd690f0bd2b7e96830f1c66ed48137e9594d57a0",
+    "billing_evidence": null,
+    "billing_evidence_file": null,
+    "billing_verification_scope": "manual participant record; provider billing and identity not API-verified",
+    "bundle": "/tmp/ledgerpay-smoke-review",
+    "bundle_inventory": {
+      "files": {
+        "bundle_manifest.json": {
+          "bytes": 614,
+          "sha256": "a77cffa22e2247a1ffaa8be24d35fb0ae23dd244a75ee594e10ae32f61c51924"
+        },
+        "competition/ledgerpay/__init__.py": {
+          "bytes": 75,
+          "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+        },
+        "competition/ledgerpay/run_smoke.py": {
+          "bytes": 14438,
+          "sha256": "9e398c303a7a11841f85775842aa04f929afc225edc124f056e67da0c41ae239"
+        },
+        "competition/ledgerpay/training_preflight.py": {
+          "bytes": 18523,
+          "sha256": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a"
+        },
+        "dataset_manifest.json": {
+          "bytes": 2570,
+          "sha256": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c"
+        },
+        "gemma-smoke.yaml": {
+          "bytes": 1220,
+          "sha256": "c890652c7ec6e81906f2cf01df29d6d59918d62e174b9051727d61bde8584080"
+        },
+        "train.jsonl": {
+          "bytes": 2709878,
+          "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+        }
+      },
+      "sha256": "d8bbc15e6c51387be0e592936429d3a63c6bbddd15fe3c36aea6302db040e498"
+    },
+    "command": [
+      "python",
+      "-m",
+      "competition.ledgerpay.run_smoke",
+      "--bundle",
+      "/inputs",
+      "--scratch",
+      "/tmp/ledgerpay-smoke",
+      "--halo-root",
+      "/workspace",
+      "--run-name",
+      "ledgerpay-gemma-smoke-01",
+      "--expected-bundle-sha256",
+      "d8bbc15e6c51387be0e592936429d3a63c6bbddd15fe3c36aea6302db040e498"
+    ],
+    "cost_excludes": "image build, startup, container idle time, storage and network charges",
+    "credits_only_ready": false,
+    "environment": {
+      "HALO_IN_CONTAINER": "1",
+      "PYTHONPATH": "/inputs:/workspace"
+    },
+    "estimated_30_minute_compute_usd": 3.194928,
+    "hf_secret": null,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "image_builder_version": "2025.06",
+    "max_durable_artifact_bytes": 2147483648,
+    "minimum_free_local_disk_gib": 180,
+    "minimum_free_ram_gib": 96,
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        8.0,
+        8.0
+      ],
+      "ephemeral_disk": 262144,
+      "gpu": "H200",
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        131072,
+        131072
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 600,
+      "timeout": 1800
+    },
+    "run_name": "ledgerpay-gemma-smoke-01",
+    "runtime_preflight_performed": false,
+    "sha256": "3e550624c17bfa6261d52b9a47aaf9eb648283a7dc10fa0063eedd1592ae779a",
+    "smoke_credit_reserve_usd": 10,
+    "training_timeout_seconds": 1200,
+    "training_verified": false,
+    "volume": "ledgerpay-private-smoke",
+    "volume_version": 2,
+    "workspace": "dylanmoraes1502"
+  }
+}

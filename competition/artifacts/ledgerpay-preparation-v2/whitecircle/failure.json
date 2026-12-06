@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "kind": "http_error",
+  "http_status": 400,
+  "request_count": 5
+}
