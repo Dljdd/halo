@@ -306,9 +306,11 @@ class ServingRuntimeTests(unittest.TestCase):
             server_environment(self.root)
 
     def test_private_identity_route_must_be_enabled(self):
-        with patch.dict(os.environ, {"VLLM_SERVER_DEV_MODE": "0"}, clear=True):
-            with self.assertRaisesRegex(ValueError, "server-info route"):
-                server_environment(self.root)
+        with (
+            patch.dict(os.environ, {"VLLM_SERVER_DEV_MODE": "0"}, clear=True),
+            self.assertRaisesRegex(ValueError, "server-info route"),
+        ):
+            server_environment(self.root)
 
     def test_cleanup_kills_stubborn_worker_after_leader_exits(self):
         pidfile = self.root / "child.pid"
