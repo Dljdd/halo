@@ -39,6 +39,14 @@ TRAINED_ALIAS = "ledgerpay-trained"
 PORT = 19001
 URL = f"http://127.0.0.1:{PORT}"
 MERGED_MOUNT = Path("/merged")
+LEGACY_BENCHMARK = "legacy-v2"
+COMPOSITIONAL_BENCHMARK = "ledgerpay-compositional-v1"
+COMPOSITIONAL_MANIFEST_SHA256 = "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+COMPOSITIONAL_SEEDS = (71001, 71002, 71003)
+EXECUTION_PROTOCOL_ID = "ledgerpay-compositional-v1-three-pass-v1"
+EXECUTION_PROTOCOL_SHA256 = "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d"
+CANARY_QUESTIONS_SHA256 = "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+CANARY_SOURCE_REVISION = "c30699e8356da336a370243923dbaf21066bb9fe"
 
 
 class RuntimeDeadline(RuntimeError):
@@ -91,6 +99,76 @@ def verify_frozen_evaluation(path: Path) -> dict:
         if evaluation_contract(benchmark_scenarios("eval", seed, 24)) != manifest["contracts"][str(seed)]:
             raise ValueError("Generated fixtures or scorer sources differ from the frozen evaluation")
     return manifest
+
+
+def compositional_batches(path: Path, execution_path: Path | None) -> tuple[dict, dict, tuple]:
+    """Require the prospective same-pool three-pass execution, leaving the original freeze untouched."""
+    from competition.ledgerpay.compositional_freeze import load_frozen_compositional  # noqa: PLC0415
+
+    if _sha(path) != COMPOSITIONAL_MANIFEST_SHA256:
+        raise ValueError("Compositional manifest differs from the committed untouched final freeze")
+    if execution_path is None or execution_path.is_symlink() or _sha(execution_path) != EXECUTION_PROTOCOL_SHA256:
+        raise ValueError("Compositional evaluation requires the exact prospective execution protocol")
+    manifest, execution = json.loads(path.read_text()), json.loads(execution_path.read_text())
+    pool = tuple(case for seed in COMPOSITIONAL_SEEDS for case in load_frozen_compositional(path, seed))
+    compact = json.dumps([asdict(case.case) for case in pool], sort_keys=True, separators=(",", ":")).encode()
+    contract = evaluation_contract(pool)
+    if (
+        execution.get("schema") != 1
+        or execution.get("execution_protocol_id") != EXECUTION_PROTOCOL_ID
+        or execution.get("benchmark_id") != COMPOSITIONAL_BENCHMARK
+        or execution.get("model") != MODEL
+        or execution.get("revision") != REVISION
+        or execution.get("frozen_manifest_sha256") != COMPOSITIONAL_MANIFEST_SHA256
+        or execution.get("frozen_files")
+        != {"frozen_eval_manifest.json": COMPOSITIONAL_MANIFEST_SHA256, **manifest["files"]}
+        or execution.get("frozen_source_sha256") != manifest["source_sha256"]
+        or execution.get("fixture_generation_seeds") != list(COMPOSITIONAL_SEEDS)
+        or execution.get("inference_seeds") != list(COMPOSITIONAL_SEEDS)
+        or len(pool) != 72
+        or len({case.case.case_id for case in pool}) != 72
+        or execution.get("ordered_case_pool_sha256") != hashlib.sha256(compact).hexdigest()
+        or execution.get("ordered_case_ids_sha256")
+        != hashlib.sha256(
+            json.dumps([case.case.case_id for case in pool], sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        or execution.get("contracts") != {str(seed): contract for seed in COMPOSITIONAL_SEEDS}
+        or execution.get("inference_passes") != 3
+        or execution.get("unique_cases_per_model") != 72
+        or execution.get("episodes_per_pass") != 72
+        or execution.get("episodes_per_model") != 216
+        or execution.get("same_ordered_pool_every_pass") is not True
+        or execution.get("maximum_investigation_action_attempts_per_pass") != 216
+        or execution.get("maximum_investigation_action_attempts_per_model") != 648
+        or execution.get("maximum_total_action_attempts_per_model") != 720
+        or execution.get("original_frozen_metadata", {}).get("maximum_action_attempts_per_model") != 216
+        or manifest.get("maximum_action_attempts_per_model") != 216
+        or execution.get("supersedes_execution_multiplicity_only") is not True
+        or execution.get("changes_cases_or_scorer") is not False
+        or execution.get("generation") != {"temperature": 0, "max_tokens": 768}
+    ):
+        raise ValueError(
+            "Prospective execution protocol does not describe three matched passes over the frozen72 pool"
+        )
+    return manifest, execution, tuple((seed, pool) for seed in COMPOSITIONAL_SEEDS)
+
+
+def verify_compositional_canary(path: Path | None) -> tuple[list[dict], dict]:
+    """Keep the existing 24 unique questions, source revision and selection fixed on the new path."""
+    if path is None:
+        raise ValueError("Compositional final evaluation requires the existing frozen regression canary")
+    rows, manifest = verify_regression(path)
+    if (
+        manifest.get("questions_sha256") != CANARY_QUESTIONS_SHA256
+        or _sha(path) != CANARY_QUESTIONS_SHA256
+        or manifest.get("source_revision") != CANARY_SOURCE_REVISION
+        or manifest.get("source_dataset") != "cais/mmlu"
+        or manifest.get("source_path") != "anatomy/test-00000-of-00001.parquet"
+        or manifest.get("question_count") != 24
+        or manifest.get("selection") != "first_24_rows_in_published_file_order_without_filtering"
+    ):
+        raise ValueError("Compositional canary must match the pinned existing questions and source revision")
+    return rows, manifest
 
 
 def _volume_descendant(path: Path, trusted_mount: Path) -> Path:
@@ -297,8 +375,63 @@ def build_aligned_training_validator():
     return validate
 
 
+def verify_aligned_candidate(provenance: dict) -> None:
+    """Require the explicitly reviewed completed aligned SFT100 checkpoint and validator bytes."""
+    if not isinstance(provenance, dict) or not isinstance(provenance.get("plan"), dict):
+        raise ValueError("Aligned candidate requires complete export provenance")
+    plan = provenance["plan"]
+    checkpoint = provenance.get("source_checkpoint", {})
+    source_run = plan.get("source_run")
+    if (
+        provenance.get("status") != "complete"
+        or plan.get("model") != MODEL
+        or plan.get("revision") != REVISION
+        or plan.get("method") != "sft-aligned"
+        or type(plan.get("expected_step")) is not int
+        or plan["expected_step"] != 100
+        or plan.get("source_checkpoint") != f"/source/{source_run}/checkpoint-100"
+        or plan.get("export_ready") is not True
+        or not isinstance(checkpoint, dict)
+        or checkpoint.get("passed") is not True
+        or type(checkpoint.get("global_step")) is not int
+        or checkpoint["global_step"] != 100
+        or plan.get("aligned_validator_source_sha256") != _sha(Path(__file__))
+    ):
+        raise ValueError("Compositional candidate must be a reviewed pinned aligned checkpoint-100 export")
+    expected_plan = {key: value for key, value in plan.items() if key != "sha256"}
+    if (
+        plan.get("sha256")
+        != hashlib.sha256(json.dumps(expected_plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    ):
+        raise ValueError("Aligned export plan digest is invalid")
+    build_aligned_training_validator()(plan.get("training_provenance"), source_run)
+    inventory = plan.get("checkpoint_inventory", {})
+    files = inventory.get("files", {})
+    if (
+        not isinstance(files, dict)
+        or not {"adapter_config.json", "adapter_model.safetensors", "trainer_state.json"} <= files.keys()
+        or inventory.get("sha256") != hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+    ):
+        raise ValueError("Aligned candidate checkpoint review inventory is incomplete")
+    for entry in files.values():
+        if (
+            not isinstance(entry, dict)
+            or set(entry) != {"bytes", "sha256"}
+            or type(entry["bytes"]) is not int
+            or not 0 < entry["bytes"] <= 2 * 1024**3
+            or not isinstance(entry["sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])
+        ):
+            raise ValueError("Aligned candidate checkpoint inventory has an invalid size or digest")
+
+
 def copy_verified_model(
-    source: Path, provenance_path: Path, destination: Path, *, trusted_mount: Path | None = None
+    source: Path,
+    provenance_path: Path,
+    destination: Path,
+    *,
+    trusted_mount: Path | None = None,
+    checkpoint_mode: str = "sft",
 ) -> dict:
     """Copy only inventoried merged weights to local scratch and verify every copied byte."""
     if trusted_mount is not None:
@@ -307,6 +440,11 @@ def copy_verified_model(
     if provenance_path.is_symlink() or provenance_path.resolve() != provenance_path or not provenance_path.is_file():
         raise ValueError("Merged provenance must be a regular local file")
     provenance = json.loads(provenance_path.read_text())
+    if checkpoint_mode not in ("sft", "sft-aligned"):
+        raise ValueError("Select the legacy SFT20 or explicitly aligned SFT100 checkpoint mode")
+    if checkpoint_mode == "sft-aligned":
+        verify_aligned_candidate(provenance)
+    expected_step = 100 if checkpoint_mode == "sft-aligned" else 20
     plan, merged = provenance.get("plan", {}), provenance.get("merged", {})
     files = merged.get("files", {})
     if (
@@ -315,7 +453,7 @@ def copy_verified_model(
         or plan.get("revision") != REVISION
         or merged.get("structural_verified") is not True
         or provenance.get("source_checkpoint", {}).get("passed") is not True
-        or provenance.get("source_checkpoint", {}).get("global_step") != 20
+        or provenance.get("source_checkpoint", {}).get("global_step") != expected_step
         or not plan.get("checkpoint_inventory", {}).get("files")
         or not isinstance(files, dict)
         or not {"config.json", "model.safetensors.index.json", "tokenizer.json"} <= files.keys()
@@ -604,8 +742,18 @@ def _verify_trace_models(traces, alias: str) -> None:
         raise ValueError("A completed model response identified a different serving alias")
 
 
-def evaluate_regression(rows: list[dict], alias: str, seed: int) -> dict:
-    policy = ChatPolicy(URL + "/v1", alias, seed=seed, request_limit=24, max_output_tokens=8)
+def evaluate_regression(
+    rows: list[dict],
+    alias: str,
+    seed: int,
+    *,
+    base_url: str | None = None,
+    api_key_env: str = "",
+    verify_alias: bool = True,
+) -> dict:
+    policy = ChatPolicy(
+        base_url or URL + "/v1", alias, api_key_env=api_key_env, seed=seed, request_limit=24, max_output_tokens=8
+    )
     outcomes = []
     for row in rows:
         options = "\n".join(f"{letter}. {choice}" for letter, choice in zip("ABCD", row["choices"], strict=True))
@@ -630,7 +778,8 @@ def evaluate_regression(rows: list[dict], alias: str, seed: int) -> dict:
                 "failure": error if error else (None if valid else "invalid_letter"),
             }
         )
-    _verify_trace_models(policy.request_traces, alias)
+    if verify_alias:
+        _verify_trace_models(policy.request_traces, alias)
     return {
         "scope": "24_question_MMLU_anatomy_canary_not_full_MMLU",
         "model": alias,
@@ -668,6 +817,13 @@ def run(args) -> dict:
     if purpose not in ("final_evaluation", DEVELOPMENT_PURPOSE):
         raise ValueError("Select final evaluation or explicitly non-final training-family development")
     development = purpose == DEVELOPMENT_PURPOSE
+    benchmark = getattr(args, "benchmark", LEGACY_BENCHMARK)
+    if benchmark not in (LEGACY_BENCHMARK, COMPOSITIONAL_BENCHMARK) or (development and benchmark != LEGACY_BENCHMARK):
+        raise ValueError("Select the legacy development/final path or the explicit compositional final benchmark")
+    compositional = benchmark == COMPOSITIONAL_BENCHMARK
+    candidate_method = getattr(args, "candidate_method", "sft")
+    if candidate_method not in ("sft", "sft-aligned") or (compositional and candidate_method != "sft-aligned"):
+        raise ValueError("Select the legacy SFT20 or explicit aligned SFT100 candidate; new final requires aligned")
     if development and args.regression_jsonl is not None:
         raise ValueError("Training-family development cannot include a regression canary")
     output, scratch = args.output, args.scratch_root
@@ -684,6 +840,10 @@ def run(args) -> dict:
         "revision": REVISION,
         "trained_model": TRAINED_ALIAS,
     }
+    if candidate_method == "sft-aligned":
+        status.update(candidate_method=candidate_method, expected_checkpoint_step=100)
+    if compositional:
+        status.update(benchmark=benchmark)
     if development:
         status.update(purpose=DEVELOPMENT_PURPOSE, not_valid_final_score=True)
     _write(output / "summary.json", status)
@@ -699,15 +859,31 @@ def run(args) -> dict:
                 status["frozen_evaluation"] = verify_frozen_development(args.frozen_eval_manifest)
                 batches = ((DEVELOPMENT_SEED, development_scenarios()),)
                 contracts = {str(seed): evaluation_contract(cases) for seed, cases in batches}
+            elif compositional:
+                status["frozen_evaluation"], status["execution_protocol"], batches = compositional_batches(
+                    args.frozen_eval_manifest, getattr(args, "execution_protocol", None)
+                )
+                status["execution_protocol_sha256"] = _sha(args.execution_protocol)
+                contracts = status["execution_protocol"]["contracts"]
             else:
                 status["frozen_evaluation"] = verify_frozen_evaluation(args.frozen_eval_manifest)
                 batches = tuple((seed, benchmark_scenarios("eval", seed, 24)) for seed in SEEDS)
                 contracts = status["frozen_evaluation"]["contracts"]
-            regression = verify_regression(args.regression_jsonl) if args.regression_jsonl else None
+            regression = (
+                verify_compositional_canary(args.regression_jsonl)
+                if compositional
+                else verify_regression(args.regression_jsonl)
+                if args.regression_jsonl
+                else None
+            )
             if regression:
                 status["regression_manifest"] = regression[1]
             status["merged_model"] = copy_verified_model(
-                args.merged_model, args.merge_provenance, scratch / "merged", trusted_mount=MERGED_MOUNT
+                args.merged_model,
+                args.merge_provenance,
+                scratch / "merged",
+                trusted_mount=MERGED_MOUNT,
+                **({"checkpoint_mode": "sft-aligned"} if candidate_method == "sft-aligned" else {}),
             )
             os.environ["NO_PROXY"] = "127.0.0.1,localhost,::1"
             os.environ["no_proxy"] = os.environ["NO_PROXY"]
@@ -737,6 +913,8 @@ def run(args) -> dict:
                             )
                             raise
                         report.update(seed=seed, split="train" if development else "eval")
+                        if compositional:
+                            report["benchmark"] = benchmark
                         if development:
                             report.update(purpose=DEVELOPMENT_PURPOSE, not_valid_final_score=True)
                         path = output / f"{phase}-seed{seed}.json"
@@ -749,8 +927,12 @@ def run(args) -> dict:
                         _write(output / "summary.json", status)
                     if regression:
                         canaries = []
-                        for seed in SEEDS:
-                            canaries.append(evaluate_regression(regression[0], alias, seed))
+                        for seed in COMPOSITIONAL_SEEDS if compositional else SEEDS:
+                            canaries.append(
+                                evaluate_regression(
+                                    regression[0], alias, seed, **({"verify_alias": False} if compositional else {})
+                                )
+                            )
                             _write(
                                 output / f"{phase}-regression.json",
                                 {
@@ -764,6 +946,8 @@ def run(args) -> dict:
                                     "failure_count": sum(row["failure_count"] for row in canaries),
                                 },
                             )
+                            if compositional:
+                                _verify_trace_models(canaries[-1]["request_traces"], alias)
             if development:
                 comparison = check_development_pair(
                     json.loads(paths["base"][0].read_text()),
@@ -772,6 +956,34 @@ def run(args) -> dict:
                 )
             else:
                 comparison = check_comparison(paths["base"], paths["trained"], MODEL, TRAINED_ALIAS)
+            if compositional:
+                comparison.update(
+                    benchmark=benchmark,
+                    execution_protocol_id=EXECUTION_PROTOCOL_ID,
+                    case_count_per_model=216,
+                    unique_case_count_per_model=72,
+                    inference_pass_count=3,
+                    points=[
+                        {
+                            "seed": seed,
+                            **{
+                                phase: {
+                                    "case_count": report["case_count"],
+                                    "success_count": sum(row["task_success"] for row in report["cases"]),
+                                    "failure_count": report["aggregate"]["failure_count"],
+                                    "task_success_rate": report["aggregate"]["task_success_rate"],
+                                }
+                                for phase, report in (
+                                    ("base", json.loads(base.read_text())),
+                                    ("trained", json.loads(trained.read_text())),
+                                )
+                            },
+                        }
+                        for seed, base, trained in zip(
+                            COMPOSITIONAL_SEEDS, paths["base"], paths["trained"], strict=True
+                        )
+                    ],
+                )
             _write(output / "comparison.json", comparison)
             status.update(status="complete", comparison_complete=True, comparison=comparison)
     except BaseException as exc:
@@ -782,15 +994,144 @@ def run(args) -> dict:
     return status
 
 
-def main() -> None:
+def score_single(args) -> dict:
+    """Score one already-served model; endpoint weight identity is deliberately unverified."""
+    if args.benchmark != COMPOSITIONAL_BENCHMARK:
+        raise ValueError("Single-model scoring requires explicit compositional benchmark selection")
+    manifest, execution, batches = compositional_batches(args.frozen_eval_manifest, args.execution_protocol)
+    regression = verify_compositional_canary(args.regression_jsonl)
+    # Validate endpoint and credential destination before creating any outputs or making requests.
+    ChatPolicy(args.base_url, args.model, api_key_env=args.api_key_env, request_limit=216)
+    args.output.mkdir(parents=True, exist_ok=True)
+    if any(args.output.iterdir()):
+        raise ValueError("Single-model scoring requires a fresh output directory")
+    summary = {
+        "status": "running",
+        "benchmark": args.benchmark,
+        "model": args.model,
+        "serving_identity_verified": False,
+        "comparison_complete": False,
+        "scope": "Single already-served model; endpoint/weight provenance unverified; no training or server launch.",
+        "frozen_manifest_sha256": _sha(args.frozen_eval_manifest),
+        "frozen_evaluation": manifest,
+        "execution_protocol": execution,
+        "execution_protocol_sha256": _sha(args.execution_protocol),
+        "reports": [],
+        "regression_manifest": regression[1],
+        "request_parameters": {"temperature": 0, "max_tokens": 768},
+        "maximum_investigation_attempts": 648,
+        "maximum_canary_attempts": 72,
+        "maximum_total_action_attempts": 720,
+    }
+    _write(args.output / "summary.json", summary)
+    try:
+        with bounded_runtime(args.global_deadline_seconds):
+            canaries, points = [], []
+            for seed, cases in batches:
+                policy = ChatPolicy(
+                    args.base_url,
+                    args.model,
+                    api_key_env=args.api_key_env,
+                    seed=seed,
+                    request_limit=3 * len(cases),
+                    max_output_tokens=768,
+                )
+                try:
+                    report = evaluate_model(cases, policy)
+                except BaseException:
+                    _write(
+                        args.output / f"model-seed{seed}-interrupted.json",
+                        {
+                            "status": "interrupted",
+                            "planned_case_count": len(cases),
+                            "request_traces": list(policy.request_traces),
+                            "usage": policy.usage,
+                        },
+                    )
+                    raise
+                report.update(seed=seed, split="eval", benchmark=args.benchmark, serving_identity_verified=False)
+                name = f"model-seed{seed}.json"
+                _write(args.output / name, report)
+                summary["reports"].append(name)
+                _write(args.output / "summary.json", summary)
+                _verify_trace_models(report["request_traces"], args.model)
+                if report["evaluation_contract"] != execution["contracts"][str(seed)]:
+                    raise ValueError("Single-model report differs from the frozen contract")
+                points.append(
+                    {
+                        "seed": seed,
+                        "case_count": report["case_count"],
+                        "success_count": sum(row["task_success"] for row in report["cases"]),
+                        "failure_count": report["aggregate"]["failure_count"],
+                        "task_success_rate": report["aggregate"]["task_success_rate"],
+                    }
+                )
+                canaries.append(
+                    evaluate_regression(
+                        regression[0],
+                        args.model,
+                        seed,
+                        base_url=args.base_url,
+                        api_key_env=args.api_key_env,
+                        verify_alias=False,
+                    )
+                )
+                _write(
+                    args.output / "model-regression.json",
+                    {
+                        "scope": "24_unique_question_canary_repeated_at_three_seeds_not_full_MMLU",
+                        "unique_question_count": 24,
+                        "planned_episode_count": 72,
+                        "complete": len(canaries) == 3,
+                        "seeds": canaries,
+                        "episode_count": sum(row["case_count"] for row in canaries),
+                        "correct_count": sum(row["correct_count"] for row in canaries),
+                        "failure_count": sum(row["failure_count"] for row in canaries),
+                    },
+                )
+                _verify_trace_models(canaries[-1]["request_traces"], args.model)
+                summary["points"] = points
+                _write(args.output / "summary.json", summary)
+            summary.update(
+                status="complete",
+                case_count=216,
+                unique_case_count=72,
+                inference_pass_count=3,
+                success_count=sum(point["success_count"] for point in points),
+                failure_count=sum(point["failure_count"] for point in points),
+            )
+    except BaseException as exc:
+        summary.update(status="failed", failure={"type": type(exc).__name__, "message": str(exc)[:1000]})
+        _write(args.output / "summary.json", summary)
+        raise
+    _write(args.output / "summary.json", summary)
+    return summary
+
+
+def main(argv: list[str] | None = None) -> None:
+    arguments = sys.argv[1:] if argv is None else argv
+    if arguments[:1] == ["score"]:
+        parser = argparse.ArgumentParser(description="Score one endpoint on the frozen final benchmark and canary.")
+        parser.add_argument("--benchmark", choices=(COMPOSITIONAL_BENCHMARK,), required=True)
+        for name in ("frozen-eval-manifest", "execution-protocol", "regression-jsonl", "output"):
+            parser.add_argument("--" + name, type=Path, required=True)
+        parser.add_argument("--base-url", required=True)
+        parser.add_argument("--model", required=True)
+        parser.add_argument("--api-key-env", default="")
+        parser.add_argument("--global-deadline-seconds", type=int, default=3300)
+        score_single(parser.parse_args(arguments[1:]))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("merged-model", "merge-provenance", "frozen-eval-manifest", "output", "scratch-root"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--regression-jsonl", type=Path)
+    parser.add_argument("--candidate-method", choices=("sft", "sft-aligned"), default="sft")
+    parser.add_argument("--execution-protocol", type=Path)
     parser.add_argument("--purpose", choices=("final_evaluation", DEVELOPMENT_PURPOSE), default="final_evaluation")
+    parser.add_argument("--benchmark", choices=(LEGACY_BENCHMARK, COMPOSITIONAL_BENCHMARK), default=LEGACY_BENCHMARK)
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--global-deadline-seconds", type=int, default=3300)
-    run(parser.parse_args())
+    run(parser.parse_args(arguments))
 
 
 if __name__ == "__main__":

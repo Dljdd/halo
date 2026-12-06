@@ -14,6 +14,17 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path, PurePosixPath
 
 from competition.ledgerpay.modal_smoke import billing_evidence, build_failure_writer
+from competition.ledgerpay.serve_evaluate import (
+    CANARY_QUESTIONS_SHA256,
+    CANARY_SOURCE_REVISION,
+    COMPOSITIONAL_BENCHMARK,
+    COMPOSITIONAL_MANIFEST_SHA256,
+    EXECUTION_PROTOCOL_SHA256,
+    LEGACY_BENCHMARK,
+    compositional_batches,
+    verify_aligned_candidate,
+    verify_compositional_canary,
+)
 from competition.ledgerpay.training_diagnostic import (
     FILES as DEVELOPMENT_FILES,
 )
@@ -56,21 +67,49 @@ PACKAGE_FILES = frozenset(
         "hosted",
         "datasets",
         "training_preflight",
+        "model_reference",
         "serve_evaluate",
         "training_diagnostic",
     )
 )
 FROZEN_FILES = frozenset({"frozen_eval_manifest.json", "frozen_eval_cases.jsonl", "frozen_eval_fixtures.jsonl"})
 REGRESSION_FILES = frozenset({"regression/questions.jsonl", "regression/manifest.json"})
+COMPOSITIONAL_PACKAGE_FILES = PACKAGE_FILES | frozenset(
+    {
+        "competition/ledgerpay/compositional.py",
+        "competition/ledgerpay/compositional_freeze.py",
+    }
+)
+COMPOSITIONAL_SOURCE_FILES = frozenset(
+    {
+        "compositional.py",
+        "compositional_freeze.py",
+        "domain.py",
+        "protocol.py",
+        "evaluation.py",
+        "investigation.py",
+        "hosted.py",
+        "policy.py",
+        "baseline.py",
+        "scenarios.py",
+    }
+)
 
 
-def build_input_reader(purpose: str = "final_evaluation"):
+def build_input_reader(purpose: str = "final_evaluation", benchmark: str = LEGACY_BENCHMARK):
     """Return a by-value allowlist reader; no SDK, credentials or model files enter the bundle."""
     if purpose not in ("final_evaluation", DEVELOPMENT_PURPOSE):
         raise ValueError("Select final evaluation or training-family development")
     development = purpose == DEVELOPMENT_PURPOSE
-    required = PACKAGE_FILES | (DEVELOPMENT_FILES if development else FROZEN_FILES)
-    optional = frozenset() if development else REGRESSION_FILES
+    if benchmark not in (LEGACY_BENCHMARK, COMPOSITIONAL_BENCHMARK) or (development and benchmark != LEGACY_BENCHMARK):
+        raise ValueError("Compositional inputs must select the explicit final benchmark, never development")
+    compositional = benchmark == COMPOSITIONAL_BENCHMARK
+    required = (
+        (COMPOSITIONAL_PACKAGE_FILES | FROZEN_FILES | REGRESSION_FILES | {"execution_protocol.json"})
+        if compositional
+        else PACKAGE_FILES | (DEVELOPMENT_FILES if development else FROZEN_FILES)
+    )
+    optional = frozenset() if development or compositional else REGRESSION_FILES
     manifest_name = "development_manifest.json" if development else "frozen_eval_manifest.json"
     data_files = (DEVELOPMENT_FILES if development else FROZEN_FILES) - {manifest_name}
 
@@ -109,6 +148,26 @@ def build_input_reader(purpose: str = "final_evaluation"):
         if sum(item["bytes"] for item in files.values()) > 16 * 1024**2:
             raise ValueError("Evaluation bundle exceeds 16 MiB")
         frozen = json.loads((root / manifest_name).read_text())
+        if compositional:
+            if (
+                files[manifest_name]["sha256"] != COMPOSITIONAL_MANIFEST_SHA256
+                or frozen.get("benchmark_id") != COMPOSITIONAL_BENCHMARK
+                or set(frozen.get("source_sha256", {})) != COMPOSITIONAL_SOURCE_FILES
+                or any(
+                    frozen["source_sha256"][name] != files[f"competition/ledgerpay/{name}"]["sha256"]
+                    for name in COMPOSITIONAL_SOURCE_FILES
+                )
+            ):
+                raise ValueError("Compositional runtime source or committed freeze identity mismatch")
+            if files["execution_protocol.json"]["sha256"] != EXECUTION_PROTOCOL_SHA256:
+                raise ValueError("Compositional execution protocol differs from the prospective freeze")
+            regression = json.loads((root / "regression/manifest.json").read_text())
+            if (
+                files["regression/questions.jsonl"]["sha256"] != CANARY_QUESTIONS_SHA256
+                or regression.get("questions_sha256") != CANARY_QUESTIONS_SHA256
+                or regression.get("source_revision") != CANARY_SOURCE_REVISION
+            ):
+                raise ValueError("Compositional canary differs from the pinned existing source")
         if development and (frozen.get("purpose") != purpose or frozen.get("not_valid_final_score") is not True):
             raise ValueError("Development inputs must declare a non-final training-family purpose")
         if development and frozen.get("source_sha256") != {
@@ -141,6 +200,8 @@ def evaluation_plan(
     export_review: Path | None = None,
     *,
     purpose: str = "final_evaluation",
+    benchmark: str = LEGACY_BENCHMARK,
+    candidate_method: str = "sft",
 ) -> dict:
     for name in (run_name, model_run):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", name):
@@ -149,7 +210,13 @@ def evaluation_plan(
         not re.fullmatch(r"[\w.-]{1,64}", name, re.ASCII) for name in (model_volume, output_volume)
     ):
         raise ValueError("Use distinct named private model and reports Volumes")
-    inventory = build_input_reader(purpose)(bundle)
+    compositional = benchmark == COMPOSITIONAL_BENCHMARK
+    if candidate_method not in ("sft", "sft-aligned") or (compositional and candidate_method != "sft-aligned"):
+        raise ValueError("Select the legacy SFT20 or explicit aligned SFT100 candidate; new final requires aligned")
+    inventory = build_input_reader(purpose, benchmark)(bundle)
+    if compositional:
+        compositional_batches(bundle / "frozen_eval_manifest.json", bundle / "execution_protocol.json")
+        verify_compositional_canary(bundle / "regression/questions.jsonl")
     if purpose == DEVELOPMENT_PURPOSE:
         verify_frozen_development(bundle / "development_manifest.json")
     billing = billing_evidence(billing_file, workspace) if billing_file is not None else None
@@ -174,10 +241,13 @@ def evaluation_plan(
         ):
             raise ValueError("Export review must contain the complete provenance object")
         exported, merged = review.get("plan", {}), review.get("merged", {})
+        if candidate_method == "sft-aligned":
+            verify_aligned_candidate(review)
+        expected_step = 100 if candidate_method == "sft-aligned" else 20
         unhashed = {key: value for key, value in exported.items() if key != "sha256"}
         if (
             review.get("status") != "complete"
-            or review.get("source_checkpoint", {}).get("global_step") != 20
+            or review.get("source_checkpoint", {}).get("global_step") != expected_step
             or review["source_checkpoint"].get("passed") is not True
             or exported.get("export_ready") is not True
             or exported.get("model") != MODEL
@@ -190,7 +260,9 @@ def evaluation_plan(
             or not isinstance(merged.get("files"), dict)
             or not {"config.json", "model.safetensors.index.json"} <= merged.get("files", {}).keys()
         ):
-            raise ValueError("Review must describe a complete pinned checkpoint-20 export on the selected Volume")
+            raise ValueError(
+                f"Review must describe a complete pinned checkpoint-{expected_step} export on the selected Volume"
+            )
         for name, entry in merged["files"].items():
             path = PurePosixPath(name)
             if (
@@ -237,6 +309,10 @@ def evaluation_plan(
         command += ["--regression-jsonl", "/inputs/regression/questions.jsonl"]
     if purpose == DEVELOPMENT_PURPOSE:
         command += ["--purpose", purpose]
+    if candidate_method == "sft-aligned":
+        command += ["--candidate-method", candidate_method]
+    if compositional:
+        command += ["--execution-protocol", "/inputs/execution_protocol.json", "--benchmark", benchmark]
     plan = {
         "bundle": str(bundle.resolve(strict=True)),
         "bundle_inventory": inventory,
@@ -275,6 +351,10 @@ def evaluation_plan(
         "revision": REVISION,
         "billing_verification_scope": "manual evidence; provider billing not API-verified",
     }
+    if candidate_method == "sft-aligned":
+        plan.update(candidate_method=candidate_method, expected_checkpoint_step=100)
+    if compositional:
+        plan.update(benchmark=benchmark)
     if purpose == DEVELOPMENT_PURPOSE:
         plan.update(purpose=purpose, not_valid_final_score=True)
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -313,8 +393,93 @@ def build_provenance_verifier():
     return verify
 
 
-def make_evaluation_worker(volume, purpose: str = "final_evaluation"):
-    inspect_inputs = build_input_reader(purpose)
+def build_failed_report_writer():
+    """Preserve complete bounded final JSON artifacts without applying log-tail truncation."""
+    names = frozenset(
+        [
+            f"{phase}-seed{seed}{suffix}.json"
+            for phase in ("base", "trained")
+            for seed in (71001, 71002, 71003)
+            for suffix in ("", "-interrupted")
+        ]
+        + [f"{phase}-{name}.json" for phase in ("base", "trained") for name in ("regression",)]
+        + [
+            "serving-identity-base.json",
+            "serving-identity-trained.json",
+            "base-model-inventory.json",
+            "summary.json",
+            "comparison.json",
+        ]
+    )
+
+    def persist(run: Path, destination: Path, volume, total_cap: int) -> dict:
+        if type(total_cap) is not int or not 65536 <= total_cap <= 2 * 1024**3:
+            raise ValueError("Final failure artifacts require a bounded total cap")
+        source = run / "reports"
+        failure = destination.with_name(destination.name + "-failure-artifacts")
+        if source.is_symlink() or not source.is_dir() or failure.is_symlink() or not failure.is_dir():
+            raise ValueError("Final failure JSON must come from owned regular report directories")
+        target = failure / "reports"
+        if target.exists() or target.is_symlink():
+            raise ValueError("Raw failure report destination already exists")
+        used = 0
+        for item in failure.rglob("*"):
+            if item.is_symlink() or not (item.is_dir() or item.is_file()):
+                raise ValueError("Failure artifacts contain a symlink or special file")
+            if item.is_file():
+                used += item.stat().st_size
+        inventory = {
+            "status": "incomplete",
+            "comparison_complete": False,
+            "automatic_retry": False,
+            "file_cap_bytes": 10_000_000,
+            "total_cap_bytes": total_cap,
+            "files": {},
+            "unavailable": {},
+        }
+        target.mkdir()
+        for name in sorted(names):
+            item = source / name
+            if not item.exists() and not item.is_symlink():
+                inventory["unavailable"][name] = "not_written"
+                continue
+            if item.is_symlink() or not item.is_file():
+                raise ValueError("Raw final report is not a regular file")
+            size = item.stat().st_size
+            if size > 10_000_000:
+                inventory["unavailable"][name] = "exceeds_per_file_cap_not_truncated"
+                continue
+            if used + size + 65536 > total_cap:
+                inventory["unavailable"][name] = "exceeds_total_cap_not_truncated"
+                continue
+            digest = hashlib.sha256()
+            with item.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024**2), b""):
+                    digest.update(chunk)
+            copied = target / name
+            shutil.copyfile(item, copied)
+            check = hashlib.sha256()
+            with copied.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024**2), b""):
+                    check.update(chunk)
+            if copied.stat().st_size != size or check.hexdigest() != digest.hexdigest():
+                raise ValueError("Full failure report copy differs from its source bytes")
+            used += size
+            inventory["files"][name] = {"bytes": size, "sha256": digest.hexdigest(), "full_bytes_preserved": True}
+        payload = json.dumps(inventory, indent=2, sort_keys=True) + "\n"
+        if used + len(payload.encode()) > total_cap:
+            raise ValueError("Failure report inventory exceeds its total cap")
+        (failure / "raw-report-inventory.json").write_text(payload)
+        volume.commit()
+        return inventory
+
+    return persist
+
+
+def make_evaluation_worker(
+    volume, purpose: str = "final_evaluation", benchmark: str = LEGACY_BENCHMARK, candidate_method: str = "sft"
+):
+    inspect_inputs = build_input_reader(purpose, benchmark)
     persist_failure = build_failure_writer(
         (
             "train.log",
@@ -326,8 +491,13 @@ def make_evaluation_worker(volume, purpose: str = "final_evaluation"):
         )
     )
     verify_provenance = build_provenance_verifier()
+    persist_reports = build_failed_report_writer()
 
     def worker(plan: dict) -> dict:
+        if plan.get("candidate_method", "sft") != candidate_method:
+            raise ValueError("Worker candidate differs from the reviewed plan")
+        if plan.get("benchmark", LEGACY_BENCHMARK) != benchmark:
+            raise ValueError("Worker benchmark differs from the reviewed plan")
         if plan.get("purpose", "final_evaluation") != purpose:
             raise ValueError("Worker purpose differs from the reviewed plan")
         billing = plan["billing_evidence"]
@@ -395,6 +565,19 @@ def make_evaluation_worker(volume, purpose: str = "final_evaluation"):
             summary = json.loads(summary_path.read_text())
             if summary.get("status") != "complete" or summary.get("comparison_complete") is not True:
                 raise ValueError("Runtime did not complete the base-versus-trained comparison")
+            if benchmark == COMPOSITIONAL_BENCHMARK and (
+                summary.get("benchmark") != benchmark
+                or summary.get("expected_checkpoint_step") != 100
+                or summary.get("comparison", {}).get("seeds") != [71001, 71002, 71003]
+                or summary.get("comparison", {}).get("case_count_per_model") != 216
+                or summary.get("comparison", {}).get("unique_case_count_per_model") != 72
+                or summary.get("execution_protocol_sha256") != EXECUTION_PROTOCOL_SHA256
+            ):
+                raise ValueError("Runtime summary differs from the reviewed compositional final contract")
+            if candidate_method == "sft-aligned" and (
+                summary.get("candidate_method") != candidate_method or summary.get("expected_checkpoint_step") != 100
+            ):
+                raise ValueError("Runtime summary differs from the reviewed aligned candidate")
             if purpose == DEVELOPMENT_PURPOSE and (
                 summary.get("purpose") != purpose or summary.get("not_valid_final_score") is not True
             ):
@@ -443,6 +626,8 @@ def make_evaluation_worker(volume, purpose: str = "final_evaluation"):
                 if created:
                     shutil.rmtree(destination)
                 persist_failure(run, destination, volume, exc)
+                if benchmark == COMPOSITIONAL_BENCHMARK and (run / "reports").is_dir():
+                    persist_reports(run, destination, volume, plan["max_durable_artifact_bytes"])
             except Exception as diagnostic_error:
                 sys.stderr.write(f"Evaluation diagnostics unavailable: {type(diagnostic_error).__name__}\n")
             raise RuntimeError("Evaluation failed; inspect sanitized diagnostics") from None
@@ -461,6 +646,8 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         plan["workspace"],
         Path(plan["export_review_file"]) if plan["export_review_file"] else None,
         purpose=plan.get("purpose", "final_evaluation"),
+        benchmark=plan.get("benchmark", LEGACY_BENCHMARK),
+        candidate_method=plan.get("candidate_method", "sft"),
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256 or not actual["evaluation_ready"]:
         raise ValueError("Evaluation requires the complete unchanged reviewed plan")
@@ -478,7 +665,12 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             target = staged / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(Path(plan["bundle"]) / relative, target)
-        if build_input_reader(plan.get("purpose", "final_evaluation"))(staged) != plan["bundle_inventory"]:
+        if (
+            build_input_reader(plan.get("purpose", "final_evaluation"), plan.get("benchmark", LEGACY_BENCHMARK))(
+                staged
+            )
+            != plan["bundle_inventory"]
+        ):
             raise ValueError("Evaluation inputs changed during staging")
         app = modal.App(f"ledgerpay-evaluation-{plan['run_name']}")
         image = (
@@ -494,7 +686,14 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             image=image,
             volumes={"/merged": source.with_mount_options(read_only=True), "/reports": output},
             **dict(RESOURCE_PARAMETERS),
-        )(make_evaluation_worker(output, plan.get("purpose", "final_evaluation")))
+        )(
+            make_evaluation_worker(
+                output,
+                plan.get("purpose", "final_evaluation"),
+                plan.get("benchmark", LEGACY_BENCHMARK),
+                plan.get("candidate_method", "sft"),
+            )
+        )
         if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
             raise ValueError("Evaluation billing evidence changed before submission")
         with app.run():
@@ -511,6 +710,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--expected-plan-sha256")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--purpose", choices=("final_evaluation", DEVELOPMENT_PURPOSE), default="final_evaluation")
+    parser.add_argument("--benchmark", choices=(LEGACY_BENCHMARK, COMPOSITIONAL_BENCHMARK), default=LEGACY_BENCHMARK)
+    parser.add_argument("--candidate-method", choices=("sft", "sft-aligned"), default="sft")
     args = parser.parse_args(argv)
     try:
         plan = evaluation_plan(
@@ -523,6 +724,8 @@ def main(argv: list[str] | None = None) -> int:
             args.workspace,
             args.export_review,
             purpose=args.purpose,
+            benchmark=args.benchmark,
+            candidate_method=args.candidate_method,
         )
         if not args.dry_run and not args.expected_plan_sha256:
             raise ValueError("Execution requires the reviewed plan hash")

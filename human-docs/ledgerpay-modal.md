@@ -263,3 +263,88 @@ resume state, config, training and resume logs, metadata and the Modal plan.
 The model download cache and initial training scratch are never copied.
 Checkpoint merging, serving, held-out comparisons and publication remain
 separate steps after inspecting this evidence.
+
+## Use the separately frozen compositional final evaluation
+
+Choose the candidate using training, validation and development data before invoking this final
+benchmark. Do not use either the observed historical evaluation or the new final gold to select or
+change the candidate. Preserve historical results and use a new output/run directory.
+
+The existing defaults remain the historical `legacy-v2` evaluation and checkpoint-20 export.
+The new path requires the explicit `--benchmark ledgerpay-compositional-v1` selection. It scores
+the same ordered pool of 72 unique cases at each inference seed 71001, 71002 and 71003:
+216 case-evaluations per model. The cases were generated as three fixed blocks of 24, concatenated
+in original fixture-seed order for every inference pass. The committed case freeze receipt is
+`competition/artifacts/ledgerpay-compositional-v1/freeze-manifest.json`. Its source hashes, exact
+case/fixture bytes and manifest digest must match; a newly generated replacement manifest is refused.
+Family labels, expected answers and evaluator fixtures are never included in model conversations.
+The separately frozen `execution-protocol.json` in the same artifact directory binds the exact
+ordered 72-case pool and three-pass execution. Supply it explicitly as `execution_protocol.json`
+in the bundle. It supersedes execution multiplicity only. The original freeze's
+`maximum_action_attempts_per_model: 216` remains byte-exact and describes the historical original
+single-pass budget; it is not silently reinterpreted as the new execution budget.
+
+The new bundle contains `COMPOSITIONAL_PACKAGE_FILES` from `modal_evaluate.py`, all three frozen
+final files, the prospective `execution_protocol.json`, and both existing `regression/` files. The canary is fixed to the original 24 anatomy
+questions from `cais/mmlu` revision `c30699e8356da336a370243923dbaf21066bb9fe`, with question-file
+SHA-256 `04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd`.
+Both models answer these same 24 unique questions at the three new seeds. Report 24 unique questions
+and 72 episodes per model; these are not 72 independent questions or a full MMLU evaluation.
+
+The candidate must be a standalone stock-merged aligned SFT checkpoint. Its reviewed export must
+identify `method: sft-aligned`, the actual source run, `expected_step: 100`, completed checkpoint 100,
+and the four training sidecars: metadata, executed recipe, alignment runtime proof and alignment
+manifest. The shared validator checks the completed train/resume commands, case-disjoint splits,
+pinned tokenizer/template identities and actual native completion-label proof. The export plan also
+pins that validator's source bytes. Generate the export and evaluation plans after integrating the
+final serving code; a stale validator hash is rejected.
+
+Before choosing that candidate, run the existing model-blind TRAIN-only development pair with
+`--purpose training_family_development_only --candidate-method sft-aligned` and a freshly source-frozen
+development bundle. This evaluates the same 36 development cases at seed 61001, accepts only the
+reviewed aligned checkpoint 100, and remains explicitly non-final. Its bundle contains no final
+manifest, fixtures, execution protocol or canary. Omitting the candidate flag preserves the existing
+checkpoint-20 development default. Candidate provenance selection and benchmark selection are separate.
+
+Review a new paired plan using the existing billing and exact-plan-hash workflow:
+
+```bash
+python -m competition.ledgerpay.modal_evaluate \
+  --benchmark ledgerpay-compositional-v1 --candidate-method sft-aligned \
+  --bundle /tmp/ledgerpay-final-inputs --run-name chosen-final-evaluation \
+  --model-volume ledgerpay-private-exports --model-run chosen-aligned-export \
+  --output-volume ledgerpay-private-evaluations \
+  --export-review /tmp/chosen-aligned-export-provenance.json --dry-run
+```
+
+The paired runner preserves the existing sequential server lifecycle, pinned base revision,
+standalone merged checkpoint checks and server identity checks. Generation remains temperature zero,
+768 output tokens and the same seed for each base/trained pair. It retains all six investigation
+reports with 72 cases each, all per-case failures, raw traces and per-seed comparison points.
+Every model has three complete passes over the same data: 216 episodes over 72 unique cases.
+The investigation budget is at most 648 requests per model; the canary adds at most 72, for
+720 total attempts per model. The existing single-container resource
+and global runtime limits still apply. A dry run performs no model, account or GPU calls. Failed final runs preserve complete JSON
+reports, available identities and inventories under a fixed allowlist, with SHA-256 receipts, a
+10 MB per-report cap and the existing total artifact cap. Over-limit files are reported as unavailable
+and never truncated into apparently valid JSON. A partial run stays incomplete and is not retried
+automatically.
+
+To score one already-served endpoint with the same frozen cases and canary, use this standalone
+command after selecting the candidate:
+
+```bash
+python -m competition.ledgerpay.serve_evaluate score \
+  --benchmark ledgerpay-compositional-v1 \
+  --frozen-eval-manifest /tmp/ledgerpay-final-inputs/frozen_eval_manifest.json \
+  --execution-protocol /tmp/ledgerpay-final-inputs/execution_protocol.json \
+  --regression-jsonl /tmp/ledgerpay-final-inputs/regression/questions.jsonl \
+  --base-url http://127.0.0.1:19001/v1 --model ledgerpay-trained \
+  --output /tmp/ledgerpay-final-single-model
+```
+
+This command launches no server or training job. It retains all 216 case-evaluations over the same
+72 unique cases, plus the canary episodes,
+including protocol/transport failures. Endpoint and weight provenance are explicitly unverified;
+it does not replace the paired runner's server identity and checkpoint verification. For a permitted
+authenticated endpoint, pass only the credential variable name with `--api-key-env`.

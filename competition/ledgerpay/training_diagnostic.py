@@ -30,6 +30,7 @@ SOURCE_MODULES = (
     "hosted",
     "datasets",
     "training_preflight",
+    "model_reference",
     "serve_evaluate",
     "training_diagnostic",
 )
