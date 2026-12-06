@@ -1,0 +1,151 @@
+{
+  "actual_billing_usd": null,
+  "alignment_proof": {
+    "decision_rows": 2518,
+    "gpu_config_sha256": "48ad165feeb67874485714ac4d143cb376e2490b5a985b065332c0fcbf60916e",
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 17626,
+      "batch_size": 4,
+      "decision_rows": 2518,
+      "history_tokens_masked": 2885960,
+      "json_tokens_supervised": 226847,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 1019555,
+      "passed": true,
+      "terminators_supervised": 2518
+    },
+    "passed": true,
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 17626,
+      "batch_size": 1,
+      "decision_rows": 2518,
+      "history_tokens_masked": 2885960,
+      "json_tokens_supervised": 226847,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 2518
+    },
+    "split_case_counts": {
+      "test": 216,
+      "train": 863
+    },
+    "split_row_counts": {
+      "test": 507,
+      "train": 2011
+    },
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "verifier_sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+  },
+  "all_recorded_losses_finite": true,
+  "archived_at_utc": "2026-12-06T16:16:19.425423+00:00",
+  "artifacts": {
+    "alignment-manifest.json": {
+      "bytes": 169389,
+      "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab"
+    },
+    "alignment-proof.json": {
+      "bytes": 4598,
+      "sha256": "f9763624f11259c3e50dabdbf7a36261cfbe061ef8c358af22f74b4790477a14"
+    },
+    "check-mixed-training.py.gz": {
+      "bytes": 1813,
+      "sha256": "dabc6fd9a96b433e2a4c9fa778dc308d020a814c5c33327f7618be50e11208dc"
+    },
+    "checkpoint-500-adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "checkpoint-500-trainer_state.json": {
+      "bytes": 258067,
+      "sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1"
+    },
+    "checkpoint-inventory.json": {
+      "bytes": 1630,
+      "sha256": "1bdd4dcdf6af2ccb9e3c979046562a4c4c29070fb578b27320e2df1ea0bac9e2"
+    },
+    "input-bindings.json": {
+      "bytes": 4996,
+      "sha256": "0cc7c8e64b9874e52d9a66931995f342a887a61de01f7279a5fdc64fa35d44b9"
+    },
+    "metadata.json": {
+      "bytes": 9816,
+      "sha256": "f66154d3fbaeb2255c8b57b2ff0d54539ae53eb7fc75652f01edaf02ad8483f4"
+    },
+    "provider-callback.json": {
+      "bytes": 119,
+      "sha256": "08a1cdb79bf0352895a21ae28aad239df0eb34f943c1034c7a9319d6a481fc22"
+    },
+    "resume.log.gz": {
+      "bytes": 16978,
+      "sha256": "696784f887f9e7743ac35c0749df62084a944f008fff65ef0d25568ec96b5ef2"
+    },
+    "smoke.yaml": {
+      "bytes": 1440,
+      "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a"
+    },
+    "train.log.gz": {
+      "bytes": 73981,
+      "sha256": "33b3207d0084e2506a3dd0bffd08e1b107fe7ecf0a5b8b3091141d0d38a5aec6"
+    },
+    "training-review.json": {
+      "bytes": 6436,
+      "sha256": "0756ce5f6db2888d0bae0b65f71f0df7eb66d9bf765faca6102dac24265bc853"
+    }
+  },
+  "bitwise_resume_equivalence_verified": false,
+  "bundle_inventory_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "checkpoint_inventory_sha256": "8ca300312cc0933791efc10976b26e4066e8f157a9559630a4bf432fddd8a12c",
+  "checkpoint_structural_checks": {
+    "global_step": 500,
+    "passed": true,
+    "tensor_count": 230,
+    "weights_loaded": false
+  },
+  "comparison_to_earlier_96_case_validation_loss_established": false,
+  "effective_config_canonical_sha256": "48ad165feeb67874485714ac4d143cb376e2490b5a985b065332c0fcbf60916e",
+  "elapsed_seconds": 1568.925281,
+  "final_benchmark_scored": false,
+  "final_checkpoint_fresh_after_replay": true,
+  "finished_at_utc": "2026-12-06T16:13:26.013536+00:00",
+  "full_train_and_resume_log_bytes_retained": true,
+  "hardware": "H200",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "last_train_loss": 0.00045820511877536774,
+  "last_validation_loss": 0.003552383743226528,
+  "loss_events": 500,
+  "loss_scope": "Known-family teacher-forced cross-entropy only; not payment task accuracy or generalization.",
+  "merge_tensor_arithmetic_verified": false,
+  "method": "sft-aligned",
+  "modal_app_id": "ap-vYQawcQTgsjrnxdY3SyD0G",
+  "model_promoted": false,
+  "no_new_jobs_api_or_model_calls_during_archival": true,
+  "numerical_forward_equivalence_verified": false,
+  "payment_task_quality_verified": false,
+  "prior_launch_readiness": "../ledgerpay-mixed-launch-readiness-5ecb3c4b/summary.json",
+  "resumed_from_step": 499,
+  "reviewed_plan_sha256": "b5ded0f9c0063c6c621d5da70276ca8c8492b6d2e4194edf15be2cd828fad714",
+  "run_name": "ledgerpay-gemma-mixed-500",
+  "same_split_mixed100_diagnostic": {
+    "mixed100_last_train_loss": 0.08579692989587784,
+    "mixed100_last_validation_loss": 0.062425386160612106,
+    "mixed100_training_artifact": "../ledgerpay-mixed-100/summary.json",
+    "mixed500_last_train_loss": 0.00045820511877536774,
+    "mixed500_last_validation_loss": 0.003552383743226528,
+    "same_alignment_manifest_raw_sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab",
+    "same_validation_cases": 216,
+    "same_validation_decision_rows": 507,
+    "scope": "Matched validation split teacher-forced cross-entropy diagnostic only; this does not establish task quality or generalization."
+  },
+  "schema": 1,
+  "serving_verified": false,
+  "source_review": "training-review.json",
+  "started_at_utc": "2026-12-06T15:47:17.088255+00:00",
+  "status": "training_and_final_step_replay_complete",
+  "steps": 500,
+  "training_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "training_verified": true,
+  "validation_comparability_note": "This 216-case/507-decision validation split differs from the earlier 96-case validation split; its cross-entropy is not a matched comparison with that earlier run.",
+  "validation_loss_events": 5
+}

@@ -1,0 +1,49 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 5223,
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "18ae6c055a249f0749d187356bf05c7432503df9e830d0330643f839e1febe0c"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "optimizer.pt": {
+      "bytes": 46115851,
+      "sha256": "deb3db92dacd8f161e81fd2e57e67bb206353f4c2de4f434373c7c7828611036"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "sha256": "9330d44d22f19e7b60d6c3e2832cbe7eef2f8f6c4151512bd629c48887a5a78e"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "trainer_state.json": {
+      "bytes": 258067,
+      "sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1"
+    }
+  },
+  "sha256": "8ca300312cc0933791efc10976b26e4066e8f157a9559630a4bf432fddd8a12c"
+}

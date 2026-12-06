@@ -1,0 +1,116 @@
+{
+  "checkpoint_inventory_is_hash_metadata_only": true,
+  "excluded_content": [
+    "safetensors weight bytes",
+    "optimizer/scheduler/RNG pickle bytes",
+    "tokenizer assets",
+    "raw training or evaluation rows",
+    "model cache"
+  ],
+  "inputs": [
+    {
+      "archive_file": "metadata.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 9816,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/metadata.json",
+      "source_sha256": "f66154d3fbaeb2255c8b57b2ff0d54539ae53eb7fc75652f01edaf02ad8483f4"
+    },
+    {
+      "archive_file": "smoke.yaml",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1440,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/smoke.yaml",
+      "source_sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a"
+    },
+    {
+      "archive_file": "alignment-proof.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 4598,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/alignment-proof.json",
+      "source_sha256": "f9763624f11259c3e50dabdbf7a36261cfbe061ef8c358af22f74b4790477a14"
+    },
+    {
+      "archive_file": "alignment-manifest.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 169389,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/alignment-manifest.json",
+      "source_sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab"
+    },
+    {
+      "archive_file": "train.log.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 948224,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/train.log",
+      "source_sha256": "987480bdd945c53b577b6248739a42cc3a1b2f22dd38b6934a47f2e0f542996c"
+    },
+    {
+      "archive_file": "resume.log.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 167325,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/resume.log",
+      "source_sha256": "e76b34c311b7701ace0a4d04b08d046f537654cc96887f36d3d6a59552377635"
+    },
+    {
+      "archive_file": "checkpoint-500-trainer_state.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 258067,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/checkpoint-500/trainer_state.json",
+      "source_sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1"
+    },
+    {
+      "archive_file": "checkpoint-500-adapter_config.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 7742,
+      "source_file": "/tmp/ledgerpay-mixed-500-artifacts/ledgerpay-gemma-mixed-500/checkpoint-500/adapter_config.json",
+      "source_sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    {
+      "archive_file": "provider-callback.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 119,
+      "source_file": "/tmp/ledgerpay-mixed-500-result.json",
+      "source_sha256": "08a1cdb79bf0352895a21ae28aad239df0eb34f943c1034c7a9319d6a481fc22"
+    },
+    {
+      "archive_file": "checkpoint-inventory.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1630,
+      "source_file": "/tmp/ledgerpay-mixed-500-checkpoint-review.json",
+      "source_sha256": "1bdd4dcdf6af2ccb9e3c979046562a4c4c29070fb578b27320e2df1ea0bac9e2"
+    },
+    {
+      "archive_file": "training-review.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 6436,
+      "source_file": "/tmp/ledgerpay-mixed-500-training-review.json",
+      "source_sha256": "0756ce5f6db2888d0bae0b65f71f0df7eb66d9bf765faca6102dac24265bc853"
+    },
+    {
+      "archive_file": "check-mixed-training.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 4302,
+      "source_file": "/tmp/ledgerpay-check-mixed-training.py",
+      "source_sha256": "0c8879d7baa70a2e666c9bd384462892cedd0c1f349a7dcf726145eaa3f8b501"
+    }
+  ],
+  "omitted_completed_modal_plan": {
+    "prior_accountless_plan": "../ledgerpay-mixed-launch-readiness-5ecb3c4b/100-reviewed-plan.accountless.json",
+    "reason": "Embedded account billing record and private paths omitted; the bound accountless prelaunch plan remains in the separate launch-readiness archive.",
+    "reviewed_plan_sha256": "b5ded0f9c0063c6c621d5da70276ca8c8492b6d2e4194edf15be2cd828fad714",
+    "source_bytes": 6386,
+    "source_sha256": "2e26691c6be2a8805cdcba01221a66cef615cfb92fd9f4768238901f08c53463"
+  },
+  "schema": 1
+}
