@@ -115,3 +115,34 @@ without inventing amounts for other legs. Future grading must require these targ
 accepting an empty array because the expected array was omitted. Preserve the
 old grader and comparison; version any new scoring contract before measuring a
 changed candidate.
+
+## Exporting an approved training source
+
+[`training_export.py`](../competition/ledgerpay/training_export.py) accepts only
+the exact reviewed SHA256 of `source-trajectories.jsonl`. Every source row must
+contain just its visible `prompt` conversation. Evaluator fixtures, primitive
+labels and overlap-audit records remain outside the model bundle. Unsafe
+resubmission targets are rejected.
+
+The exporter uses seed 42 and splits complete cases before expanding their
+decisions. The prospective replacement uses 96 whole validation cases; the
+training source and overlap gate must be approved before export. The receipt
+reports action, flow and disposition counts for both splits, including action
+labels absent from validation. A label may not be withheld entirely from
+training. This split is chosen from training data before model-quality calls;
+no final-test item or result participates.
+
+Provide a directory containing the three original pinned tokenizer assets,
+the aligned candidate recipe, and the reviewed runtime helper directory. The
+exporter writes a fresh output directory and refuses to overwrite one. It
+stages seven explicit code files, the unchanged source JSONL, generated
+template, exact manifest, JSON-serialized recipe and pre-split `DatasetDict`.
+Arrow shards are limited to 8 MB. It reads them back through the actual
+semantic validator and compares every ordered decision against reconstruction.
+
+The exported recipe declares 100 steps, per-step checkpoint saving, two saved
+checkpoints and evaluation every ten steps. The controller still requires an
+explicit reviewed run plan and its existing time cap. Export never launches a
+model, and its receipt marks runtime token/mask validation as incomplete. The
+actual all-row CPU verifier and independent non-overlap gate must pass before
+any GPU training. Private storage and publication remain separate actions.
