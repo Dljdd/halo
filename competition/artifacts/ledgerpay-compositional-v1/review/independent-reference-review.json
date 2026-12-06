@@ -1,0 +1,33 @@
+{
+  "blockers_before_training": [
+    "Actual new TRAIN artifact must pass independent identifier and normalized-structure nonoverlap audit; no training artifact exists in this review."
+  ],
+  "case_count": 72,
+  "checks": {
+    "future_or_foreign_citations_rejected": 72,
+    "independent_counterfactual_pair_valid": 36,
+    "independent_reference_matches": 72,
+    "missing_required_citations_rejected": 162,
+    "observable_prompt_boundary_valid": 72,
+    "third_lookup_rejected": 72,
+    "two_call_information_bound_verified": 72,
+    "wrong_numeric_claims_rejected": 96
+  },
+  "external_services": 0,
+  "freeze_receipt_commit": "fb11c129ad2f70591179d18515168880ad9607dd",
+  "freeze_time": "2026-12-06T11:43:22.781996+00:00",
+  "limits": [
+    "Gold witness reads Expected and is not an independent policy. This review separately derived all72 decisions and balances from two fixed visible source lookups without reading family or Expected in derivation.",
+    "Committed prior-coverage file includes only48/600 old exported evaluation IDs; independent supplemental full600 regeneration exactly matches all exported cases and closes that gap without altering freeze.",
+    "Nonoverlap normalization checks supplied structures, not arbitrary semantic dissimilarity.",
+    "The new reference is synthetic compositional coverage, not production validation or model performance evidence.",
+    "Detailed fresh references must remain evaluator-only; training authors may receive generic coverage requirements and aggregate pass/fail audit results only."
+  ],
+  "model_calls": 0,
+  "new_TRAIN_nonoverlap": "not_yet_verified; independently audit the actual generated training data before authorizing training",
+  "old_train600_and_frozen72_in_committed_audit": true,
+  "scenario_or_score_files_modified": false,
+  "source_commit": "c8885df1527ba27336bb3117d46a74367cefbb26",
+  "supplemental_complete_old_eval600_audit_passed": true,
+  "supplied_prior_audit_exactly_reproduced": true
+}

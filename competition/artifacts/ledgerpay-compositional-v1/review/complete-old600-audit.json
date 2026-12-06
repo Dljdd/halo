@@ -1,0 +1,25 @@
+{
+  "audit": {
+    "identifier_intersections": 0,
+    "normalized_structure_intersections": 0,
+    "passed": true,
+    "prior_files": [
+      {
+        "bytes": 1425926,
+        "causal_signature_count": 5,
+        "identifier_count": 6750,
+        "name": "original-v2-complete-eval600-fixtures.jsonl",
+        "sha256": "1b44527e74bc51a26fa110c471291bb0e32cf4df95e754f9d13a703920d43f97"
+      }
+    ],
+    "scope": "Supplied prior files only; normalization is structural, not a proof of all semantic dissimilarity."
+  },
+  "model_calls": 0,
+  "network_calls": 0,
+  "new_case_count": 72,
+  "new_training_data_checked": false,
+  "original_eval_cases_exactly_regenerated_and_compared": 600,
+  "purpose": "supplemental_read_only_nonoverlap_audit_without_changing_frozen_benchmark",
+  "scenario_or_freeze_files_changed": false,
+  "source_export_sha256": "e4c1ff4546f8b9a7e5976a4a07429e57a7c8b18429aeda9530d8ab8fe3df1eff"
+}

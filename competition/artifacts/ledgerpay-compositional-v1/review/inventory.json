@@ -1,0 +1,38 @@
+{
+  "both_archived_outputs_reproduced_byte_for_byte": true,
+  "files": [
+    {
+      "bytes": 920,
+      "path": "complete-old600-audit.json",
+      "sha256": "5e20c070dbbbdf7a77250d5b4502489e2d5143a3fff94cc64d4331ded03aaae1"
+    },
+    {
+      "bytes": 2197,
+      "path": "complete-old600-audit.py",
+      "sha256": "3530cd0bd6fe679a3445745b683939dda8259d30f0aa31d165606f09f50fcb86"
+    },
+    {
+      "bytes": 1982,
+      "path": "independent-reference-review.json",
+      "sha256": "34e02938bcd3cfe716b27cd24a779c0febea191960a0f81ac67aeb504e1c29c0"
+    },
+    {
+      "bytes": 11939,
+      "path": "independent-reference-review.py",
+      "sha256": "776249e14bfa1df4642049ea079bd6618393aeba6a934fc569a0a889c445eca3"
+    }
+  ],
+  "freeze_receipt_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "freeze_receipt_unchanged": true,
+  "limits": "These artifacts review supplied frozen synthetic references and prior data, not model quality or arbitrary semantic independence.",
+  "model_calls": 0,
+  "network_calls": 0,
+  "new_TRAIN_gate": "Independently audit actual generated training data before training. No fresh reference examples were sent to the training author.",
+  "new_TRAIN_nonoverlap_verified": false,
+  "purpose": "independent_reference_and_complete_previous_evaluation_nonoverlap_review",
+  "schema": 1,
+  "secret_scan": {
+    "exact_environment_credentials_checked": 7,
+    "result": "no_matches"
+  }
+}
