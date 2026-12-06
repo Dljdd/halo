@@ -127,7 +127,9 @@ retain every case and request. Both servers passed identity checks and stopped c
 hashes, base revision, tokenizer, dtype and generation settings were checked. Numerical equivalence
 of the live PEFT model and CPU-merged model was not separately measured.
 
-The serving comparison uses seeds 101, 202 and 303, with 24 frozen payment cases per seed. Both
+The serving comparison uses seeds 101, 202 and 303, with 24 distinct frozen payment cases per seed.
+This is one pass over 72 unique cases, not three fixed-data repeats; the manifest leaves
+`result.repeats` empty. Both
 models use the same pinned tokenizer, nonthinking template, temperature zero, 768-token response
 limit and request budget. Failures remain in the denominator. A separate canary uses the first
 24 anatomy test questions from `cais/mmlu`, revision

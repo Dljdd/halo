@@ -72,9 +72,9 @@ result:
   unit: "fraction"
   baseline: 0.16666666666666666 # 12 of 72; negative result retained.
   value: 0.1111111111111111    # 8 of 72; candidate selected before held-out scoring.
-  repeats: 3
+  repeats: null             # Three distinct 24-case batches; fixed-data three-seed repeats are not established.
   seed: 0                    # Training seed; evaluation seeds are 101, 202 and 303.
-  conditions: "Frozen protocol-v2 cases, 24 per seed at 101/202/303; same pinned base and tokenizer revision, one H200 sequentially, bf16, nonthinking, temperature 0, max output 768, context 8192, request cap 72 per seed. Every case remains in the denominator. This first primary candidate regressed."
+  conditions: "Diagnostic protocol-v2 comparison: three distinct frozen 24-case batches at 101/202/303, one pass over 72 unique cases per model; not three same-data repeats. Same pinned base and tokenizer revision, one H200 sequentially, bf16, nonthinking, temperature 0, max output 768, context 8192, request cap 72 per batch. Every case remains in the denominator. This first primary candidate regressed."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k

@@ -25,8 +25,9 @@ recipes, hardware and checkpoint checks, actual completion-label verification an
 The first matched result regressed from 12/72 base to 8/72 trained payment diagnoses.
 A private SFT candidate completed training and checkpoint
 resume on an H200. Actual Halo collator checks passed for every stored SFT row, including padding.
-A CPU export and serving identity checks passed. The complete three-seed comparison and its
+A CPU export and serving identity checks passed. The three matched 24-case batches and their
 negative results are retained in `competition/artifacts/ledgerpay-evaluation20-r4`.
+These are one pass over distinct cases, not three repeats of one fixed dataset.
 The historical pilot remains in
 `competition/artifacts/ledgerpay-hosted`. Current diagnostics, reward collection and preparation
 checks are in `competition/artifacts/ledgerpay-preparation-v2`. New training, label and export
