@@ -1,0 +1,88 @@
+{
+  "adapted_projection_count": 115,
+  "adapter_tensors_consumed": 230,
+  "alias_scope": {
+    "attention_k_eq_v": true,
+    "full_attention_k_used_as_v_layers": [
+      5,
+      11,
+      17,
+      23,
+      29
+    ],
+    "inference_alias_execution_verified": false,
+    "num_kv_shared_layers": 0
+  },
+  "all_adapted_analytic_rows_bitwise_equal": true,
+  "all_tensor_rows_bitwise_equal": true,
+  "app_id": "ap-TseYMXhsyhlY3LpIcIy7LQ",
+  "arithmetic": "cast_bf16(base.float32 + 2.0 * (B.float32 @ A.float32)); no PEFT/Halo fold helper reused",
+  "arithmetic_elapsed_seconds": 167.25776124900003,
+  "arithmetic_peak_rss_gib": 6.163631439208984,
+  "arithmetic_verified": true,
+  "attempt_specific_billed_cost_usd": null,
+  "attempt_specific_metered_cost_usd": null,
+  "chunk_mib": 16,
+  "complete": true,
+  "cost_scope": "Per-attempt cost was not measured here. CPU export and audit did execute; zero cost is not inferred.",
+  "limitations": [
+    "No model forward was run. Exact weight arithmetic does not establish adapter-versus-merged logits or cross-engine equality.",
+    "A mismatch can reflect fp32 GEMM/rounding order; retain its exact errors and investigate rather than relaxing the pass criterion.",
+    "All files must already exist locally. This script never downloads weights or calls a remote service.",
+    "Optional PEFT safe_merge rounds delta to bf16 before adding, unlike the reviewed Halo linear fold; it is diagnostic and never gates analytic success."
+  ],
+  "local_archive_verification": "All six file hashes/bytes match download-review; wrapped report/provenance/plan links, source pins, row counts and flags cross-checked; no tensor arithmetic rerun or model forward executed by this archive task.",
+  "model_weights_or_dataset_payloads_included": false,
+  "numerical_forward_equivalence_established": false,
+  "original_evidence_rewritten": false,
+  "path": "/ledgerpay-gemma-export-aligned-100-r3",
+  "quality_improvement_established": false,
+  "reviewed_plan_sha256": "52f575eaaf1e7b4a547d9de4c4df1270c0cc4ee290e2cd39e3bfcfb6f3b886d7",
+  "root_bounded_fetch_validation": {
+    "downloaded_files": 6,
+    "no_model_weights_downloaded": true,
+    "verify_aligned_candidate": "PASS",
+    "verify_arithmetic_sidecars": "PASS"
+  },
+  "run_name": "ledgerpay-gemma-export-aligned-100-r3",
+  "schema": 1,
+  "serving_verified": false,
+  "source_identity": {
+    "files": {
+      "halo/checkpoint/tools/adapter_stream_merge.py": {
+        "bytes": 34145,
+        "sha256": "7aa610f17152d637cad846344ccb0d627eeb935cf7d136e40fa2ff49c9f3b6a7"
+      },
+      "halo/models/peft_adapters.py": {
+        "bytes": 12005,
+        "sha256": "d4e043ace77cbcec0d166365ae2bfb9a1a7525d6afbdba3d32379085ee13b3d8"
+      },
+      "peft/tuners/lora/layer.py": {
+        "bytes": 136909,
+        "sha256": "330c4c3ca13f25421097fb8f1d2f5cb73c1c92ca497a52c9399461f162e8ed1a"
+      },
+      "peft/utils/other.py": {
+        "bytes": 91381,
+        "sha256": "ef3a46f386961443cad22ebf9bf767e5574ff710bcdf0c8408a3141f13528762"
+      }
+    },
+    "verified": true,
+    "versions": {
+      "halo": "1.3.0",
+      "peft": "0.22.0"
+    }
+  },
+  "status": "export_complete_with_required_exact_tensor_arithmetic_proof",
+  "stock_peft_reference_requested": false,
+  "structural_verified": true,
+  "tensor_count": 1013,
+  "threads": 2,
+  "unadapted_tensor_count": 898,
+  "versions": {
+    "peft": "0.22.0",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  },
+  "volume": "ledgerpay-private-exports"
+}

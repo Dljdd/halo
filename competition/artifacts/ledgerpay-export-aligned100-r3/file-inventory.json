@@ -1,0 +1,125 @@
+{
+  "files": {
+    "callback-result.json": {
+      "archived_bytes": 241,
+      "archived_sha256": "9d1d517c74078bb763973797d1c915d79fa33f80c63f2db33b20730b0b2b9d22",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 241,
+      "original_sha256": "9d1d517c74078bb763973797d1c915d79fa33f80c63f2db33b20730b0b2b9d22",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-result.json"
+    },
+    "client-log.empty": {
+      "archived_bytes": 0,
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-client.log"
+    },
+    "download-review.json": {
+      "archived_bytes": 1126,
+      "archived_sha256": "e733834cd936ef70c5e235bf9a87fa8d0352f271deac11e26ee8dac172b0dbce",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 1126,
+      "original_sha256": "e733834cd936ef70c5e235bf9a87fa8d0352f271deac11e26ee8dac172b0dbce",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/download-review.json"
+    },
+    "execute-command.txt": {
+      "archived_bytes": 896,
+      "archived_sha256": "fa49892f980fc3a0f7a287ac56593a63e06b9e16e80996e30610fbdf0035a369",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 896,
+      "original_sha256": "fa49892f980fc3a0f7a287ac56593a63e06b9e16e80996e30610fbdf0035a369",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-execute-command.txt"
+    },
+    "metadata/arithmetic-audit.json.gz": {
+      "archived_bytes": 60311,
+      "archived_sha256": "8ad39270ae7384f802cbd03bf23fb38d01a0cd6f3c45ab2541e6e5ea4cfd83dc",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 494242,
+      "original_sha256": "667092ff775acb9a6db78a3c2c5d0434cecfd9a7a98f629ebfbebebcb67a7f8a",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/arithmetic-audit.json"
+    },
+    "metadata/arithmetic-source-preflight.json": {
+      "archived_bytes": 973,
+      "archived_sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": null,
+      "original_bytes": 973,
+      "original_sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/arithmetic-source-preflight.json"
+    },
+    "metadata/checkpoint-metadata.json.gz": {
+      "archived_bytes": 8752,
+      "archived_sha256": "dc31dda46df2c9c616688de4fc384bcf458e786d2e00dbd077fec3b94cf8ddac",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 57593,
+      "original_sha256": "10e24be5f1c026da806ed9e94535e71a211a2ac142157b90ead9986ff8718c37",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/checkpoint-metadata.json"
+    },
+    "metadata/merged/model.safetensors.index.json.gz": {
+      "archived_bytes": 3668,
+      "archived_sha256": "c35d8b33d68594344a8fbadd364dc88aa7dc006ba554e5a5dd7a246eaf626c89",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 103158,
+      "original_sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/merged/model.safetensors.index.json"
+    },
+    "metadata/pre-arithmetic-provenance.json.gz": {
+      "archived_bytes": 44447,
+      "archived_sha256": "d71c9e3862e9f04b16574d12c41633e8b458559b66751c9351c76167b59a2908",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 121300,
+      "original_sha256": "d077afe9a7059feaf75db74baf23899baffa6754fe53693599696994f434fc4a",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/pre-arithmetic-provenance.json"
+    },
+    "metadata/provenance.json.gz": {
+      "archived_bytes": 104824,
+      "archived_sha256": "15bf529444c6213f5994791bb7a099984ca666af449a61073abbc8af3ccc5d93",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 672639,
+      "original_sha256": "1caaa0276c4e9c80e4615240be370fb0b1cc1822b48be7f707a9fc8769458bb7",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-metadata/provenance.json"
+    },
+    "reviewed-plan.json.gz": {
+      "archived_bytes": 43439,
+      "archived_sha256": "597cd160f73b4d5e6c94166e11a2be1753fc7b5dbca606b877991ae8e34fb780",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 117609,
+      "original_sha256": "ff9ffdf4b51fdf90834e1ca28cd0fbcf80805b3d33d2d73efbe3db47d32e5649",
+      "original_source": "/tmp/ledgerpay-export-aligned100-r3-reviewed-plan.json"
+    },
+    "source/bounded-metadata-fetch.py.gz": {
+      "archived_bytes": 1085,
+      "archived_sha256": "b2859da7b7bab41b92db41fce9089e97054f89749001e8565f15df1e3a04242f",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 2265,
+      "original_sha256": "47e5bac044ae2a33d5a8f56154c5910ab4ef3c98ba1ba1c2e18757e0303e27ac",
+      "original_source": "/tmp/ledgerpay-fetch-aligned100-r3-metadata.py"
+    },
+    "source/merge-arithmetic-4d7cf68d.py.gz": {
+      "archived_bytes": 7578,
+      "archived_sha256": "1cdff76f544e06dbacb91fae35caaa36ac3f202e71841111b78cce3124b2e925",
+      "complete_local_file_preserved": true,
+      "gzip_mtime": 0,
+      "original_bytes": 24908,
+      "original_sha256": "bd35ff8515f8d684d17d0c57797366d19390610a4158da0416091333a73701b0",
+      "original_source": "git:4d7cf68d:competition/ledgerpay/merge_arithmetic.py"
+    }
+  },
+  "generic_credential_pattern_matches": 0,
+  "known_credential_value_matches": 0,
+  "model_weights_or_dataset_payloads_included": false,
+  "schema": 1
+}

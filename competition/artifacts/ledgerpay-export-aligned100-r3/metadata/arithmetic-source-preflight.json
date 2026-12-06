@@ -1,0 +1,32 @@
+{
+  "arithmetic_verified": false,
+  "numerical_forward_equivalence_established": false,
+  "purpose": "merge_arithmetic_source_preflight",
+  "schema": 1,
+  "source_identity": {
+    "files": {
+      "halo/checkpoint/tools/adapter_stream_merge.py": {
+        "bytes": 34145,
+        "sha256": "7aa610f17152d637cad846344ccb0d627eeb935cf7d136e40fa2ff49c9f3b6a7"
+      },
+      "halo/models/peft_adapters.py": {
+        "bytes": 12005,
+        "sha256": "d4e043ace77cbcec0d166365ae2bfb9a1a7525d6afbdba3d32379085ee13b3d8"
+      },
+      "peft/tuners/lora/layer.py": {
+        "bytes": 136909,
+        "sha256": "330c4c3ca13f25421097fb8f1d2f5cb73c1c92ca497a52c9399461f162e8ed1a"
+      },
+      "peft/utils/other.py": {
+        "bytes": 91381,
+        "sha256": "ef3a46f386961443cad22ebf9bf767e5574ff710bcdf0c8408a3141f13528762"
+      }
+    },
+    "verified": true,
+    "versions": {
+      "halo": "1.3.0",
+      "peft": "0.22.0"
+    }
+  },
+  "status": "source_identity_verified"
+}

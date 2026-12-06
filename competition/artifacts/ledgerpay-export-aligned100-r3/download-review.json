@@ -1,0 +1,32 @@
+{
+  "files": {
+    "arithmetic-audit.json": {
+      "bytes": 494242,
+      "sha256": "667092ff775acb9a6db78a3c2c5d0434cecfd9a7a98f629ebfbebebcb67a7f8a"
+    },
+    "arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    "checkpoint-metadata.json": {
+      "bytes": 57593,
+      "sha256": "10e24be5f1c026da806ed9e94535e71a211a2ac142157b90ead9986ff8718c37"
+    },
+    "merged/model.safetensors.index.json": {
+      "bytes": 103158,
+      "sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+    },
+    "pre-arithmetic-provenance.json": {
+      "bytes": 121300,
+      "sha256": "d077afe9a7059feaf75db74baf23899baffa6754fe53693599696994f434fc4a"
+    },
+    "provenance.json": {
+      "bytes": 672639,
+      "sha256": "1caaa0276c4e9c80e4615240be370fb0b1cc1822b48be7f707a9fc8769458bb7"
+    }
+  },
+  "metadata_validation_passed": true,
+  "plan_sha256": "52f575eaaf1e7b4a547d9de4c4df1270c0cc4ee290e2cd39e3bfcfb6f3b886d7",
+  "schema": 1,
+  "scope": "six bounded export metadata files, no model weights downloaded"
+}

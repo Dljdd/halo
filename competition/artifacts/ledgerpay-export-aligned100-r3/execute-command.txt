@@ -1,0 +1,14 @@
+python -m competition.ledgerpay.modal_export \
+  --bundle /local/ledgerpay-export-arithmetic-inputs \
+  --run-name ledgerpay-gemma-export-aligned-100-r3 \
+  --source-volume ledgerpay-private-aligned \
+  --output-volume ledgerpay-private-exports \
+  --workspace dylanmoraes1502 \
+  --billing-evidence /local/ledgerpay-mixed-billing-after-cleanup/billing-evidence.json \
+  --checkpoint-review /local/ledgerpay-aligned100-checkpoint-review.json \
+  --method sft-aligned \
+  --source-run ledgerpay-gemma-aligned-100 \
+  --training-review /local/ledgerpay-aligned100-artifacts/ledgerpay-gemma-aligned-100 \
+  --arithmetic-audit-checker /workspace/competition/ledgerpay/merge_arithmetic.py \
+  --base-integrity-review /workspace/competition/artifacts/ledgerpay-evaluation20-r4/integrity/base-hf-integrity.json \
+  --expected-plan-sha256 52f575eaaf1e7b4a547d9de4c4df1270c0cc4ee290e2cd39e3bfcfb6f3b886d7
