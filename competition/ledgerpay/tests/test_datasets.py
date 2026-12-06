@@ -10,7 +10,7 @@ from unittest.mock import patch
 from competition.ledgerpay.baseline import investigate
 from competition.ledgerpay.datasets import benchmark_scenarios, export_dataset
 from competition.ledgerpay.domain import Disposition
-from competition.ledgerpay.evaluation import score_investigation
+from competition.ledgerpay.evaluation import evaluate_investigations, score_investigation
 from competition.ledgerpay.investigation import InvestigationSession
 from competition.ledgerpay.policy import ChatPolicy
 from competition.ledgerpay.protocol import PROTOCOL_VERSION, build_conversation, serialize_action
@@ -112,6 +112,17 @@ class DatasetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "failed scoring"):
                 export_dataset(output, count=1)
             self.assertFalse((output / "train.jsonl").exists())
+
+    def test_primary_evaluation_requires_held_out_fee_balances(self):
+        scenarios = benchmark_scenarios("eval", count=24, seed=9)
+        train = benchmark_scenarios("train", count=24, seed=9)
+        self.assertNotIn("fee_adjusted_settlement", {scenario.family for scenario in train})
+        self.assertIn("fee_adjusted_settlement", {scenario.family for scenario in scenarios})
+        report = evaluate_investigations(
+            scenarios, [investigate(InvestigationSession(scenario)) for scenario in scenarios]
+        )
+        self.assertGreater(report["aggregate"]["settlement_required_cases"], 0)
+        self.assertEqual(1.0, report["aggregate"]["task_success_rate"])
 
 
 if __name__ == "__main__":

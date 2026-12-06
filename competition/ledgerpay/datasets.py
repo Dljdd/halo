@@ -11,7 +11,7 @@ from competition.ledgerpay.investigation import InvestigationSession
 from competition.ledgerpay.protocol import PROTOCOL_VERSION, build_conversation, serialize_action
 from competition.ledgerpay.scenarios import FAMILIES, build_scenarios
 
-HELD_OUT_FAMILIES = frozenset({"contradictory_status", "unmatched_deposit", "chain_reorg"})
+HELD_OUT_FAMILIES = frozenset({"contradictory_status", "unmatched_deposit", "chain_reorg", "fee_adjusted_settlement"})
 
 
 def benchmark_scenarios(split: str = "eval", seed: int = 0, count: int = 24):
