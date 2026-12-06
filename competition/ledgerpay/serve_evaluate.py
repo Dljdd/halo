@@ -258,6 +258,40 @@ def build_aligned_training_validator():
                 raise ValueError("Aligned evidence requires complete SHA256 hashes")
         if any(source_files.get(name, {}).get("sha256") != digest for name, digest in bindings.items()):
             raise ValueError("Aligned source inventory differs from the manifest")
+        config_digest = hashlib.sha256(json.dumps(recipe, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        verifier = source_files.get("competition/ledgerpay/training_alignment.py", {}).get("sha256")
+        if (
+            proof.get("gpu_config_sha256") != config_digest
+            or not isinstance(verifier, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", verifier)
+            or proof.get("verifier_sha256") != verifier
+        ):
+            raise ValueError("Actual alignment proof is not bound to the reviewed recipe and verifier source")
+        proof_assets = proof.get("tokenizer_files")
+        if (
+            not isinstance(proof_assets, dict)
+            or not set(tokenizer) <= set(proof_assets)
+            or set(proof_assets) - set(tokenizer) not in (set(), {"config.json"})
+            or any(proof_assets.get(name) != digest for name, digest in tokenizer.items())
+            or (
+                "config.json" in proof_assets
+                and proof_assets["config.json"] != "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+            )
+        ):
+            raise ValueError("Actual alignment proof tokenizer assets differ from the pinned training manifest")
+        for name, batch_size in (("production_batch", 1), ("padding_batch", 4)):
+            batch = proof.get(name)
+            if (
+                not isinstance(batch, dict)
+                or batch.get("passed") is not True
+                or type(batch.get("batch_size")) is not int
+                or batch["batch_size"] != batch_size
+                or type(batch.get("decision_rows")) is not int
+                or batch["decision_rows"] != sum(counts.values())
+                or type(batch.get("ownership_mismatches")) is not int
+                or batch["ownership_mismatches"] != 0
+            ):
+                raise ValueError("Actual production and padding mask proofs must cover every row without mismatches")
         return reviewed
 
     return validate
