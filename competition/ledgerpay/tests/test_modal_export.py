@@ -1,6 +1,7 @@
 """Offline checks for the private CPU export boundary and complete shard persistence."""
 
 import builtins
+import hashlib
 import io
 import json
 import os
@@ -16,13 +17,14 @@ from competition.ledgerpay.modal_export import (
     RESOURCE_PARAMETERS,
     build_checkpoint_reader,
     build_merged_reader,
+    build_training_reader,
     export_plan,
     main,
     make_export_worker,
     submit,
 )
 from competition.ledgerpay.tests import test_modal_smoke, test_training_preflight
-from competition.ledgerpay.training_preflight import REVISION
+from competition.ledgerpay.training_preflight import MODEL, REVISION
 
 
 def merged_fixture(root, base_index):
@@ -66,6 +68,161 @@ class ModalExportTests(unittest.TestCase):
             review,
         )
         return plan, checkpoint
+
+    def aligned_review(self):
+        root = self.root / "aligned-review"
+        root.mkdir(exist_ok=True)
+        recipe = {
+            "model_name_or_path": MODEL,
+            "model_revision": REVISION,
+            "max_steps": 100,
+            "test_size": None,
+            "force_chat_template": True,
+            "train_on_last_assistant_only": True,
+            "train_on_completions_only": True,
+            "assistant_message_template": "<|turn>model\n<|channel>thought\n<channel|>",
+            "report_to": "none",
+            "push_to_hub": False,
+            "trust_remote_code": False,
+            "lora_r": 16,
+            "use_peft": True,
+            "bf16": True,
+            "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+            "output_dir": "/scratch/aligned-run/checkpoints",
+            "chat_template": "/inputs/gemma-aligned.jinja",
+        }
+        manifest = {
+            "schema": 1,
+            "model": MODEL,
+            "revision": REVISION,
+            "datasets_version": "5.0.1",
+            "source_sha256": "1" * 64,
+            "template_sha256": "2" * 64,
+            "split_seed": 42,
+            "validation_cases": 1,
+            "pristine_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+            "splits": {
+                name: {"case_ids": [name], "case_count": 1, "row_count": 2, "source_row_sha256": {name: "3" * 64}}
+                for name in ("train", "test")
+            },
+        }
+        manifest["tokenizer_files"] = {
+            "tokenizer.json": "4" * 64,
+            "tokenizer_config.json": "5" * 64,
+            "chat_template.jinja": manifest["pristine_template_sha256"],
+        }
+        raw = json.dumps(manifest)
+        (root / "alignment-manifest.json").write_text(raw)
+        files = {
+            "alignment-manifest.json": {"bytes": len(raw), "sha256": hashlib.sha256(raw.encode()).hexdigest()},
+            "source-trajectories.jsonl": {"bytes": 1, "sha256": "1" * 64},
+            "gemma-aligned.jinja": {"bytes": 1, "sha256": "2" * 64},
+        }
+        proof = {
+            "schema": 1,
+            "passed": True,
+            "supervision_contract": "native_final_assistant_marker_json_terminator",
+            "decision_rows": 4,
+            "split_row_counts": {"train": 2, "test": 2},
+            "split_case_counts": {"train": 1, "test": 1},
+            "case_disjoint": True,
+            "production_and_training_prefix_byte_and_token_equal": True,
+            "historical_turns_unchanged": True,
+        }
+        launch = ["halo", "launch", "sft", "/scratch/aligned-run/smoke.yaml", "-n", "1"]
+        metadata = {
+            "status": "complete",
+            "training_verified": True,
+            "method": "sft-aligned",
+            "steps": 100,
+            "commands": [launch, [*launch, "--resume_from_checkpoint=/scratch/aligned-run/checkpoints/checkpoint-99"]],
+            "alignment_runtime_proof": proof,
+            "preflight": {"dataset": {"row_count": 4, "split_row_counts": {"train": 2, "test": 2}}},
+            "source": {
+                "files": files,
+                "sha256": hashlib.sha256(
+                    json.dumps(files, sort_keys=True, separators=(",", ":")).encode()
+                ).hexdigest(),
+            },
+        }
+        for name, value in (("metadata.json", metadata), ("smoke.yaml", recipe), ("alignment-proof.json", proof)):
+            (root / name).write_text(json.dumps(value))
+        return root
+
+    def test_aligned_plan_requires_explicit_review_and_derives_step_and_checkpoint(self):
+        legacy, _ = self.prepare()
+        self.assertEqual("/source/ledgerpay-gemma-sft-20/checkpoint-20", legacy["source_checkpoint"])
+        self.assertNotIn("method", legacy)
+        root = self.aligned_review()
+        plan = export_plan(
+            Path(legacy["bundle"]),
+            "aligned-export",
+            "private-training",
+            "private-export",
+            method="sft-aligned",
+            source_run="aligned-run",
+            training_review=root,
+        )
+        self.assertEqual(100, plan["expected_step"])
+        self.assertEqual("/source/aligned-run/checkpoint-100", plan["source_checkpoint"])
+        self.assertIn(plan["source_checkpoint"], plan["command"])
+        self.assertFalse(plan["export_ready"])
+        with self.assertRaises(ValueError):
+            export_plan(
+                Path(legacy["bundle"]), "aligned-export", "private-training", "private-export", method="sft-aligned"
+            )
+        with self.assertRaises(ValueError):
+            export_plan(
+                Path(legacy["bundle"]), "aligned-export", "private-training", "private-export", training_review=root
+            )
+
+    def test_aligned_review_accepts_only_the_selected_mount_alias(self):
+        evidence = self.aligned_review()
+        volume = self.root / "training-volume"
+        target = volume / "aligned-run"
+        target.parent.mkdir()
+        shutil.copytree(evidence, target)
+        mount = self.root / "source-mount"
+        mount.symlink_to(volume, target_is_directory=True)
+        reader = build_training_reader()
+        self.assertEqual(reader(evidence, "aligned-run"), reader(mount / "aligned-run", "aligned-run", mount))
+        with self.assertRaises(ValueError):
+            reader(mount / "aligned-run", "aligned-run")
+        nested = volume / "nested"
+        nested.symlink_to(evidence, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            reader(mount / "nested", "aligned-run", mount)
+        with self.assertRaises(ValueError):
+            reader(mount / "aligned-run/../aligned-run", "aligned-run", mount)
+
+    def test_aligned_evidence_rejects_wrong_method_step_resume_masks_and_source(self):
+        root = self.aligned_review()
+        reader = build_training_reader()
+        reader(root, "aligned-run")
+        for name, key, value in (
+            ("metadata.json", "method", "sft"),
+            ("metadata.json", "steps", True),
+            ("metadata.json", "status", "failed"),
+            ("metadata.json", "commands", []),
+            ("smoke.yaml", "max_steps", 20),
+            ("smoke.yaml", "train_on_last_assistant_only", False),
+            ("alignment-proof.json", "decision_rows", 3),
+            ("alignment-manifest.json", "source_sha256", "0" * 64),
+        ):
+            with self.subTest(name=name, key=key):
+                original = (root / name).read_text()
+                changed = json.loads(original)
+                changed[key] = value
+                (root / name).write_text(json.dumps(changed))
+                with self.assertRaises(ValueError):
+                    reader(root, "aligned-run")
+                (root / name).write_text(original)
+        with self.assertRaises(ValueError):
+            reader(root, "other-run")
+        (root / "smoke.yaml").unlink()
+        (root / "smoke.yaml").symlink_to(root / "metadata.json")
+        with self.assertRaises(ValueError):
+            reader(root, "aligned-run")
 
     def test_dry_run_never_imports_modal_or_creates_account_resources(self):
         plan, _ = self.prepare()
@@ -200,8 +357,34 @@ class ModalExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_merged_reader()(root, base)
 
-    def _worker(self, fail=False, oversized=False, probe_fail=False):
+    def _worker(
+        self, fail=False, oversized=False, probe_fail=False, aligned=False, evidence_changed=False, wrong_step=False
+    ):
         plan, checkpoint = self.prepare(billing=True)
+        if aligned:
+            evidence = self.aligned_review()
+            plan = export_plan(
+                Path(plan["bundle"]),
+                plan["run_name"],
+                plan["source_volume"],
+                plan["output_volume"],
+                Path(plan["billing_evidence_file"]),
+                plan["workspace"],
+                Path(plan["checkpoint_review_file"]),
+                "sft-aligned",
+                "aligned-run",
+                evidence,
+            )
+            target = self.root / "source-volume/aligned-run/checkpoint-100"
+            target.parent.mkdir(parents=True)
+            shutil.copytree(checkpoint, target)
+            checkpoint = target
+            for item in evidence.iterdir():
+                shutil.copyfile(item, checkpoint.parent / item.name)
+            (checkpoint / "trainer_state.json").write_text(json.dumps({"global_step": 100}))
+            plan["checkpoint_inventory"] = build_checkpoint_reader()(checkpoint)
+            if evidence_changed:
+                (checkpoint.parent / "alignment-proof.json").write_text("{}")
         plan["source_checkpoint"] = str(checkpoint)
         plan["artifact_path"] = str(self.root / "durable/offline-export")
         if oversized:
@@ -216,7 +399,9 @@ class ModalExportTests(unittest.TestCase):
                         arguments, 1, stdout="preflight stdout\n", stderr="failure offline-only-hf-key\n"
                     )
                 return subprocess.CompletedProcess(
-                    arguments, 0, stdout=json.dumps({"global_step": 20, "passed": True})
+                    arguments,
+                    0,
+                    stdout=json.dumps({"global_step": 20 if wrong_step or not aligned else 100, "passed": True}),
                 )
             if fail:
                 raise subprocess.CalledProcessError(1, arguments)
@@ -240,7 +425,7 @@ class ModalExportTests(unittest.TestCase):
             ),
             patch("competition.ledgerpay.modal_export.subprocess.run", side_effect=command),
         ):
-            if fail or oversized or probe_fail:
+            if fail or oversized or probe_fail or evidence_changed or wrong_step:
                 with self.assertRaises(RuntimeError):
                     make_export_worker(volume)(plan)
                 self.assertFalse(Path(plan["artifact_path"]).exists())
@@ -260,6 +445,15 @@ class ModalExportTests(unittest.TestCase):
                 self.assertTrue((destination / "provenance.json").is_file())
                 self.assertFalse((destination / "cache").exists())
         volume.commit.assert_called_once_with()
+
+    def test_aligned_worker_checks_remote_evidence_and_step_before_persisting(self):
+        self._worker(aligned=True)
+
+    def test_aligned_worker_rejects_changed_remote_training_evidence(self):
+        self._worker(aligned=True, evidence_changed=True)
+
+    def test_aligned_worker_rejects_wrong_probe_step(self):
+        self._worker(aligned=True, wrong_step=True)
 
     def test_worker_commits_only_verified_model_and_provenance(self):
         self._worker()

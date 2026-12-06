@@ -1,4 +1,4 @@
-# Private CPU export of LedgerPay checkpoint 20
+# Private CPU export of LedgerPay checkpoints
 
 This adapter runs Halo's stock streaming PEFT merger on CPU. It reads the
 completed attention-LoRA checkpoint from a private Modal Volume and writes a
@@ -111,3 +111,38 @@ verified export.
 Keep merged weights on Modal for local serving. Download only small reports
 and the original adapter, then remove temporary merged weights after evaluation
 within the reviewed retention period. Stopping compute does not delete storage.
+
+## Aligned 100-step candidate
+
+The default `--method sft` keeps the original checkpoint-20 path. For a completed
+aligned run, select `--method sft-aligned` and supply `--source-run` with the
+reviewed training run name. The source Volume must contain that run's
+`checkpoint-100` and its unchanged `metadata.json`, `smoke.yaml`,
+`alignment-proof.json` and `alignment-manifest.json` beside the checkpoint.
+
+Copy those four small evidence files into a local directory and pass it as
+`--training-review`. Create a separate checkpoint inventory using the same reader
+shown above. Add these options to the planning command:
+
+```bash
+--method sft-aligned \
+--source-run ledgerpay-gemma-aligned-100 \
+--training-review /absolute/private/path/aligned-training-evidence \
+--checkpoint-review /absolute/private/path/aligned-checkpoint-review.json
+```
+
+Choose the source run name from the actual reviewed training plan; the example
+name is not a default. The export derives step 100 from the generated recipe and
+requires completed `sft-aligned` metadata with the recorded checkpoint-99 resume.
+It checks the pinned base, recipe, disjoint source-case identities, source and
+template hashes, and the successful native assistant-marker, JSON and terminator
+mask proof. The saved proof records a training check; export does not rerun its
+collator or establish model quality.
+
+The plan includes the four evidence files' hashes and full parsed contents. The
+worker checks them again on the read-only source Volume before merging, and
+checks that the adapter's actual trainer state has the same step. The stock
+streaming merger, resource limits, output checks and storage budget are identical
+to the original path. Export provenance keeps the aligned training evidence in
+its plan, with serving verification still false. Production evaluation uses the
+original pinned tokenizer template for every model.

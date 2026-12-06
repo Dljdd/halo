@@ -1,4 +1,4 @@
-"""Plan or submit a private CPU-only stock Halo streaming merge of checkpoint 20."""
+"""Plan or submit a private CPU-only stock Halo streaming checkpoint merge."""
 
 import argparse
 import hashlib
@@ -16,6 +16,7 @@ from pathlib import Path
 
 from competition.ledgerpay.modal_smoke import IMAGE, billing_evidence, build_failure_writer
 from competition.ledgerpay.run_smoke import bundle_inventory
+from competition.ledgerpay.serve_evaluate import build_aligned_training_validator
 from competition.ledgerpay.training_preflight import MODEL, REVISION
 
 RESOURCE_PARAMETERS = (
@@ -102,6 +103,48 @@ def build_checkpoint_reader():
     return inspect
 
 
+def build_training_reader():
+    """Bind an aligned checkpoint to reviewed completion, recipe and native-mask evidence."""
+    validate = build_aligned_training_validator()
+
+    def inspect(root: Path, source_run: str, trusted_mount: Path | None = None) -> dict:
+        if trusted_mount is not None:
+            relative = root.relative_to(trusted_mount)
+            if not root.is_absolute() or not relative.parts or ".." in root.parts:
+                raise ValueError("Training evidence must descend from the trusted mount")
+            current = trusted_mount
+            for component in relative.parts:
+                current = current / component
+                if current.is_symlink():
+                    raise ValueError("Training evidence contains a below-mount symlink")
+            canonical_mount, root = trusted_mount.resolve(strict=True), root.resolve(strict=True)
+            if root == canonical_mount or not root.is_relative_to(canonical_mount):
+                raise ValueError("Training evidence escapes the trusted mount")
+        if root.is_symlink() or root.resolve() != root or not root.is_dir():
+            raise ValueError("Training evidence must be a regular directory")
+        names = ("metadata.json", "smoke.yaml", "alignment-proof.json", "alignment-manifest.json")
+        files, documents = {}, {}
+        for name in names:
+            path = root / name
+            if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= 4 * 1024**2:
+                raise ValueError("Missing or unsafe aligned training evidence")
+            raw = path.read_bytes()
+            files[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+            documents[name] = json.loads(raw)
+            if not isinstance(documents[name], dict):
+                raise ValueError("Aligned training evidence must contain JSON objects")
+        reviewed = {
+            "files": files,
+            "metadata": documents["metadata.json"],
+            "recipe": documents["smoke.yaml"],
+            "alignment_proof": documents["alignment-proof.json"],
+            "alignment_manifest": documents["alignment-manifest.json"],
+        }
+        return validate(reviewed, source_run)
+
+    return inspect
+
+
 def build_merged_reader():
     """Check complete shard coverage against the pinned base index without loading tensor values."""
 
@@ -181,6 +224,9 @@ def export_plan(
     billing_file: Path | None = None,
     workspace: str | None = None,
     checkpoint_review: Path | None = None,
+    method: str = "sft",
+    source_run: str | None = None,
+    training_review: Path | None = None,
 ) -> dict:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_name):
         raise ValueError("Invalid export run name")
@@ -188,6 +234,21 @@ def export_plan(
         not re.fullmatch(r"[\w.-]{1,64}", name, re.ASCII) for name in (source_volume, output_volume)
     ):
         raise ValueError("Use distinct named private source and output Volumes")
+    if method not in ("sft", "sft-aligned"):
+        raise ValueError("Export method must be sft or sft-aligned")
+    if method == "sft" and (source_run is not None or training_review is not None):
+        raise ValueError("Legacy SFT20 export does not accept aligned training options")
+    training = None
+    source_checkpoint = f"/source{SOURCE_CHECKPOINT}"
+    if method == "sft-aligned":
+        if (
+            not isinstance(source_run, str)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", source_run)
+            or training_review is None
+        ):
+            raise ValueError("Aligned export requires a reviewed source run and training evidence directory")
+        training = build_training_reader()(training_review, source_run)
+        source_checkpoint = f"/source/{source_run}/checkpoint-{training['recipe']['max_steps']}"
     inventory = bundle_inventory(bundle)
     if set(inventory["files"]) != HELPERS:
         raise ValueError("Export bundle must contain exactly the three reviewed helper files")
@@ -225,7 +286,7 @@ def export_plan(
         "run_name": run_name,
         "source_volume": source_volume,
         "output_volume": output_volume,
-        "source_checkpoint": f"/source{SOURCE_CHECKPOINT}",
+        "source_checkpoint": source_checkpoint,
         "artifact_path": f"/artifacts/{run_name}",
         "billing_evidence_file": str(billing_file.resolve(strict=True)) if billing_file else None,
         "billing_evidence": record,
@@ -244,7 +305,7 @@ def export_plan(
             "run",
             "merge-peft-adapters",
             "--adapter_dir",
-            f"/source{SOURCE_CHECKPOINT}",
+            source_checkpoint,
             "--output_dir",
             f"/tmp/ledgerpay-export/{run_name}/merged",
             "--streaming",
@@ -259,12 +320,24 @@ def export_plan(
         "structural_verified": False,
         "serving_verified": False,
     }
+    if training is not None:
+        plan.update(
+            method=method,
+            source_run=source_run,
+            expected_step=training["recipe"]["max_steps"],
+            training_review=str(training_review.resolve(strict=True)),
+            training_provenance=training,
+            aligned_validator_source_sha256=hashlib.sha256(
+                Path(__file__).with_name("serve_evaluate.py").read_bytes()
+            ).hexdigest(),
+        )
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 
 
 def make_export_worker(volume):
     inspect_checkpoint, inspect_merged = build_checkpoint_reader(), build_merged_reader()
+    inspect_training = build_training_reader()
     persist_failure = build_failure_writer()
 
     def worker(plan: dict) -> dict:
@@ -294,6 +367,12 @@ def make_export_worker(volume):
             checkpoint = Path(plan["source_checkpoint"])
             if inspect_checkpoint(checkpoint, trusted_mount=Path("/source")) != plan["checkpoint_inventory"]:
                 raise ValueError("Source checkpoint differs from the reviewed inventory")
+            if (
+                plan.get("method") == "sft-aligned"
+                and inspect_training(checkpoint.parent, plan["source_run"], trusted_mount=Path("/source"))
+                != plan["training_provenance"]
+            ):
+                raise ValueError("Source training evidence differs from the reviewed provenance")
             environment = {**os.environ, **plan["environment"]}
             for key, folder in {
                 "HF_HOME": "cache/hf",
@@ -309,14 +388,14 @@ def make_export_worker(volume):
                 "from competition.ledgerpay.run_smoke import verify_local_scratch; "
                 "from competition.ledgerpay.training_preflight import check_checkpoint,_available_ram; "
                 "p=Path(sys.argv[2]); c=check_checkpoint(Path(sys.argv[1])); verify_local_scratch(p)\n"
-                "if c['global_step']!=20: raise ValueError('Export requires checkpoint20')\n"
+                "if c['global_step']!=int(sys.argv[3]): raise ValueError('Export checkpoint step differs from the reviewed recipe')\n"
                 "if shutil.disk_usage(p).free<180*1024**3: raise ValueError('Insufficient local disk')\n"
                 "if _available_ram(Path('/proc/meminfo'),Path('/sys/fs/cgroup'))<96*1024**3: raise ValueError('Insufficient RAM')\n"
                 "print(json.dumps(c))"
             )
             (run / "metadata.json").write_text(json.dumps({"status": "preflight", "training_verified": False}))
             checked = subprocess.run(
-                ["python", "-c", probe, str(checkpoint), str(run)],
+                ["python", "-c", probe, str(checkpoint), str(run), str(plan.get("expected_step", 20))],
                 cwd="/workspace",
                 env=environment,
                 capture_output=True,
@@ -335,6 +414,10 @@ def make_export_worker(volume):
                 (run / "train.log").write_bytes(b"".join(tails))
                 raise subprocess.CalledProcessError(checked.returncode, checked.args)
             checkpoint_metadata = json.loads(checked.stdout)
+            if type(checkpoint_metadata.get("global_step")) is not int or checkpoint_metadata[
+                "global_step"
+            ] != plan.get("expected_step", 20):
+                raise ValueError("Export checkpoint step differs from the reviewed recipe")
             (run / "metadata.json").write_text(json.dumps({"status": "merge", "training_verified": False}))
             with (run / "train.log").open("wb") as log:
                 subprocess.run(
@@ -400,6 +483,9 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         Path(plan["billing_evidence_file"]) if plan["billing_evidence_file"] else None,
         plan["workspace"],
         Path(plan["checkpoint_review_file"]) if plan["checkpoint_review_file"] else None,
+        plan.get("method", "sft"),
+        plan.get("source_run"),
+        Path(plan["training_review"]) if plan.get("training_review") else None,
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256 or not actual["export_ready"]:
         raise ValueError("Export requires the complete unchanged reviewed plan")
@@ -446,6 +532,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--billing-evidence", type=Path)
     parser.add_argument("--workspace")
     parser.add_argument("--checkpoint-review", type=Path)
+    parser.add_argument("--method", choices=("sft", "sft-aligned"), default="sft")
+    parser.add_argument("--source-run")
+    parser.add_argument("--training-review", type=Path)
     parser.add_argument("--expected-plan-sha256")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -458,6 +547,9 @@ def main(argv: list[str] | None = None) -> int:
             args.billing_evidence,
             args.workspace,
             args.checkpoint_review,
+            args.method,
+            args.source_run,
+            args.training_review,
         )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan}
