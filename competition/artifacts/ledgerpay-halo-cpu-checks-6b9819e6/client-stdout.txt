@@ -1,0 +1,1 @@
+{"status": "returned", "output": "/local/ledgerpay-image-check-result-6b9819e6.json", "submitted": true}

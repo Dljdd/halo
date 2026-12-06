@@ -1,0 +1,145 @@
+{
+  "actual_billing_usd": null,
+  "archive_privacy": "Private preparation evidence. Exact result and plan preserve their manual billing-control record; no API credentials are intentionally included.",
+  "artifacts": {
+    "actual-result.json": {
+      "bytes": 427797,
+      "sha256": "76d548c382e09391ead950999dd3aff22f3ecee7c792ba2eb2308494f7327a56"
+    },
+    "client-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "client-stdout.txt": {
+      "bytes": 105,
+      "sha256": "95e4f1e1062580a7e4f2472958cdff7b43638cc1f3f10ffa38ff925fbdc1a030"
+    },
+    "controller.py.gz": {
+      "bytes": 5615,
+      "sha256": "69bf67fdaa3ec76014bc09da2295dcaa6e788e79c7622c2a0afe961b087d25f1"
+    },
+    "conventions.log.gz": {
+      "bytes": 1168,
+      "sha256": "2b9c23d8edb3862cd6fce60b19c974ec06a0872d8344b96904f8dc0bd6b511d4"
+    },
+    "ledgerpay.log.gz": {
+      "bytes": 82,
+      "sha256": "7ecdaf6f83c28ab6fa9d0fd4d93b9e10846e4775333037ea7c2e535ae56796d6"
+    },
+    "reviewed-plan.json": {
+      "bytes": 374478,
+      "sha256": "d6e18c67d846a12ecace72fc4b232dbd1b305062f36dd14a8d842874c7501e09"
+    },
+    "ruff-format.log.gz": {
+      "bytes": 47,
+      "sha256": "b4c31aff98dde51f98610c0982d6ba9a8bf69546769fc0544db52263cc868e68"
+    },
+    "ruff.log.gz": {
+      "bytes": 39,
+      "sha256": "0189125facb1ca6e584e7d9e8b3072abc1ae8b9aaed07cf62f768ab13e05f7f0"
+    },
+    "source-differences.json": {
+      "bytes": 40494,
+      "sha256": "8894ec3568dfb6aab2834da2b115a8a6fcef243ea7720eff615e8d02936e0aef"
+    },
+    "source-metadata.json": {
+      "bytes": 151137,
+      "sha256": "0cd8e9167c0475c1c701b63880fa6ab24a6fe9673fad9ab996eb5566eae309fc"
+    }
+  },
+  "audited_source_commit": "6b9819e64e0c8107666360f6fbaa1f7a56543393",
+  "base_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "base_image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "controller_uncompressed_sha256": "3481f27f3f892a803b44fc765b1e7218d4059999c91aec0f549bf53ab6e10e0b",
+  "conventions": {
+    "enumerated_items_reported": 761,
+    "failure": "tests/common/equivalence/ep_bitwise.py:111 dereferences supports_routing_replay on a None result from find_moe_family_spec while importing the newer test family roster.",
+    "interpretation": "The current checkout test/helpers were combined with older stock-image Halo sources. Source hash comparisons establish version skew; the exception log does not identify the specific missing family.",
+    "junit": {
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "status": "collection_error",
+    "test_filtering_or_check_suppression_performed": false,
+    "tests_executed": 0
+  },
+  "image_derivative_command": "python -m pip install --no-cache-dir --no-deps 'modal==1.7.0'",
+  "minimal_next_step": "A separately reviewed convention-only CPU job may place the complete unmodified checkout source/context at /audit and use PYTHONPATH=/audit. Leave /workspace and installed dependencies unchanged. Run the complete convention suite without roster filtering or check suppression; any result applies only to that CPU checkout overlay.",
+  "modal_app_id": "ap-7imic0YVcn2UWVUDOa2dE4",
+  "own_package": {
+    "formatted_file_count": 40,
+    "ruff_check_passed": true,
+    "ruff_format_passed": true,
+    "test_count": 239,
+    "tests_passed": true
+  },
+  "plan_sha256": "2113041410643f8f6b5440bb33bd5f799b2d2abb3cc1ec7616107d8ee8b864cc",
+  "purpose": "actual_pinned_Halo_dependency_image_CPU_checks_with_explicit_source_version_boundary",
+  "resources": {
+    "block_network": true,
+    "buffer_containers": 0,
+    "cpu": [
+      4.0,
+      4.0
+    ],
+    "gpu": null,
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      16384,
+      16384
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 900
+  },
+  "scope_boundary": [
+    "239 LedgerPay tests and Ruff were checked using the actual pinned Halo 1.3.0 dependency image with only Modal SDK 1.7.0 installed without dependencies.",
+    "This result does not establish that the full current checkout convention suite passes: collection stopped before convention tests executed.",
+    "Training and inference evidence from separate jobs concerns their explicitly pinned stock images and provided data, not current-checkout Halo core validation.",
+    "No GPU, model weights, secret mounts, persistent Volume, bucket, endpoint or publication was requested by this CPU check."
+  ],
+  "status": "own_package_passed_convention_gate_unvalidated",
+  "stock_source_comparison": {
+    "concrete_missing_examples": [
+      "halo/models/families/muse_spark.py",
+      "halo/distributed/expert_parallel/families/muse_spark.py"
+    ],
+    "halo_difference_count": 62,
+    "kinds": {
+      "changed": 112,
+      "image_missing": 94
+    },
+    "roots": {
+      "AGENTS.md": 1,
+      "CLAUDE.md": 1,
+      "README.md": 1,
+      "agent-docs": 43,
+      "examples": 19,
+      "halo": 62,
+      "jinja-templates": 2,
+      "pyproject.toml": 1,
+      "scripts": 74,
+      "skills": 1,
+      "uv.lock": 1
+    },
+    "submission_core_changes_from_base": [],
+    "total_differences": 206
+  },
+  "versions": {
+    "halo": "1.3.0",
+    "modal": "1.7.0",
+    "pytest": "9.0.3",
+    "ruff": "0.9.10",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "worker_elapsed_seconds": 86.26
+}

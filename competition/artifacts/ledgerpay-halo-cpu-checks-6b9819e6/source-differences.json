@@ -1,0 +1,826 @@
+{
+  "AGENTS.md": {
+    "checkout": "49206eaca228005a526c4385f44cd41f241060056d919c7e16dcf26d5efd33a2",
+    "image": "1cd2d3480886d328d0e18b0876262e159f02f7a3dc79ff0ca176f9d9bf3c0255"
+  },
+  "CLAUDE.md": {
+    "checkout": "057729e91f2c27bdf218aefc70ac30138e482ed01c83e7a5d0e9217ddf409b2c",
+    "image": "1cd2d3480886d328d0e18b0876262e159f02f7a3dc79ff0ca176f9d9bf3c0255"
+  },
+  "README.md": {
+    "checkout": "b70417544b393105a04d5865013ed8ccb299f584991cdefc77300b752cef7b8d",
+    "image": "a10ed2e9474d542ba47c0f4a13a3e812fc28761b2282839cd907e626fc005070"
+  },
+  "agent-docs/contributing/README.md": {
+    "checkout": "f2213f8b9ef999f2fd806a864f0a91e3c06e10d4923ffc419f185fd8678b7ef9",
+    "image": "1b574023ce2b22bd93ed93dcab53bc333a339f4465f00eec8aeb238f59491405"
+  },
+  "agent-docs/data/collators.md": {
+    "checkout": "71ac1833cc2158b7e59ad7b0208f4658eaeee81921bca243422f1a00cc7a8ebb",
+    "image": "5360e9ec9cfb7d255be0aa26a11437c4457ef815fcbeb1107755fb0c226edd67"
+  },
+  "agent-docs/data/dataset-formats.md": {
+    "checkout": "9cd09983255a82cc806189427c79db5572153d83be3e07729ae243c851c186ed",
+    "image": "2d8b1d332503c162b470eae7122bcf603b8ef29f8691d4a391024f5c65194cf0"
+  },
+  "agent-docs/infrastructure/docker.md": {
+    "checkout": "5c7ef6d38bb8c7895309b8f481381948123e622911cf343d63202c46045a337d",
+    "image": "6d84e5c28ac6bdbaf8b562b0b92347d94f7705773d80501c613054e8272cd0a4"
+  },
+  "agent-docs/infrastructure/ray.md": {
+    "checkout": "346deca6694c0215b52882b0d4b6db09fef22d153d45ea794ff600ac77c92389",
+    "image": "43bd69ce085917c7821d19f3de0e331ed5a8209d759d891402f2ee3202ce4250"
+  },
+  "agent-docs/infrastructure/rollout-servers.md": {
+    "checkout": "4103a85385288abceb00341c4bb0c781911c8c010e7df6cda3134bffb4952ec5",
+    "image": "058f8a25c8f94dcd41854b762d1ed1eb680f9b6f8f2e9558013e3db885ee0e14"
+  },
+  "agent-docs/models/README.md": {
+    "checkout": "335a9f56ea40d467309c447d0ccd0701098a20fdcc0fb4fc1e421fb1563113d4",
+    "image": "b697d1a71b002ef7d0b9773548a9533ea206e94f7d46a750b430d45255c73f3d"
+  },
+  "agent-docs/models/adding-a-model.md": {
+    "checkout": "5af02dadfe011789ceadf6febcb15acb610b5fe88b6695796d3e97b69078026f",
+    "image": "920d392e809f6b37e6a612990da84e48b249cee0c71d88c64ef5e348b79e179c"
+  },
+  "agent-docs/models/bailing.md": {
+    "checkout": "3d2bf610537ce74b3aa92133c98b1daa481b7bd3347448fb8f5523e623c1374c",
+    "image": "b0f34d663de75360e5187305d4e8b7e97323d73f27d760ca7254387ba5c62ac3"
+  },
+  "agent-docs/models/gpt-oss.md": {
+    "checkout": "7de6cdc9757abaec2f858264ec72088d5c3405e34c1693c2645eaf51c2e886de",
+    "image": "d1bef80c3953f4c2cda54a1c9849ab3751acb292b4127dce933a6e16ac8e417e"
+  },
+  "agent-docs/models/inkling.md": {
+    "checkout": "81b6fe35ce6ca08ddf5ef9c9cdd6a082d4429b4fd11fea351dc8e9236db619b6",
+    "image": "7b0fc24bc78693f111f3b54eeb27c1d0c5264cef179e340c5f6440c66ec14fcc"
+  },
+  "agent-docs/models/inkling2.md": {
+    "checkout": "d25d3437d96244de1b1565ce8553d6782b4e818dd6398954031dacb98dc18a36",
+    "image": "230912b1f153a06f09b99502bc53de2be53f0aa3714e547848f67664f608a105"
+  },
+  "agent-docs/models/muse-glimmer.md": {
+    "checkout": "602aba78344fc4a825282c4fb9d6c973ae456ead1fc1602da12393fd0e57c292",
+    "image": null
+  },
+  "agent-docs/models/muse-spark.md": {
+    "checkout": "ba68f9addbd2b4b3a9978e70919db35943aa1d064f2e71587a9164059429fd06",
+    "image": null
+  },
+  "agent-docs/models/qwen3-next.md": {
+    "checkout": "0ce2ebe7c3023c2b9917c2de6cec1f801d10b25f3577242e5daf97edfb9c68bd",
+    "image": "71dae915bc6e1a32f7ded506b89415f7db177b1bd6711b372a2317f1fb491b7b"
+  },
+  "agent-docs/models/qwen3_5.md": {
+    "checkout": "6f90adf8c6240675cc06fec968832d2414ff704b965d64d7f7b7d6b427280c5c",
+    "image": "58c9cfb7931a1556636f00e9d5f82422463d6a6374e04e711229993c6e88c738"
+  },
+  "agent-docs/optimization/README.md": {
+    "checkout": "60fe02abfa24762da0cf6e067038047c48ffee027f6edfa6bed472c796761770",
+    "image": "74523967ac034d962b25b58943fffe3b1f3c301b8666a9358c9399a58d425935"
+  },
+  "agent-docs/optimization/flash-attention.md": {
+    "checkout": "ab37499382e8280b5a3884a2b984b38c59cf1f5d58c93b84b503403c3edd1cc3",
+    "image": "8ab7ac8a5c81e6cca621847e7634a63af6106af439d13ad9e2808dec216b544c"
+  },
+  "agent-docs/optimization/liger-kernels.md": {
+    "checkout": "baef1a29fe869575cc38972d875b15354bd41ca6e671a981d5974d8e2ebc0a12",
+    "image": "c5bff1619fcffe7cce80668627d04c659b0bb89071fb35be7604934c50cd3ccc"
+  },
+  "agent-docs/optimization/low-precision-moe-kernels.md": {
+    "checkout": "efadb49d37837a67bdd5a4753e06300ec61f057af297aa311c21cdd12eb59637",
+    "image": "751ab8b430fb05bd77ba7a9060513b40df471adcdabf514a6c6012225b2bdd41"
+  },
+  "agent-docs/optimization/peft.md": {
+    "checkout": "b02c623a4d84c8fd30cec150410aae841debfd66ac2e36d2ee4fddc47665fc84",
+    "image": "cc669f81f4ede7a25c1c75f6c84609053c933a9faa178250bd35870585f91673"
+  },
+  "agent-docs/optimization/reference-benchmarks.md": {
+    "checkout": "4c6f9d0279ef33a3cdfabee45bd8d8f34666727f48a6b40957edb7d7b6410916",
+    "image": null
+  },
+  "agent-docs/optimization/throughput-benchmarks.md": {
+    "checkout": "cb86702a544278e353da1c6900d7c2fbd96e768745e4b9020e1c45947179a737",
+    "image": "77f4738d4bd3574d889077d48629a6522eabf7b86cb007b5fae563827c3b7de5"
+  },
+  "agent-docs/parallelism/context-parallelism.md": {
+    "checkout": "269fc37a0e8dcc0af4030b5635e41f33b76e7c783ff30dbee3f130fd5d9c51ee",
+    "image": "ec568c8dc526f26c7e2906e7900efdef86954227a9d2d3b087d707c93f116019"
+  },
+  "agent-docs/parallelism/expert-parallelism.md": {
+    "checkout": "713bd7ba61a0d602d6401890161860c190936c4782523182b373c8c16c6ecb48",
+    "image": "d465df1d48da35bfbce521acc5d8172e63aa3e867aa822c65dfc100ed58a09d2"
+  },
+  "agent-docs/parallelism/expert-tensor-parallelism.md": {
+    "checkout": "dfa463212f3fca859fff2dcdded74dae94aa7a4b11484687b28a813aed07f562",
+    "image": "c5d7c1427419624eb5c9b2b5bbe65248bbfd2c48e6244bf7a8db228916675ec8"
+  },
+  "agent-docs/parallelism/pipeline-parallelism.md": {
+    "checkout": "d91a09a7eef8215b7c066e611782fb36d396e758aa7561b669e7a31dc211aafc",
+    "image": "415f6be5186d85198f56036bebc28ff77de50e6b68c264c7ac59d3d9ec882c78"
+  },
+  "agent-docs/reference/architecture.md": {
+    "checkout": "4a4929ed22e2e9d3b3d37b517d850031db265c275b544787c2c6a76923f74dbc",
+    "image": "1284a2efc6ede79d3ffd898567a0d1681a801f80f6dd489eafe4cdf3ef20c89d"
+  },
+  "agent-docs/reference/checkpoints.md": {
+    "checkout": "a4347bdc99bcadde704ad4d92275a65dd4fe2a588d51b7c8b1bcd31260daa033",
+    "image": "c69b81f022d25da3067dd2040a254fef1c7d6660e91d6a355a383b5d7b0272dc"
+  },
+  "agent-docs/reference/configuration-reference.md": {
+    "checkout": "08d3ec972b4e9b590350eeabbb49fb58af8b9ea7bda17891820540f132585085",
+    "image": "288076eae12d57f3e1ef96e1de7fade6a4284fcfd5557511092bfd5660a7b3f0"
+  },
+  "agent-docs/reference/scripts-reference.md": {
+    "checkout": "9e430ddd3219a6d8fc1d4513f2a07522120fc4cc37b6c1bb29d48ce41f2b7fa4",
+    "image": "9cca4109d5a3baeaee334c7af30dccf332cf6ac2fe84d045c5456f56c5236e14"
+  },
+  "agent-docs/reference/troubleshooting.md": {
+    "checkout": "c3c88544d0265abe092d1e40717b467a33f6a619817947efa90de496dd091663",
+    "image": "93aef44ec310c27077894e54def439d3954859636e46687add04cf502d44b390"
+  },
+  "agent-docs/training-methods/async-grpo/README.md": {
+    "checkout": "1be335d11318dff2c91375fe3ecb67509560c2e76adfdd809c9976234a704bd4",
+    "image": "06ab99e787d41522656502b49cfff1e08eb502c497cea7b37657d9dfa2b02905"
+  },
+  "agent-docs/training-methods/async-grpo/environments/protocols/mcp.md": {
+    "checkout": "32862b1289bcb16eb47ee8ed648277ddab78efdde2f0956e86d1aa2601a3c4fe",
+    "image": "6105c73ef360cb0d6d847b2b41f16fe11a35ed1666d1b36dc797761a37e7fc15"
+  },
+  "agent-docs/training-methods/async-grpo/environments/protocols/react.md": {
+    "checkout": "2a55288f34fe49fee012c153906f6dd2c712e1978117fa94f836746c2c2b699e",
+    "image": "21aedad6e7c643a516331e625869da873c15cc59cca112d3db275d8806c2ca58"
+  },
+  "agent-docs/training-methods/async-grpo/environments/tasks/qa-benchmarks.md": {
+    "checkout": "07138732bbfa382bfde3e2fd7ab79498ddb1535913b55ae52e68b26b0cad320e",
+    "image": "d7cdd5978f676cc94b2dd95a5df7cdf09903ce3dc7233e978709997d131ec82a"
+  },
+  "agent-docs/training-methods/async-grpo/evaluation.md": {
+    "checkout": "e7eb028683f83d03d0b16afd78e51ddef29041e118f6e415357973881f8b7c35",
+    "image": "e7bdee90f527cdec0aeeff1e466476e19a96d727cce440e43f54c52d34f6532c"
+  },
+  "agent-docs/training-methods/async-grpo/objective.md": {
+    "checkout": "43ee4e22d3f55fec51aec31eb528e8d4a1b06e74736009d92dbf20b4616b4a49",
+    "image": "f8874b7cab573ae121d1c179224983c4ff5b99574b2ed72b4546d0440a2dc2ac"
+  },
+  "agent-docs/training-methods/callbacks.md": {
+    "checkout": "faac7de8fed13a06a40d62e76c76c9b6ea4f91de38241e387101d0261e47f60f",
+    "image": "682af1592e5e106d0f39e6e810223e8aba0c5ba05528c4d4cbfb3df68f68c314"
+  },
+  "agent-docs/training-methods/grpo/online.md": {
+    "checkout": "4f49350856876bfe0f4af5eace511376f8175267c8f60872c2e6a3f881b82457",
+    "image": "2e10c59f76cae9f7447835879aa73c35fbbf701dac94d6ad79210938cfd636dd"
+  },
+  "agent-docs/training-methods/grpo/rewards/whitecircle.md": {
+    "checkout": "e2d50c65834205ef1bf39a607510988d5a701a76052c90522996f535a713eb5a",
+    "image": "2038aa63a4657022de936c0941910955bbf6713f47953a808f7bf999c932a857"
+  },
+  "agent-docs/training-methods/preference/dpo.md": {
+    "checkout": "1b4a04522ba22fbdf97dcf5e92439259b71ca2930d6d3094c4f03e836a833aa7",
+    "image": "2b473ab377f99d28e30b6f2e76c638c5fb51c8908a637124233f1f683523a536"
+  },
+  "agent-docs/training-methods/pretraining.md": {
+    "checkout": "0b19d51a707d3029145ca8589c744d003a437025d8d0c604b27b8da134911e33",
+    "image": "2e1ca1d1d9f1921e9ca142d198177014cfeb11eb9cdbee2fa88a568c55d9ffa7"
+  },
+  "examples/classification/muse_glimmer/clf-muse-glimmer-30b-mage.yaml": {
+    "checkout": "f67e462861c826c2b328e1c86c2de6a467515a1c1d33b30a5c1c34e6e277d32d",
+    "image": null
+  },
+  "examples/grpo/environmental/inkling2/vllm/inkling2-small-exam-qa-attention-lora-ep2.yaml": {
+    "checkout": "170b28dd1e61b7cc4066855177d0a21af70cbad320ff54ad8271acab14ade9c4",
+    "image": "4ca556d6e2ffae382294b96711649c9abc3b53e024ea11132a35c04cff0af879"
+  },
+  "examples/grpo/environmental/inkling2/vllm/inkling2-small-exam-qa-expert-lora-ep2.yaml": {
+    "checkout": "ae83a0ced68951cd34c54eb586f1a90bcb8fcb15c08ba8923812404854f5ad1e",
+    "image": "e2393690262050b622fead4e7f70cc7454676dcfad9073d93e5df789f76cd5fb"
+  },
+  "examples/grpo/environmental/muse_glimmer/sglang/muse-glimmer-30b-exam-qa-full.yaml": {
+    "checkout": "3a5fd14277cb8392dbb0ce411fd4cf4993f05f74b13802d92578fdf63b6077f9",
+    "image": null
+  },
+  "examples/grpo/environmental/muse_glimmer/vllm/muse-glimmer-30b-exam-qa-full.yaml": {
+    "checkout": "e708a6ccf43489a670df76995f597a8d0b39ec38910035f36401deb405c8da60",
+    "image": null
+  },
+  "examples/grpo/offline/muse_glimmer/offline-grpo-muse-glimmer-30b-gsm8k.yaml": {
+    "checkout": "7ae20c4323b6fbcfd7fff51da411ce94d24ce8dd8b86e9124d26f9b983e6c3ce",
+    "image": null
+  },
+  "examples/grpo/offline/muse_spark/offline-grpo-muse-spark-open-ep8.yaml": {
+    "checkout": "38035b001d8feb6f7471577ffee246cde258fa6f8454017415bdc503af41f446",
+    "image": null
+  },
+  "examples/grpo/online/muse_glimmer/online-grpo-muse-glimmer-30b-gsm8k-smoke.yaml": {
+    "checkout": "3fc50a64df4f098bb2e7345c09b7e0af559d3f677abba90b45e1534485ce3b4c",
+    "image": null
+  },
+  "examples/preference/muse_glimmer/dpo-muse-glimmer-30b-tulu3-prefmix.yaml": {
+    "checkout": "f69709f0ead13ccaa98ac9515fe55a9738eeb01165c6be7574d4a0951a7e88e9",
+    "image": null
+  },
+  "examples/preference/muse_glimmer/kto-muse-glimmer-30b-kto-mix-14k.yaml": {
+    "checkout": "7998af6556a54c9b8854eda7d3af18611b823b52fc1eb40efe8ddf8906f5af61",
+    "image": null
+  },
+  "examples/preference/muse_glimmer/smpo-muse-glimmer-30b-tulu3-prefmix.yaml": {
+    "checkout": "e318d0560a612e8be957fd5ada9b789a374ef88e69ebf5cd49583e699680561e",
+    "image": null
+  },
+  "examples/reward/muse_glimmer/rm-muse-glimmer-30b-skywork-pref80k.yaml": {
+    "checkout": "8ba0413513ec0ab6951051d9fffc677469e17dcf1768a366dadd3ccd451a3fb6",
+    "image": null
+  },
+  "examples/sft/muse_glimmer/muse-glimmer-30b-ultrachat-cp2.yaml": {
+    "checkout": "bf01b3f12f2fe4f535888ef2458fe11edf79b47c470278d72c0b7ec3187be3dd",
+    "image": null
+  },
+  "examples/sft/muse_glimmer/muse-glimmer-30b-ultrachat-full.yaml": {
+    "checkout": "77d35d7e86c1be800ce7a6e218d9e33a584696a272b8b6f6df12caab07458115",
+    "image": null
+  },
+  "examples/sft/muse_glimmer/muse-glimmer-30b-ultrachat-lora.yaml": {
+    "checkout": "b88456b862b9b6a7eeecd14316b3d95ccb0f5950d41af23a3fc6c422fc77b3ce",
+    "image": null
+  },
+  "examples/sft/muse_glimmer/muse-glimmer-30b-ultrachat-multinode-pp2.yaml": {
+    "checkout": "9f8cfa642ce556739b43212abe26948f3df962edf15684a5a26eb2df28437c74",
+    "image": null
+  },
+  "examples/sft/muse_glimmer/muse-glimmer-30b-ultrachat-tp2.yaml": {
+    "checkout": "68a6b7f2e23be16b12f28b3dc13c1e283a1e21348101d9d7e78301b130b330f3",
+    "image": null
+  },
+  "examples/sft/muse_spark/muse-spark-open-ep8-lora.yaml": {
+    "checkout": "ad8fdc4a0f036c0a7b6f01a5164a4009e621a845c7e6ea53a22c4980fef8f527",
+    "image": null
+  },
+  "examples/sft/muse_spark/muse-spark-open-nvfp4-ep4-lora.yaml": {
+    "checkout": "b2867b0d9f0fd3580fff49a161f1df0ec7b8d705450ce47eff5144fec531ef3b",
+    "image": null
+  },
+  "halo/checkpoint/parallel/adapters.py": {
+    "checkout": "3e3b98cc94a4916ea25d7b9b81e5e0fccc0ed48c4494cf4897c3162bfa0972e1",
+    "image": "318f61da7e942a66490eddcc291583403b94ed977e8ecfb4d20e02d20624309b"
+  },
+  "halo/checkpoint/weights_source.py": {
+    "checkout": "7509b387a81d162d64db51980d6f421d8607cb133ec512d71f5fb2ca9bad0264",
+    "image": "075c57d41eb439a8461d5544c07883ca2d8df319f06d5ccd23a03dcaee4a2be2"
+  },
+  "halo/configs/parallelism_arguments.py": {
+    "checkout": "267d7c83d1ab3eb4e74f3c45623020d19d33e0e92cddcce11d851a61ded60692",
+    "image": "702a8ca4fcdb97d8667c1e8190ec7f1228822d85d36fedc3bf8b71d444ae0606"
+  },
+  "halo/data/chat_render.py": {
+    "checkout": "f214936ed5e871d7393679a24b1ffdd02ae280e6c2725136649e0e29f52ccf3d",
+    "image": "cbb07839cdd37433d968610f8a0002da6c550f1769e8cfacbb81ff056d5e1512"
+  },
+  "halo/data/collators/vlm.py": {
+    "checkout": "c616398a547514e010c6ea477398c1ae4251d82cba4a07eb80f52cd19f4b27c9",
+    "image": "dde06a72b1c983f6c5f36879d382ba2d1ce2fbf177cade96b0ec5683e87b74ef"
+  },
+  "halo/data/completion_spans.py": {
+    "checkout": "08a199f0ab9be7abc9530735d880cfa6b40fd1d9dcff4ac98d7360361c859b29",
+    "image": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987"
+  },
+  "halo/data/conversation.py": {
+    "checkout": "305782dcf180693a673ac0976a4405654ec668c7745aadc66177a95335c4e729",
+    "image": "662ded04a318038bdba3498af5b1972fef14d78bcbc3a18506376b55a9e51efc"
+  },
+  "halo/data/pipeline/coordinated_map.py": {
+    "checkout": "a5418282936a26ae869bc228d9629f218508fde2adb97c8a455c5c2da407025a",
+    "image": "9c72577a75c880d112e00961ec5e2b78f149c7a411f4d21c3c6ff46228267e50"
+  },
+  "halo/data/pipeline/map_cache_key.py": {
+    "checkout": "2e757d4b4894abc0ed26b9ab3e10226879da60ddcd0a907a7dc2ffb94dd585ed",
+    "image": "478da7210f2e9655efad5eeb3f1a82c035f3a715170c935b9fc66e8d308d48bc"
+  },
+  "halo/data/pipeline/map_column_types.py": {
+    "checkout": "3bf6a23d8cbde9ce90595ab39f327bf3c32d6b722eabf04cdd6782b53fa81ee1",
+    "image": null
+  },
+  "halo/data/pipeline/preferences.py": {
+    "checkout": "d7f0e25f923530aee3bd4d8b42723f99a41a65f871ffd0c60a5eaa989e19ea25",
+    "image": "78d6ad94cdf159762a381a10b02dd3f3b28d50118fbae49960cfc1af4593ae72"
+  },
+  "halo/data/pipeline/rejected_rows.py": {
+    "checkout": "c2adc4b580951b367f6a8366f3f3743514e4283b83a72eee0be705e4a993cf8f",
+    "image": "13ddb4fff6b805edb5889c7b102ef93021979c8ad8d061eedeffebfd66059027"
+  },
+  "halo/data/pipeline/vlm_rows.py": {
+    "checkout": "b2f69470df6e33645bccb7a0625a5f57742522c00bdfa90047551c748745ea17",
+    "image": "4b3a4b01e66f56409d85b2e14d0eed1c9732156e1309eea77e76c25819cfc868"
+  },
+  "halo/data/sources/corpus.py": {
+    "checkout": "e56b7404bf4e4dfcaafcd0ec8e8f9e112ade9e99b88d5022ea69735336fe75ae",
+    "image": "71bc727a091c249065efce60ae8a125063b2cbdeffd0879f798db730e9092000"
+  },
+  "halo/data/vlm_render.py": {
+    "checkout": "3ef91c8fcca0007cc90244fcf37da0fc0251439b9f1bf7c9b89b456697f8eaa4",
+    "image": "c6dff392c0dee5742e0da3bf7eb38da33f2d0950a9629ca935dc984e1dbfa3aa"
+  },
+  "halo/distributed/context_parallel/families.py": {
+    "checkout": "99d48fd93ab8e16930eb171a19eafac520a7e9dd0f4d56fb7901a4284df3fa59",
+    "image": "28531a01afa98dfe0928b855ed194f253cdad58460e66173616f71d6c1b4a090"
+  },
+  "halo/distributed/context_parallel/ulysses_attention.py": {
+    "checkout": "1ad0682a73da244527a5a39243171a200f6e82a67cc05bf5e6e46181d353f481",
+    "image": "8434bbbd15db67dfeecd03b031056ab92adb162e1a3326086cfa256579894c2c"
+  },
+  "halo/distributed/expert_parallel/families/inkling2.py": {
+    "checkout": "f7c06586c1a7f68e87d4d55365dab828dbea16b39c814f5cee346e83b88b2fa0",
+    "image": "563f55d951f79d8e177c88f85831e87b3be6a6d2341da9f19f4bbf18d7801120"
+  },
+  "halo/distributed/expert_parallel/families/muse_spark.py": {
+    "checkout": "0fded7d10f9cb92e2225afd740e06196d71be4b687d60e53aa172d3bf70b5b15",
+    "image": null
+  },
+  "halo/distributed/expert_parallel/families/roster.py": {
+    "checkout": "339dd951f13371902febf80f3e62bcdadb986e58ed9f37c22d4ad11d650ba576",
+    "image": "aff40defcba004efb5dd1989a1b300d1a483b3db8b52c157fd4a034f8271fc6c"
+  },
+  "halo/distributed/expert_parallel/moe_layer/frozen_banks.py": {
+    "checkout": "856af37e0e75b98cff38278253e4b4c586a7202d947dc9d43f82ca61a050c1c7",
+    "image": null
+  },
+  "halo/distributed/pipeline_parallel/families.py": {
+    "checkout": "2da68c7e72f93c8072fbff615e26e0f51d57f6c2f14fdcf4658688b63fe15afc",
+    "image": "2225421988a06747ca9172d182e0039093942580ac2d8e5738fbbffaa2ac28a3"
+  },
+  "halo/distributed/pipeline_parallel/partition.py": {
+    "checkout": "4062f8362005cd36346a5905d48b289495dfff9b4f36ad0263c0bd627520c7f5",
+    "image": "3cacb7a8c41c5faf3491139ae53e0b1b358017bde37cc6f47adebe8b8c51018e"
+  },
+  "halo/entrypoints/code_contests_eval.py": {
+    "checkout": "6e9edb611e70cfed2bdc1384c2a1931612074096dfa6aa51f0a55f253745b1a2",
+    "image": "8396b102e293a19c23fce456c2c57b9e61c704c1c113cfed0562898298ab05fc"
+  },
+  "halo/entrypoints/data_setup.py": {
+    "checkout": "1e2a2034f368b74fe0f666a70ec6b9292b6a01cda92118f3acd708bf93d79cbe",
+    "image": "f07c67145825d99ae2867ff8cb088d76d422947389cfdc0054ed8e8e8192e18a"
+  },
+  "halo/entrypoints/eval_contract.py": {
+    "checkout": "f7625cecd36c8b23c9851583b8eeabfb3dbdbf8cf80ad02f0f47a19a2f427cef",
+    "image": "8f3cb55ec007e1946d23991d30591b9f9b13022d82780413d212c28bf01700ea"
+  },
+  "halo/entrypoints/generic_env_eval.py": {
+    "checkout": "d05ba1743f102ffe0141de9ecb096e76c136f775ce5843bae177c8b834ef7414",
+    "image": "2fd5518cac4ca62769833200d1f1a270d34fdaf0a318e0459408c6eb1fa22574"
+  },
+  "halo/entrypoints/script.py": {
+    "checkout": "8e115bbf29ad737f76c90da6d434069c7ae39fa9de3f4611b46c80fd83468620",
+    "image": "177826b162a19aa0901cd299476077fee004cb21d0d8ff09b42ce5dab9d3ea65"
+  },
+  "halo/environments/protocols/mcp.py": {
+    "checkout": "fac1493c324c476cedae668d129007c6c00b8380f2c75a517ab32780e15cd076",
+    "image": "54602d6d4175706c41d37bc49778884062356287a613696079db2606c9aaedeb"
+  },
+  "halo/environments/protocols/react.py": {
+    "checkout": "99d9ab58a6ee5f61266cdd2a578ac3e7dd065f8dd921d228b1f241d8064a87fc",
+    "image": "ffe0b973ac7bbdf3cd661af8fc80a8728b24400f1ea6b1f02f790398acf5648d"
+  },
+  "halo/environments/rollout_config.py": {
+    "checkout": "57e4563dc865c5047faf9b0b14623a19f8b39218142712e8024c047ebe4a0b06",
+    "image": "fdd5227c23214601c8eb5a96f910d0628880acccde06e41011baa283dbf49b25"
+  },
+  "halo/environments/rollouts/eval_runner.py": {
+    "checkout": "1020f2f6d6286271804808b51619cee16b1b6f53548a0adbfa2dff64831609e7",
+    "image": "9a9705b5637725989a6e6743a489634b697b970adddc7f05f36c6a47e3cb3561"
+  },
+  "halo/environments/rollouts/ray_actors.py": {
+    "checkout": "1e37e916aa0cb9a19652aff64137489bc48e02c0685bc6b8c62acf0422d95958",
+    "image": "d5f1da683588c9cbb64d3617e62d8bce1cec1e82e3cad86d18f5d558a83a4fab"
+  },
+  "halo/hardware.py": {
+    "checkout": "e897d71b3b669eda30d0c8d47c5cbf025857ae9aaa64f34151cb93745d803853",
+    "image": "bdf4e9f2701ecfbe1d72ba3aa85e8a499317ab0c3f938d334d8039e15e73bf11"
+  },
+  "halo/kernels/fla_launch.py": {
+    "checkout": "b8bff6f406d06651d4e5eea5dbb76ad37022668b567837301ef132eee66ebf90",
+    "image": "afea783cb71a38e719651f472fae7c0333b5f7f90b486b25bdd41e43bd9c4dbc"
+  },
+  "halo/kernels/gated_delta_backward.py": {
+    "checkout": "01d330aa2971bdf4aabf682d1d72d940ab110751164c1c4388f3ac834d085941",
+    "image": null
+  },
+  "halo/kernels/lowp/dequant_triton.py": {
+    "checkout": "877a4f46c8ada92a45844d5379fe42adb66e08ec7040986673bf3c58265e2e0f",
+    "image": "f254138834bd7dcd3dcb608a422fd9e2ec9c9784a9cff5948b2a12cbaa360eae"
+  },
+  "halo/kernels/lowp/frozen_bank.py": {
+    "checkout": "85b5d754db248b7425537126ceca1c50833f16c3e538aebac49db79a0456c3b5",
+    "image": "a0864d37d118133bed5f70de969e1292707375421abd4bf4856edc0c4e33aaa1"
+  },
+  "halo/model_loading/buffer_repair.py": {
+    "checkout": "41fe2db98aeb2f550cc847011d4b4542efc6341c00762b344810a9af8b570981",
+    "image": "c3189be9ba3f797c4e5df571ffa1af70e2109068960f19f8a054ce882bca9421"
+  },
+  "halo/model_loading/finalization.py": {
+    "checkout": "c760a6789b44d9f3e70b3708da8d225ef01d8325e70223991074405bb66b6a9b",
+    "image": "7924cf24084181b6c39cdd1c30ad24170676344b31710efa9d58d4725ea8ac05"
+  },
+  "halo/model_loading/lazy_safetensors/materialization.py": {
+    "checkout": "02155826bbf0f03d2716e2ed0a8b023a591d53be94247dcfd56899e8c56f6cb9",
+    "image": "fe759b4d739e5879bf9669d3a18342362dbd2db6c90f72cb91322ad57cec9780"
+  },
+  "halo/model_loading/liger/family_specs.py": {
+    "checkout": "ce3044ad8dc884e29e8926d491ca610a9cafec1e5df84080a3d0c83f722a0c83",
+    "image": "d728c42be0bc9901e200bbd6d94590fb6cdf7fbe58bbe95fcd8dbb6a245d69e9"
+  },
+  "halo/model_loading/model_preparation.py": {
+    "checkout": "faf1eedf2035be7ba0cc5caaae8bd721ac8bd0a3ce4132e1ba678bdcc6414d63",
+    "image": "259cccc67534e3945ceee7cb5b915f855cae2ae24279ef7efc2d4129f2db9597"
+  },
+  "halo/model_loading/parallel/frozen_experts.py": {
+    "checkout": "35b2e85c42f6bd4e41cab2579cc560d8e5a3d31deb114e433379ffbb9198bc79",
+    "image": "225fa9e692f99ef88435eaacaf3f572df3220de3563b71f7171b2c4327d05a0d"
+  },
+  "halo/model_loading/parallel/lazy_load.py": {
+    "checkout": "d12e4db7e8bda83b5069fc6c3060ff66ff7dceffd6b63a2619006543daa66a22",
+    "image": "2a4af45491d343dc87ce641cb9bdeda9c5dd829734bc795f68279cc4797bd301"
+  },
+  "halo/model_loading/parallel/load_rules.py": {
+    "checkout": "b2d19dfd57d49275a55d9b87bcd24a1406504e8dc2d5ecdca1577857d5b1402a",
+    "image": "a8c9952bac9a2fd266fd7c28dbf3c944de475c47469e8de8238f8cc63b67390c"
+  },
+  "halo/model_loading/parallel/peft_setup.py": {
+    "checkout": "051c5a1976e6e3b62188053e6cd65e77faec3971c89c08b09237960c7284586a",
+    "image": "215bd716df435e41acb98cd5fda74c9052b12bbbdc8a0fe82d7159c82037b4dc"
+  },
+  "halo/models/families/muse_spark.py": {
+    "checkout": "d7660915c28eb17159b62398d11a746c6e740700835c808699c73e6b25824152",
+    "image": null
+  },
+  "halo/models/families/nemotron_h.py": {
+    "checkout": "afe95b9a9daa45216b4c64d4662e842fc333436bae6cb64f300d2109bb5aee93",
+    "image": "5d49f70dc7995255114e0afc72953329ae14bd288a6fb0078f60ca1aeef7c3db"
+  },
+  "halo/models/head_transform.py": {
+    "checkout": "5a6d7026a8ab83f012a11045d4057489069cf9a8773b909213b852e715a730ba",
+    "image": "94c856fac02de8cfa4acae023ffd67f95402d6568fc32c0693c1cd7f4a7b79fb"
+  },
+  "halo/models/media_placeholders.py": {
+    "checkout": "45aec47b820e9942cb15f185943b87c7dc480c03d4ad55cb1860ee67f402041d",
+    "image": null
+  },
+  "halo/models/moe/family_specs.py": {
+    "checkout": "58eefe7bb581b129ce4f580329d786a8b8c7dc32117a9de499497c3cb347f20f",
+    "image": "407a25b24b13c54341871aec5e963cc7c2535b5ccbc2780c9bcef5a59cadd9dd"
+  },
+  "halo/models/peft_targets.py": {
+    "checkout": "7828e5d8e26715f78d475645357d3fff50a6586fade89e37412eebe7061692f6",
+    "image": "8942e036ce7419156efd85d4825e221fa1b990f7fb41c60aabdd3529ca2293fa"
+  },
+  "halo/models/segment_markers.py": {
+    "checkout": "3e73604b487734beb6b4163048621f1da5317927a5876e797db7f5aac35f764c",
+    "image": "b5f4a32f5ce335eda64571ae34f9785d12c942a8e3204a4be8fc232368b422c2"
+  },
+  "halo/models/upstream/seq_cls_heads.py": {
+    "checkout": "98339e93e602dcc32726ed9a384209f1bc2dbfb572d91fc349a211dcc7279894",
+    "image": "dddbae486d67f93f39b3980cf1417bbe7b48d59a47137be9d99af732c059a8ae"
+  },
+  "halo/rewards/graders/matching.py": {
+    "checkout": "3baca3ddb58b07813511a269f6d3b5806c3375d348fa50b6fa6d04c48d3b87b9",
+    "image": "dfb4d88f96bcca22aeac528f691daaf49ce4b5082c080a09bae7d33eca485191"
+  },
+  "halo/rewards/scorers/whitecircle.py": {
+    "checkout": "9c19f03df297ae78638bcc54fae5a966dc6b96a05b7d165f93fb5a7987b15177",
+    "image": "6f2d2e2964f25509bc445f309323c34b4eb5e0971d88829af6f016a51ce9d6af"
+  },
+  "halo/rewards/terms.py": {
+    "checkout": "98ab8fbc8462cf14a4422b1eb113ff32ead6ad9f2c73a2d64a104f1210f29104",
+    "image": "8b1f8bc03cd2fbd3af2ea479da5b9912020cf1dc96ebf09ef3acf94c073914e2"
+  },
+  "halo/runtime/consensus.py": {
+    "checkout": "2f48363735909a0879f6cd9e5842c2ca175c35e30684034f456fbd11370c1c21",
+    "image": "88b358b956b42138441468932580e7a5f162c44ae38907d5d2abeffe901d52dc"
+  },
+  "halo/trainers/distributed_trainer.py": {
+    "checkout": "b57101e329070b74b628b63bffd0209bceac86c3e25700ae12f318c3aef53d72",
+    "image": "811e237a95e1d4d28301e130582ca86fa9e9b6b971618452170ba81970aa81da"
+  },
+  "halo/weight_sync/clients/sglang.py": {
+    "checkout": "7fe7952832032b1fcb3748488aebba7154a5d096df41db25e11b46a9dee7f26b",
+    "image": "5f5658f4d3fd65cae30cd7ef164006cbd0358cc55dad43884d622cc480b40ef2"
+  },
+  "halo/weight_sync/clients/vllm.py": {
+    "checkout": "191a155c786935d324787cb0db6e17f7bfe581638193e27497e6e6112c410853",
+    "image": "9a257d6da0ac8a7a5e2381fd00d97629c6cf639d2dd1662c0a6d43e0ec7e8bcf"
+  },
+  "jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja": {
+    "checkout": "d3b1ddb2ded615b720b6d853099747af76e6a141a5f5797856b905bb0e51bc56",
+    "image": null
+  },
+  "jinja-templates/muse-spark/muse-spark-fixed-date.jinja": {
+    "checkout": "662581e059c0ef8566f6d3e880462de5b6482932a5b56e5c9bca2da190880891",
+    "image": null
+  },
+  "pyproject.toml": {
+    "checkout": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d",
+    "image": "4007468812cc432330a90c474d8545a13d115e30b9c48e406649ee2c6530ba0c"
+  },
+  "scripts/before_training/create_whitecircle_policies.py": {
+    "checkout": "2468c95b198e3f7ad8a21cc909ac79e05a5d6297bf79134fa64cb72a2981d034",
+    "image": "7a217d0954ee59363782530e9fb58e73abe23c34cc0f0ea1a7097fe6735b43e8"
+  },
+  "scripts/benchmarks/reference/canonical.py": {
+    "checkout": "334a061279052b0dcccd49f5812c45c4071773c7648d0c2396c847d108c415ec",
+    "image": null
+  },
+  "scripts/benchmarks/reference/compare.py": {
+    "checkout": "efa3e05b0ca11f247a03fbe4b2fd40e36817fe54b2347093ef78a568c124f1d2",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-dpo-lora-ep8.yaml": {
+    "checkout": "ae516465079fa62e1abc12b6e299258bbd7ea8e400dc15e2680281ad45312931",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-embedding-ep8.yaml": {
+    "checkout": "65c4df482479061d152ee007bbad09d704d8545996265bfae38c779d5587ccf8",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-offline-grpo-ep8.yaml": {
+    "checkout": "0b66e6b04be315c62c2e760438e24e3cb990701c46c654c03edb15db8f59fa6c",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-reward-ep8.yaml": {
+    "checkout": "504d633aa319e6b81ff118b4c812b4f6ba7eac43cf68874dc6601324d9d5e638",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-self-distill-ep8.yaml": {
+    "checkout": "1b6aa6b0f652387f92d16cda4b9dd0e8b29b114e010860bbeaec4e19178fd7b4",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-sft-ep2.yaml": {
+    "checkout": "50909f3b0f11be103530031aefac5a4c2866575f7840cfaae30b6beabddd0c19",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-sft-ep8.yaml": {
+    "checkout": "d47bf172e42776cc062e0d826146681fdab93bb4a8fe46b9500f6e093d985b9c",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gemma4-26b-a4b-smpo-ep8.yaml": {
+    "checkout": "a3e90f68d8fdd89636cbfe4d5ace9a1ebed477a9be715ba134bef221534aa75f",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-classification-ep8.yaml": {
+    "checkout": "7af5db0f4ba9267b02863f52ed3f9792d26c2c77fbe5a6942cbc2ddad7f6994f",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-dpo-lora-ep8.yaml": {
+    "checkout": "cde1a50c2607ce8190a47f78fdc6542ffc3656e1aa2e50c649e24e898407c2bb",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-embedding-ep8.yaml": {
+    "checkout": "2546c80411bd3fd6505ae65c541c60e9a91b6a547d618e85a78475b9dce77cdc",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-offline-grpo-ep8.yaml": {
+    "checkout": "cd3fd823e08e1295f39ae8c08d839a4d944f32aff70bb2ca9e0230baf34b3d67",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-online-grpo-ep2.yaml": {
+    "checkout": "7b970cedeb9eef4e5b120f45f44fa06d4126a58253d0799c4539e66423d8f84a",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-reward-ep8.yaml": {
+    "checkout": "387d1858df945db288f7cef18b1bce251204410f3acb91f0ec2907681b591d16",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-self-distill-ep8.yaml": {
+    "checkout": "02720f3ef37f9775b8c80c5961df86b7cf7c7c9b26db4535d1c7c970750a7eab",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-ep2.yaml": {
+    "checkout": "dd886a624f53d1d624ab702cc159263adb9b7945e7db4d7908cbde24b24a992d",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-ep8-cp8.yaml": {
+    "checkout": "696eb9fe9c9862768cfcd55ed73239231ca8ef8dbefc3334349a5d327cb17788",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-ep8.yaml": {
+    "checkout": "9c468e836c85c9e867cb6260c1091ede97e1c802eb253bf3a98757703838ac6b",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep1.yaml": {
+    "checkout": "647859653f73042b40e42d4285ad7615ffb94b56bfcda7357b84c4a0c4329d19",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep2.yaml": {
+    "checkout": "bed7bd3f6adeba62f5d57746c547e9bf13f748436c125cdd06e0f4be74a2bc48",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep4-etp2.yaml": {
+    "checkout": "f6d4de8f5b094697bbe9383d740b747f70b2636a6ef88d7fb7eabc529b161367",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep8-cp2.yaml": {
+    "checkout": "485164c57395965fee203741affae56c4420d08c00ad2292aee9b18739fd81db",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep8-tp2.yaml": {
+    "checkout": "1b2488579b93385821bbd138118109775ff0b4fe042a416ad4ba8f14634559c5",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep8.yaml": {
+    "checkout": "1c02109cd2b15e6caa7cf4cddbca208d25bcc2b97cf97ab28018c42a6b2c3032",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/gpt-oss-20b-smpo-ep8.yaml": {
+    "checkout": "15be6350129d76a27d8069e1ce543195ac8ad953b5df5848bd7372c51017e405",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/inkling2-mini-sft-lora-1gpu.yaml": {
+    "checkout": "087453508891542a410d0777c7bba1aed1707d62b84d0120cc8e3c678023a5e6",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/inkling2-small-sft-lora-ep4.yaml": {
+    "checkout": "23fa7db26222f8db931eb4c1d9c22304c2828f9bd58a472ceda1d912b82e7c8a",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/mistral-small-4-offline-grpo-ep8.yaml": {
+    "checkout": "0099f25e1bdd9d55f1f788ffddebfe68ff56fc9a4daa624f6c2859278f0a37d6",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/mistral-small-4-sft-ep8.yaml": {
+    "checkout": "f00e07704cdb542b519f2920a1ea0f474063b29ff92eda6b518e77406856410e",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-glimmer-30b-offline-grpo-fsdp2.yaml": {
+    "checkout": "783eb9b2c16a2c2526c5ac52b680ec378c42328834b6d33a8b51ccbab55ba46e",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-glimmer-30b-sft-cp2.yaml": {
+    "checkout": "4bc2d9edd5d5de8d5169ec4aa871ed809ba7e322e8ad1320f8f9f9b99653bd02",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-glimmer-30b-sft-fsdp2.yaml": {
+    "checkout": "4803a8016457c90fda92e07e15f4d2bc675834cfee0474faa618bb04f9657ed6",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-glimmer-30b-sft-lora-1gpu.yaml": {
+    "checkout": "b2b5558e2dba664a74075368da1f21d763c2afaaf749b5b8d0c9311ec7fb1f8b",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-glimmer-30b-sft-tp2.yaml": {
+    "checkout": "2f20d11bb33f2a4c2d6662468758f2205a85a46c7c58c113d9a4537f8238d960",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-glimmer-30b-weight-sync-fsdp2.yaml": {
+    "checkout": "f9e72975f43886af9714ae33b71b67a2a72c0fb7465403f8a0fdc9f650e5bd5f",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-spark-open-offline-grpo-ep8.yaml": {
+    "checkout": "96dcb049074c8a1c4de12d91b1f5820d0a8a64292f076c6b5b22c9ef440f2387",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/muse-spark-open-sft-lora-ep8.yaml": {
+    "checkout": "e26daafded5a92ce5c8ee2d782057e231d3a54be2ca07e247d89d78215b736e7",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/nemotron-3.5-lightning-dpo-ep8.yaml": {
+    "checkout": "2429185454b02a439a8e58ba55c6017f217c0896a799e944a68ba17e4ceaecdb",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/nemotron-3.5-lightning-offline-grpo-ep8.yaml": {
+    "checkout": "e6a7f63764ce8a68c99da661d99681babb7e46a745767a774d60e87dbdf1a8d4",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/nemotron-3.5-lightning-sft-ep8.yaml": {
+    "checkout": "2683b49bcb8b923a72bd1489ccf5713d1417d83c66a1065f2f53e6f4f6633bd0",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/nemotron-3.5-lightning-sft-lora-ep8.yaml": {
+    "checkout": "43a925d4348e4cd64fedb0fa90530c469dd72f22171ec13395008a9bd11f7261",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/nemotron-3.5-lightning-smpo-ep8.yaml": {
+    "checkout": "4751f71191404c0493f1d24ca82448091f2efed0b376e4aa21f9e0a39c20dab1",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml": {
+    "checkout": "5ec292d7736b23e1213c716bcad30267a3ee908d639c7bf9f32dd10f2f5a93ea",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3-4b-offline-grpo-1gpu.yaml": {
+    "checkout": "3a15b9d5f0614b7600fb01f468a6f41c0806e65fef95142aa24b983c988fdd0f",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3-4b-sft-1gpu.yaml": {
+    "checkout": "df85e2d19fbe4bfb1e9d4f42aad19ca94fffb05a69e6c1ec2af8c0b880aa6aac",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3-4b-sft-lora-1gpu.yaml": {
+    "checkout": "4a12508d23c4207f99ae64e2fab528608a29db33dfae09e80ef49070c0809bb6",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3-8b-sft-cp2.yaml": {
+    "checkout": "4b7328db90f769e26e6956d6de3401767c9bac8fe0562c47bf6874342b0beb63",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3-8b-sft-fsdp2.yaml": {
+    "checkout": "9a06e402ed49f37b62141f681c0e7caf19868bc8094818b4fe0d327d47d25ca6",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3-8b-sft-tp2.yaml": {
+    "checkout": "75a1f0c463a7df0c3361802c05679fccc46007933cb2d3ed1e4b8007f0f7cff9",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3.5-35b-a3b-sft-ep8.yaml": {
+    "checkout": "f953ec11bab510aed4ce3b91fc187b862799dc33b7909445dfb7dc12b19f7dfe",
+    "image": null
+  },
+  "scripts/benchmarks/reference/configs/qwen3.5-9b-kto-fsdp2.yaml": {
+    "checkout": "a4ef6a76e30318b69c83b9c86634add7f658c07307d4c0c0b3062472a099fa1e",
+    "image": null
+  },
+  "scripts/benchmarks/reference/data.py": {
+    "checkout": "6612ccef1a3e1f726aaf0b6d9534cae97c51023ac8757ce21a0f581508c74ef8",
+    "image": null
+  },
+  "scripts/benchmarks/reference/host.py": {
+    "checkout": "5f574446dd8618078d6085160a1425649212ef2df420024234b5b930e5bd33a5",
+    "image": null
+  },
+  "scripts/benchmarks/reference/judging.py": {
+    "checkout": "37f3181cfbd2abbc6168be30afe6be374cdb2a24ab9167dcf576d33b9b0ddabc",
+    "image": null
+  },
+  "scripts/benchmarks/reference/labelled_data.py": {
+    "checkout": "5f805ca7d197b885c8a89590a7e0ab9441c137e8d6f9771527d6178c18db50bc",
+    "image": null
+  },
+  "scripts/benchmarks/reference/launching.py": {
+    "checkout": "c785ce19cb84d6ff03142c3f34a06107cf204883d5682f9ad1bf3f40f166bd77",
+    "image": null
+  },
+  "scripts/benchmarks/reference/preference_data.py": {
+    "checkout": "c7ba841ee4e64ef36878e51173814565fc6e4b5efada06509e70ab75fbfa29e8",
+    "image": null
+  },
+  "scripts/benchmarks/reference/preparation.py": {
+    "checkout": "f03686383a126ed11047d0a58cc8a1d90835c44418d3e6009f99c3d7df9ea07d",
+    "image": null
+  },
+  "scripts/benchmarks/reference/provenance.py": {
+    "checkout": "6c7d9bda014662c94b3d5c37665bea29c9c1894a8a226fe3866773cb6a84aed6",
+    "image": null
+  },
+  "scripts/benchmarks/reference/recording.py": {
+    "checkout": "da224509c6dd0096b8dc833ed6f301726652babf03cb8a7d6709c4d34ee959db",
+    "image": null
+  },
+  "scripts/benchmarks/reference/rl_metrics.py": {
+    "checkout": "42f6de184b6e1bc6ca88806fdbfbe95035e30c7a191ad3b22b329425c3470f65",
+    "image": null
+  },
+  "scripts/benchmarks/reference/rollouts.py": {
+    "checkout": "94ac934bc24f882aed3ab40bf56e43b8715d9045ec13da1824cb1867c8875a47",
+    "image": null
+  },
+  "scripts/benchmarks/reference/rows.py": {
+    "checkout": "d04fbde7f6a55e7356676b4d004265532c6cf7c916ae74d4a588922e6e7f9d5a",
+    "image": null
+  },
+  "scripts/benchmarks/reference/rows.yaml": {
+    "checkout": "dc9b1b2ffb49ab14c8ce13560b874b531c0f62e52acbe5ca483ca8750760e211",
+    "image": null
+  },
+  "scripts/docs/check_links.py": {
+    "checkout": "2f7d05413fdbe23e43e51ba1ad3fea1048d92564c5b3f6b2277da50f2cd43aab",
+    "image": "4b969a6d88b2f2f0707d1e4b117aed8fa8a5cd1e985e62273497ae745c312294"
+  },
+  "scripts/environments/eval_arguments.py": {
+    "checkout": "e9cfa20f76c3f4b263f093744c24019e1d6fe9aa3aa04c9d736e44a221f750d0",
+    "image": "603a3a7bbe7014877ef87f703f4c551704f4498fe6f9c50e9538944df0c76d4d"
+  },
+  "scripts/training/classification.py": {
+    "checkout": "2fcd34813e335654ec1c1485018e4c705ef841f7ebbcbb49c56905622544e461",
+    "image": "8f1ce5015ccd245d0432f883e04a04d8475860c39ab4faf3d2eb40588115964e"
+  },
+  "scripts/training/grpo/environmental.py": {
+    "checkout": "3872ef307e355242a5a862544e4e5d7444da1d7dad9207842f14831e5bd8bbf9",
+    "image": "263cd00632088a28eed6848bfab83e316515b150d6ea8e503aac71439892068d"
+  },
+  "scripts/training/grpo/online.py": {
+    "checkout": "440bc5fb69a2d23f66b411aab125c8945589a4399b58da8791a5f9b6d45fe878",
+    "image": "2f51bad83918e5fdc953195ddb3d7e47f18e07683b4c7e83d884fdae6e1e9519"
+  },
+  "scripts/training/reward/reward_model.py": {
+    "checkout": "345162262804a2cf0d88d2c72551b3d3bf0b1e1d4df00823b69472507c54f954",
+    "image": "1a5c0b9b8de9111fb7a56745bb541ac28278d8216d357cfa6fd034072ce5ce1d"
+  },
+  "scripts/training/sft.py": {
+    "checkout": "77ce469efdbdd446fb1e58dd77cf4c66588f73695d74aa0f7275aabb32b64165",
+    "image": "22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6"
+  },
+  "skills/docs/docs-ownership.md": {
+    "checkout": "9f52988a0a7d4be62d52a11a307c1ad793852c1e620ba152f2103e0371b90d41",
+    "image": "05a160372ef71813b9b31d5a9dce23a5e7bb670bdcd60bcfc340cbb0ac4f785a"
+  },
+  "uv.lock": {
+    "checkout": "f2ce187db52de532bede4bbf8411bbab11f329c0c805ebcd864d393aa9d02519",
+    "image": "250b814354a025f65081ccf38259458272e74e6eaac89881d9572f491b58f936"
+  }
+}
