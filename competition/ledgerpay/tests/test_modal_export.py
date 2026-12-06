@@ -50,7 +50,7 @@ class ModalExportTests(unittest.TestCase):
         package = bundle / "competition/ledgerpay"
         package.mkdir(parents=True, exist_ok=True)
         source = Path(__file__).resolve().parents[1]
-        for name in ("__init__.py", "run_smoke.py", "training_preflight.py"):
+        for name in ("__init__.py", "run_smoke.py", "training_preflight.py", "model_reference.py"):
             shutil.copyfile(source / name, package / name)
         checkpoint = self.root / "checkpoint-20"
         if not checkpoint.exists():
@@ -117,6 +117,7 @@ class ModalExportTests(unittest.TestCase):
             "alignment-manifest.json": {"bytes": len(raw), "sha256": hashlib.sha256(raw.encode()).hexdigest()},
             "source-trajectories.jsonl": {"bytes": 1, "sha256": "1" * 64},
             "gemma-aligned.jinja": {"bytes": 1, "sha256": "2" * 64},
+            "competition/ledgerpay/training_alignment.py": {"bytes": 1, "sha256": "6" * 64},
         }
         proof = {
             "schema": 1,
@@ -128,6 +129,13 @@ class ModalExportTests(unittest.TestCase):
             "case_disjoint": True,
             "production_and_training_prefix_byte_and_token_equal": True,
             "historical_turns_unchanged": True,
+            "gpu_config_sha256": hashlib.sha256(
+                json.dumps(recipe, sort_keys=True, separators=(",", ":")).encode()
+            ).hexdigest(),
+            "verifier_sha256": "6" * 64,
+            "tokenizer_files": dict(manifest["tokenizer_files"]),
+            "production_batch": {"passed": True, "batch_size": 1, "decision_rows": 4, "ownership_mismatches": 0},
+            "padding_batch": {"passed": True, "batch_size": 4, "decision_rows": 4, "ownership_mismatches": 0},
         }
         launch = ["halo", "launch", "sft", "/scratch/aligned-run/smoke.yaml", "-n", "1"]
         metadata = {
@@ -223,6 +231,24 @@ class ModalExportTests(unittest.TestCase):
         (root / "smoke.yaml").symlink_to(root / "metadata.json")
         with self.assertRaises(ValueError):
             reader(root, "aligned-run")
+
+    def test_staged_helpers_import_without_the_source_checkout(self):
+        plan, _ = self.prepare()
+        result = subprocess.run(
+            [
+                "python",
+                "-c",
+                "from competition.ledgerpay.run_smoke import verify_local_scratch; "
+                "from competition.ledgerpay.training_preflight import check_checkpoint, MODEL; "
+                "from competition.ledgerpay.model_reference import MODEL as pinned; assert MODEL == pinned",
+            ],
+            cwd=self.root,
+            env={**os.environ, "PYTHONPATH": plan["bundle"], "PYTHONDONTWRITEBYTECODE": "1"},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
 
     def test_dry_run_never_imports_modal_or_creates_account_resources(self):
         plan, _ = self.prepare()

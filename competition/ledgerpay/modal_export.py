@@ -35,7 +35,8 @@ RESOURCE_PARAMETERS = (
     ("serialized", True),
 )
 HELPERS = frozenset(
-    f"competition/ledgerpay/{name}" for name in ("__init__.py", "run_smoke.py", "training_preflight.py")
+    f"competition/ledgerpay/{name}"
+    for name in ("__init__.py", "run_smoke.py", "training_preflight.py", "model_reference.py")
 )
 SOURCE_CHECKPOINT = "/ledgerpay-gemma-sft-20/checkpoint-20"
 
@@ -251,7 +252,7 @@ def export_plan(
         source_checkpoint = f"/source/{source_run}/checkpoint-{training['recipe']['max_steps']}"
     inventory = bundle_inventory(bundle)
     if set(inventory["files"]) != HELPERS:
-        raise ValueError("Export bundle must contain exactly the three reviewed helper files")
+        raise ValueError("Export bundle must contain exactly the four reviewed helper files")
     record = billing_evidence(billing_file, workspace) if billing_file is not None else None
     if record is not None and record["free_volume_storage_headroom_gib"] < 64:
         raise ValueError("Export requires 64 GiB of verified free Volume storage headroom")

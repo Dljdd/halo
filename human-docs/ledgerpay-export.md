@@ -20,12 +20,13 @@ The source Volume must contain the completed run at
 `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`, LoRA rank 16 and training step 20.
 No pickle training state is loaded by this adapter.
 
-Prepare a small helper bundle containing exactly these three files from the
+Prepare a small helper bundle containing exactly these four files from the
 reviewed private checkout:
 
 - `competition/ledgerpay/__init__.py`
 - `competition/ledgerpay/run_smoke.py`
 - `competition/ledgerpay/training_preflight.py`
+- `competition/ledgerpay/model_reference.py`
 
 Download only the adapter checkpoint to inspect it locally. Do not download
 the merged model or the base weights into the Cloud workspace. Create its
