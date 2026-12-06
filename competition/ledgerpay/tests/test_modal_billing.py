@@ -229,8 +229,8 @@ class ModalBillingTests(unittest.TestCase):
 
     @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires genuine Arrow fixtures for the training plan")
     def test_planned500_reserve_fits_both_verified_remaining_balances(self):
-        from competition.ledgerpay.tests.test_training_preflight import (
-            _aligned_bundle,  # noqa: PLC0415 -- optional real Arrow fixture.
+        from competition.ledgerpay.tests.test_training_preflight import (  # noqa: PLC0415 -- optional real Arrow fixture.
+            _aligned_bundle,
         )
 
         self._declining_mixed_credit()
