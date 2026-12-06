@@ -1,0 +1,289 @@
+{
+  "account_snapshot": {
+    "billed_cost_usd": "0E-8",
+    "checked_at_utc": "2026-12-06T11:19:33.266703+00:00",
+    "metered_cost_usd": "5.51365047",
+    "scope": "cumulative workspace billing-cycle snapshot, not isolated R4 cost or a finalized invoice"
+  },
+  "app_id": "ap-Zkvm6jTzBneITcjxYRzAMn",
+  "canary": {
+    "base": {
+      "correct": 45,
+      "episodes": 72,
+      "invalid_letter_answers": 3,
+      "unique_questions": 24
+    },
+    "invalid_answer_scope": "three non-letter answers per model; these are canary grading failures, not incident transport or protocol failures",
+    "repeats": 3,
+    "scope": "24 unique anatomy questions repeated three times, not 72 independent questions or full MMLU",
+    "trained": {
+      "correct": 45,
+      "episodes": 72,
+      "invalid_letter_answers": 3,
+      "unique_questions": 24
+    }
+  },
+  "checks": {
+    "each_file_under_10_mb": true,
+    "exact_environment_secret_matches": 0,
+    "generic_token_url_private_key_matches": 0,
+    "gzip_round_trips": true
+  },
+  "comparison_helper": {
+    "passed": true,
+    "provenance_verified": false,
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "primary": {
+    "base": {
+      "cases": 72,
+      "completed": 72,
+      "per_seed": [
+        {
+          "cases": 24,
+          "completed": 24,
+          "seed": 101,
+          "successes": 3
+        },
+        {
+          "cases": 24,
+          "completed": 24,
+          "seed": 202,
+          "successes": 4
+        },
+        {
+          "cases": 24,
+          "completed": 24,
+          "seed": 303,
+          "successes": 5
+        }
+      ],
+      "successes": 12
+    },
+    "change_in_rate": {
+      "denominator": 72,
+      "numerator": -4
+    },
+    "change_in_successes": -4,
+    "interpretation": "The prefrozen trained candidate regressed from 12/72 to 8/72; all measured points are retained.",
+    "trained": {
+      "cases": 72,
+      "completed": 71,
+      "per_seed": [
+        {
+          "cases": 24,
+          "completed": 24,
+          "seed": 101,
+          "successes": 2
+        },
+        {
+          "cases": 24,
+          "completed": 23,
+          "seed": 202,
+          "successes": 2
+        },
+        {
+          "cases": 24,
+          "completed": 24,
+          "seed": 303,
+          "successes": 4
+        }
+      ],
+      "successes": 8
+    }
+  },
+  "provenance_limits": {
+    "cryptographic_runtime_attestation_claimed": false,
+    "modal_payload_hashes_verified": 15,
+    "numerical_merge_equivalence_claimed": false,
+    "runtime_deployment_records": [
+      "reports/modal-provenance.json",
+      "reports/base-model-inventory.json",
+      "reports/serving-identity-base.json",
+      "reports/serving-identity-trained.json"
+    ],
+    "separate_runtime_inventory_checks_recorded": true,
+    "standalone_comparison_helper_checks_weights": false
+  },
+  "recorded_at_utc": "2026-12-06T11:33:53.421291+00:00",
+  "reviewed_plan_sha256": "d5de61f017c171e098caa8c303a68ff396ec33a8bbe4816504d66f17327c5ac4",
+  "run_name": "ledgerpay-evaluation-20-r4",
+  "scope": "complete prefrozen SFT20 R4 evaluation, including the negative primary result; evidence archive only",
+  "serving_identities": {
+    "base": {
+      "alias": "google/gemma-4-26B-A4B-it",
+      "ready": true,
+      "returncode": 0,
+      "stopped": true,
+      "vllm_version": "0.32.0"
+    },
+    "trained": {
+      "alias": "ledgerpay-trained",
+      "ready": true,
+      "returncode": 0,
+      "stopped": true,
+      "vllm_version": "0.32.0"
+    }
+  },
+  "source_bytes": {
+    "account-snapshot.json": {
+      "bytes": 746,
+      "sha256": "55baa3717342b3834a6fa18568a9e1b13fd9f98a2a6e417d2b778c6a18d12748"
+    },
+    "independent-review.json": {
+      "bytes": 17000,
+      "sha256": "2c312e8fef3f8858270bf69e6244e461b9691a101fe94aab4e80c42f6d19b6fe"
+    },
+    "plan.json": {
+      "bytes": 10450,
+      "sha256": "9acd5e5ec4996a16843927fcf76f97a2a2b36a4344de923bf754451f56e6b553"
+    },
+    "reports/base-model-inventory.json": {
+      "bytes": 1316,
+      "sha256": "651831267121e201ac8636d06550d47f3473b84e645d070d842a0be75dc6b104"
+    },
+    "reports/base-regression.json": {
+      "bytes": 106798,
+      "sha256": "f2d44ee201204d6a125569bcf27c04e45911dcaac69c219b46c221c088134075"
+    },
+    "reports/base-seed101.json": {
+      "bytes": 430187,
+      "sha256": "cd3b906b6e372e7d86adfbf0a564ce6bde1be444f17d1f5937210b88e92d33b4"
+    },
+    "reports/base-seed202.json": {
+      "bytes": 431421,
+      "sha256": "61a01e53e2d60332add62ef0c51bf1d48c24b913d594fac3b3b15bad272d4f85"
+    },
+    "reports/base-seed303.json": {
+      "bytes": 430507,
+      "sha256": "2d536416455d10985f943515926848e30a78b85e0f3bf6224f5c2a840bc3d09f"
+    },
+    "reports/comparison.json": {
+      "bytes": 97,
+      "sha256": "57f8dd275a447096ca922a86f7ce69a541c85d091c95a87c8cd16c313dc36a4b"
+    },
+    "reports/modal-provenance.json": {
+      "bytes": 12611,
+      "sha256": "df07153c4adaa5cb16675cc9380aab352b67a8431914bff7f03eefbc41588458"
+    },
+    "reports/server-base.log.gz": {
+      "bytes": 52487,
+      "sha256": "fbae6707f175a1f8a5dd8596564016d1bd19b3e98286ae1c414644ac13bbee71"
+    },
+    "reports/server-trained.log.gz": {
+      "bytes": 48817,
+      "sha256": "49c706230a75798be92b574e803b25820a26967cd3d9e16b5b52bc1857b176b3"
+    },
+    "reports/serving-identity-base.json": {
+      "bytes": 39024,
+      "sha256": "af2d79d422291503bf385c4135f5075aa7e8b5510660f6329d5a94e5598f005b"
+    },
+    "reports/serving-identity-trained.json": {
+      "bytes": 39058,
+      "sha256": "edb69f6f1eb54736e39937f747524162e48cbdd7ccec83ac5aae10fc7589649f"
+    },
+    "reports/summary.json": {
+      "bytes": 18190,
+      "sha256": "0762fa01dff27294c859f46f5af399d87aebaabc15fdf65a92c9ec0cd0be5002"
+    },
+    "reports/trained-regression.json": {
+      "bytes": 105047,
+      "sha256": "8cd5be943d88bfc5e7e71ebcf22a69848891630be8411f82b386b0fe35c7e15f"
+    },
+    "reports/trained-seed101.json": {
+      "bytes": 353253,
+      "sha256": "d2cb04f3d03049036ce8cd1fb792c3dfc550c479b741dd03f21ce64796ffc4e6"
+    },
+    "reports/trained-seed202.json": {
+      "bytes": 335947,
+      "sha256": "a288a0033915b0b4f9d5e2d7b70d3d7b79c7431788d5ad20bcab6b8ad1905e78"
+    },
+    "reports/trained-seed303.json": {
+      "bytes": 339508,
+      "sha256": "f0174ed1938590d1cba0309db940f55ae8e2ea8d6328124cbe5a6ba5d0306438"
+    }
+  },
+  "status": "complete_negative_primary_result",
+  "stored_artifacts": {
+    "account-snapshot.json": {
+      "bytes": 746,
+      "sha256": "55baa3717342b3834a6fa18568a9e1b13fd9f98a2a6e417d2b778c6a18d12748"
+    },
+    "independent-review.json": {
+      "bytes": 17000,
+      "sha256": "2c312e8fef3f8858270bf69e6244e461b9691a101fe94aab4e80c42f6d19b6fe"
+    },
+    "plan.json": {
+      "bytes": 10450,
+      "sha256": "9acd5e5ec4996a16843927fcf76f97a2a2b36a4344de923bf754451f56e6b553"
+    },
+    "reports/base-model-inventory.json": {
+      "bytes": 1316,
+      "sha256": "651831267121e201ac8636d06550d47f3473b84e645d070d842a0be75dc6b104"
+    },
+    "reports/base-regression.json": {
+      "bytes": 106798,
+      "sha256": "f2d44ee201204d6a125569bcf27c04e45911dcaac69c219b46c221c088134075"
+    },
+    "reports/base-seed101.json": {
+      "bytes": 430187,
+      "sha256": "cd3b906b6e372e7d86adfbf0a564ce6bde1be444f17d1f5937210b88e92d33b4"
+    },
+    "reports/base-seed202.json": {
+      "bytes": 431421,
+      "sha256": "61a01e53e2d60332add62ef0c51bf1d48c24b913d594fac3b3b15bad272d4f85"
+    },
+    "reports/base-seed303.json": {
+      "bytes": 430507,
+      "sha256": "2d536416455d10985f943515926848e30a78b85e0f3bf6224f5c2a840bc3d09f"
+    },
+    "reports/comparison.json": {
+      "bytes": 97,
+      "sha256": "57f8dd275a447096ca922a86f7ce69a541c85d091c95a87c8cd16c313dc36a4b"
+    },
+    "reports/modal-provenance.json": {
+      "bytes": 12611,
+      "sha256": "df07153c4adaa5cb16675cc9380aab352b67a8431914bff7f03eefbc41588458"
+    },
+    "reports/server-base.log.gz": {
+      "bytes": 9213,
+      "sha256": "7996d65166048f4a67bb8bb72e44886492c2e0c9d7c829300ad4c344cf940ab7"
+    },
+    "reports/server-trained.log.gz": {
+      "bytes": 8958,
+      "sha256": "75d19d4ef420692fa61ae8c0ff2c140ad88a959b89b7ca80f1d4b0aa452ee2b8"
+    },
+    "reports/serving-identity-base.json": {
+      "bytes": 39024,
+      "sha256": "af2d79d422291503bf385c4135f5075aa7e8b5510660f6329d5a94e5598f005b"
+    },
+    "reports/serving-identity-trained.json": {
+      "bytes": 39058,
+      "sha256": "edb69f6f1eb54736e39937f747524162e48cbdd7ccec83ac5aae10fc7589649f"
+    },
+    "reports/summary.json": {
+      "bytes": 18190,
+      "sha256": "0762fa01dff27294c859f46f5af399d87aebaabc15fdf65a92c9ec0cd0be5002"
+    },
+    "reports/trained-regression.json": {
+      "bytes": 105047,
+      "sha256": "8cd5be943d88bfc5e7e71ebcf22a69848891630be8411f82b386b0fe35c7e15f"
+    },
+    "reports/trained-seed101.json": {
+      "bytes": 353253,
+      "sha256": "d2cb04f3d03049036ce8cd1fb792c3dfc550c479b741dd03f21ce64796ffc4e6"
+    },
+    "reports/trained-seed202.json": {
+      "bytes": 335947,
+      "sha256": "a288a0033915b0b4f9d5e2d7b70d3d7b79c7431788d5ad20bcab6b8ad1905e78"
+    },
+    "reports/trained-seed303.json": {
+      "bytes": 339508,
+      "sha256": "f0174ed1938590d1cba0309db940f55ae8e2ea8d6328124cbe5a6ba5d0306438"
+    }
+  }
+}

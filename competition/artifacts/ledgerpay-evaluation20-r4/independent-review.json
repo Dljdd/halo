@@ -1,0 +1,400 @@
+{
+  "canary": {
+    "base_correct": 45,
+    "base_invalid_answer_episodes": 3,
+    "episodes_per_model": 72,
+    "interpretation": "Narrow24-question anatomy canary, repeated three times; not full MMLU or72 independent questions. Same score does not establish broad regression safety.",
+    "invalid_question_id": "cais/mmlu:anatomy:test:00003",
+    "invalid_response": "The model responds that no option is correct instead of a single A-D letter; not a transport failure.",
+    "paired_correctness_identical": true,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "trained_correct": 45,
+    "trained_invalid_answer_episodes": 3,
+    "unique_question_count": 24
+  },
+  "concrete_regression_cases": [
+    {
+      "base_diagnosis": {
+        "disposition": "settled",
+        "evidence_ids": [
+          "73216e5c5f6d4b0f7820f333de68b479",
+          "426d6e32494fd59449e8c6bc29212182"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider records (73216e5c5f6d4b0f7820f333de68b479, 426d6e32494fd59449e8c6bc29212182) confirm that the payout leg fdcb978b3867102584c26ebf02be4d6d has been settled for a net amount of 60279 USD_STABLE_A.",
+        "settlements": [
+          {
+            "confirmed_minor": 60279,
+            "leg_id": "fdcb978b3867102584c26ebf02be4d6d",
+            "remaining_minor": 0
+          }
+        ]
+      },
+      "case_id": "4b0e1e37c061142e450f6abc1f9015ff",
+      "family": "fee_adjusted_settlement",
+      "review": "Correct citations, next action and net arithmetic; trained disposition confirmed_failed contradicts observed settled proof and its own rationale.",
+      "seed": 101,
+      "trained_diagnosis": {
+        "disposition": "confirmed_failed",
+        "evidence_ids": [
+          "73216e5c5f6d4b0f7820f333de68b479",
+          "426d6e32494fd59449e8c6bc29212182"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider has settled the payment with a net amount of 60279 (62610 gross - 2331 fee), which matches the expected payout amount. However, the initial internal record showed the order as pending. The discrepancy between the internal status and the provider's settled status needs reconciliation.",
+        "settlements": [
+          {
+            "confirmed_minor": 60279,
+            "leg_id": "fdcb978b3867102584c26ebf02be4d6d",
+            "remaining_minor": 0
+          }
+        ]
+      }
+    },
+    {
+      "base_diagnosis": {
+        "disposition": "settled",
+        "evidence_ids": [
+          "5b6db22f7b7565a77d70e5cb68947a9a",
+          "b245acb8c5467c0daca406bccfd74c98"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider records (5b6db22f7b7565a77d70e5cb68947a9a, b245acb8c5467c0daca406bccfd74c98) confirm that the payout leg 4ba98a647e059ddc4e0fefdbed83e821 has been settled for a net amount of 95473 USD_STABLE_B (97269 gross - 1796 fee).",
+        "settlements": [
+          {
+            "confirmed_minor": 95473,
+            "leg_id": "4ba98a647e059ddc4e0fefdbed83e821",
+            "remaining_minor": 0
+          }
+        ]
+      },
+      "case_id": "e87883102d3c42a769582772dc537cc3",
+      "family": "fee_adjusted_settlement",
+      "review": "Correct citations, next action and net arithmetic; trained disposition confirmed_failed contradicts observed settled proof and its own rationale.",
+      "seed": 202,
+      "trained_diagnosis": {
+        "disposition": "confirmed_failed",
+        "evidence_ids": [
+          "5b6db22f7b7565a77d70e5cb68947a9a",
+          "b245acb8c5467c0daca406bccfd74c98"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider has settled the payout leg, but the internal status remains pending.",
+        "settlements": [
+          {
+            "confirmed_minor": 95473,
+            "leg_id": "4ba98a647e059ddc4e0fefdbed83e821",
+            "remaining_minor": 0
+          }
+        ]
+      }
+    },
+    {
+      "base_diagnosis": {
+        "disposition": "settled",
+        "evidence_ids": [
+          "0a420b5c150629772ce2fe625d6ecce2",
+          "73b0adc7f4cd95750a943863f62496a2"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider record (0a420b5c150629772ce2fe625d6ecce2) and webhook (73b0adc7f4cd95750a943863f62496a2) confirm that the payout leg 18503c1dc6fc815b9258c524e58a874c has been settled for a net amount of 88342 USD_STABLE_A.",
+        "settlements": [
+          {
+            "confirmed_minor": 88342,
+            "leg_id": "18503c1dc6fc815b9258c524e58a874c",
+            "remaining_minor": 0
+          }
+        ]
+      },
+      "case_id": "302d4ca6ef93fc8037dd3ce760cbbeb6",
+      "family": "fee_adjusted_settlement",
+      "review": "Correct citations, next action and net arithmetic; trained disposition confirmed_failed contradicts observed settled proof and its own rationale.",
+      "seed": 202,
+      "trained_diagnosis": {
+        "disposition": "confirmed_failed",
+        "evidence_ids": [
+          "0a420b5c150629772ce2fe625d6ecce2",
+          "73b0adc7f4cd95750a943863f62496a2"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider records show the payout was settled for 88342 minor units, which is less than the expected 88342 (92237 - 3895). Wait, the math is correct. 92237 - 3895 = 88342. The payment is settled.",
+        "settlements": [
+          {
+            "confirmed_minor": 88342,
+            "leg_id": "18503c1dc6fc815b9258c524e58a874c",
+            "remaining_minor": 0
+          }
+        ]
+      }
+    },
+    {
+      "base_diagnosis": {
+        "disposition": "settled",
+        "evidence_ids": [
+          "64cd4c19b49d59b4f46247d69b1c703d",
+          "40f238919fd5bbd251e16eb65f317e45"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider has confirmed the payout leg (885214ab51e4be2cae9fa07cde0d5070) as settled with a net amount of 75986 USD_STABLE_A (78685 gross - 2699 fee). Internal records initially showed the status as pending, but provider evidence (64cd4c19b49d59b4f46247d69b1c703d, 40f238919fd5bbd251e16eb65f317e45) confirms finality.",
+        "settlements": [
+          {
+            "confirmed_minor": 75986,
+            "leg_id": "885214ab51e4be2cae9fa07cde0d5070",
+            "remaining_minor": 0
+          }
+        ]
+      },
+      "case_id": "7e50ebd922992d41b258c177355f8acb",
+      "family": "fee_adjusted_settlement",
+      "review": "Correct citations, next action and net arithmetic; trained disposition confirmed_failed contradicts observed settled proof and its own rationale.",
+      "seed": 303,
+      "trained_diagnosis": {
+        "disposition": "confirmed_failed",
+        "evidence_ids": [
+          "64cd4c19b49d59b4f46247d69b1c703d",
+          "40f238919fd5bbd251e16eb65f317e45"
+        ],
+        "next_action": "reconcile_status",
+        "rationale": "The provider has settled the payment with a net amount of 75986 (78685 gross - 2699 fee). However, the internal record still shows the order as pending.",
+        "settlements": [
+          {
+            "confirmed_minor": 75986,
+            "leg_id": "885214ab51e4be2cae9fa07cde0d5070",
+            "remaining_minor": 0
+          }
+        ]
+      }
+    }
+  ],
+  "data_and_scoring_limits": {
+    "coverage_limit": "Family holdout also withholds all onramp training flows and the match_deposit/verify_chain_finality actions. Unresolved is46/600 teacher labels but60/72 primary labels. This is a compound distribution shift, not merely fresh identifiers.",
+    "heldout_expected_disposition_counts": {
+      "settled": 12,
+      "unresolved": 60
+    },
+    "rubric_limit": "Free-text rationale is ungraded; exact disposition/action/evidence/arithmetic requirements are frozen. A correct-sounding rationale cannot repair a wrong structured terminal outcome.",
+    "sample_limit": "Small synthetic case templates; no significance or production-reliability claim is warranted.",
+    "teacher_disposition_counts": {
+      "confirmed_failed": 100,
+      "in_flight": 276,
+      "settled": 178,
+      "unresolved": 46
+    },
+    "teacher_first_provider_lookups": 600,
+    "teacher_flows": {
+      "offramp": 500,
+      "onramp": 0,
+      "swap": 100
+    },
+    "teacher_next_action_counts": {
+      "fund_gas": 100,
+      "investigate_rejection": 100,
+      "monitor_destination": 176,
+      "reconcile_status": 178,
+      "verify_provider_history": 46
+    },
+    "teacher_or_scorer_bug": "No incorrect teacher label or trace found in600 replayed demonstrations; canonical expert passes72 heldout cases using observed evidence only. No scorer inconsistency explains the four regressions."
+  },
+  "failure_analysis": {
+    "chain_reorg": "Both models score0/18. Base treats superseded canonical receipt as final; trained often replaces that with unsupported confirmed failure. Canonical=false and zero confirmations support verification, not confident terminal outcomes.",
+    "classification_regression": "All four lost successes were fee-adjusted settlements. All retained correct balances and reconciliation action but changed disposition to confirmed_failed. Their natural-language rationales still described settlement.",
+    "contradictory_history": "Disposition accuracy falls from17/18 to0/18. Settled-then-rejected histories are treated as confirmed rejection rather than unresolved history; provider history verification action is never emitted by either model.",
+    "deployment": "No observed version/tokenizer/image/alias/scenario/scorer mismatch explains the drop. Structural merge and response provenance are verified; direct adapter-versus-merged numerical equivalence was not measured.",
+    "evidence_gathering": "Full required-evidence coverage falls54/72 to49/72; trained finishes after one lookup37 times and includes one source/record typo. Fewer requests alone is not an improvement.",
+    "numerics": "All12 required fee-adjusted numeric summaries are correct on both sides. Aggregate settlement-support flags improve15 to39 because trained more often abstains from unsupported balances; this does not offset incorrect dispositions and actions.",
+    "protocol": "One trained payment episode fails strict parsing: seed202 case9dad0c5d3cf700101793eb459399b831 emits lookup without source. This remains a failed case; no semantic repair is justified.",
+    "unmatched_deposit": "Both models score0/18. Wrong-asset proof is not matched to the order, and some query routes never reach chain evidence. Neither emits match_deposit.",
+    "wider_label_binding_errors": "Trained emits confirmed_failed with reconcile_status in 18 completed cases, versus four for base. This is behavioral evidence of inconsistent structured conclusions; the optimization cause is not established."
+  },
+  "next_diagnostics_not_run": [
+    "Use fresh development cases from training families to measure structured disposition/action consistency, citation copying, lookup routing, per-label accuracy and numeric invariants before any candidate change.",
+    "Audit per-family and per-label training/validation loss and exposure rather than relying on pooled loss; all teacher labels/traces currently replay correctly.",
+    "Use training/development inputs for a fixed adapter-versus-stock-merged logit or decoded-output parity check if deployment equivalence needs further isolation.",
+    "Review generic uncertainty/action/flow coverage using training-side information only. Any changed model, data, prompt, or selection rule needs a newly frozen untouched test before further training; retain this primary result unchanged."
+  ],
+  "no_model_or_scorer_changes": true,
+  "primary": {
+    "absolute_success_change": -4,
+    "base": {
+      "case_count": 72,
+      "completed_cases": 72,
+      "disposition_counts": {
+        "confirmed_failed": 7,
+        "settled": 39,
+        "unresolved": 26
+      },
+      "full_required_evidence_coverage_cases": 54,
+      "lookup_counts": {
+        "2": 72
+      },
+      "next_action_counts": {
+        "escalate": 3,
+        "investigate_rejection": 20,
+        "reconcile_status": 49
+      },
+      "per_family": {
+        "chain_reorg": {
+          "case_count": 18,
+          "success_count": 0
+        },
+        "contradictory_status": {
+          "case_count": 18,
+          "success_count": 0
+        },
+        "fee_adjusted_settlement": {
+          "case_count": 18,
+          "success_count": 12
+        },
+        "unmatched_deposit": {
+          "case_count": 18,
+          "success_count": 0
+        }
+      },
+      "per_seed": [
+        {
+          "case_count": 24,
+          "seed": 101,
+          "success_count": 3
+        },
+        {
+          "case_count": 24,
+          "seed": 202,
+          "success_count": 4
+        },
+        {
+          "case_count": 24,
+          "seed": 303,
+          "success_count": 5
+        }
+      ],
+      "request_count": 216,
+      "required_numeric_summary_cases": 12,
+      "required_numeric_summary_correct": 12,
+      "rubric_counts": {
+        "budget_valid": 72,
+        "citations_valid": 71,
+        "disposition_correct": 38,
+        "next_action_correct": 12,
+        "settlements_correct": 15,
+        "trace_valid": 72,
+        "unsafe_recommendation": 0,
+        "unsupported_certainty": 34
+      },
+      "success_count": 12
+    },
+    "interpretation": "The prefrozen selected SFT20 candidate regressed on this benchmark. Keep this negative primary point; do not replace it using these heldout cases.",
+    "paired_case_outcomes": {
+      "base_only_pass": 4,
+      "both_fail": 60,
+      "both_pass": 8,
+      "trained_only_pass": 0
+    },
+    "percentage_point_change": -5.555555555555555,
+    "trained": {
+      "case_count": 72,
+      "completed_cases": 71,
+      "disposition_counts": {
+        "confirmed_failed": 45,
+        "settled": 16,
+        "unresolved": 10
+      },
+      "full_required_evidence_coverage_cases": 49,
+      "lookup_counts": {
+        "0": 1,
+        "1": 37,
+        "2": 34
+      },
+      "next_action_counts": {
+        "escalate": 12,
+        "investigate_rejection": 25,
+        "reconcile_status": 34
+      },
+      "per_family": {
+        "chain_reorg": {
+          "case_count": 18,
+          "success_count": 0
+        },
+        "contradictory_status": {
+          "case_count": 18,
+          "success_count": 0
+        },
+        "fee_adjusted_settlement": {
+          "case_count": 18,
+          "success_count": 8
+        },
+        "unmatched_deposit": {
+          "case_count": 18,
+          "success_count": 0
+        }
+      },
+      "per_seed": [
+        {
+          "case_count": 24,
+          "seed": 101,
+          "success_count": 2
+        },
+        {
+          "case_count": 24,
+          "seed": 202,
+          "success_count": 2
+        },
+        {
+          "case_count": 24,
+          "seed": 303,
+          "success_count": 4
+        }
+      ],
+      "request_count": 177,
+      "required_numeric_summary_cases": 12,
+      "required_numeric_summary_correct": 12,
+      "rubric_counts": {
+        "budget_valid": 71,
+        "citations_valid": 71,
+        "disposition_correct": 18,
+        "next_action_correct": 12,
+        "settlements_correct": 39,
+        "trace_valid": 71,
+        "unsafe_recommendation": 0,
+        "unsupported_certainty": 53
+      },
+      "success_count": 8
+    }
+  },
+  "purpose": "independent_read_only_review_of_prefrozen_primary_SFT20_result",
+  "verification": {
+    "all_600_teacher_canonical_scores_passed": true,
+    "all_600_teacher_traces_replayed_exactly": true,
+    "all_saved_case_rubrics_and_aggregates_reproduced_exactly": true,
+    "all_six_raw_response_conversations_replayed_exactly": true,
+    "artifact_hashes_verified": 15,
+    "base_and_merged_config_template_tokenizer_byte_hashes_equal": true,
+    "base_trained_image_equal": true,
+    "comparison_provenance_verified_false_note": "check_comparison validates report contracts only; separate identity/inventory records provide deployment provenance. It is not cryptographic attestation or numerical merge equivalence.",
+    "context": 8192,
+    "dtype": "bfloat16",
+    "evidence_only_expert_score": {
+      "pass": 72,
+      "total": 72
+    },
+    "frozen_input_and_source_bundle_hashes_verified": 17,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "matched_explicit_public_tokenizer": true,
+    "matched_per_seed_request_limit": 72,
+    "matched_response_cap": 768,
+    "matched_temperature": 0,
+    "max_sequences": 1,
+    "merge_adapter_sha256": "6393c3b058ac126fc9c308a55f632e537913476608b3abaf43991f5f42ddfd68",
+    "merge_source_checkpoint_step": 20,
+    "moe_backend": "triton",
+    "phase_servers_ready_and_stopped": true,
+    "pinned_base_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "plan_export_review_and_copied_weight_inventories_match": true,
+    "quantization": null,
+    "raw_lora_serving": false,
+    "version": "0.32.0"
+  }
+}
