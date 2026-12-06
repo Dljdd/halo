@@ -1,0 +1,72 @@
+{
+  "canonical_teacher_success_count": 480,
+  "case_count": 480,
+  "dispositions": {
+    "confirmed_failed": 120,
+    "in_flight": 120,
+    "settled": 120,
+    "unresolved": 120
+  },
+  "empty_first_lookup_continuations": 71,
+  "empty_initial_cases": 119,
+  "empty_lookup_observations": 108,
+  "files": {
+    "source-trajectories.jsonl": {
+      "bytes": 2023047,
+      "sha256": "c7a6511900d8ccd64e69c8d49bb47ccf20a71c9cec09cb14f38e07f9dfae86a0"
+    },
+    "training-fixtures.jsonl": {
+      "bytes": 751685,
+      "sha256": "36f9bc0236943da1f7d3bf55ee7cc7f67f1c46536d7255fac0fbad346d2ab705"
+    }
+  },
+  "final_overlap_audited": false,
+  "flows": {
+    "offramp": 160,
+    "onramp": 160,
+    "swap": 160
+  },
+  "lookup_sources": {
+    "chain": 268,
+    "provider": 343,
+    "wallet": 30
+  },
+  "model_queries": 0,
+  "multiple_required_leg_balances": 50,
+  "nonzero_fee_cases": 391,
+  "primitives": {
+    "accepted_pending": 30,
+    "chain_uncertainty": 30,
+    "confirmation_progress": 30,
+    "gas_shortfall": 30,
+    "insufficient_evidence": 30,
+    "net_completion": 120,
+    "partial_progress": 30,
+    "preaccept_rejection": 120,
+    "provider_ambiguity": 30,
+    "unmatched_movement": 30
+  },
+  "protocol_version": 2,
+  "purpose": "train_only_primitive_curriculum; final_overlap_audit_required_before_training",
+  "safe_next_actions": {
+    "escalate": 30,
+    "fund_gas": 30,
+    "investigate_rejection": 120,
+    "match_deposit": 10,
+    "monitor_destination": 90,
+    "reconcile_status": 120,
+    "verify_chain_finality": 30,
+    "verify_provider_history": 50
+  },
+  "seed": 62001,
+  "settlement_required_cases": 210,
+  "source_sha256": {
+    "domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "evaluation.py": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+    "investigation.py": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+    "primitive_curriculum.py": "3e5b714e4976c95eb9b2d3e062977e9b87b33aa7deda84048231130b54afedb9",
+    "protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+  },
+  "training_run": false,
+  "unresolved_with_supported_balances": 40
+}

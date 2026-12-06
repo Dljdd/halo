@@ -1,0 +1,31 @@
+{
+  "all_prior_audits_complete": false,
+  "exclude_training_case_ids": [
+    "0dfd56830ee8c0f7d529d26d701dcf05"
+  ],
+  "exclusion_count": 1,
+  "input_files": {
+    "coverage-receipt.json": {
+      "bytes": 2175,
+      "sha256": "e37ff2a13586e344e60e8e9e366be4163323fee0ebe5d2a04dd529f46f93e3f3"
+    },
+    "source-trajectories.jsonl": {
+      "bytes": 2023047,
+      "sha256": "c7a6511900d8ccd64e69c8d49bb47ccf20a71c9cec09cb14f38e07f9dfae86a0"
+    },
+    "training-fixtures.jsonl": {
+      "bytes": 751685,
+      "sha256": "36f9bc0236943da1f7d3bf55ee7cc7f67f1c46536d7255fac0fbad346d2ab705"
+    }
+  },
+  "method": "Identical supplemental nuisance-normalized full visible structures compared across actual TRAIN and frozen final fixtures.",
+  "normalizer_frozen_at_utc": "2026-12-06T12:21:54.065575+00:00",
+  "normalizer_id": "recordwise-causal-nuisance-v1",
+  "normalizer_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "purpose": "TRAIN-only exclusions; no final IDs or answers",
+  "raw_inputs_modified": false,
+  "replacement_or_gold_tuning": false,
+  "schema": 1,
+  "teacher_replay_audit_complete": false,
+  "training_cleared": false
+}

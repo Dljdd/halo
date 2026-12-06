@@ -1,0 +1,99 @@
+{
+  "clearance_scope": "Data integrity only, not model quality or authorization to launch a job.",
+  "files": [
+    {
+      "bytes": 14738,
+      "path": "audit_curriculum.py",
+      "sha256": "deabcf33a2d2148ed1293a88fd676bdb7e19990e2dbd12bf54e7fc0405acff8b"
+    },
+    {
+      "bytes": 1169,
+      "path": "custodian-exclusions.json",
+      "sha256": "ff660149d18b20c0e273f6d7b4048992c0e857c2d28c7e0f0654af02060ae42d"
+    },
+    {
+      "bytes": 3040,
+      "path": "custodian-filter-receipt.json",
+      "sha256": "e55a6deb15ff5f1ad2a2760d552578eaf3ecb9f4d85182aeda8b4ca56219b896"
+    },
+    {
+      "bytes": 897,
+      "path": "filter-byte-verification.json",
+      "sha256": "f92001aca2eae1ecc9697bf0ce3b38f911def7022b6c291bf5d5f6b69503d3ba"
+    },
+    {
+      "bytes": 5630,
+      "path": "filtered479-audit.json",
+      "sha256": "ed7bec35e7741ae7d820d1c6471258f057325f47dcc00428d7d6403ccd7b7931"
+    },
+    {
+      "bytes": 1469,
+      "path": "filtered479-exclusions.json",
+      "sha256": "d47e7ddd559e7b41d2bbb187b12661aabd53722dd9861fa6c361c6a7bf245a63"
+    },
+    {
+      "bytes": 1000,
+      "path": "normalizer-freeze.json",
+      "sha256": "ab0f3cb5e91bca38088c965819c18870e600f82cc482c8556669083630da795a"
+    },
+    {
+      "bytes": 2175,
+      "path": "raw-coverage-receipt.json",
+      "sha256": "e37ff2a13586e344e60e8e9e366be4163323fee0ebe5d2a04dd529f46f93e3f3"
+    },
+    {
+      "bytes": 5648,
+      "path": "raw480-audit.json",
+      "sha256": "99edff360558e11ef1cfba5312e94f6b5140620192dcb57e7669403befa32266"
+    },
+    {
+      "bytes": 1511,
+      "path": "raw480-exclusions.json",
+      "sha256": "00a8dd587d3daf6ce31cc6450be91ac83d6828f109a7e3744984f3a9def41f4f"
+    },
+    {
+      "bytes": 2222,
+      "path": "semantic_structure.py",
+      "sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6"
+    },
+    {
+      "bytes": 5185,
+      "path": "test_semantic_structure.py",
+      "sha256": "301c476bd491348c58cdcbf104817298b550ac5de5d56f8d156c0c8118fce36e"
+    },
+    {
+      "bytes": 3072,
+      "path": "verify_filter.py",
+      "sha256": "75dc736ed903ab7d343e67839820cea07dc0af120b4175221fdfb727af710502"
+    }
+  ],
+  "filter_retains_all_other_line_bytes_and_order": true,
+  "filtered479_data_integrity_gate_passed": true,
+  "frozen_benchmark_and_original_normalizer_unchanged": true,
+  "frozen_benchmark_receipt_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "model_calls": 0,
+  "new_training_start_requirement": "Fresh pinned base; no resume from the old trained adapter.",
+  "normalizer_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "normalizer_tests_passed": 4,
+  "prior_inputs_checked": [
+    "complete_old_TRAIN600",
+    "complete_old_eval600",
+    "complete_old_reward36",
+    "actual_reward36_histories",
+    "actual_old_frozen72"
+  ],
+  "purpose": "independent_TRAIN_integrity_and_symmetric_supplemental_nonoverlap_audit",
+  "raw480_immutable_and_not_cleared": true,
+  "raw_dataset_files_committed": false,
+  "remote_service_calls": 0,
+  "replacement_rows": 0,
+  "schema": 1,
+  "secret_scan": {
+    "exact_environment_credentials_checked": 7,
+    "result": "no_matches"
+  },
+  "teacher_replay_rows_passed": {
+    "filtered": 479,
+    "raw": 480
+  }
+}

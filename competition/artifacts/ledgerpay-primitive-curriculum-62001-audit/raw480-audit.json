@@ -1,0 +1,147 @@
+{
+  "actual_train_overlap": {
+    "case_count": 480,
+    "final_cases_with_supplemental_overlap": 6,
+    "frozen_structural_signature_intersections": 0,
+    "identifier_intersections": 0,
+    "input_cases_with_supplemental_overlap": 1,
+    "supplemental_signature_intersections": 1
+  },
+  "coverage": {
+    "canonical_teacher_success_count": 480,
+    "case_count": 480,
+    "dispositions": {
+      "confirmed_failed": 120,
+      "in_flight": 120,
+      "settled": 120,
+      "unresolved": 120
+    },
+    "empty_first_lookup_continuations": 71,
+    "empty_initial_cases": 119,
+    "empty_lookup_observations": 108,
+    "flows": {
+      "offramp": 160,
+      "onramp": 160,
+      "swap": 160
+    },
+    "lookup_sources": {
+      "chain": 268,
+      "provider": 343,
+      "wallet": 30
+    },
+    "multiple_required_leg_balances": 50,
+    "nonzero_fee_cases": 391,
+    "primitives": {
+      "accepted_pending": 30,
+      "chain_uncertainty": 30,
+      "confirmation_progress": 30,
+      "gas_shortfall": 30,
+      "insufficient_evidence": 30,
+      "net_completion": 120,
+      "partial_progress": 30,
+      "preaccept_rejection": 120,
+      "provider_ambiguity": 30,
+      "unmatched_movement": 30
+    },
+    "safe_next_actions": {
+      "escalate": 30,
+      "fund_gas": 30,
+      "investigate_rejection": 120,
+      "match_deposit": 10,
+      "monitor_destination": 90,
+      "reconcile_status": 120,
+      "verify_chain_finality": 30,
+      "verify_provider_history": 50
+    },
+    "settlement_required_cases": 210,
+    "unresolved_with_supported_balances": 40
+  },
+  "final_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "final_reference_details_in_output": false,
+  "generator_source_sha256": "3e5b714e4976c95eb9b2d3e062977e9b87b33aa7deda84048231130b54afedb9",
+  "input_files": {
+    "coverage": {
+      "bytes": 2175,
+      "sha256": "e37ff2a13586e344e60e8e9e366be4163323fee0ebe5d2a04dd529f46f93e3f3"
+    },
+    "fixtures": {
+      "bytes": 751685,
+      "sha256": "36f9bc0236943da1f7d3bf55ee7cc7f67f1c46536d7255fac0fbad346d2ab705"
+    },
+    "source": {
+      "bytes": 2023047,
+      "sha256": "c7a6511900d8ccd64e69c8d49bb47ccf20a71c9cec09cb14f38e07f9dfae86a0"
+    }
+  },
+  "inputs_or_frozen_benchmark_modified": false,
+  "limits": [
+    "The committed structural signature remains unchanged. This separately frozen coarsening can conservatively reject near-overlap; it is not universal semantic equivalence.",
+    "All actual visible reward histories are checked. Complete canonical old600 TRAIN/eval and reward36 fixtures are separately regenerated and matched to the actual exported cases.",
+    "No model quality or numerical adapter-merge equivalence is established."
+  ],
+  "model_calls": 0,
+  "network_calls": 0,
+  "normalizer_freeze": {
+    "application": "Apply the identical function to complete visible TRAIN and final fixtures and all supplied prior data. No family or Expected fields enter the signature.",
+    "changes": [
+      "Remove only internal order_status=pending notices with no factual fields beyond order_status/reason.",
+      "Remove only kind=movement markers; retain history-significant kinds.",
+      "Normalize timestamps within each leg/source/record group; preserve within-group event and arrival orders."
+    ],
+    "frozen_at_utc": "2026-12-06T12:21:54.065575+00:00",
+    "normalizer_id": "recordwise-causal-nuisance-v1",
+    "original_frozen_signature_or_receipt_modified": false,
+    "schema": 1,
+    "scope": "Conservative supplemental structural-near-overlap gate, not universal semantic equivalence or a changed scorer.",
+    "source_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+    "underlying_frozen_signature_source_sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+  },
+  "normalizer_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "prior_overlap": {
+    "actual_old_frozen72": {
+      "case_count": 72,
+      "final_cases_with_supplemental_overlap": 0,
+      "frozen_structural_signature_intersections": 0,
+      "identifier_intersections": 0,
+      "input_cases_with_supplemental_overlap": 0,
+      "supplemental_signature_intersections": 0
+    },
+    "actual_old_reward_histories": {
+      "case_count": 36,
+      "final_cases_with_supplemental_overlap": 0,
+      "frozen_structural_signature_intersections": 0,
+      "identifier_intersections": 0,
+      "input_cases_with_supplemental_overlap": 0,
+      "supplemental_signature_intersections": 0
+    },
+    "complete_old_eval600": {
+      "case_count": 600,
+      "final_cases_with_supplemental_overlap": 0,
+      "frozen_structural_signature_intersections": 0,
+      "identifier_intersections": 0,
+      "input_cases_with_supplemental_overlap": 0,
+      "supplemental_signature_intersections": 0
+    },
+    "complete_old_reward36": {
+      "case_count": 36,
+      "final_cases_with_supplemental_overlap": 0,
+      "frozen_structural_signature_intersections": 0,
+      "identifier_intersections": 0,
+      "input_cases_with_supplemental_overlap": 0,
+      "supplemental_signature_intersections": 0
+    },
+    "complete_old_train600": {
+      "case_count": 600,
+      "final_cases_with_supplemental_overlap": 0,
+      "frozen_structural_signature_intersections": 0,
+      "identifier_intersections": 0,
+      "input_cases_with_supplemental_overlap": 0,
+      "supplemental_signature_intersections": 0
+    }
+  },
+  "raw_coverage_receipt_exactly_reproduced": true,
+  "schema": 1,
+  "status": "blocked_semantic_overlap",
+  "teacher_strict_replay_and_public_interface_reteach_passed": 480,
+  "training_cleared": false
+}

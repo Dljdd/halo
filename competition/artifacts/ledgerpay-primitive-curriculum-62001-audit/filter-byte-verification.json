@@ -1,0 +1,25 @@
+{
+  "excluded_rows": 1,
+  "files": {
+    "source-trajectories.jsonl": {
+      "all_retained_line_bytes_and_order_preserved": true,
+      "retained_rows": 479,
+      "sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94"
+    },
+    "training-fixtures.jsonl": {
+      "all_retained_line_bytes_and_order_preserved": true,
+      "retained_rows": 479,
+      "sha256": "d84fbfbd82b7d6152c68643f19fb851b7ad7e782e77e5e525c8cad1a4abcf234"
+    }
+  },
+  "filter_receipt_sha256": "e55a6deb15ff5f1ad2a2760d552578eaf3ecb9f4d85182aeda8b4ca56219b896",
+  "final_ids_or_gold_in_output": false,
+  "normalizer_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "passed": true,
+  "purpose": "independent_byte_preserving_TRAIN_only_filter_verification",
+  "raw_files_unchanged": true,
+  "raw_rows": 480,
+  "replacement_rows": 0,
+  "retained_rows": 479,
+  "schema": 1
+}
