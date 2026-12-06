@@ -118,7 +118,27 @@ class ChatPolicy:
             session.lookup(action)
         raise PolicyFailure("turn_budget_exhausted")
 
-    def complete(self, messages: list[dict[str, str]]) -> str:
+    def complete(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        seed: int | None = None,
+        temperature: float | None = None,
+    ) -> str:
+        parameters = self.parameters
+        if seed is not None:
+            if isinstance(seed, bool) or not isinstance(seed, int):
+                raise ValueError("seed must be an integer")
+            parameters["seed"] = seed
+        if temperature is not None:
+            if (
+                isinstance(temperature, bool)
+                or not isinstance(temperature, (int, float))
+                or not math.isfinite(temperature)
+                or not 0 <= temperature <= 2
+            ):
+                raise ValueError("temperature must be finite and between zero and two")
+            parameters["temperature"] = temperature
         if len(self._request_traces) >= self.request_limit:
             raise PolicyFailure("request_limit_exhausted")
         headers = {"Content-Type": "application/json"}
@@ -131,7 +151,7 @@ class ChatPolicy:
             headers["Authorization"] = f"Bearer {token}"
         request = Request(
             self.endpoint,
-            data=json.dumps({**self.parameters, "messages": messages}).encode(),
+            data=json.dumps({**parameters, "messages": messages}).encode(),
             headers=headers,
             method="POST",
         )
@@ -142,7 +162,7 @@ class ChatPolicy:
             "protocol_version": PROTOCOL_VERSION,
             "returned_model": None,
             "endpoint": self.endpoint,
-            "request_parameters": self.parameters,
+            "request_parameters": parameters,
             "messages": deepcopy(messages),
             "response": None,
             "usage": _usage(None),
