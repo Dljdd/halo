@@ -42,7 +42,8 @@ training preparation and matched evaluation.
 OpenRouter served hosted diagnostics and candidate generation; its usage and cost reports are
 retained in the artifact summaries. White Circle scored fictional trajectories under separate,
 metadata-scoped policies. No Halo RL run has used those rewards yet.
-Modal has offline runner coverage; no GPU job has run there. Hugging Face provides the public base
+Modal handles bounded stock-Halo smoke attempts, with outcomes recorded in artifacts.
+Hugging Face provides the public base
 model. No model, dataset or writeup has been publicly released.
 
 ## What it builds on

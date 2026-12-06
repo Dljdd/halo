@@ -88,7 +88,7 @@ class ModalSmokeTests(unittest.TestCase):
         self.assertEqual("/inputs:/workspace", plan["environment"]["PYTHONPATH"])
         self.assertEqual("H200", plan["resources"]["gpu"])
         self.assertEqual([131072, 131072], plan["resources"]["memory"])
-        self.assertEqual(262144, plan["resources"]["ephemeral_disk"])
+        self.assertEqual(524288, plan["resources"]["ephemeral_disk"])
         self.assertEqual(1800, plan["resources"]["timeout"])
         self.assertEqual(600, plan["resources"]["startup_timeout"])
         self.assertEqual(0, plan["resources"]["retries"])

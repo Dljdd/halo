@@ -150,7 +150,7 @@ An invalid, stale or missing record prevents execution. The worker checks
 freshness and any known credit expiry again before starting training. Unknown
 expiry can lead to an interrupted run, and does not bypass the other checks.
 
-The job requests one H200, 8 CPU cores, 128 GiB RAM and 256 GiB ephemeral disk.
+The job requests one H200, 8 CPU cores, 128 GiB RAM and 512 GiB ephemeral disk.
 CPU and RAM requests are also set as hard limits. The function execution timeout
 is 1,800 seconds; startup has a separate 600-second timeout. There are no input
 retries, only one concurrent container, and no warm pool or deployed endpoint.

@@ -1,0 +1,14 @@
+{
+  "app_id": "ap-g4BuJ9LKV7lqx0efBwRQbm",
+  "checked_at_utc": "2026-12-06T09:06:28.743630+00:00",
+  "error": "Function disk request out of bounds:262144MiB;minimum524288MiB",
+  "error_type": "InvalidError",
+  "final_cost_usd": null,
+  "gpu_tasks_observed": 0,
+  "phase": "failed_before_GPU_allocation",
+  "provider_billing_snapshot_available": true,
+  "provider_charge_measured": false,
+  "public_artifact_uploads": false,
+  "source_commit": "7d0be13acf0534e14e74bd29d48649da9c53691b",
+  "training_verified": false
+}

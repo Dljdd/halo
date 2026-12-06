@@ -20,7 +20,7 @@ RESOURCE_PARAMETERS = (
     ("gpu", "H200"),
     ("cpu", (8.0, 8.0)),
     ("memory", (131072, 131072)),
-    ("ephemeral_disk", 262144),
+    ("ephemeral_disk", 524288),
     ("timeout", 1800),
     ("startup_timeout", 600),
     ("retries", 0),

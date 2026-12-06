@@ -1,0 +1,29 @@
+2026-12-06 09:03:36+00:00 
+2026-12-06 09:03:36+00:00 Built image im-cOyO030wPy4QVvKJzasLxO in 206.12s
+2026-12-06 09:03:36+00:00 
+2026-12-06 09:03:36+00:00 
+2026-12-06 09:03:48+00:00 Building image im-qFFD97eGHRp90iBAg5gz5e
+2026-12-06 09:03:49+00:00 
+2026-12-06 09:03:49+00:00 => Step 0: FROM base
+2026-12-06 09:03:49+00:00 
+2026-12-06 09:03:49+00:00 => Step 1: ENTRYPOINT []
+2026-12-06 09:03:55+00:00 Saving image...
+2026-12-06 09:04:01+00:00 Image saved, took 6.28s
+2026-12-06 09:04:01+00:00 
+2026-12-06 09:04:01+00:00 Built image im-qFFD97eGHRp90iBAg5gz5e in 13.27s
+2026-12-06 09:04:01+00:00 
+2026-12-06 09:04:01+00:00 
+2026-12-06 09:04:03+00:00 Building image im-9yEYFwVaXjX9Cl2tj1jggQ
+2026-12-06 09:04:04+00:00 
+2026-12-06 09:04:04+00:00 => Step 0: FROM base
+2026-12-06 09:04:04+00:00 
+2026-12-06 09:04:04+00:00 => Step 1: ENV PYTHONPATH=/inputs:/workspace
+2026-12-06 09:04:04+00:00 
+2026-12-06 09:04:04+00:00 => Step 2: ENV HALO_IN_CONTAINER=1
+2026-12-06 09:04:05+00:00 Saving image...
+2026-12-06 09:04:10+00:00 Image saved, took 4.79s
+2026-12-06 09:04:10+00:00 
+2026-12-06 09:04:10+00:00 Built image im-9yEYFwVaXjX9Cl2tj1jggQ in 6.85s
+2026-12-06 09:04:10+00:00 
+2026-12-06 09:04:10+00:00 
+2026-12-06 09:04:11+00:00 Stopping app - uncaught exception raised locally: InvalidError('Function disk request out of bounds: 262144 MiB. Must be between 524288 and 3145728 MiB.').

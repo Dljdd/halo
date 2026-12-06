@@ -101,7 +101,8 @@ establish that a model was optimized with those rewards; a Halo RL run is still 
 
 Hugging Face provides the public base model. A private Modal runner prepares a bounded H200
 training and resume check using the pinned stock Halo image. Its input review, resource limits
-and artifact inventory have offline coverage. No GPU job or public artifact upload has occurred.
+and artifact inventory have offline coverage. Smoke attempt outcomes are recorded in the private
+artifacts; training results remain pending. No public artifact upload has occurred.
 
 ## Limits and release work
 
