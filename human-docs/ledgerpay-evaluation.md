@@ -115,7 +115,9 @@ The NCCL compatibility namespace is the image's small pickle shim. No Halo or
 TRL installation is added.
 
 The merged-model Volume mounts read-only at `/merged`. A separate private
-reports Volume mounts at `/reports`. The runtime verifies every merged file
+reports Volume mounts at `/reports`. The SDK's `/merged` mount alias is resolved
+once; every descendant must remain inside that mount without another symlink.
+The runtime verifies every merged file
 against reviewed provenance and copies the model to local ephemeral disk.
 Servers bind only loopback. Base and trained phases use the same frozen cases
 and seeds, and each server is stopped before the next one starts.

@@ -21,6 +21,7 @@ from competition.ledgerpay.modal_evaluate import (
     PACKAGE_FILES,
     RESOURCE_PARAMETERS,
     build_input_reader,
+    build_provenance_verifier,
     evaluation_plan,
     main,
     make_evaluation_worker,
@@ -267,6 +268,32 @@ class ModalEvaluationTests(unittest.TestCase):
             with self.subTest(filesystem=filesystem):
                 self.setUp()
                 self._worker(filesystem=filesystem)
+
+    def test_only_explicit_sdk_mount_alias_is_accepted_for_provenance(self):
+        target = self.root / "sdk-volume/export-20"
+        target.mkdir(parents=True)
+        shutil.copyfile(self.review, target / "provenance.json")
+        mount = self.root / "merged"
+        mount.symlink_to(target.parent, target_is_directory=True)
+        digest = hashlib.sha256(self.review.read_bytes()).hexdigest()
+        verify = build_provenance_verifier()
+        self.assertEqual(
+            (target / "provenance.json").resolve(), verify(mount / "export-20/provenance.json", mount, digest)
+        )
+        child_alias = mount / "child-alias"
+        child_alias.symlink_to(target, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "below the trusted mount"):
+            verify(child_alias / "provenance.json", mount, digest)
+        file_alias = target / "alias.json"
+        file_alias.symlink_to(target / "provenance.json")
+        with self.assertRaisesRegex(ValueError, "below the trusted mount"):
+            verify(mount / "export-20/alias.json", mount, digest)
+        with self.assertRaises(ValueError):
+            verify(mount / "../sdk-volume/export-20/provenance.json", mount, digest)
+        with self.assertRaises(ValueError):
+            verify(self.review, mount, digest)
+        with self.assertRaisesRegex(ValueError, "differs"):
+            verify(mount / "export-20/provenance.json", mount, "0" * 64)
 
 
 @unittest.skipUnless(importlib.util.find_spec("modal"), "Modal SDK is tested with the isolated /sdk mount")

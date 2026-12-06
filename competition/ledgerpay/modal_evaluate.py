@@ -248,8 +248,41 @@ def evaluation_plan(
     return plan
 
 
+def build_provenance_verifier():
+    """Trust the explicit SDK mount alias while rejecting symlinks or escapes below it."""
+
+    def verify(path: Path, trusted_mount: Path, expected_sha256: str) -> Path:
+        if (
+            not path.is_absolute()
+            or not trusted_mount.is_absolute()
+            or ".." in path.parts
+            or ".." in trusted_mount.parts
+        ):
+            raise ValueError("Export provenance must be a lexical descendant of the trusted mount")
+        relative = path.relative_to(trusted_mount)
+        if not relative.parts:
+            raise ValueError("Export provenance cannot be the mount itself")
+        current = trusted_mount
+        for component in relative.parts:
+            current = current / component
+            if current.is_symlink():
+                raise ValueError("Export provenance contains a symlink below the trusted mount")
+        canonical_mount = trusted_mount.resolve(strict=True)
+        canonical = path.resolve(strict=True)
+        if canonical == canonical_mount or not canonical.is_relative_to(canonical_mount):
+            raise ValueError("Export provenance escapes the trusted mount")
+        if not canonical.is_file() or canonical.stat().st_size > 10_000_000:
+            raise ValueError("Export provenance must be a regular file of at most 10 MB")
+        if hashlib.sha256(canonical.read_bytes()).hexdigest() != expected_sha256:
+            raise ValueError("Mounted export provenance differs from the reviewed file")
+        return canonical
+
+    return verify
+
+
 def make_evaluation_worker(volume):
     inspect_inputs, persist_failure = build_input_reader(), build_failure_writer()
+    verify_provenance = build_provenance_verifier()
 
     def worker(plan: dict) -> dict:
         billing = plan["billing_evidence"]
@@ -295,11 +328,7 @@ def make_evaluation_worker(volume):
             if inspect_inputs(Path("/inputs")) != plan["bundle_inventory"]:
                 raise ValueError("Runtime inputs differ from the reviewed bundle")
             provenance = Path("/merged") / plan["model_run"] / "provenance.json"
-            if (
-                provenance.is_symlink()
-                or hashlib.sha256(provenance.read_bytes()).hexdigest() != plan["export_review_sha256"]
-            ):
-                raise ValueError("Mounted export provenance differs from the reviewed file")
+            verify_provenance(provenance, Path("/merged"), plan["export_review_sha256"])
             environment = {**os.environ, **plan["environment"]}
             for key in ("HF_HOME", "HF_HUB_CACHE", "TMPDIR"):
                 environment[key] = str(run / key.lower())
