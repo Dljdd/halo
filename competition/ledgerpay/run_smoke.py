@@ -1,4 +1,4 @@
-"""Plan or run two stock Halo SFT steps and replay the second step from its saved state."""
+"""Plan or run bounded stock Halo SFT and replay its final step from the preceding save."""
 
 import argparse
 import hashlib
@@ -68,6 +68,7 @@ ROOT_FILES = frozenset(
     {"train.jsonl", "gemma-smoke.yaml", "dataset_manifest.json", "bundle_manifest.json", ".gitattributes", "README.md"}
 )
 PACKAGE_FILES = frozenset({"__init__.py", "run_smoke.py", "training_preflight.py"})
+TRAINING_STEPS = (2, 20)
 
 
 def bundle_inventory(bundle: Path) -> dict:
@@ -98,7 +99,11 @@ def bundle_inventory(bundle: Path) -> dict:
     return {"files": files, "sha256": digest}
 
 
-def build_plan(bundle: Path, scratch: Path, run_name: str, halo_root: Path, expected_hash: str | None = None) -> dict:
+def build_plan(
+    bundle: Path, scratch: Path, run_name: str, halo_root: Path, expected_hash: str | None = None, *, steps: int = 2
+) -> dict:
+    if type(steps) is not int or steps not in TRAINING_STEPS:
+        raise ValueError("Training steps must be 2 or 20")
     inventory = bundle_inventory(bundle)
     required_files = {
         "train.jsonl",
@@ -145,13 +150,13 @@ def build_plan(bundle: Path, scratch: Path, run_name: str, halo_root: Path, expe
     config.update(
         dataset=[str(data)],
         output_dir=str(output / "checkpoints"),
-        max_steps=2,
+        max_steps=steps,
         save_strategy="steps",
         save_steps=1,
         save_total_limit=2,
         save_only_model=False,
         eval_strategy="steps",
-        eval_steps=1,
+        eval_steps=1 if steps == 2 else 10,
         report_to="none",
         push_to_hub=False,
         trust_remote_code=False,
@@ -164,7 +169,7 @@ def build_plan(bundle: Path, scratch: Path, run_name: str, halo_root: Path, expe
         "output": str(output),
         "halo_root": str(halo_root),
         "config": config,
-        "commands": [launch, [*launch, f"--resume_from_checkpoint={output / 'checkpoints/checkpoint-1'}"]],
+        "commands": [launch, [*launch, f"--resume_from_checkpoint={output / f'checkpoints/checkpoint-{steps - 1}'}"]],
         "environment": {
             "HF_HOME": str(output / "cache/hf"),
             "HF_DATASETS_CACHE": str(output / "cache/datasets"),
@@ -235,6 +240,9 @@ def _run_phase(command: list[str], root: Path, environment: dict, log: Path, rem
 def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1200) -> dict:
     if timeout_seconds < 1 or timeout_seconds > 1200:
         raise ValueError("Smoke subprocess budget must be 1 to 1200 seconds total")
+    steps = plan["config"]["max_steps"]
+    if type(steps) is not int or steps not in TRAINING_STEPS:
+        raise ValueError("Training steps must be 2 or 20")
     token = os.environ.get("HF_TOKEN", "")
     if token and (
         not token.isascii()
@@ -254,6 +262,7 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
         "started_at": datetime.now(UTC).isoformat(),
         "source": plan["inventory"],
         "commands": plan["commands"],
+        "steps": steps,
         "filesystem": filesystem,
         "training_verified": False,
         "served_or_merged_verified": False,
@@ -277,16 +286,16 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
             if remaining <= 0:
                 raise TimeoutError("Smoke subprocess budget exhausted")
             if name == "resume":
-                (output / "checkpoints/checkpoint-2").rename(output / "initial-checkpoint-2")
+                (output / f"checkpoints/checkpoint-{steps}").rename(output / f"initial-checkpoint-{steps}")
             _run_phase(command, root, environment, output / f"{name}.log", remaining)
-            for step in (1, 2):
+            for step in (steps - 1, steps):
                 if check_checkpoint(output / f"checkpoints/checkpoint-{step}", resume=True)["global_step"] != step:
                     raise ValueError("Completed checkpoint step differs from the requested smoke step")
         metadata.update(status="complete", training_verified=True, finished_at=datetime.now(UTC).isoformat())
         release = output / "complete-artifacts"
         release.mkdir()
-        checkpoint = output / "checkpoints/checkpoint-2"
-        shutil.copytree(checkpoint, release / "checkpoint-2")
+        checkpoint = output / f"checkpoints/checkpoint-{steps}"
+        shutil.copytree(checkpoint, release / checkpoint.name)
         for name in ("smoke.yaml", "train.log", "resume.log"):
             shutil.copy2(output / name, release / name)
         _save_json(output / "metadata.json", metadata)
@@ -308,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scratch", type=Path, default=Path("/"))
     parser.add_argument("--halo-root", type=Path, default=Path("/workspace"))
     parser.add_argument("--run-name", default="ledgerpay-gemma-smoke")
+    parser.add_argument("--steps", type=int, choices=TRAINING_STEPS, default=2)
     parser.add_argument("--expected-bundle-sha256")
     parser.add_argument("--private-output-bucket")
     parser.add_argument("--dry-run", action="store_true")
@@ -315,7 +325,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if not args.dry_run and not args.expected_bundle_sha256:
             raise ValueError("A real run requires the reviewed bundle SHA256")
-        plan = build_plan(args.bundle, args.scratch, args.run_name, args.halo_root, args.expected_bundle_sha256)
+        plan = build_plan(
+            args.bundle, args.scratch, args.run_name, args.halo_root, args.expected_bundle_sha256, steps=args.steps
+        )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan, "private_output_bucket": args.private_output_bucket}
         else:

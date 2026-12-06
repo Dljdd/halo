@@ -144,8 +144,11 @@ verified private `owner/bucket` destination. The runner creates no repositories 
 checks local filesystem type and available capacity, then keeps caches and checkpoints on local
 scratch.
 
-It runs two SFT steps, moves the initial step-two save aside, and resumes from step one,
-requiring a fresh complete step-two checkpoint. Its subprocess budget is 20 minutes total; timeout
+By default it runs two SFT steps, moves the initial step-two save aside, and resumes from step one,
+requiring a fresh complete step-two checkpoint. You can select `--steps 20` for the bounded candidate
+experiment. That mode saves every step, keeps the latest two, evaluates every ten steps, and resumes
+from step nineteen to require a fresh checkpoint twenty. The final artifact contains only the selected
+last checkpoint. Its subprocess budget remains 20 minutes total; timeout
 cleanup terminates the whole process group. Keep the outer HF Job capped at one attempt and 30
 minutes, including image pulls and mounts.
 

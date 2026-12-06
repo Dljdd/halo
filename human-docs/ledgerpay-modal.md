@@ -1,6 +1,6 @@
 # LedgerPay smoke run on Modal
 
-This adapter submits the existing two-step Gemma attention-LoRA smoke test and
+This adapter submits the bounded Gemma attention-LoRA runner and
 checkpoint-resume check to one H200. It uses the stock Halo 1.3.0 Hopper image,
 pinned by its Linux amd64 digest. It uploads only the reviewed input bundle;
 it does not upload the checkout or alter Halo's dependencies.
@@ -100,7 +100,7 @@ Verify at least 2 GiB of remaining free Volume storage, no storage overage and
 a plan to download and remove this run's stored artifacts within 24 hours.
 The worker rejects a completed artifact directory larger than 2 GiB, including
 its plan, before copying it to the Volume. This allowance is intended for the
-small two-step attention-LoRA checkpoint and optimizer state; a larger save
+attention-LoRA checkpoint and optimizer state; a larger save
 fails the storage guard. Existing directories are protected; a partial copy created
 by the current attempt is removed before failure diagnostics are committed.
 Stopping compute alone does not remove stored files or stop storage charges.
@@ -135,6 +135,13 @@ an App or Volume, authenticating, uploading files or starting compute. Review
 the complete JSON, including `plan.sha256`. The hash covers the bundle bytes,
 backend source, resource limits, destination names and command. A changed plan
 requires a fresh review.
+
+The default is two training steps followed by a replay of the final step.
+For the 20-step candidate experiment, add `--steps 20` when generating and
+submitting the plan. The step count is part of its hash. That mode resumes from
+checkpoint 19, requires a newly saved checkpoint 20, and persists only checkpoint
+20 with the logs and metadata. The 20-minute training/resume budget and 30-minute
+function limit stay the same; selecting more steps does not extend either limit.
 
 Without a billing record, this command remains usable and reports
 `credits_only_ready: false`. Once all billing checks are verified, generate

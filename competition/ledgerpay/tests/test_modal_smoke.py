@@ -51,7 +51,7 @@ class ModalSmokeTests(unittest.TestCase):
         path.write_text(json.dumps(record))
         return path
 
-    def plan(self, billing=False):
+    def plan(self, billing=False, steps=2):
         return modal_plan(
             self.bundle,
             "offline-modal",
@@ -59,6 +59,7 @@ class ModalSmokeTests(unittest.TestCase):
             None,
             self.billing_file() if billing else None,
             "offline-workspace",
+            steps=steps,
         )
 
     def test_dry_run_never_imports_modal_or_starts_a_process(self):
@@ -108,6 +109,18 @@ class ModalSmokeTests(unittest.TestCase):
         plan["backend_source_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "reviewed"):
             submit(plan, plan["sha256"])
+
+    def test_step_budget_changes_hash_command_and_requires_fresh_review(self):
+        short, longer = self.plan(), self.plan(steps=20)
+        self.assertEqual(2, short["steps"])
+        self.assertNotIn("--steps", short["command"])
+        self.assertEqual(20, longer["steps"])
+        self.assertEqual(["--steps", "20"], longer["command"][-2:])
+        self.assertNotEqual(short["sha256"], longer["sha256"])
+        reviewed = self.plan(billing=True, steps=20)
+        reviewed["steps"] = 2
+        with self.assertRaisesRegex(ValueError, "reviewed"):
+            submit(reviewed, reviewed["sha256"])
 
     def test_missing_auth_or_review_never_submits(self):
         plan = self.plan(billing=True)
@@ -204,8 +217,8 @@ class ModalSmokeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan()
 
-    def _worker_run(self, failure=False, extra=False, oversized=False, unknown_expiry=False):
-        plan = self.plan(billing=True)
+    def _worker_run(self, failure=False, extra=False, oversized=False, unknown_expiry=False, steps=2):
+        plan = self.plan(billing=True, steps=steps)
         if unknown_expiry:
             plan["billing_evidence"]["applicable_compute_credit_expires_at_utc"] = None
             plan["credit_expiry_status"] = "unknown"
@@ -220,8 +233,8 @@ class ModalSmokeTests(unittest.TestCase):
             if failure:
                 raise subprocess.CalledProcessError(1, args[0])
             release = scratch / plan["run_name"] / "complete-artifacts"
-            (release / "checkpoint-2").mkdir(parents=True)
-            (release / "checkpoint-2/adapter_model.safetensors").write_bytes(b"offline fixture")
+            (release / f"checkpoint-{steps}").mkdir(parents=True)
+            (release / f"checkpoint-{steps}/adapter_model.safetensors").write_bytes(b"offline fixture")
             for name in ("smoke.yaml", "train.log", "resume.log"):
                 (release / name).write_text("offline fixture")
             (release / "metadata.json").write_text(json.dumps({"status": "complete", "training_verified": True}))
@@ -251,7 +264,7 @@ class ModalSmokeTests(unittest.TestCase):
             result = _make_worker(volume)(plan)
         volume.commit.assert_called_once_with()
         self.assertTrue(result["training_verified"])
-        self.assertTrue((destination / "checkpoint-2/adapter_model.safetensors").is_file())
+        self.assertTrue((destination / f"checkpoint-{steps}/adapter_model.safetensors").is_file())
         self.assertFalse((destination / "cache").exists())
         self.assertEqual(1500, child.call_args.kwargs["timeout"])
         self.assertEqual(plan["command"], child.call_args.args[0])
@@ -259,6 +272,9 @@ class ModalSmokeTests(unittest.TestCase):
 
     def test_worker_persists_only_completed_artifacts_then_commits(self):
         self._worker_run()
+
+    def test_twenty_step_worker_persists_checkpoint_twenty(self):
+        self._worker_run(steps=20)
 
     def test_worker_accepts_explicitly_unknown_credit_expiry(self):
         self._worker_run(unknown_expiry=True)

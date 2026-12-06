@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 from math import isfinite
 from pathlib import Path
 
-from competition.ledgerpay.run_smoke import build_plan, bundle_inventory
+from competition.ledgerpay.run_smoke import TRAINING_STEPS, build_plan, bundle_inventory
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 RESOURCE_PARAMETERS = (
@@ -204,13 +204,15 @@ def modal_plan(
     hf_secret: str | None = None,
     billing_file: Path | None = None,
     workspace: str | None = None,
+    *,
+    steps: int = 2,
 ) -> dict:
     """Validate local inputs without importing Modal, authenticating or creating account resources."""
     names = [volume] + ([hf_secret] if hf_secret is not None else [])
     if any(not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}", name) for name in names):
         raise ValueError("Volume and secret must be Modal resource names")
     inventory = bundle_inventory(bundle)
-    build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"))
+    build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"), steps=steps)
     record = billing_evidence(billing_file, workspace) if billing_file is not None else None
     command = [
         "python",
@@ -227,6 +229,8 @@ def modal_plan(
         "--expected-bundle-sha256",
         inventory["sha256"],
     ]
+    if steps != 2:
+        command.extend(["--steps", str(steps)])
     plan = {
         "bundle": str(bundle.resolve(strict=True)),
         "bundle_inventory": inventory,
@@ -249,6 +253,7 @@ def modal_plan(
         "smoke_credit_reserve_usd": 10,
         "max_durable_artifact_bytes": 2 * 1024**3,
         "run_name": run_name,
+        "steps": steps,
         "volume": volume,
         "volume_version": 2,
         "artifact_path": f"/artifacts/{run_name}",
@@ -303,7 +308,7 @@ def _make_worker(volume):
             metadata = json.loads((release / "metadata.json").read_text())
             if metadata.get("status") != "complete" or metadata.get("training_verified") is not True:
                 raise ValueError("Only verified completed artifacts may be persisted")
-            expected = {"checkpoint-2", "smoke.yaml", "train.log", "resume.log", "metadata.json"}
+            expected = {f"checkpoint-{plan['steps']}", "smoke.yaml", "train.log", "resume.log", "metadata.json"}
             if {path.name for path in release.iterdir()} != expected:
                 raise ValueError("Completed artifact inventory differs from the runner contract")
             if any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in release.rglob("*")):
@@ -341,6 +346,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         plan["hf_secret"],
         Path(plan["billing_evidence_file"]) if plan["billing_evidence_file"] else None,
         plan["workspace"],
+        steps=plan["steps"],
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256:
         raise ValueError("Inputs or backend differ from the reviewed Modal plan")
@@ -387,6 +393,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--run-name", required=True)
+    parser.add_argument("--steps", type=int, choices=TRAINING_STEPS, default=2)
     parser.add_argument("--volume", required=True)
     parser.add_argument("--hf-secret")
     parser.add_argument("--billing-evidence", type=Path)
@@ -396,7 +403,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         plan = modal_plan(
-            args.bundle, args.run_name, args.volume, args.hf_secret, args.billing_evidence, args.workspace
+            args.bundle,
+            args.run_name,
+            args.volume,
+            args.hf_secret,
+            args.billing_evidence,
+            args.workspace,
+            steps=args.steps,
         )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan}

@@ -105,6 +105,20 @@ class SmokeRunnerTests(unittest.TestCase):
         self.assertTrue(json.loads(result.stdout)["dry_run"])
         self.assertFalse((self.root / "ledgerpay-gemma-smoke").exists())
 
+    def test_twenty_steps_preserve_geometry_and_require_step_nineteen_resume(self):
+        short = build_plan(self.bundle, self.root, "short", self.halo)
+        longer = build_plan(self.bundle, self.root, "longer", self.halo, steps=20)
+        self.assertEqual(20, longer["config"]["max_steps"])
+        self.assertEqual(10, longer["config"]["eval_steps"])
+        self.assertEqual(1, longer["config"]["save_steps"])
+        self.assertEqual(2, longer["config"]["save_total_limit"])
+        self.assertTrue(longer["commands"][1][-1].endswith("checkpoint-19"))
+        for key in CONFIG_KEYS - {"max_steps", "eval_steps", "output_dir"}:
+            self.assertEqual(short["config"][key], longer["config"][key], key)
+        for steps in (1, 3, 21, True, 2.0):
+            with self.subTest(steps=steps), self.assertRaisesRegex(ValueError, "2 or 20"):
+                build_plan(self.bundle, self.root, "invalid", self.halo, steps=steps)
+
     def test_manifest_changes_and_unexpected_paths_fail(self):
         digest = bundle_inventory(self.bundle)["sha256"]
         (self.bundle / "train.jsonl").write_text((self.bundle / "train.jsonl").read_text() + "\n")
@@ -236,6 +250,41 @@ class SmokeRunnerTests(unittest.TestCase):
         ):
             run_smoke(plan, bucket="owner/bucket")
         sync.assert_not_called()
+
+    def test_twenty_step_lifecycle_curates_only_fresh_checkpoint_twenty(self):
+        plan = build_plan(self.bundle, self.root, "twenty", self.halo, steps=20)
+        output = Path(plan["output"])
+        commands = []
+
+        def phase(command, root, environment, log, remaining):
+            commands.append(command)
+            self.assertLessEqual(remaining, 1200)
+            log.write_text("Offline fixture; no GPU training")
+            (output / "checkpoints").mkdir(exist_ok=True)
+            if len(commands) == 2:
+                self.assertTrue((output / "initial-checkpoint-20").exists())
+                self.assertFalse((output / "checkpoints/checkpoint-20").exists())
+            for step in (19, 20):
+                path = output / f"checkpoints/checkpoint-{step}"
+                if not path.exists():
+                    _checkpoint(path)
+                    (path / "trainer_state.json").write_text(json.dumps({"global_step": step}))
+                    for name in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+                        (path / name).write_bytes(b"offline fixture")
+
+        with (
+            patch("competition.ledgerpay.run_smoke.machine_report", return_value={"cuda": {"passed": True}}),
+            patch("competition.ledgerpay.run_smoke._run_phase", side_effect=phase),
+        ):
+            result = run_smoke(plan)
+        self.assertEqual(20, result["steps"])
+        self.assertEqual(2, len(commands))
+        self.assertTrue(commands[1][-1].endswith("checkpoint-19"))
+        release = output / "complete-artifacts"
+        self.assertEqual(
+            {"checkpoint-20", "smoke.yaml", "train.log", "resume.log", "metadata.json"},
+            {path.name for path in release.iterdir()},
+        )
 
     def test_public_bucket_never_receives_an_upload(self):
         api = Mock()
