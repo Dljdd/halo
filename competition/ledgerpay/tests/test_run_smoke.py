@@ -95,6 +95,7 @@ class SmokeRunnerTests(unittest.TestCase):
         bundle = _aligned_bundle(self.root / "aligned-inputs")
         plan = build_plan(bundle, self.root, "aligned-100", self.halo, steps=100, method="sft-aligned")
         self.assertEqual(100, plan["config"]["max_steps"])
+        self.assertEqual(10, plan["config"]["eval_steps"])
         self.assertIsNone(plan["config"]["test_size"])
         self.assertTrue(plan["config"]["force_chat_template"])
         self.assertTrue(plan["config"]["train_on_last_assistant_only"])
@@ -171,6 +172,7 @@ class SmokeRunnerTests(unittest.TestCase):
     def test_aligned500_trains_then_replays499_within_one4800_second_budget(self):
         bundle = _aligned_bundle(self.root / "aligned-inputs")
         plan = build_plan(bundle, self.root, "aligned-500", self.halo, steps=500, method="sft-aligned")
+        self.assertEqual(100, plan["config"]["eval_steps"])
         output = Path(plan["output"])
         dataset = check_dataset(bundle / "aligned-dataset", "sft-aligned")
         proof = {

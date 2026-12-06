@@ -259,7 +259,7 @@ def build_plan(
         save_total_limit=2,
         save_only_model=False,
         eval_strategy="steps",
-        eval_steps=1 if steps == 2 else 10,
+        eval_steps=1 if steps == 2 else 100 if method == "sft-aligned" and steps == 500 else 10,
         report_to="none",
         push_to_hub=False,
         trust_remote_code=False,

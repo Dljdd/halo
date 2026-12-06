@@ -165,7 +165,7 @@ nor merge/serving compatibility.
 ## Explicit aligned SFT experiment
 
 The separate `--method sft-aligned` mode requires the reviewed
-[alignment contract](ledgerpay-training-alignment.md). It accepts 2, 20, or 100 steps;
+[alignment contract](ledgerpay-training-alignment.md). It accepts 2, 20, 100, or 500 steps;
 the legacy SFT and offline GRPO modes still accept only 2 or 20. A 100-step run
 saves steps 99 and 100, moves the initial final checkpoint aside, and replays step
 100 from checkpoint 99 before retaining the fresh final checkpoint.
@@ -196,6 +196,8 @@ share a 1,200-second budget for aligned2, aligned20, and aligned100, with a
 1,500-second subprocess deadline and a 1,800-second Modal function cap. The explicit
 `--method sft-aligned --steps 500` choice raises those three limits to 4,800,
 5,100, and 5,400 seconds, respectively; startup remains capped at 600 seconds.
+Aligned500 evaluates every 100 steps; other runs retain evaluation every ten
+steps, or every step for a two-step smoke run.
 It saves steps 499 and 500, moves the initial checkpoint500 aside, and requires a
 fresh checkpoint500 from replay of checkpoint499. The shared strict step policy is
 in `training_preflight.py`; legacy SFT and offline GRPO remain limited to 2 or 20
