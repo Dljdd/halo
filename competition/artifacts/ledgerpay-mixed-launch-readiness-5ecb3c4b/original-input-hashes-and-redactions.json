@@ -1,0 +1,322 @@
+{
+  "inputs": [
+    {
+      "archive_file": "100-reviewed-plan.accountless.json",
+      "redactions": [
+        {
+          "field": "$.plan.billing_evidence",
+          "original_value_sha256": "8042f290043d8a92b27d15ed5f38eb9d1a1a3eaa1e2bae6d770f2ac23401e17b"
+        },
+        {
+          "field": "$.plan.billing_evidence_file",
+          "original_value_sha256": "628c3810432de19dca96e06506fd29f85a36616ddb4a612e0ceffe1f60d0cd2c"
+        },
+        {
+          "field": "$.plan.workspace",
+          "original_value_sha256": "6502b3fb63b99ce41d71313c680fbe47da9e1d1a33ad45991892c36a3a89d3ea"
+        }
+      ],
+      "representation": "project_json",
+      "source_bytes": 6763,
+      "source_file": "/tmp/ledgerpay-mixed-100-reviewed-plan.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:42:29.451036+00:00",
+      "source_sha256": "730c1a285a0f8278e065de89fabdd0eb66fd04b778530b5510be8944c5e4e048"
+    },
+    {
+      "archive_file": "100-execute-command.accountless.txt",
+      "redactions": [
+        {
+          "field": "command_option:workspace",
+          "original_value_sha256": "9da260c7053ab0c89e443f0aa53d691c5c244c077ea8ee09eee44ba0aa7d0e40"
+        },
+        {
+          "field": "command_option:billing-evidence",
+          "original_value_sha256": "59348fb70af89734c2e5889fa2d1ec2962fe7b941a2421a446b6bd3ced413f44"
+        }
+      ],
+      "representation": "commands",
+      "source_bytes": 416,
+      "source_file": "/tmp/ledgerpay-mixed-100-execute-command.txt",
+      "source_filesystem_mtime_utc": "2026-12-06T15:44:26.693549+00:00",
+      "source_sha256": "c815bd8842763cffc4f32ff8fb7021952246a15e9b6a60a4594f53afb6448924"
+    },
+    {
+      "archive_file": "100-controller-command.accountless.txt",
+      "redactions": [
+        {
+          "field": "command_option:workspace",
+          "original_value_sha256": "9da260c7053ab0c89e443f0aa53d691c5c244c077ea8ee09eee44ba0aa7d0e40"
+        },
+        {
+          "field": "command_option:billing-evidence",
+          "original_value_sha256": "59348fb70af89734c2e5889fa2d1ec2962fe7b941a2421a446b6bd3ced413f44"
+        }
+      ],
+      "representation": "commands",
+      "source_bytes": 460,
+      "source_file": "/tmp/ledgerpay-mixed-100-controller-command.txt",
+      "source_filesystem_mtime_utc": "2026-12-06T15:44:26.693635+00:00",
+      "source_sha256": "548cde41c696954aafa620e1660964bac4d490f74a388b1e626d9645eb4731d4"
+    },
+    {
+      "archive_file": "100-live-monitor.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 2719,
+      "source_file": "/tmp/ledgerpay-mixed-100-live-monitor.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:51:17.145423+00:00",
+      "source_sha256": "a0a860368dd3d1b699c7e3ff121113c72f20bf242a0617a2f4fb0af5d77f6aac"
+    },
+    {
+      "archive_file": "500-reviewed-plan.accountless.json",
+      "redactions": [
+        {
+          "field": "$.plan.billing_evidence",
+          "original_value_sha256": "8042f290043d8a92b27d15ed5f38eb9d1a1a3eaa1e2bae6d770f2ac23401e17b"
+        },
+        {
+          "field": "$.plan.billing_evidence_file",
+          "original_value_sha256": "628c3810432de19dca96e06506fd29f85a36616ddb4a612e0ceffe1f60d0cd2c"
+        },
+        {
+          "field": "$.plan.workspace",
+          "original_value_sha256": "6502b3fb63b99ce41d71313c680fbe47da9e1d1a33ad45991892c36a3a89d3ea"
+        }
+      ],
+      "representation": "project_json",
+      "source_bytes": 6763,
+      "source_file": "/tmp/ledgerpay-mixed-500-reviewed-plan.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:42:29.815042+00:00",
+      "source_sha256": "1ccf5ba370b605154e2aba6344c5c3da61e4108e2d97749798b81d68c72a6aa1"
+    },
+    {
+      "archive_file": "500-execute-command.accountless.txt",
+      "redactions": [
+        {
+          "field": "command_option:workspace",
+          "original_value_sha256": "9da260c7053ab0c89e443f0aa53d691c5c244c077ea8ee09eee44ba0aa7d0e40"
+        },
+        {
+          "field": "command_option:billing-evidence",
+          "original_value_sha256": "59348fb70af89734c2e5889fa2d1ec2962fe7b941a2421a446b6bd3ced413f44"
+        }
+      ],
+      "representation": "commands",
+      "source_bytes": 416,
+      "source_file": "/tmp/ledgerpay-mixed-500-execute-command.txt",
+      "source_filesystem_mtime_utc": "2026-12-06T15:44:26.694116+00:00",
+      "source_sha256": "5521926eafe782422d55df3e37f5f8ff9ab45b6ae5c3a8b37451329762c7cb1c"
+    },
+    {
+      "archive_file": "500-controller-command.accountless.txt",
+      "redactions": [
+        {
+          "field": "command_option:workspace",
+          "original_value_sha256": "9da260c7053ab0c89e443f0aa53d691c5c244c077ea8ee09eee44ba0aa7d0e40"
+        },
+        {
+          "field": "command_option:billing-evidence",
+          "original_value_sha256": "59348fb70af89734c2e5889fa2d1ec2962fe7b941a2421a446b6bd3ced413f44"
+        }
+      ],
+      "representation": "commands",
+      "source_bytes": 460,
+      "source_file": "/tmp/ledgerpay-mixed-500-controller-command.txt",
+      "source_filesystem_mtime_utc": "2026-12-06T15:44:26.694155+00:00",
+      "source_sha256": "9ac1c0098419415a3b440ac97b99e00f85f3344346f62345ed7a58abb231aa2f"
+    },
+    {
+      "archive_file": "500-live-monitor.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 2720,
+      "source_file": "/tmp/ledgerpay-mixed-500-live-monitor.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:51:15.578599+00:00",
+      "source_sha256": "f16216e32cd085f0ff646c05d82d5408f003421fbf4966f3ef95f1e7f5811a48"
+    },
+    {
+      "archive_file": "100-500-plan-review.accountless.json",
+      "redactions": [
+        {
+          "field": "$.profiles.100.billing_source",
+          "original_value_sha256": "628c3810432de19dca96e06506fd29f85a36616ddb4a612e0ceffe1f60d0cd2c"
+        },
+        {
+          "field": "$.profiles.500.billing_source",
+          "original_value_sha256": "628c3810432de19dca96e06506fd29f85a36616ddb4a612e0ceffe1f60d0cd2c"
+        }
+      ],
+      "representation": "project_json",
+      "source_bytes": 9810,
+      "source_file": "/tmp/ledgerpay-mixed-100-500-plan-review.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:45:50.375403+00:00",
+      "source_sha256": "8fd05e2d440811a68bc7a13e0218dcfb3e018575c090c4051f269c1724adc609"
+    },
+    {
+      "archive_file": "effective-job-plans.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 12101,
+      "source_file": "/tmp/ledgerpay-mixed-effective-job-plans.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:45:13.918105+00:00",
+      "source_sha256": "817e2695e299cc230bc018af85f1941da010dad577d91c414d75954bc532f3fb"
+    },
+    {
+      "archive_file": "worker-serialization-check.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 285,
+      "source_file": "/tmp/ledgerpay-mixed-worker-serialization-check.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:43:25.840298+00:00",
+      "source_sha256": "b14ba507d2c96ecf26aef071aefe72d4e9bb4e7e031b6bb01741b98b670b5392"
+    },
+    {
+      "archive_file": "running-config-expected.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 157,
+      "source_file": "/tmp/ledgerpay-mixed-running-config-expected.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:50:21.532518+00:00",
+      "source_sha256": "820f23a03428391b04bb980cd9cdb121ff86620ccaa953efef70fe11ee4fcc0a"
+    },
+    {
+      "archive_file": "development-bundle-inventory.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 2891,
+      "source_file": "/tmp/ledgerpay-mixed-development-inputs-5ecb3c4b-inventory.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:43:44.315797+00:00",
+      "source_sha256": "3cc6701d024118f7ad598dbf6a6f4ab20dd619336127d1e031e7c8b984b521e4"
+    },
+    {
+      "archive_file": "development-preparation.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 8089,
+      "source_file": "/tmp/ledgerpay-mixed-development-preparation-5ecb3c4b.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:44:28.341495+00:00",
+      "source_sha256": "5545c63303b532f6c605bc9d2f92f506d1eea1fad4bf0124f42d170058eb3d87"
+    },
+    {
+      "archive_file": "final-bundle-inventory.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 3655,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b-inventory.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:49:50.396540+00:00",
+      "source_sha256": "513209afea7d9a77fc4e261c2d03037c44f9c9d66537df66e8658459ecadb217"
+    },
+    {
+      "archive_file": "final-preparation.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 8738,
+      "source_file": "/tmp/ledgerpay-compositional-final-preparation-5ecb3c4b.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:50:31.637161+00:00",
+      "source_sha256": "647586a8bc97a0c38584ef6bdc28823d9c72a70a414bd1bb0b7471335a0b9211"
+    },
+    {
+      "archive_file": "training-bundle-inventory.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 2890,
+      "source_file": "/tmp/ledgerpay-mixed-training-1079-aligned-v2-inventory.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:40:38.358843+00:00",
+      "source_sha256": "6ffd24dc10d93a49a29362ae36a8fe60db536c530d33f8bd935aa6ed82a557a0"
+    },
+    {
+      "archive_file": "selector-validation-receipt.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 1942,
+      "source_file": "/tmp/ledgerpay-mixed-selector-validation-receipt-final.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:50:00.088728+00:00",
+      "source_sha256": "fa64858f8520d49093172bf000d7169e036444d448daacfdb57fc45f76519152"
+    },
+    {
+      "archive_file": "selector-historical-result.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 3020,
+      "source_file": "/tmp/ledgerpay-mixed-selection-historical-check-final.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:48:31.207049+00:00",
+      "source_sha256": "fb19e6228a040d9458e6eabd83c8a8ee84856d78de736c12c5a8a184df283208"
+    },
+    {
+      "archive_file": "select-mixed-candidate.py.gz",
+      "redactions": [],
+      "representation": "gzip",
+      "source_bytes": 14953,
+      "source_file": "/tmp/ledgerpay-select-mixed-candidate.py",
+      "source_filesystem_mtime_utc": "2026-12-06T15:48:27.785591+00:00",
+      "source_sha256": "8c0c6f952115a384866b7257cdf1485355c35f14096fef64fa955bf930094b41"
+    },
+    {
+      "archive_file": "validate-mixed-selector.py.gz",
+      "redactions": [],
+      "representation": "gzip",
+      "source_bytes": 3985,
+      "source_file": "/tmp/ledgerpay-validate-mixed-selector.py",
+      "source_filesystem_mtime_utc": "2026-12-06T15:49:08.522555+00:00",
+      "source_sha256": "0bd43b559f56cec7c007900926008bdb9325b750f5563a3c7ce615e4fa17ce26"
+    },
+    {
+      "archive_file": "readonly-live-probe.py.gz",
+      "redactions": [],
+      "representation": "gzip",
+      "source_bytes": 4563,
+      "source_file": "/tmp/ledgerpay-mixed-container-readonly-probe.py",
+      "source_filesystem_mtime_utc": "2026-12-06T15:51:10.870338+00:00",
+      "source_sha256": "97e96eb6586999535407732aeb6b273e58c7e22b9a53cbbfb2cb18134781e5a2"
+    },
+    {
+      "archive_file": "readonly-live-controller.py.gz",
+      "redactions": [],
+      "representation": "gzip",
+      "source_bytes": 1116,
+      "source_file": "/tmp/ledgerpay-mixed-container-readonly-controller.py",
+      "source_filesystem_mtime_utc": "2026-12-06T15:51:10.871497+00:00",
+      "source_sha256": "32fa515caca0254baed56513a208d0557ce648fbe3b0c32914f2fab32dcad550"
+    },
+    {
+      "archive_file": "prepare-development.py.gz",
+      "redactions": [],
+      "representation": "gzip",
+      "source_bytes": 4937,
+      "source_file": "/tmp/prepare-ledgerpay-mixed-development-5ecb3c4b.py",
+      "source_filesystem_mtime_utc": "2026-12-06T15:43:44.176611+00:00",
+      "source_sha256": "68aff8cdcc025da0248e67c91401b57493e64b2524a7487c07336676acf0a1bf"
+    },
+    {
+      "archive_file": "review-development.py.gz",
+      "redactions": [],
+      "representation": "gzip",
+      "source_bytes": 2576,
+      "source_file": "/tmp/review-ledgerpay-mixed-development-5ecb3c4b.py",
+      "source_filesystem_mtime_utc": "2026-12-06T15:44:09.961093+00:00",
+      "source_sha256": "88e90f9f65aa24dd10c2bfe13c5152e7e08a063f01f0d659191eb99b23f2d708"
+    },
+    {
+      "archive_file": "selection-rule.json",
+      "redactions": [],
+      "representation": "exact_json",
+      "source_bytes": 3058,
+      "source_file": "/workspace/halo-mixed-launch-readiness-artifact/competition/artifacts/ledgerpay-mixed-candidate-selection/selection-rule.json",
+      "source_filesystem_mtime_utc": "2026-12-06T15:56:03.517009+00:00",
+      "source_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    {
+      "archive_file": "started-training-app-states.accountless.json",
+      "redactions": [
+        "workspace",
+        "unrelated_apps"
+      ],
+      "representation": "selected-two-apps-accountless-projection",
+      "source_bytes": 2735,
+      "source_file": "/tmp/ledgerpay-mixed-started-app-states.json",
+      "source_sha256": "1090fb9e84f4ee50f8528d1af8abc693d3c748f8a22b145244eca8f72f0c08df"
+    }
+  ],
+  "note": "Original bytes stay in private local inputs. Public-safe plan projections omit embedded billing records, workspace identifiers and private billing paths; original raw hashes and original reviewed plan hashes remain bound.",
+  "schema": 1
+}

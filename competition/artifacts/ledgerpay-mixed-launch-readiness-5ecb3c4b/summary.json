@@ -1,0 +1,205 @@
+{
+  "app_observed_at_utc": "2026-12-06T15:47:48.554876+00:00",
+  "archive_base_commit": "e5f27d0015126cf41a4fc9e81a869807c4419509",
+  "archived_at_utc": "2026-12-06T15:57:56.067902+00:00",
+  "artifacts": {
+    "100-500-plan-review.accountless.json": {
+      "bytes": 9618,
+      "sha256": "5c7ff33c39ac5e42e438cc89fb234f6ad23fedd286496058d7bf871d7119c3ca"
+    },
+    "100-controller-command.accountless.txt": {
+      "bytes": 424,
+      "sha256": "d33e228dcc60f87823a65c912794b85912606e6e069555f443567e8628d5ac6a"
+    },
+    "100-execute-command.accountless.txt": {
+      "bytes": 380,
+      "sha256": "e16c106c451f51355a2ac83bfc1c445a5aa13fa7176f685708fb4b9255f7fd12"
+    },
+    "100-live-monitor.json": {
+      "bytes": 2719,
+      "sha256": "a0a860368dd3d1b699c7e3ff121113c72f20bf242a0617a2f4fb0af5d77f6aac"
+    },
+    "100-reviewed-plan.accountless.json": {
+      "bytes": 5752,
+      "sha256": "30169adb7fbed1ae62d251687d2e0cb570dab9b9f44b3f4612e86d131eccdfb8"
+    },
+    "500-controller-command.accountless.txt": {
+      "bytes": 424,
+      "sha256": "64be4015c8f2bafc894d1d08dd0902afa210694885688fb87ad494f24b09c556"
+    },
+    "500-execute-command.accountless.txt": {
+      "bytes": 380,
+      "sha256": "11a2f258758dd6d6a6420229d96faa50594508cd67fe00d0e455f3a5017c1dc6"
+    },
+    "500-live-monitor.json": {
+      "bytes": 2720,
+      "sha256": "f16216e32cd085f0ff646c05d82d5408f003421fbf4966f3ef95f1e7f5811a48"
+    },
+    "500-reviewed-plan.accountless.json": {
+      "bytes": 5752,
+      "sha256": "347b4c5c29885e1fa98752f1d48aad29da463e917a23e01bbe7eb63d0814a6b0"
+    },
+    "development-bundle-inventory.json": {
+      "bytes": 2891,
+      "sha256": "3cc6701d024118f7ad598dbf6a6f4ab20dd619336127d1e031e7c8b984b521e4"
+    },
+    "development-preparation.json": {
+      "bytes": 8089,
+      "sha256": "5545c63303b532f6c605bc9d2f92f506d1eea1fad4bf0124f42d170058eb3d87"
+    },
+    "effective-job-plans.json": {
+      "bytes": 12101,
+      "sha256": "817e2695e299cc230bc018af85f1941da010dad577d91c414d75954bc532f3fb"
+    },
+    "final-bundle-inventory.json": {
+      "bytes": 3655,
+      "sha256": "513209afea7d9a77fc4e261c2d03037c44f9c9d66537df66e8658459ecadb217"
+    },
+    "final-preparation.json": {
+      "bytes": 8738,
+      "sha256": "647586a8bc97a0c38584ef6bdc28823d9c72a70a414bd1bb0b7471335a0b9211"
+    },
+    "original-input-hashes-and-redactions.json": {
+      "bytes": 13810,
+      "sha256": "b5f526b7c91536603b3a2da1765ac13f77788733d96cc14a5d77b969c87a0fd3"
+    },
+    "prepare-development.py.gz": {
+      "bytes": 2028,
+      "sha256": "439004d2cc37e438f90dc3ba8f3ce6e9d1188eeacfdefa64332bc8fe9905c4c5"
+    },
+    "readonly-live-controller.py.gz": {
+      "bytes": 569,
+      "sha256": "32b33507711f5334262baabd9abae36f864dd7471a5c38da852dc2537ac2e0df"
+    },
+    "readonly-live-probe.py.gz": {
+      "bytes": 2012,
+      "sha256": "912227d9862838c8f9a2eabbc24e40b3358f4d74eab0d1ba7f97d58a005f7323"
+    },
+    "review-development.py.gz": {
+      "bytes": 1121,
+      "sha256": "ba0112b2ec5aee15dd1ce3fb0486095c0a9f2a85fe6081cfc6fa1fa44070a8c2"
+    },
+    "running-config-expected.json": {
+      "bytes": 157,
+      "sha256": "820f23a03428391b04bb980cd9cdb121ff86620ccaa953efef70fe11ee4fcc0a"
+    },
+    "select-mixed-candidate.py.gz": {
+      "bytes": 4463,
+      "sha256": "55fe82ffb01bc6bdd4c1200d9c33e229506fe6493ad0cd20c71d2303e89c4bf6"
+    },
+    "selection-rule.json": {
+      "bytes": 3058,
+      "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    "selector-historical-result.json": {
+      "bytes": 3020,
+      "sha256": "fb19e6228a040d9458e6eabd83c8a8ee84856d78de736c12c5a8a184df283208"
+    },
+    "selector-validation-receipt.json": {
+      "bytes": 1942,
+      "sha256": "fa64858f8520d49093172bf000d7169e036444d448daacfdb57fc45f76519152"
+    },
+    "started-training-app-states.accountless.json": {
+      "bytes": 851,
+      "sha256": "46d899877c8a20903aa2538860f97c6d246646c4cbae35997dbc686df2265b7c"
+    },
+    "training-bundle-inventory.json": {
+      "bytes": 2890,
+      "sha256": "6ffd24dc10d93a49a29362ae36a8fe60db536c530d33f8bd935aa6ed82a557a0"
+    },
+    "validate-mixed-selector.py.gz": {
+      "bytes": 1738,
+      "sha256": "d1f947aa868854b5768c86770942504b7e6656ff241e4126d6e955ca6c29904d"
+    },
+    "worker-serialization-check.json": {
+      "bytes": 285,
+      "sha256": "b14ba507d2c96ecf26aef071aefe72d4e9bb4e7e031b6bb01741b98b670b5392"
+    }
+  },
+  "billing_facts": {
+    "actual_or_guaranteed_job_cost_established": false,
+    "credit_lower_bound_usd": 160,
+    "free_storage_headroom_gib": 700,
+    "observed_at_utc": "2026-12-06T15:18:24.186706+00:00",
+    "participant_net_spend_limit_usd": 0,
+    "participant_whole_cycle_usage_cap_usd": 200,
+    "pending_usage_reserve_usd": 50,
+    "scope": "API identity/usage/storage observations plus participant-confirmed limits and grant; no API-enforced out-of-pocket cap claim."
+  },
+  "candidate_selected": false,
+  "export_or_forward_equivalence_established": false,
+  "final_benchmark_scored": false,
+  "monitor_observations": {
+    "100": {
+      "checked_at_utc": "2026-12-06T15:51:16.614351+00:00",
+      "effective_config_matches_cpu_proof": true,
+      "phase": "train",
+      "training_verified": false
+    },
+    "500": {
+      "checked_at_utc": "2026-12-06T15:51:15.217801+00:00",
+      "effective_config_matches_cpu_proof": true,
+      "phase": "train",
+      "training_verified": false
+    }
+  },
+  "new_development_results_produced": false,
+  "new_jobs_api_calls_or_model_calls_during_archive": 0,
+  "no_raw_case_gold_weights_tokenizer_or_training_data_archived": true,
+  "observed_training_apps": [
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-mixed-100",
+      "environment": "main",
+      "id": "ap-1QFl7JiTFU9oPqpoz2J4bh",
+      "inactive": false,
+      "running_tasks": 1,
+      "state": 1
+    },
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-mixed-500",
+      "environment": "main",
+      "id": "ap-vYQawcQTgsjrnxdY3SyD0G",
+      "inactive": false,
+      "running_tasks": 1,
+      "state": 1
+    }
+  ],
+  "plan_generation_timing": "The reviewed-plan files were generated before launch; their original filesystem timestamps and raw hashes are retained. This later archive does not independently establish earlier publication or competition priority.",
+  "plans": {
+    "100": {
+      "billing_credit_reserve_usd": 10,
+      "gpu": "H200",
+      "method": "sft-aligned",
+      "reviewed_plan_sha256": "a5f27dcf698edd2ec857d21a77b92c9c60337fd656ba66a5fabb7f96c7f5e9f1",
+      "run_name": "ledgerpay-gemma-mixed-100",
+      "steps": 100,
+      "subprocess_timeout_seconds": 1500,
+      "training_timeout_seconds": 1200,
+      "worker_timeout_seconds": 1800
+    },
+    "500": {
+      "billing_credit_reserve_usd": 20,
+      "gpu": "H200",
+      "method": "sft-aligned",
+      "reviewed_plan_sha256": "b5ded0f9c0063c6c621d5da70276ca8c8492b6d2e4194edf15be2cd828fad714",
+      "run_name": "ledgerpay-gemma-mixed-500",
+      "steps": 500,
+      "subprocess_timeout_seconds": 5100,
+      "training_timeout_seconds": 4800,
+      "worker_timeout_seconds": 5400
+    }
+  },
+  "purpose": "Reviewed mixed100/500 training launch and readiness evidence; archive created after launch, not a prelaunch freeze receipt.",
+  "resume_verified": false,
+  "runtime_source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "schema": 1,
+  "selection_rule": {
+    "commit": "87391fb364b355e8a0bf8b4404ac7999f0fcb878",
+    "path": "../ledgerpay-mixed-candidate-selection/selection-rule.json",
+    "recorded_before_launch_at_utc": "2026-12-06T15:39:04+00:00",
+    "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+  },
+  "selector_scope": "Historical 11/36 to19/36, money9/9 to7/9 demonstrates money guard rejection; historical evidence is ineligible for new mixed candidate labels. Future outputs remain absent.",
+  "status": "training_active_at_recorded_observations; completion and candidate quality not established",
+  "training_completed": false
+}

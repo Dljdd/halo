@@ -1,0 +1,28 @@
+{
+  "all_selected_apps_inactive": false,
+  "apps": [
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-mixed-100",
+      "environment": "main",
+      "id": "ap-1QFl7JiTFU9oPqpoz2J4bh",
+      "inactive": false,
+      "running_tasks": 1,
+      "state": 1
+    },
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-mixed-500",
+      "environment": "main",
+      "id": "ap-vYQawcQTgsjrnxdY3SyD0G",
+      "inactive": false,
+      "running_tasks": 1,
+      "state": 1
+    }
+  ],
+  "checked_at_utc": "2026-12-06T15:47:48.554876+00:00",
+  "collector_sha256": "6cc1cb89a742dc10713e88b4f0434df1d3b97b8ac1a6363ef95210e5190a0980",
+  "jobs_started": false,
+  "mutations_performed": false,
+  "purpose": "read_only_app_states_supplement",
+  "schema": 1,
+  "scope": "Only the two requested training apps; unrelated account app inventory omitted."
+}

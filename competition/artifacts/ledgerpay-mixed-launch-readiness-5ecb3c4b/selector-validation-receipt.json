@@ -1,0 +1,57 @@
+{
+  "exact_readiness_problems": [
+    "Independent review lacks exact candidate binding",
+    "Independent review lacks exact mixed training-source binding"
+  ],
+  "final_data_read": false,
+  "future_candidate_results_created": false,
+  "future_candidates_selected": false,
+  "historical_evidence_not_eligible_for_new_mixed_labels": true,
+  "historical_external_lookup_attempts": [
+    71,
+    72
+  ],
+  "historical_money_guard_rejected": true,
+  "historical_report_path": "/tmp/ledgerpay-mixed-selection-historical-check-final.json",
+  "historical_report_sha256": "fb19e6228a040d9458e6eabd83c8a8ee84856d78de736c12c5a8a184df283208",
+  "historical_required_money_correct": [
+    9,
+    7
+  ],
+  "historical_successes": [
+    11,
+    19
+  ],
+  "historical_ungraded_cases": [
+    0,
+    0
+  ],
+  "identical_required_case_ids_verified": true,
+  "limitations": [
+    "Future candidates remain unready until actual independent reviews bind exact candidate and mixed training source.",
+    "A terminal job failure without complete bound reports remains review_required.",
+    "No future candidate report or performance result was created."
+  ],
+  "max_file_bytes": 16777216,
+  "max_input_files": 24,
+  "max_total_bytes": 67108864,
+  "model_calls": 0,
+  "network_calls": 0,
+  "original_rule_recorded_at_utc": "2026-12-06T15:39:04+00:00",
+  "repo_files_changed": false,
+  "required_case_count": 9,
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "rule_commit": "87391fb3",
+  "rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "schema": 1,
+  "secret_scan": {
+    "available_values": 6,
+    "files": 4,
+    "matches": 0
+  },
+  "selector_path": "/tmp/ledgerpay-select-mixed-candidate.py",
+  "selector_sha256": "8c0c6f952115a384866b7257cdf1485355c35f14096fef64fa955bf930094b41",
+  "status": "historical_metrics_and_provenance_fail_closed_validated",
+  "validation_environment": "python:3.12-slim --network none"
+}

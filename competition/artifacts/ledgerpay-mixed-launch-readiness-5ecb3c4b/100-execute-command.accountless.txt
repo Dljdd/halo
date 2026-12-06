@@ -1,0 +1,1 @@
+python -m competition.ledgerpay.modal_smoke --bundle /local/ledgerpay-mixed-training-1079-aligned-v2 --run-name ledgerpay-gemma-mixed-100 --steps 100 --method sft-aligned --volume ledgerpay-private-mixed-aligned --workspace <reviewed-workspace> --billing-evidence <reviewed-billing-evidence> --expected-plan-sha256 a5f27dcf698edd2ec857d21a77b92c9c60337fd656ba66a5fabb7f96c7f5e9f1

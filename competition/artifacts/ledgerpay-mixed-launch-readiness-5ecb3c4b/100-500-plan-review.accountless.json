@@ -1,0 +1,286 @@
+{
+  "bundle_client_path": "/local/ledgerpay-mixed-training-1079-aligned-v2",
+  "bundle_host_path": "/tmp/ledgerpay-mixed-training-1079-aligned-v2",
+  "bundle_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "decision_rows": 2518,
+  "helper_files": {
+    "competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "competition/ledgerpay/model_reference.py": {
+      "bytes": 170,
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    "competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "competition/ledgerpay/run_smoke.py": {
+      "bytes": 26631,
+      "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+    },
+    "competition/ledgerpay/training_alignment.py": {
+      "bytes": 33303,
+      "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+    },
+    "competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    }
+  },
+  "jobs_launched": false,
+  "launch_order_requested": [
+    100,
+    500
+  ],
+  "network_for_planning": "disabled",
+  "profiles": {
+    "100": {
+      "billing_observed_at_utc": "2026-12-06T15:18:24.186706+00:00",
+      "client_controller_command_file": "/tmp/ledgerpay-mixed-100-controller-command.txt",
+      "credit_reserve_usd": 10,
+      "effective_runtime_commands": [
+        [
+          "halo",
+          "launch",
+          "sft",
+          "/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-100/smoke.yaml",
+          "-n",
+          "1"
+        ],
+        [
+          "halo",
+          "launch",
+          "sft",
+          "/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-100/smoke.yaml",
+          "-n",
+          "1",
+          "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-100/checkpoints/checkpoint-99"
+        ]
+      ],
+      "effective_runtime_config": {
+        "assistant_message_template": "<|turn>model\n<|channel>thought\n<channel|>",
+        "attn_implementation": "sdpa",
+        "bf16": true,
+        "chat_template": "/inputs/gemma-aligned.jinja",
+        "conversation_field": "prompt",
+        "data_seed": 0,
+        "dataloader_num_workers": 0,
+        "dataset": [
+          "/inputs/aligned-dataset"
+        ],
+        "eval_steps": 10,
+        "eval_strategy": "steps",
+        "expert_parallel_size": 1,
+        "force_chat_template": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_checkpointing": true,
+        "learning_rate": 0.0001,
+        "logging_steps": 1,
+        "lora_alpha": 32,
+        "lora_r": 16,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "lr_scheduler_type": "cosine",
+        "max_length": 4096,
+        "max_steps": 100,
+        "model_name_or_path": "google/gemma-4-26B-A4B-it",
+        "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "moe_balancing": "none",
+        "output_dir": "/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-100/checkpoints",
+        "packing": false,
+        "pad_token": "<pad>",
+        "per_device_eval_batch_size": 1,
+        "per_device_train_batch_size": 1,
+        "push_to_hub": false,
+        "remove_unused_columns": false,
+        "report_to": "none",
+        "save_only_model": false,
+        "save_steps": 1,
+        "save_strategy": "steps",
+        "save_total_limit": 2,
+        "seed": 0,
+        "test_size": null,
+        "train_on_completions_only": true,
+        "train_on_last_assistant_only": true,
+        "trust_remote_code": false,
+        "use_peft": true,
+        "warmup_steps": 2
+      },
+      "eval_steps": 10,
+      "fresh_final_checkpoint_required": 100,
+      "inner_seconds": 1200,
+      "resources": {
+        "buffer_containers": 0,
+        "cpu": [
+          8.0,
+          8.0
+        ],
+        "ephemeral_disk": 524288,
+        "gpu": "H200",
+        "include_source": false,
+        "max_containers": 1,
+        "memory": [
+          131072,
+          131072
+        ],
+        "min_containers": 0,
+        "retries": 0,
+        "scaledown_window": 2,
+        "serialized": true,
+        "single_use_containers": true,
+        "startup_timeout": 600,
+        "timeout": 1800
+      },
+      "resume_from_step": 99,
+      "reviewed_plan_document_sha256": "730c1a285a0f8278e065de89fabdd0eb66fd04b778530b5510be8944c5e4e048",
+      "reviewed_plan_file": "/tmp/ledgerpay-mixed-100-reviewed-plan.json",
+      "reviewed_plan_sha256": "a5f27dcf698edd2ec857d21a77b92c9c60337fd656ba66a5fabb7f96c7f5e9f1",
+      "run_name": "ledgerpay-gemma-mixed-100",
+      "subprocess_seconds": 1500,
+      "volume": "ledgerpay-private-mixed-aligned",
+      "worker_seconds": 1800
+    },
+    "500": {
+      "billing_observed_at_utc": "2026-12-06T15:18:24.186706+00:00",
+      "client_controller_command_file": "/tmp/ledgerpay-mixed-500-controller-command.txt",
+      "credit_reserve_usd": 20,
+      "effective_runtime_commands": [
+        [
+          "halo",
+          "launch",
+          "sft",
+          "/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-500/smoke.yaml",
+          "-n",
+          "1"
+        ],
+        [
+          "halo",
+          "launch",
+          "sft",
+          "/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-500/smoke.yaml",
+          "-n",
+          "1",
+          "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-500/checkpoints/checkpoint-499"
+        ]
+      ],
+      "effective_runtime_config": {
+        "assistant_message_template": "<|turn>model\n<|channel>thought\n<channel|>",
+        "attn_implementation": "sdpa",
+        "bf16": true,
+        "chat_template": "/inputs/gemma-aligned.jinja",
+        "conversation_field": "prompt",
+        "data_seed": 0,
+        "dataloader_num_workers": 0,
+        "dataset": [
+          "/inputs/aligned-dataset"
+        ],
+        "eval_steps": 100,
+        "eval_strategy": "steps",
+        "expert_parallel_size": 1,
+        "force_chat_template": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_checkpointing": true,
+        "learning_rate": 0.0001,
+        "logging_steps": 1,
+        "lora_alpha": 32,
+        "lora_r": 16,
+        "lora_target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "lr_scheduler_type": "cosine",
+        "max_length": 4096,
+        "max_steps": 500,
+        "model_name_or_path": "google/gemma-4-26B-A4B-it",
+        "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+        "moe_balancing": "none",
+        "output_dir": "/tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-500/checkpoints",
+        "packing": false,
+        "pad_token": "<pad>",
+        "per_device_eval_batch_size": 1,
+        "per_device_train_batch_size": 1,
+        "push_to_hub": false,
+        "remove_unused_columns": false,
+        "report_to": "none",
+        "save_only_model": false,
+        "save_steps": 1,
+        "save_strategy": "steps",
+        "save_total_limit": 2,
+        "seed": 0,
+        "test_size": null,
+        "train_on_completions_only": true,
+        "train_on_last_assistant_only": true,
+        "trust_remote_code": false,
+        "use_peft": true,
+        "warmup_steps": 2
+      },
+      "eval_steps": 100,
+      "fresh_final_checkpoint_required": 500,
+      "inner_seconds": 4800,
+      "resources": {
+        "buffer_containers": 0,
+        "cpu": [
+          8.0,
+          8.0
+        ],
+        "ephemeral_disk": 524288,
+        "gpu": "H200",
+        "include_source": false,
+        "max_containers": 1,
+        "memory": [
+          131072,
+          131072
+        ],
+        "min_containers": 0,
+        "retries": 0,
+        "scaledown_window": 2,
+        "serialized": true,
+        "single_use_containers": true,
+        "startup_timeout": 600,
+        "timeout": 5400
+      },
+      "resume_from_step": 499,
+      "reviewed_plan_document_sha256": "1ccf5ba370b605154e2aba6344c5c3da61e4108e2d97749798b81d68c72a6aa1",
+      "reviewed_plan_file": "/tmp/ledgerpay-mixed-500-reviewed-plan.json",
+      "reviewed_plan_sha256": "b5ded0f9c0063c6c621d5da70276ca8c8492b6d2e4194edf15be2cd828fad714",
+      "run_name": "ledgerpay-gemma-mixed-500",
+      "subprocess_seconds": 5100,
+      "volume": "ledgerpay-private-mixed-aligned",
+      "worker_seconds": 5400
+    }
+  },
+  "root_source_commit_observed": "996cdd3f",
+  "root_stage_receipt_sha256": "0bed6bd79be3e9ca7c607e7f7caa8f0fd2f6a98b20c5fb21af41ca081f1443f5",
+  "runtime_prefix_mask_proof_executed_by_this_prep": false,
+  "schema": 1,
+  "source_cases": 1079,
+  "source_trajectories_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "status": "prepared_only_root_review_and_native_proof_required_before_launch",
+  "train_cases": 863,
+  "train_rows": 2011,
+  "validation_cases": 216,
+  "validation_rows": 507,
+  "volume_or_account_created": false,
+  "worker_serialization_proof": {
+    "below_function_limit65536": true,
+    "deserialized_without_competition_package": true,
+    "network": "disabled",
+    "provider_jobs": 0,
+    "schema": 1,
+    "sdk": "1.7.0",
+    "worker_payload_sha256": "02ecad3f34bbe7be907143c0f19aeaf594cf6f799fb4b364770e299ca8efe7cb",
+    "worker_serialized_bytes": 23566
+  }
+}

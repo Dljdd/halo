@@ -1,0 +1,222 @@
+{
+  "account_calls": 0,
+  "ancillary_manifest_update_required": false,
+  "bundle_client_path": "/local/ledgerpay-compositional-final-inputs-5ecb3c4b",
+  "bundle_files_and_directories_read_only": true,
+  "bundle_host_path": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b",
+  "bundle_inventory": {
+    "files": {
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/baseline.py": {
+        "bytes": 11739,
+        "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+      },
+      "competition/ledgerpay/compositional.py": {
+        "bytes": 14470,
+        "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+      },
+      "competition/ledgerpay/compositional_freeze.py": {
+        "bytes": 14537,
+        "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+      },
+      "competition/ledgerpay/datasets.py": {
+        "bytes": 4899,
+        "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/evaluation.py": {
+        "bytes": 12886,
+        "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+      },
+      "competition/ledgerpay/hosted.py": {
+        "bytes": 4579,
+        "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+      },
+      "competition/ledgerpay/investigation.py": {
+        "bytes": 3208,
+        "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+      },
+      "competition/ledgerpay/merge_report.py": {
+        "bytes": 7532,
+        "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/policy.py": {
+        "bytes": 9051,
+        "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/scenarios.py": {
+        "bytes": 12183,
+        "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+      },
+      "competition/ledgerpay/serve_evaluate.py": {
+        "bytes": 65123,
+        "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+      },
+      "competition/ledgerpay/training_diagnostic.py": {
+        "bytes": 6471,
+        "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "execution_protocol.json": {
+        "bytes": 5826,
+        "sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d"
+      },
+      "frozen_eval_cases.jsonl": {
+        "bytes": 74640,
+        "sha256": "eab2d6e8a4f626be4c6d37c68810fe5258ba24a93c5334307b66122d20251848"
+      },
+      "frozen_eval_fixtures.jsonl": {
+        "bytes": 235051,
+        "sha256": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23"
+      },
+      "frozen_eval_manifest.json": {
+        "bytes": 6193,
+        "sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+      },
+      "regression/manifest.json": {
+        "bytes": 1021,
+        "sha256": "b060e8d999ca741109bdbfb2c06d5fff7a9b7996cd50bbca6f699ad1ef131224"
+      },
+      "regression/questions.jsonl": {
+        "bytes": 7778,
+        "sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+      }
+    },
+    "sha256": "63a98b19f9ad6331e1cd324275451b1a5f2145388597db31d99a4155a6d35609"
+  },
+  "candidate": "Not selected or bound here; use candidate chosen from TRAIN-only development and its completed reviewed export.",
+  "evaluation_plan_created": false,
+  "execution_protocol_regenerated": false,
+  "existing_allowlist_reader_verification": {
+    "guarded_against_final_scenario_and_canary_loaders": true,
+    "guarded_against_jsonl_text_parsing": true,
+    "jobs": 0,
+    "model_calls": 0,
+    "network_calls": 0,
+    "reader": "modal_evaluate.build_input_reader(final_evaluation,ledgerpay-compositional-v1)",
+    "source_script_sha256": "6574e84d53201a4663bd1e9d35e23dbd47ac5930a54022f5b1397ed08e01ba71",
+    "status": "passed"
+  },
+  "frozen10_sources_unchanged": {
+    "competition/ledgerpay/baseline.py": {
+      "bytes": 11739,
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "competition/ledgerpay/compositional.py": {
+      "bytes": 14470,
+      "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+    },
+    "competition/ledgerpay/compositional_freeze.py": {
+      "bytes": 14537,
+      "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+    },
+    "competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "competition/ledgerpay/evaluation.py": {
+      "bytes": 12886,
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "competition/ledgerpay/hosted.py": {
+      "bytes": 4579,
+      "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+    },
+    "competition/ledgerpay/investigation.py": {
+      "bytes": 3208,
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "competition/ledgerpay/policy.py": {
+      "bytes": 9051,
+      "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+    },
+    "competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "competition/ledgerpay/scenarios.py": {
+      "bytes": 12183,
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    }
+  },
+  "frozen_benchmark_manifest_regenerated": false,
+  "gold_or_question_items_parsed": false,
+  "gold_or_question_items_printed": false,
+  "jobs": 0,
+  "model_calls": 0,
+  "opaque_files_byte_equal_to_original": {
+    "execution_protocol.json": {
+      "bytes": 5826,
+      "sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d"
+    },
+    "frozen_eval_cases.jsonl": {
+      "bytes": 74640,
+      "sha256": "eab2d6e8a4f626be4c6d37c68810fe5258ba24a93c5334307b66122d20251848"
+    },
+    "frozen_eval_fixtures.jsonl": {
+      "bytes": 235051,
+      "sha256": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23"
+    },
+    "frozen_eval_manifest.json": {
+      "bytes": 6193,
+      "sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+    },
+    "regression/manifest.json": {
+      "bytes": 1021,
+      "sha256": "b060e8d999ca741109bdbfb2c06d5fff7a9b7996cd50bbca6f699ad1ef131224"
+    },
+    "regression/questions.jsonl": {
+      "bytes": 7778,
+      "sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+    }
+  },
+  "original_bundle_not_modified": true,
+  "prepared_at_utc": "2026-12-06T15:49:50.396154+00:00",
+  "protocol": {
+    "canary_episodes_per_model": 72,
+    "canary_unique_questions": 24,
+    "episodes_per_model": 216,
+    "historical_original_manifest_budget_unchanged": 216,
+    "inference_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "maximum_investigation_actions_per_model": 648,
+    "maximum_total_actions_per_model": 720,
+    "passes": 3,
+    "unique_cases_per_model": 72
+  },
+  "runtime_files_changed_from_a978": [
+    "competition/ledgerpay/serve_evaluate.py",
+    "competition/ledgerpay/training_preflight.py"
+  ],
+  "same_ordered_pool_static_proof": {
+    "case_pool_data_loaded": false,
+    "metadata_contract_identical_for_each_pass": true,
+    "opaque_sentinel_identity_repeated": true,
+    "static_return_expression": "manifest, execution, tuple((seed, pool) for seed in COMPOSITIONAL_SEEDS)",
+    "verified": true
+  },
+  "schema": 1,
+  "source_git_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "source_runtime_equal_to_current_root": true,
+  "verification_scope": "Raw case/fixture/question files copied and hashed only, never parsed. Only existing manifests/execution metadata and runtime source AST inspected."
+}
