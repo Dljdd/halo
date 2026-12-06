@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="source-sha256" content="4e6efb3bb5fbfc7f2d1f8a1b4880c638c67b1d8927eb6bb0dfdd40b36eeb9def">
+<meta name="source-sha256" content="64ca689068b5c729ffa90aa03b8a77f8be9da0f5709c9dee7c3c40197d6f0d6d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="LedgerPay competition writeup. Draft for participant review.">
 <title>LedgerPay payment investigations | Halo Competition</title>
@@ -40,7 +40,7 @@ blockquote{margin:1.5rem 0;padding:.3rem 1.3rem;border-left:3px solid var(--acce
 <aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections"><ol class="toc"><li><a href="#problem">Problem</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li><a href="#training-status">Training status</a></li><li><a href="#results">Results</a></li><li><a href="#reproduction">Reproduction</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#limits-and-release-work">Limits and release work</a></li></ol></nav><p class="sidebar-note">Participant review<br><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Markdown source</a></p></aside>
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile"><ol class="toc"><li><a href="#problem">Problem</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li><a href="#training-status">Training status</a></li><li><a href="#results">Results</a></li><li><a href="#reproduction">Reproduction</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#limits-and-release-work">Limits and release work</a></li></ol></nav></details>
 <article><h1 id="ledgerpay-payment-investigations">LedgerPay payment investigations</h1>
-<p>Draft for review. No Halo-trained checkpoint or model improvement is claimed.</p>
+<p>Draft for review. A Halo-trained candidate is stored privately. Its matched model comparison is pending.</p>
 <p>Team lead: @Dljdd</p>
 <h2 id="problem">Problem</h2>
 <p>A pending internal status does not establish whether a payment failed. Provider acceptance,
@@ -77,10 +77,27 @@ failed or omitted groups explicitly.</p>
 <h2 id="training-status">Training status</h2>
 <p>The candidate model is <code>google/gemma-4-26B-A4B-it</code>, pinned to revision
 <code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code>. Candidate SFT and offline GRPO recipes use attention
-LoRA with rank 16. A bounded SFT smoke run completed two steps on an H200 and replayed the last
-step from its checkpoint. The saved adapter, optimizer, scheduler and RNG files pass structural
-checks; training and validation losses are finite. This resume check does not establish bitwise
-equivalence. A longer candidate experiment, serving and matched evaluation remain pending.</p>
+LoRA with rank 16, alpha 32 and dropout 0.05. A two-step SFT smoke run completed on an H200 and
+replayed its last step from checkpoint one. A separate 20-step candidate then completed and replayed
+step twenty from checkpoint nineteen. The saved adapter, optimizer, scheduler and RNG files pass
+structural checks, and the resume logs record restoration of all 230 attention adapter tensors.
+This resume check does not establish bitwise equivalence.</p>
+<p>The 600 demonstrations split into 540 training and 60 validation rows. The actual Halo collator
+checked every row and a ragged batch: all 1,400 assistant actions, including lookup and final
+actions, retain labels; system, user and padding tokens do not. The final recorded training loss is
+0.46749764680862427 and validation loss is 0.4095572829246521. These losses concern training families
+and do not establish performance on held-out payment families.</p>
+<p>The candidate is backed up privately at <code>dylowisp/ledgerpay-gemma4-halo</code>, revision
+<code>6f8f43ba85e9a566a2c102bb64b9492deaae1c80</code>. Before evaluating, stock Halo merged its adapters into
+the pinned base on CPU. Complete shard hashes and structural checks passed for 1,013 tensors.
+The merged weights remain on a private Modal Volume; successful export alone does not establish
+serving correctness. This merge also preserves the model's shared K/V attention behavior, which
+requires more care than loading its raw attention adapters into an inference server.</p>
+<p>See the <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-sft20/summary.json">training evidence</a>,
+<a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-collator-proof/result.json">actual collator proof</a> and
+<a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-export20/summary.json">export evidence</a>. The first export attempt rejected
+Modal's mount-root alias before merging. The corrected check trusts that explicit root alias
+while rejecting symlinks and escapes beneath it; the retry succeeded.</p>
 <p>The <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-training.md">training guide</a> describes the candidate workflow and
 its resource assumptions. Machine and local artifact checks fail when required evidence is missing.
 They do not certify that a model was trained or that it can be served.</p>
@@ -88,9 +105,15 @@ They do not certify that a model was trained or that it can be served.</p>
 <p>Current measurements are engineering diagnostics and scorer calibration. Historical artifacts
 retain the earlier protocol's failures. The newer protocol and case mix are different, so those
 runs do not form a before-and-after model comparison.</p>
-<p>The final result requires a Halo-trained checkpoint and base/trained evaluation on identical
-case contracts, generation settings and at least three seeds. Those comparison fields remain empty
-in the submission manifest.</p>
+<p>The final result requires base/trained evaluation on identical case contracts, generation settings
+and at least three seeds. The 20-step candidate was selected before scoring the held-out families.
+The comparison fields remain empty in the submission manifest until that run completes.</p>
+<p>The serving comparison uses seeds 101, 202 and 303, with 24 frozen payment cases per seed. Both
+models use the same pinned tokenizer, nonthinking template, temperature zero, 768-token response
+limit and request budget. Failures remain in the denominator. A separate canary uses the first
+24 anatomy test questions from <code>cais/mmlu</code>, revision
+<code>c30699e8356da336a370243923dbaf21066bb9fe</code>, repeated at the same three seeds. It is a narrow
+regression check with 24 unique questions, not full MMLU or 72 independent questions.</p>
 <h2 id="reproduction">Reproduction</h2>
 <p>From the repository root, in the appropriate Python or Halo container:</p>
 <pre><code class="language-bash">python -m unittest discover -s competition/ledgerpay/tests
@@ -104,7 +127,9 @@ the same command for each side:</p>
   --count 24 --seed 101 --request-limit 72 --output /tmp/ledgerpay-halo/evaluation.json
 </code></pre>
 <p>Repeat with seeds 202 and 303. Hosted provider aliases do not establish that the exact pinned
-checkpoint was served. The final comparison must verify that identity separately.</p>
+checkpoint was served. The <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-evaluation.md">bounded serving guide</a>
+describes the model identity, complete shard hashes, tokenizer and frozen-case checks for the
+matched comparison.</p>
 <h2 id="platforms-used">Platforms used</h2>
 <p>OpenRouter serves hosted Gemma diagnostics and candidate generation. Its request traces retain
 generation settings, returned model identifiers, token usage and provider-reported cost.</p>
@@ -115,17 +140,23 @@ establish that a model was optimized with those rewards; a Halo RL run is still 
 <code>dylowisp/ledgerpay-halo-incidents</code>, revision <code>90afbef169f8d8665c27ef5c2199167fffa60baa</code>.
 The uploaded file hashes match the Hub's remote digests. Frozen evaluation fixtures match the
 three existing diagnostic contracts. Hidden lookup stores and references remain evaluator-only data.
-A private Modal runner prepares a bounded H200
-training and resume check using the pinned stock Halo image. Its input review, resource limits
-and artifact inventory have offline coverage. The completed smoke adapter and resume state are
-stored privately on Hugging Face with remote file digests checked. No public artifact upload has occurred.
-The successful Modal smoke run used one H200 for 367.823447 seconds including startup checks,
-model loading, training and resume. Final billed cost remains unmeasured.</p>
+Modal ran the two-step smoke, the 20-step candidate and both resume checks on one H200 per job,
+plus the actual collator proof and streaming merge on CPU. One earlier request was rejected for
+insufficient ephemeral disk, and the first merge attempt stopped at its source-path check.
+The successful smoke runtime was 367.823447 seconds, including model loading, training and resume.
+At 10:30:46 UTC on 6 December 2026, the cumulative account summary reported $2.03510280 metered
+usage and $0 billed after credit and network-allowance adjustments. That snapshot includes several
+jobs and is not the final cost of the comparison. Usage is bounded by the workspace's $200 usage
+limit and the participant-confirmed $0 spend limit. No public artifact upload has occurred.</p>
+<p>Third-party materials are the pinned Gemma base, stock Halo 1.3.0 and vLLM 0.32.0 images, and the
+MIT-licensed MMLU anatomy questions. The canary manifest records source and transformation hashes.
+MMLU is described in <a href="https://arxiv.org/abs/2009.03300">Measuring Massive Multitask Language Understanding</a>;
+its dataset card also requests citation of <a href="https://arxiv.org/abs/2008.02275">Aligning AI With Shared Human Values</a>.</p>
 <h2 id="limits-and-release-work">Limits and release work</h2>
 <p>The incidents are synthetic and do not establish production reliability. Fees are expressed in the
 same asset units as their leg. Chain conflicts use conservative handling. White Circle calibration
 covers the listed fictional examples; its accuracy in production remains unmeasured.</p>
-<p>The public release still needs a verified checkpoint, dataset and model cards, matched evaluation,
+<p>The public release still needs matched evaluation, reviewed dataset and model cards,
 a public Hugging Face Space or Lovable writeup, the required X post and the final public-fork commit.
 Publication follows participant review.</p>
 </article>
