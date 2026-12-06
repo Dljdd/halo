@@ -1,0 +1,380 @@
+{
+  "alignment_runtime_proof": {
+    "actor_marker_examples": [
+      {
+        "decision_index": 0,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          653,
+          654,
+          655,
+          656,
+          657,
+          658,
+          659
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 1,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1157,
+          1158,
+          1159,
+          1160,
+          1161,
+          1162,
+          1163
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 2,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          877,
+          878,
+          879,
+          880,
+          881,
+          882,
+          883
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 3,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1445,
+          1446,
+          1447,
+          1448,
+          1449,
+          1450,
+          1451
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      }
+    ],
+    "actor_marker_token_count": 7,
+    "actor_marker_token_ids": [
+      105,
+      4368,
+      107,
+      100,
+      45518,
+      107,
+      101
+    ],
+    "case_disjoint": true,
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "decision_rows": 1118,
+    "generation_or_scoring_api_calls": false,
+    "gpu_config_sha256": "d8b181d8cdbfc895296bacd37bb5c6abf631ec828ef1ab1df503c590803d5656",
+    "gpu_used": false,
+    "historical_turns_unchanged": true,
+    "maximum_sequence_tokens": 2083,
+    "model_quality_validated": false,
+    "native_include_marker": true,
+    "original_gpu_bf16": true,
+    "packages": {
+      "datasets": "5.0.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 7826,
+      "batch_size": 4,
+      "decision_rows": 1118,
+      "history_tokens_masked": 1202382,
+      "json_tokens_supervised": 101355,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 438665,
+      "passed": true,
+      "terminators_supervised": 1118
+    },
+    "passed": true,
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 7826,
+      "batch_size": 1,
+      "decision_rows": 1118,
+      "history_tokens_masked": 1202382,
+      "json_tokens_supervised": 101355,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 1118
+    },
+    "schema": 1,
+    "scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+    "split_case_counts": {
+      "test": 96,
+      "train": 383
+    },
+    "split_row_counts": {
+      "test": 230,
+      "train": 888
+    },
+    "stock_completion_policy_sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987",
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "tokenizer_files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "verifier_sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+    "weights_loaded": false
+  },
+  "commands": [
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpay-gemma-aligned-100/smoke.yaml",
+      "-n",
+      "1"
+    ],
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpay-gemma-aligned-100/smoke.yaml",
+      "-n",
+      "1",
+      "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpay-gemma-aligned-100/checkpoints/checkpoint-99"
+    ]
+  ],
+  "filesystem": "overlay",
+  "finished_at": "2026-12-06T12:52:14.498785+00:00",
+  "method": "sft-aligned",
+  "preflight": {
+    "capacity": {
+      "available_ram_gib": 127.68,
+      "free_scratch_gib": 512.0,
+      "passed": true,
+      "planning_minimum_disk_gib": 180,
+      "planning_minimum_ram_gib": 96
+    },
+    "cuda": {
+      "observed": {
+        "cuda": true,
+        "free_bytes": 149572157440,
+        "halo_version": "1.3.0",
+        "name": "NVIDIA H200",
+        "total_bytes": 150123511808
+      },
+      "passed": true,
+      "planning_minimum_free_gib": 72
+    },
+    "dataset": {
+      "case_group_split_verified": true,
+      "passed": true,
+      "row_count": 1118,
+      "runtime_mask_proof_executed": false,
+      "semantic_arrow_rows_checked": true,
+      "split_case_counts": {
+        "test": 96,
+        "train": 383
+      },
+      "split_row_counts": {
+        "test": 230,
+        "train": 888
+      },
+      "token_lengths_checked": false
+    },
+    "model_access": {
+      "passed": true,
+      "status": 200
+    }
+  },
+  "publication_performed": false,
+  "served_or_merged_verified": false,
+  "source": {
+    "files": {
+      "aligned-dataset/dataset_dict.json": {
+        "bytes": 29,
+        "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362"
+      },
+      "aligned-dataset/test/data-00000-of-00001.arrow": {
+        "bytes": 746208,
+        "sha256": "ad601cc58d68949c16bf79148ba2d9efbab9be6f0a9b5ad0ccf51df9e37ab4c6"
+      },
+      "aligned-dataset/test/dataset_info.json": {
+        "bytes": 341,
+        "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+      },
+      "aligned-dataset/test/state.json": {
+        "bytes": 247,
+        "sha256": "6277ae179e22dff0cde0e4ec21549adc8fc7d31e505f0ae561c44804e4fbee9f"
+      },
+      "aligned-dataset/train/data-00000-of-00001.arrow": {
+        "bytes": 2853608,
+        "sha256": "81b70952add6bce05751351c0a6ec06720c17f7c1d78f9cb62e89cef7c3948e1"
+      },
+      "aligned-dataset/train/dataset_info.json": {
+        "bytes": 341,
+        "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+      },
+      "aligned-dataset/train/state.json": {
+        "bytes": 247,
+        "sha256": "92038b974397e3322eb74434f5a6679dee291573b8f7f56c495cae0277595d44"
+      },
+      "alignment-manifest.json": {
+        "bytes": 75786,
+        "sha256": "2194013de8030f194446a636f73d623edea5d2b4ea692a4d3577eff6bea844f4"
+      },
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/run_smoke.py": {
+        "bytes": 26998,
+        "sha256": "49da766392689743e5c5e8222015454cf868a9d4ba26ae50c57e46bd1665ffcf"
+      },
+      "competition/ledgerpay/training_alignment.py": {
+        "bytes": 33303,
+        "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 21844,
+        "sha256": "d9e540530d16f064738ae931a0527a270ff50fc79855741055bfef6f72ebbc09"
+      },
+      "gemma-aligned.jinja": {
+        "bytes": 18808,
+        "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+      },
+      "gemma-smoke.yaml": {
+        "bytes": 1366,
+        "sha256": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956"
+      },
+      "source-trajectories.jsonl": {
+        "bytes": 2018101,
+        "sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94"
+      }
+    },
+    "sha256": "203e4278b0cdf0049f1e85bacda2c97b04b5ad5fceeb5d80487ded10048cf5c0"
+  },
+  "started_at": "2026-12-06T12:38:43.117744+00:00",
+  "status": "complete",
+  "steps": 100,
+  "training_verified": true
+}

@@ -1,0 +1,26 @@
+{
+  "actual_modal_plan_equals_reviewed_plan": true,
+  "alignment_proof_equals_root_review": true,
+  "all_actual_checkpoint_file_bytes_match_reviewed_inventory": true,
+  "bundle_inventory_sha256": "203e4278b0cdf0049f1e85bacda2c97b04b5ad5fceeb5d80487ded10048cf5c0",
+  "checkpoint_file_count": 11,
+  "checkpoint_inventory_sha256": "32b0b7ac852407fde40c4d5df09e1e391ebffa1298495bf29217eb796d845fc9",
+  "dataset_upload_alignment_manifest_binding_verified": true,
+  "exact_four_sidecars_verified": [
+    "alignment-manifest.json",
+    "alignment-proof.json",
+    "metadata.json",
+    "smoke.yaml"
+  ],
+  "gpu_config_sha256": "d8b181d8cdbfc895296bacd37bb5c6abf631ec828ef1ab1df503c590803d5656",
+  "metadata_source_equals_reviewed_bundle": true,
+  "model_task_quality_verified": false,
+  "provider_app_id": "ap-ONGn30ZNsxZ60QoNynRRXs",
+  "provider_app_id_source": "supplied root-verified training review; no new provider request",
+  "provider_calls": 0,
+  "reviewed_plan_sha256": "76fbda988d18fb1fcb3bd2356be4a38ee4f75611e590c45fe5265a0890b92430",
+  "schema": 1,
+  "source_trajectory_sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94",
+  "status": "verified",
+  "verification_script_sha256": "d8f6ade90c459087221d9057f975cc8ec7e2d3d0044a787bf28c9cd23db193c2"
+}

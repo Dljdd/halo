@@ -1,0 +1,233 @@
+{
+  "actor_marker_examples": [
+    {
+      "decision_index": 0,
+      "decoded": [
+        "<|turn>",
+        "model",
+        "\n",
+        "<|channel>",
+        "thought",
+        "\n",
+        "<channel|>"
+      ],
+      "labels": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ],
+      "positions": [
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659
+      ],
+      "token_ids": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ]
+    },
+    {
+      "decision_index": 1,
+      "decoded": [
+        "<|turn>",
+        "model",
+        "\n",
+        "<|channel>",
+        "thought",
+        "\n",
+        "<channel|>"
+      ],
+      "labels": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ],
+      "positions": [
+        1157,
+        1158,
+        1159,
+        1160,
+        1161,
+        1162,
+        1163
+      ],
+      "token_ids": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ]
+    },
+    {
+      "decision_index": 2,
+      "decoded": [
+        "<|turn>",
+        "model",
+        "\n",
+        "<|channel>",
+        "thought",
+        "\n",
+        "<channel|>"
+      ],
+      "labels": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ],
+      "positions": [
+        877,
+        878,
+        879,
+        880,
+        881,
+        882,
+        883
+      ],
+      "token_ids": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ]
+    },
+    {
+      "decision_index": 3,
+      "decoded": [
+        "<|turn>",
+        "model",
+        "\n",
+        "<|channel>",
+        "thought",
+        "\n",
+        "<channel|>"
+      ],
+      "labels": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ],
+      "positions": [
+        1445,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1451
+      ],
+      "token_ids": [
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ]
+    }
+  ],
+  "actor_marker_token_count": 7,
+  "actor_marker_token_ids": [
+    105,
+    4368,
+    107,
+    100,
+    45518,
+    107,
+    101
+  ],
+  "case_disjoint": true,
+  "cpu_proof_only_override": {
+    "use_cpu": true
+  },
+  "decision_rows": 1118,
+  "generation_or_scoring_api_calls": false,
+  "gpu_config_sha256": "d8b181d8cdbfc895296bacd37bb5c6abf631ec828ef1ab1df503c590803d5656",
+  "gpu_used": false,
+  "historical_turns_unchanged": true,
+  "maximum_sequence_tokens": 2083,
+  "model_quality_validated": false,
+  "native_include_marker": true,
+  "original_gpu_bf16": true,
+  "packages": {
+    "datasets": "5.0.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "padding_batch": {
+    "actor_marker_tokens_supervised": 7826,
+    "batch_size": 4,
+    "decision_rows": 1118,
+    "history_tokens_masked": 1202382,
+    "json_tokens_supervised": 101355,
+    "ownership_mismatches": 0,
+    "padding_tokens_masked": 438665,
+    "passed": true,
+    "terminators_supervised": 1118
+  },
+  "passed": true,
+  "production_and_training_prefix_byte_and_token_equal": true,
+  "production_batch": {
+    "actor_marker_tokens_supervised": 7826,
+    "batch_size": 1,
+    "decision_rows": 1118,
+    "history_tokens_masked": 1202382,
+    "json_tokens_supervised": 101355,
+    "ownership_mismatches": 0,
+    "padding_tokens_masked": 0,
+    "passed": true,
+    "terminators_supervised": 1118
+  },
+  "schema": 1,
+  "scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+  "split_case_counts": {
+    "test": 96,
+    "train": 383
+  },
+  "split_row_counts": {
+    "test": 230,
+    "train": 888
+  },
+  "stock_completion_policy_sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987",
+  "supervision_contract": "native_final_assistant_marker_json_terminator",
+  "tokenizer_files": {
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+    "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+  },
+  "verifier_sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+  "weights_loaded": false
+}
