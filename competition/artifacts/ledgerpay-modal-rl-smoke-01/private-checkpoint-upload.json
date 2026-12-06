@@ -1,0 +1,70 @@
+{
+  "checked_at_utc": "2026-12-06T11:07:05.227336+00:00",
+  "files": {
+    "README.md": {
+      "bytes": 1102,
+      "sha256": "2d6ca0482c12ff98895c600ad16330fea03a5381bcfe6fbb50bddd7b4c61ff84"
+    },
+    "checkpoint-2/README.md": {
+      "bytes": 5232,
+      "sha256": "45914952e0b730404cd8bb67d921710b89b6da679354e61fa14906911fd2078f"
+    },
+    "checkpoint-2/adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "checkpoint-2/adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "4aca131a7409a98ca47d03ac47b63030e9deeb08d612d36c0e3a634956166635"
+    },
+    "checkpoint-2/chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "checkpoint-2/optimizer.pt": {
+      "bytes": 46115595,
+      "sha256": "c72906bb51011980822a43558cbfd1594fa9093a762559f5abb05bdd23bf8816"
+    },
+    "checkpoint-2/processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "checkpoint-2/rng_state.pth": {
+      "bytes": 14581,
+      "sha256": "4684d51fc75f779aa7923c633e4c75a716ac73280dc8e9335cb1439e364bde19"
+    },
+    "checkpoint-2/scheduler.pt": {
+      "bytes": 1465,
+      "sha256": "9f7977ae8da4ee325134df8132269c5675a5564d48b0b5cfae162fc0c802dc4b"
+    },
+    "checkpoint-2/tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "checkpoint-2/tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "checkpoint-2/trainer_state.json": {
+      "bytes": 8127,
+      "sha256": "769b98f4b2a781faa1f75ac76b17d94bf85ed66dde1b577b20a6b374a5ce3dd4"
+    },
+    "executed_recipe.json": {
+      "bytes": 1382,
+      "sha256": "14926f70d7383166d5a0d6ec5600d327f8bcfa14083c0b0d9bb15bc54035b832"
+    },
+    "training_provenance.json": {
+      "bytes": 25391,
+      "sha256": "11de784f53649f54d91722b5297755271bc8ac245d6636b71a17d73c0e0249ec"
+    }
+  },
+  "primary_candidate": false,
+  "private": true,
+  "public_upload": false,
+  "purpose": "private_fresh_base_RL2_resume_smoke_storage",
+  "quality_gain_claimed": false,
+  "remote_integrity_verified": true,
+  "repository": "dylowisp/ledgerpay-gemma4-halo-rl-smoke",
+  "revision": "6015b2fd973a4d45b1e28d807708169347b1bf47",
+  "uploaded": true
+}

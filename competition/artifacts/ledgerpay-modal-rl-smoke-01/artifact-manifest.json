@@ -1,0 +1,57 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2054,
+      "sha256": "8387172ffcaa52d82ff8c99198a01eb3b35f8572951c75500e65e35d54772e9c"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "metadata.json": {
+      "bytes": 2399,
+      "sha256": "6f151ac6889c09a4264043959714c5d89f10f3c085603bd1ca89f88aaacbee77"
+    },
+    "modal-plan.json": {
+      "bytes": 3805,
+      "sha256": "cb2b73eae7440027257584f7aabefd5f20fa3c97f29d0b61d34c548f7f5e20d9"
+    },
+    "private-checkpoint-upload.json": {
+      "bytes": 2506,
+      "sha256": "702de7331c7fcdfa8ce2dd8835cb0b9e0ceb272a2e9ab4a7c9772959e452e201"
+    },
+    "private-model-card.md": {
+      "bytes": 1102,
+      "sha256": "2d6ca0482c12ff98895c600ad16330fea03a5381bcfe6fbb50bddd7b4c61ff84"
+    },
+    "resume.log.gz": {
+      "bytes": 14490,
+      "sha256": "7b5a4a688896accee406688869b6f0139aaed7261d0994d623430d73a45618c4"
+    },
+    "smoke.yaml": {
+      "bytes": 1382,
+      "sha256": "14926f70d7383166d5a0d6ec5600d327f8bcfa14083c0b0d9bb15bc54035b832"
+    },
+    "summary.json": {
+      "bytes": 25630,
+      "sha256": "a27c30f2fc0823e7881a433152a67fb6fb8c138ab1770bf8a1b4a0156691dcfa"
+    },
+    "train.log.gz": {
+      "bytes": 15198,
+      "sha256": "e9ff702d571d936eccc6b4fed249fd9c43c3af0e688cb5c59532a7a0c979da44"
+    },
+    "trainer_state.json": {
+      "bytes": 8127,
+      "sha256": "769b98f4b2a781faa1f75ac76b17d94bf85ed66dde1b577b20a6b374a5ce3dd4"
+    },
+    "upload.py": {
+      "bytes": 2602,
+      "sha256": "3cc91ae28594d36660a10b2c70ff3efa3b2ff5e046817c8a1f320d7ea5290c15"
+    },
+    "verify.py": {
+      "bytes": 5392,
+      "sha256": "503b831f24f1a02626c4c95d4653b4c2745d86f5ffc2dda49c39d28c34cb698e"
+    }
+  },
+  "schema": 1
+}

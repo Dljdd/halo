@@ -1,0 +1,81 @@
+{
+  "commands": [
+    [
+      "/usr/bin/python",
+      "scripts/training/grpo/offline.py",
+      "/tmp/ledgerpay-smoke/ledgerpay-gemma-rl-smoke-01/smoke.yaml"
+    ],
+    [
+      "/usr/bin/python",
+      "scripts/training/grpo/offline.py",
+      "/tmp/ledgerpay-smoke/ledgerpay-gemma-rl-smoke-01/smoke.yaml",
+      "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpay-gemma-rl-smoke-01/checkpoints/checkpoint-1"
+    ]
+  ],
+  "filesystem": "overlay",
+  "finished_at": "2026-12-06T11:01:04.816753+00:00",
+  "method": "offline-grpo",
+  "preflight": {
+    "capacity": {
+      "available_ram_gib": 127.89,
+      "free_scratch_gib": 512.0,
+      "passed": true,
+      "planning_minimum_disk_gib": 180,
+      "planning_minimum_ram_gib": 96
+    },
+    "cuda": {
+      "observed": {
+        "cuda": true,
+        "free_bytes": 149572157440,
+        "halo_version": "1.3.0",
+        "name": "NVIDIA H200",
+        "total_bytes": 150123511808
+      },
+      "passed": true,
+      "planning_minimum_free_gib": 72
+    },
+    "dataset": {
+      "degenerate_group_count": 24,
+      "informative_group_count": 12,
+      "passed": true,
+      "row_count": 36,
+      "token_lengths_checked": false,
+      "usable_row_count": 12
+    },
+    "model_access": {
+      "passed": true,
+      "status": 200
+    }
+  },
+  "publication_performed": false,
+  "served_or_merged_verified": false,
+  "source": {
+    "files": {
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/run_smoke.py": {
+        "bytes": 17070,
+        "sha256": "dbb4a55c81d0efd6ad73e2fe7f22e1703df1f32f85f7a4cc96da46209a3a93e1"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 18523,
+        "sha256": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a"
+      },
+      "gemma-smoke.yaml": {
+        "bytes": 1297,
+        "sha256": "11b5c4a8d999ddbb9707b211c5c2efb8249d8247fd5e5817954cc18ef1856323"
+      },
+      "offline-grpo.jsonl": {
+        "bytes": 232577,
+        "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0"
+      }
+    },
+    "sha256": "cc10124286ff66ccc7825a2d2be83885fe3a1ed1ab000a257d3f1d4c852c80d0"
+  },
+  "started_at": "2026-12-06T10:55:14.005729+00:00",
+  "status": "complete",
+  "steps": 2,
+  "training_verified": true
+}
