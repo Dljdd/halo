@@ -78,7 +78,8 @@ weight behavior; the [export guide](ledgerpay-export.md) explains the constraint
 Use the digest-pinned vLLM image from the [evaluation guide](ledgerpay-evaluation.md),
 with the same scratch directory mounted at the same absolute path. Preserve its
 `PYTHONPATH=/opt/vllm_patches:/opt/nccl_compat` prefixes and set
-`VLLM_SERVER_DEV_MODE=0`. Carry `LEDGERPAY_SCRATCH`, `HF_HOME` and the two
+`VLLM_SERVER_DEV_MODE=1` for the private server-info identity checks. Keep this
+development server on loopback within the evaluation job. Carry `LEDGERPAY_SCRATCH`, `HF_HOME` and the two
 `HF_HUB_DISABLE_*` settings into both containers. The Halo image and serving image contain different
 dependencies; install nothing in either. In the serving container, set the model
 and alias for one phase:

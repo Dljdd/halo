@@ -240,7 +240,7 @@ def evaluation_plan(
         "minimum_free_local_disk_gib": 180,
         "environment": {
             "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat:/inputs",
-            "VLLM_SERVER_DEV_MODE": "0",
+            "VLLM_SERVER_DEV_MODE": "1",
             "PYTHONDONTWRITEBYTECODE": "1",
         },
         "model": MODEL,

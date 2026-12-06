@@ -111,7 +111,7 @@ package or stock environment evaluator. It provides `python3` without a `python`
 executable, which Modal's function registration requires. The driver adds that
 missing alias to the existing interpreter, then installs only Modal 1.7.0
 as described in [Serving with vLLM](modal.md#serving-with-vllm), clears the
-entrypoint, disables development routes and preserves
+entrypoint, enables the server-info development route for private identity verification and preserves
 `/opt/vllm_patches:/opt/nccl_compat` before `/inputs` in `PYTHONPATH`.
 The NCCL compatibility namespace is the image's small pickle shim. No Halo or
 TRL installation is added.
@@ -121,7 +121,8 @@ reports Volume mounts at `/reports`. The SDK's `/merged` mount alias is resolved
 once; every descendant must remain inside that mount without another symlink.
 The runtime verifies every merged file
 against reviewed provenance and copies the model to local ephemeral disk.
-Servers bind only loopback. Base and trained phases use the same frozen cases
+Development routes, including server information, remain inside this single private job:
+servers bind only loopback and no web endpoint is created. Base and trained phases use the same frozen cases
 and seeds, and each server is stopped before the next one starts.
 
 Only a runtime summary with `status: complete` and `comparison_complete: true`

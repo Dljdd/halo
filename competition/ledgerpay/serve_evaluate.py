@@ -233,6 +233,8 @@ def server_environment(scratch: Path) -> dict:
         key: value for key, value in os.environ.items() if not re.search(r"(?:TOKEN|SECRET|API_KEY|CREDIT_CODE)", key)
     }
     paths = environment.get("PYTHONPATH", "").split(":")
+    if environment.get("VLLM_SERVER_DEV_MODE") != "1":
+        raise ValueError("Private loopback identity verification requires the server-info route")
     if paths[:2] != ["/opt/vllm_patches", "/opt/nccl_compat"]:
         raise ValueError("Preserve the pinned image PYTHONPATH patches and NCCL compatibility shim")
     if "/inputs" not in paths:
@@ -247,7 +249,7 @@ def server_environment(scratch: Path) -> dict:
 
 
 def _get(path: str) -> dict:
-    with build_opener(ProxyHandler({}), RejectRedirects()).open(Request(URL + path), timeout=5) as response:
+    with build_opener(ProxyHandler({}), RejectRedirects()).open(Request(URL + path), timeout=30) as response:
         value = json.load(response)
     if not isinstance(value, dict):
         raise ValueError("Serving identity response must be a JSON object")

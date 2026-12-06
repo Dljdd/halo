@@ -272,6 +272,7 @@ class ServingRuntimeTests(unittest.TestCase):
         self.assertEqual(REVISION, base[base.index("--revision") + 1])
         self.assertNotIn("--enable-lora", trained)
         for command in (base, trained):
+            self.assertEqual("127.0.0.1", command[command.index("--host") + 1])
             self.assertIn("--no-enable-log-requests", command)
             self.assertNotIn("--disable-log-requests", command)
         for flag in (
@@ -289,6 +290,7 @@ class ServingRuntimeTests(unittest.TestCase):
             os.environ,
             {
                 "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat:/inputs",
+                "VLLM_SERVER_DEV_MODE": "1",
                 "OPENAI_API_KEY": "test-credential",
                 "MODAL_TOKEN_SECRET": "private",
             },
@@ -297,8 +299,16 @@ class ServingRuntimeTests(unittest.TestCase):
         self.assertNotIn("OPENAI_API_KEY", environment)
         self.assertNotIn("MODAL_TOKEN_SECRET", environment)
         self.assertEqual("/opt/vllm_patches:/opt/nccl_compat:/inputs", environment["PYTHONPATH"])
-        with patch.dict(os.environ, {"PYTHONPATH": "/inputs"}), self.assertRaisesRegex(ValueError, "PYTHONPATH"):
+        with (
+            patch.dict(os.environ, {"PYTHONPATH": "/inputs", "VLLM_SERVER_DEV_MODE": "1"}),
+            self.assertRaisesRegex(ValueError, "PYTHONPATH"),
+        ):
             server_environment(self.root)
+
+    def test_private_identity_route_must_be_enabled(self):
+        with patch.dict(os.environ, {"VLLM_SERVER_DEV_MODE": "0"}, clear=True):
+            with self.assertRaisesRegex(ValueError, "server-info route"):
+                server_environment(self.root)
 
     def test_cleanup_kills_stubborn_worker_after_leader_exits(self):
         pidfile = self.root / "child.pid"
