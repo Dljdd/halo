@@ -1,0 +1,459 @@
+"""Review or submit one private, bounded Gemma base-versus-trained serving evaluation."""
+
+import argparse
+import ast
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import UTC, datetime, timedelta
+from pathlib import Path, PurePosixPath
+
+from competition.ledgerpay.modal_smoke import billing_evidence, build_failure_writer
+from competition.ledgerpay.training_preflight import MODEL, REVISION
+
+IMAGE = "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
+RESOURCE_PARAMETERS = (
+    ("gpu", "H200"),
+    ("cpu", (8.0, 8.0)),
+    ("memory", (131072, 131072)),
+    ("ephemeral_disk", 524288),
+    ("timeout", 3600),
+    ("startup_timeout", 600),
+    ("retries", 0),
+    ("max_containers", 1),
+    ("min_containers", 0),
+    ("buffer_containers", 0),
+    ("scaledown_window", 2),
+    ("single_use_containers", True),
+    ("include_source", False),
+    ("serialized", True),
+)
+PACKAGE_FILES = frozenset(
+    f"competition/ledgerpay/{name}.py"
+    for name in (
+        "__init__",
+        "domain",
+        "scenarios",
+        "investigation",
+        "baseline",
+        "evaluation",
+        "protocol",
+        "policy",
+        "hosted",
+        "datasets",
+        "training_preflight",
+        "serve_evaluate",
+    )
+)
+FROZEN_FILES = frozenset({"frozen_eval_manifest.json", "frozen_eval_cases.jsonl", "frozen_eval_fixtures.jsonl"})
+REGRESSION_FILES = frozenset({"regression/questions.jsonl", "regression/manifest.json"})
+
+
+def build_input_reader():
+    """Return a by-value allowlist reader; no SDK, credentials or model files enter the bundle."""
+    required, optional = PACKAGE_FILES | FROZEN_FILES, REGRESSION_FILES
+
+    def inspect(root: Path) -> dict:
+        if root.is_symlink() or not root.is_dir():
+            raise ValueError("Evaluation inputs must be a regular directory")
+        files = {}
+        for item in sorted(root.rglob("*")):
+            relative = item.relative_to(root)
+            if item.is_symlink() or any(
+                part.startswith(".") or part in {"cache", "__pycache__", "halo"} for part in relative.parts
+            ):
+                raise ValueError("Evaluation inputs cannot contain symlinks, hidden paths, caches or Halo overrides")
+            if item.is_dir():
+                continue
+            if not item.is_file() or str(relative) not in required | optional or item.stat().st_size > 10_000_000:
+                raise ValueError("Evaluation input is outside the reviewed allowlist or exceeds 10 MB")
+            raw = item.read_bytes()
+            if item.suffix == ".py":
+                for node in ast.walk(ast.parse(raw)):
+                    names = (
+                        [alias.name for alias in node.names]
+                        if isinstance(node, ast.Import)
+                        else [node.module]
+                        if isinstance(node, ast.ImportFrom) and not node.level
+                        else []
+                    )
+                    for name in names:
+                        if name and name.split(".")[0] not in sys.stdlib_module_names | {"competition"}:
+                            raise ValueError(
+                                "Evaluation bundle Python modules must use only stdlib and the owned package"
+                            )
+            files[str(relative)] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        if not required <= files.keys() or (optional & files.keys() and not optional <= files.keys()):
+            raise ValueError("Evaluation bundle is missing required runtime, frozen inputs or paired canary files")
+        if sum(item["bytes"] for item in files.values()) > 16 * 1024**2:
+            raise ValueError("Evaluation bundle exceeds 16 MiB")
+        frozen = json.loads((root / "frozen_eval_manifest.json").read_text())
+        for name in ("frozen_eval_cases.jsonl", "frozen_eval_fixtures.jsonl"):
+            if frozen.get("files", {}).get(name) != files[name]["sha256"]:
+                raise ValueError("Frozen evaluation files differ from their manifest")
+        if optional <= files.keys():
+            regression = json.loads((root / "regression/manifest.json").read_text())
+            if regression.get("questions_sha256") != files["regression/questions.jsonl"]["sha256"]:
+                raise ValueError("Regression questions differ from their frozen manifest")
+        return {
+            "files": files,
+            "sha256": hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+        }
+
+    return inspect
+
+
+def evaluation_plan(
+    bundle: Path,
+    run_name: str,
+    model_volume: str,
+    model_run: str,
+    output_volume: str,
+    billing_file: Path | None = None,
+    workspace: str | None = None,
+    export_review: Path | None = None,
+) -> dict:
+    for name in (run_name, model_run):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", name):
+            raise ValueError("Run names must be lowercase resource names of at most 48 characters")
+    if model_volume == output_volume or any(
+        not re.fullmatch(r"[\w.-]{1,64}", name, re.ASCII) for name in (model_volume, output_volume)
+    ):
+        raise ValueError("Use distinct named private model and reports Volumes")
+    inventory = build_input_reader()(bundle)
+    billing = billing_evidence(billing_file, workspace) if billing_file is not None else None
+    if billing is not None:
+        if (
+            min(
+                billing["applicable_compute_credit_remaining_usd"],
+                billing["usage_limit_usd"] - billing["cycle_usage_usd"],
+            )
+            < 20
+        ):
+            raise ValueError("Evaluation requires a $20 applicable compute credit reserve")
+        if billing["free_volume_storage_headroom_gib"] < 64:
+            raise ValueError("Evaluation requires 64 GiB free account Volume storage headroom")
+        expiry = billing["applicable_compute_credit_expires_at_utc"]
+        if expiry is not None and datetime.fromisoformat(expiry) <= datetime.now(UTC) + timedelta(seconds=4200):
+            raise ValueError("Credits must remain active through startup and evaluation")
+    review = json.loads(export_review.read_text()) if export_review is not None else None
+    if review is not None:
+        if not isinstance(review, dict) or any(
+            not isinstance(review.get(key), dict) for key in ("plan", "merged", "source_checkpoint")
+        ):
+            raise ValueError("Export review must contain the complete provenance object")
+        exported, merged = review.get("plan", {}), review.get("merged", {})
+        unhashed = {key: value for key, value in exported.items() if key != "sha256"}
+        if (
+            review.get("status") != "complete"
+            or review.get("source_checkpoint", {}).get("global_step") != 20
+            or review["source_checkpoint"].get("passed") is not True
+            or exported.get("export_ready") is not True
+            or exported.get("model") != MODEL
+            or exported.get("revision") != REVISION
+            or exported.get("output_volume") != model_volume
+            or exported.get("run_name") != model_run
+            or exported.get("sha256")
+            != hashlib.sha256(json.dumps(unhashed, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            or merged.get("structural_verified") is not True
+            or not isinstance(merged.get("files"), dict)
+            or not {"config.json", "model.safetensors.index.json"} <= merged.get("files", {}).keys()
+        ):
+            raise ValueError("Review must describe a complete pinned checkpoint-20 export on the selected Volume")
+        for name, entry in merged["files"].items():
+            path = PurePosixPath(name)
+            if (
+                path.is_absolute()
+                or ".." in path.parts
+                or path.as_posix() != name
+                or any(part.startswith(".") and part != ".gitattributes" for part in path.parts)
+                or any(part in {"cache", "__pycache__"} for part in path.parts)
+                or path.suffix in {".pt", ".pth", ".bin", ".py"}
+                or not isinstance(entry, dict)
+                or set(entry) != {"bytes", "sha256"}
+                or type(entry["bytes"]) is not int
+                or entry["bytes"] <= 0
+                or not isinstance(entry["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])
+            ):
+                raise ValueError("Export review contains an unsafe path, file size or hash")
+        if (
+            not any(name.endswith(".safetensors") for name in merged["files"])
+            or sum(item["bytes"] for item in merged["files"].values()) > 64 * 1024**3
+        ):
+            raise ValueError("Export review must include complete model shards within 64 GiB")
+    run = f"/tmp/ledgerpay-evaluation/{run_name}"
+    command = [
+        "python3",
+        "-m",
+        "competition.ledgerpay.serve_evaluate",
+        "--merged-model",
+        f"/merged/{model_run}/merged",
+        "--merge-provenance",
+        f"/merged/{model_run}/provenance.json",
+        "--frozen-eval-manifest",
+        "/inputs/frozen_eval_manifest.json",
+        "--output",
+        f"{run}/reports",
+        "--scratch-root",
+        f"{run}/scratch",
+        "--image-id",
+        IMAGE,
+        "--global-deadline-seconds",
+        "3300",
+    ]
+    if inventory["files"].keys() >= REGRESSION_FILES:
+        command += ["--regression-jsonl", "/inputs/regression/questions.jsonl"]
+    plan = {
+        "bundle": str(bundle.resolve(strict=True)),
+        "bundle_inventory": inventory,
+        "backend_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "common_source_sha256": hashlib.sha256(Path(__file__).with_name("modal_smoke.py").read_bytes()).hexdigest(),
+        "image": IMAGE,
+        "image_builder_version": "2025.06",
+        "modal_version": "1.7.0",
+        "image_build_commands": ["python3 -m pip install --no-cache-dir 'modal==1.7.0'"],
+        "resources": dict(RESOURCE_PARAMETERS),
+        "run_name": run_name,
+        "model_volume": model_volume,
+        "model_run": model_run,
+        "model_volume_read_only": True,
+        "output_volume": output_volume,
+        "artifact_path": f"/reports/{run_name}",
+        "command": command,
+        "billing_evidence_file": str(billing_file.resolve(strict=True)) if billing_file else None,
+        "billing_evidence": billing,
+        "workspace": workspace,
+        "export_review_file": str(export_review.resolve(strict=True)) if export_review else None,
+        "export_review_sha256": hashlib.sha256(export_review.read_bytes()).hexdigest() if export_review else None,
+        "merged_inventory": review["merged"] if review else None,
+        "evaluation_ready": billing is not None and review is not None,
+        "max_durable_artifact_bytes": 2 * 1024**3,
+        "minimum_free_local_disk_gib": 180,
+        "environment": {
+            "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat:/inputs",
+            "VLLM_SERVER_DEV_MODE": "0",
+            "PYTHONDONTWRITEBYTECODE": "1",
+        },
+        "model": MODEL,
+        "revision": REVISION,
+        "billing_verification_scope": "manual evidence; provider billing not API-verified",
+    }
+    plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return plan
+
+
+def make_evaluation_worker(volume):
+    inspect_inputs, persist_failure = build_input_reader(), build_failure_writer()
+
+    def worker(plan: dict) -> dict:
+        billing = plan["billing_evidence"]
+        now = datetime.now(UTC)
+        if (
+            not plan["evaluation_ready"]
+            or not billing
+            or not timedelta(0) <= now - datetime.fromisoformat(billing["verified_at_utc"]) <= timedelta(hours=1)
+        ):
+            raise ValueError("Evaluation requires fresh reviewed billing and completed export evidence")
+        expiry = billing["applicable_compute_credit_expires_at_utc"]
+        if expiry is not None and datetime.fromisoformat(expiry) <= now + timedelta(seconds=4200):
+            raise ValueError("Evaluation credit expiry no longer covers the execution window")
+        run, destination = Path("/tmp/ledgerpay-evaluation") / plan["run_name"], Path(plan["artifact_path"])
+        if any(
+            path.exists() or path.is_symlink()
+            for path in (run, destination, destination.with_name(destination.name + "-failure-artifacts"))
+        ):
+            raise ValueError("Evaluation run or destination already exists")
+        run.mkdir(parents=True)
+        created = False
+        try:
+            mounts = []
+            for line in Path("/proc/self/mountinfo").read_text().splitlines():
+                fields, details = line.split(" - ", 1)
+                mount = Path(re.sub(r"\\([0-7]{3})", lambda match: chr(int(match[1], 8)), fields.split()[4]))
+                if run.resolve().is_relative_to(mount):
+                    mounts.append((len(mount.parts), details.split()[0]))
+            if not mounts:
+                raise ValueError("Cannot identify evaluation scratch filesystem")
+            filesystem = max(mounts)[1]
+            if filesystem.startswith(("fuse", "nfs")) or filesystem in {
+                "tmpfs",
+                "cifs",
+                "9p",
+                "ceph",
+                "squashfs",
+                "autofs",
+            }:
+                raise ValueError("Evaluation scratch must use local ephemeral disk")
+            if shutil.disk_usage(run).free < plan["minimum_free_local_disk_gib"] * 1024**3:
+                raise ValueError("Insufficient local scratch capacity")
+            if inspect_inputs(Path("/inputs")) != plan["bundle_inventory"]:
+                raise ValueError("Runtime inputs differ from the reviewed bundle")
+            provenance = Path("/merged") / plan["model_run"] / "provenance.json"
+            if (
+                provenance.is_symlink()
+                or hashlib.sha256(provenance.read_bytes()).hexdigest() != plan["export_review_sha256"]
+            ):
+                raise ValueError("Mounted export provenance differs from the reviewed file")
+            environment = {**os.environ, **plan["environment"]}
+            for key in ("HF_HOME", "HF_HUB_CACHE", "TMPDIR"):
+                environment[key] = str(run / key.lower())
+                Path(environment[key]).mkdir()
+            with (run / "train.log").open("wb") as log:
+                subprocess.run(
+                    plan["command"],
+                    cwd="/inputs",
+                    env=environment,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    timeout=3400,
+                    check=True,
+                )
+            reports = run / "reports"
+            summary_path = reports / "summary.json"
+            if summary_path.is_symlink() or not summary_path.is_file() or summary_path.stat().st_size > 1024**2:
+                raise ValueError("Evaluation summary must be a regular file of at most 1 MiB")
+            summary = json.loads(summary_path.read_text())
+            if summary.get("status") != "complete" or summary.get("comparison_complete") is not True:
+                raise ValueError("Runtime did not complete the base-versus-trained comparison")
+            files = {}
+            for item in sorted(reports.rglob("*")):
+                if item.is_symlink() or not (item.is_file() or item.is_dir()):
+                    raise ValueError("Evaluation reports contain a symlink or special file")
+                if item.is_dir():
+                    continue
+                if item.suffix not in {".json", ".jsonl", ".log", ".txt"} or any(
+                    part.startswith(".") or part in {"cache", "merged", "checkpoints"}
+                    for part in item.relative_to(reports).parts
+                ):
+                    raise ValueError("Evaluation output includes unsupported files")
+                size = item.stat().st_size
+                if size + sum(entry["bytes"] for entry in files.values()) > plan["max_durable_artifact_bytes"]:
+                    raise ValueError("Evaluation reports exceed the 2 GiB storage cap")
+                digest = hashlib.sha256()
+                with item.open("rb") as stream:
+                    for chunk in iter(lambda: stream.read(1024**2), b""):
+                        digest.update(chunk)
+                files[str(item.relative_to(reports))] = {"bytes": size, "sha256": digest.hexdigest()}
+            metadata = (
+                json.dumps({"plan": plan, "files": files, "scratch_filesystem": filesystem}, indent=2, sort_keys=True)
+                + "\n"
+            )
+            if (
+                sum(item["bytes"] for item in files.values()) + len(metadata.encode())
+                > plan["max_durable_artifact_bytes"]
+            ):
+                raise ValueError("Evaluation reports exceed the 2 GiB storage cap")
+            destination.mkdir(parents=True)
+            created = True
+            shutil.copytree(reports, destination, dirs_exist_ok=True)
+            (destination / "modal-provenance.json").write_text(metadata)
+            volume.commit()
+            return {
+                "comparison_complete": True,
+                "volume": plan["output_volume"],
+                "path": f"/{plan['run_name']}",
+                "summary": summary,
+            }
+        except Exception as exc:
+            try:
+                if created:
+                    shutil.rmtree(destination)
+                persist_failure(run, destination, volume, exc)
+            except Exception as diagnostic_error:
+                sys.stderr.write(f"Evaluation diagnostics unavailable: {type(diagnostic_error).__name__}\n")
+            raise RuntimeError("Evaluation failed; inspect sanitized diagnostics") from None
+
+    return worker
+
+
+def submit(plan: dict, expected_plan_sha256: str) -> dict:
+    actual = evaluation_plan(
+        Path(plan["bundle"]),
+        plan["run_name"],
+        plan["model_volume"],
+        plan["model_run"],
+        plan["output_volume"],
+        Path(plan["billing_evidence_file"]) if plan["billing_evidence_file"] else None,
+        plan["workspace"],
+        Path(plan["export_review_file"]) if plan["export_review_file"] else None,
+    )
+    if actual != plan or actual["sha256"] != expected_plan_sha256 or not actual["evaluation_ready"]:
+        raise ValueError("Evaluation requires the complete unchanged reviewed plan")
+    plan = actual
+    if not all(os.environ.get(name) for name in ("MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET")):
+        raise ValueError("Modal authentication must come from secure environment settings")
+    os.environ["MODAL_IMAGE_BUILDER_VERSION"] = plan["image_builder_version"]
+    import modal  # noqa: PLC0415 — optional remote submission dependency.
+
+    if modal.__version__ != "1.7.0":
+        raise ValueError("Evaluation requires Modal SDK 1.7.0")
+    with tempfile.TemporaryDirectory(prefix="ledgerpay-evaluation-inputs-") as temporary:
+        staged = Path(temporary) / "inputs"
+        for relative in plan["bundle_inventory"]["files"]:
+            target = staged / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(Path(plan["bundle"]) / relative, target)
+        if build_input_reader()(staged) != plan["bundle_inventory"]:
+            raise ValueError("Evaluation inputs changed during staging")
+        app = modal.App(f"ledgerpay-evaluation-{plan['run_name']}")
+        image = (
+            modal.Image.from_registry(IMAGE, platform="linux/amd64")
+            .entrypoint([])
+            .run_commands(*plan["image_build_commands"])
+            .env(plan["environment"])
+            .add_local_dir(staged, "/inputs", copy=False)
+        )
+        source = modal.Volume.from_name(plan["model_volume"], create_if_missing=False, version=2)
+        output = modal.Volume.from_name(plan["output_volume"], create_if_missing=True, version=2)
+        function = app.function(
+            image=image,
+            volumes={"/merged": source.with_mount_options(read_only=True), "/reports": output},
+            **dict(RESOURCE_PARAMETERS),
+        )(make_evaluation_worker(output))
+        if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
+            raise ValueError("Evaluation billing evidence changed before submission")
+        with app.run():
+            return function.remote(plan)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("bundle", "billing-evidence", "export-review"):
+        parser.add_argument(f"--{name}", type=Path, required=name == "bundle")
+    for name in ("run-name", "model-volume", "model-run", "output-volume"):
+        parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--workspace")
+    parser.add_argument("--expected-plan-sha256")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        plan = evaluation_plan(
+            args.bundle,
+            args.run_name,
+            args.model_volume,
+            args.model_run,
+            args.output_volume,
+            args.billing_evidence,
+            args.workspace,
+            args.export_review,
+        )
+        if not args.dry_run and not args.expected_plan_sha256:
+            raise ValueError("Execution requires the reviewed plan hash")
+        result = {"dry_run": True, "plan": plan} if args.dry_run else submit(plan, args.expected_plan_sha256)
+        sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        return 0
+    except Exception as exc:
+        sys.stderr.write(
+            f"Modal evaluation failed: {type(exc).__name__}; inspect reviewed inputs and sanitized diagnostics\n"
+        )
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
