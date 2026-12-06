@@ -222,7 +222,7 @@ def billing_evidence(path: Path, workspace: str | None, now: datetime | None = N
     credit, usage = record["applicable_compute_credit_remaining_usd"], record["usage_limit_usd"]
     if record["net_spend_limit_usd"] != 0 or record["storage_overage_usd"] != 0:
         raise ValueError("Credits-only execution requires explicit zero net spend and no storage overage")
-    if credit < 10 or usage > credit or usage - record["cycle_usage_usd"] < 10:
+    if credit < 10 or (not mixed and usage > credit) or usage - record["cycle_usage_usd"] < 10:
         raise ValueError("Applicable credits and remaining usage allowance must cover the $10 smoke reserve")
     if record["free_volume_storage_headroom_gib"] < 2 or not 0 < record["artifact_cleanup_planned_within_hours"] <= 24:
         raise ValueError("Verify 2 GiB free storage headroom and plan artifact cleanup within 24 hours")

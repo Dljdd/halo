@@ -29,7 +29,7 @@ from competition.ledgerpay.modal_billing import (
     storage_ledger,
     validate_mixed_evidence,
 )
-from competition.ledgerpay.modal_smoke import BILLING_KEYS, billing_evidence
+from competition.ledgerpay.modal_smoke import BILLING_KEYS, billing_evidence, modal_plan
 
 
 class ModalBillingTests(unittest.TestCase):
@@ -187,6 +187,81 @@ class ModalBillingTests(unittest.TestCase):
             self.path.write_text(json.dumps(broken))
             with self.assertRaises(ValueError):
                 billing_evidence(self.path, self.workspace, self.now)
+
+    def _declining_mixed_credit(self):
+        self.record.update(applicable_compute_credit_remaining_usd=160, cycle_usage_usd=10)
+        self.snapshot["billing_summary"]["metered_cost"] = "10"
+        self.receipt["pending_usage_reserve_usd"] = 50
+        self.seal()
+
+    def test_whole_cycle_cap_uses_initial_grant_while_remaining_credit_deducts_usage_and_reserves(self):
+        self._declining_mixed_credit()
+        self.assertEqual(
+            160, billing_evidence(self.path, self.workspace, self.now)["applicable_compute_credit_remaining_usd"]
+        )
+        self.assertEqual(200, self.record["usage_limit_usd"])
+        # A manually confirmed remaining balance retains the original conservative cap comparison.
+        manual = {key: value for key, value in self.record.items() if key not in PROVENANCE_KEYS}
+        manual.update(schema=1, verification_method="manual_modal_usage_and_billing")
+        self.path.write_text(json.dumps(manual))
+        with self.assertRaises(ValueError):
+            billing_evidence(self.path, self.workspace, self.now)
+        manual["usage_limit_usd"] = 160
+        self.path.write_text(json.dumps(manual))
+        self.assertEqual(manual, billing_evidence(self.path, self.workspace, self.now))
+
+    def test_mixed_cap_cannot_exceed_initial_grant_or_inflate_current_credit_lower_bound(self):
+        for mutation in ("cap", "credit"):
+            with self.subTest(mutation=mutation):
+                self._declining_mixed_credit()
+                if mutation == "cap":
+                    self.record["usage_limit_usd"] = 231
+                    self.receipt["participant_confirmations"]["usage_limit_usd"]["value_usd"] = 231
+                else:
+                    self.record["usage_limit_usd"] = 200
+                    self.receipt["participant_confirmations"]["usage_limit_usd"]["value_usd"] = 200
+                    self.record["applicable_compute_credit_remaining_usd"] = 171
+                self.seal()
+                with self.assertRaisesRegex(
+                    ValueError, "initial credit grant" if mutation == "cap" else "Credit lower bound"
+                ):
+                    billing_evidence(self.path, self.workspace, self.now)
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires genuine Arrow fixtures for the training plan")
+    def test_planned500_reserve_fits_both_verified_remaining_balances(self):
+        from competition.ledgerpay.tests.test_training_preflight import (
+            _aligned_bundle,  # noqa: PLC0415 -- optional real Arrow fixture.
+        )
+
+        self._declining_mixed_credit()
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        with patch("competition.ledgerpay.modal_smoke.datetime", wraps=datetime) as clock:
+            clock.now.return_value = self.now
+            plan = modal_plan(
+                bundle,
+                "synthetic500",
+                "synthetic-volume",
+                billing_file=self.path,
+                workspace=self.workspace,
+                steps=500,
+                method="sft-aligned",
+            )
+            self.assertEqual(20, plan["smoke_credit_reserve_usd"])
+            for credit, cycle in ((19, 10), (160, 185)):
+                self.record.update(applicable_compute_credit_remaining_usd=credit, cycle_usage_usd=cycle)
+                self.seal()
+                # Both remain valid mixed evidence with the generic $10 minimum.
+                self.assertEqual(self.record, billing_evidence(self.path, self.workspace, self.now))
+                with self.subTest(credit=credit, cycle=cycle), self.assertRaisesRegex(ValueError, "training reserve"):
+                    modal_plan(
+                        bundle,
+                        "synthetic500",
+                        "synthetic-volume",
+                        billing_file=self.path,
+                        workspace=self.workspace,
+                        steps=500,
+                        method="sft-aligned",
+                    )
 
     def test_hash_tampering_missing_files_and_unsafe_references_fail_closed(self):
         for index, mutation in enumerate(

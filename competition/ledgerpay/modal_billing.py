@@ -254,6 +254,10 @@ def validate_mixed_evidence(record, path, workspace):
         "Limits differ from their persistent participant confirmations",
     )
     initial = _amount(confirmations["initial_applicable_compute_credit_usd"]["value_usd"])
+    _require(
+        _amount(record["usage_limit_usd"]) <= initial,
+        "Whole-cycle usage cap cannot exceed the verified initial credit grant",
+    )
     reserve = _amount(receipt["pending_usage_reserve_usd"])
     _require(
         reserve >= 10 and _amount(record["applicable_compute_credit_remaining_usd"]) <= initial - metered - reserve,
