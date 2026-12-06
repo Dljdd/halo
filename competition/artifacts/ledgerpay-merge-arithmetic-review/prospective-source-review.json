@@ -1,0 +1,208 @@
+{
+  "actual_halo_image_source_evidence": {
+    "evidence_limit": "The prior audit compared all source file paths in checkout and image. This proof binds the two unchanged Halo files; it did not measure installed PEFT source/version.",
+    "prior_artifact": "competition/artifacts/ledgerpay-halo-cpu-checks-6b9819e6",
+    "records": {
+      "actual-result.json": {
+        "bytes": 427797,
+        "sha256": "76d548c382e09391ead950999dd3aff22f3ecee7c792ba2eb2308494f7327a56"
+      },
+      "controller.py.gz": {
+        "bytes": 5615,
+        "sha256": "69bf67fdaa3ec76014bc09da2295dcaa6e788e79c7622c2a0afe961b087d25f1"
+      },
+      "source-differences.json": {
+        "bytes": 40494,
+        "sha256": "8894ec3568dfb6aab2834da2b115a8a6fcef243ea7720eff615e8d02936e0aef"
+      },
+      "source-metadata.json": {
+        "bytes": 151137,
+        "sha256": "0cd8e9167c0475c1c701b63880fa6ab24a6fe9673fad9ab996eb5566eae309fc"
+      }
+    },
+    "two_fold_source_files_absent_from_exhaustive_union_diff": true
+  },
+  "alias_scope": {
+    "attention_k_eq_v": true,
+    "dynamic_alias_execution_verified": false,
+    "full_attention_layers": [
+      5,
+      11,
+      17,
+      23,
+      29
+    ],
+    "num_kv_shared_layers": 0,
+    "stored_or_adapter_separate_V": "absent; unexpected separateV fails"
+  },
+  "checker": {
+    "bytes": 24237,
+    "path": "competition/ledgerpay/merge_arithmetic.py",
+    "sha256": "4204b0e3ec08fc74004229264d954e6ef84ac15b9c342ed1baa8e7a66cea0b17"
+  },
+  "dtype_chain": [
+    {
+      "dtype": "BF16",
+      "evidence": "Actual old adapter header has230BF16tensors; every new adapter is independently loaded and cast; no assumption about saved dtype controls the fold.",
+      "stage": "saved adapter"
+    },
+    {
+      "dtype": "FP32",
+      "operation": "For each linear A/B saved weight, tensor.float() is assigned to adapter.a/adapter.b.",
+      "stage": "Halo _classify_adapter_tensors"
+    },
+    {
+      "dtype": "FP32 A/B, BF16 base",
+      "operation": "Assign adapter.a/adapter.b to PEFT layer weights; plain rank16 alpha32 means scaling2 and fan_in_fan_outFalse.",
+      "stage": "Halo _lora_layer"
+    },
+    {
+      "dtype": "FP32 delta",
+      "operation": "B.dtypeFP32 makes cast_to_fp32False. Compute transpose(B@A,False), multiply_in_place(scaling2); no BF16 cast.",
+      "stage": "PEFT Linear.get_delta_weight"
+    },
+    {
+      "dtype": "BF16 stored result",
+      "operation": "Clone BF16 base; folded += FP32delta. Linear branch does not cast delta to base dtype before addition.",
+      "stage": "Halo lora_folded linear branch"
+    },
+    {
+      "dtype": "BF16 stored result",
+      "operation": "expected=(base.float()+2.0*(B.float()@A.float())).to(base.dtype); require exact uint8 equality with stored merged tensor.",
+      "stage": "independent analytic checker"
+    }
+  ],
+  "limits": [
+    "File hashes and arithmetic checks do not establish HF adapter-versus-merged forward/logit equivalence or vLLM backend equality.",
+    "Exact arithmetic mismatch remains failure; no threshold is selected after seeing results.",
+    "This receipt prospectively fixes the criterion. It contains no checkpoint tensors, benchmark examples or model-quality measurements."
+  ],
+  "model": "google/gemma-4-26B-A4B-it",
+  "offline_tests": {
+    "actual_torch_or_peft_execution": "not run; dependencies unavailable in Cloud stdlib image",
+    "ruff": "passed",
+    "structural_unit_tests": 10
+  },
+  "peft_safe_merge_reference": {
+    "gates_analytic_success": false,
+    "reason": "PEFT0.22 Linear.merge(safe_merge=True) explicitly adds delta_weight.to(orig_dtype), rounding delta toBF16 before addition. Its result may differ from Halo linear lora_folded; report separately.",
+    "required": false
+  },
+  "public_peft_source": {
+    "bytes": 886740,
+    "filename": "peft-0.22.0-py3-none-any.whl",
+    "hash_verified": true,
+    "metadata_sha256": "5610bb8f629a7db8f54d3defaf664568b5762ac1cd0906980053b7f0c8182ff6",
+    "sha256": "397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b",
+    "source": "https://pypi.org/pypi/peft/0.22.0/json",
+    "ssl_verified": true,
+    "url": "https://files.pythonhosted.org/packages/60/f2/107e752b64f5636ff92aed4010bad2448d9dd15d9fcf6c1c01b1075dfd76/peft-0.22.0-py3-none-any.whl"
+  },
+  "purpose": "prospective_review_of_pinned_merge_arithmetic_criterion",
+  "remote_access": {
+    "account_calls": 0,
+    "gpu_or_remote_jobs": 0,
+    "model_weight_downloads": 0,
+    "public_peft_source_download_only": true,
+    "wheel_bytes": 886740
+  },
+  "required_installed_source_files": {
+    "halo/checkpoint/tools/adapter_stream_merge.py": {
+      "bytes": 34145,
+      "sha256": "7aa610f17152d637cad846344ccb0d627eeb935cf7d136e40fa2ff49c9f3b6a7"
+    },
+    "halo/models/peft_adapters.py": {
+      "bytes": 12005,
+      "sha256": "d4e043ace77cbcec0d166365ae2bfb9a1a7525d6afbdba3d32379085ee13b3d8"
+    },
+    "peft/tuners/lora/layer.py": {
+      "bytes": 136909,
+      "sha256": "330c4c3ca13f25421097fb8f1d2f5cb73c1c92ca497a52c9399461f162e8ed1a"
+    },
+    "peft/utils/other.py": {
+      "bytes": 91381,
+      "sha256": "ef3a46f386961443cad22ebf9bf767e5574ff710bcdf0c8408a3141f13528762"
+    }
+  },
+  "required_installed_versions": {
+    "halo": "1.3.0",
+    "peft": "0.22.0"
+  },
+  "reviewed_at_utc": "2026-12-06T13:13:31.992011+00:00",
+  "reviewed_function_ranges": [
+    {
+      "end_line": 230,
+      "file": "halo/checkpoint/tools/adapter_stream_merge.py",
+      "function": "_lora_layer",
+      "owner_class": null,
+      "source_range_sha256": "6be4e4dd373ca3c5433a1f4d4085e6282ca5c07b646bc58ff04694e51427b923",
+      "start_line": 210
+    },
+    {
+      "end_line": 250,
+      "file": "halo/checkpoint/tools/adapter_stream_merge.py",
+      "function": "_linear_folds",
+      "owner_class": null,
+      "source_range_sha256": "eb2197b3302b788dcb442820a69ac4a295b264d4a72071642f9992d508e7b948",
+      "start_line": 233
+    },
+    {
+      "end_line": 336,
+      "file": "halo/checkpoint/tools/adapter_stream_merge.py",
+      "function": "_classify_adapter_tensors",
+      "owner_class": null,
+      "source_range_sha256": "990b0d7ed81a2d3daf4985707c7d0c97469ff284917813142eba91d90fe4410a",
+      "start_line": 292
+    },
+    {
+      "end_line": 234,
+      "file": "halo/models/peft_adapters.py",
+      "function": "lora_folded",
+      "owner_class": null,
+      "source_range_sha256": "af46ffe59f4ea303121f640112a5bf24e6dbe451a861b96a59c6ff5d975bc5d0",
+      "start_line": 204
+    },
+    {
+      "end_line": 342,
+      "file": "peft/tuners/lora/layer.py",
+      "function": "update_layer",
+      "owner_class": "LoraLayer",
+      "source_range_sha256": "89fdc8dfdefd50d818a68ce444e5c2dc0c7405a8795d26d1666e7e941bb056e4",
+      "start_line": 223
+    },
+    {
+      "end_line": 1121,
+      "file": "peft/tuners/lora/layer.py",
+      "function": "merge",
+      "owner_class": "Linear",
+      "source_range_sha256": "d72fd58cf2c29c10f63b0234447ed8ec75791c91435702662acf945c4e299fe0",
+      "start_line": 1054
+    },
+    {
+      "end_line": 1175,
+      "file": "peft/tuners/lora/layer.py",
+      "function": "get_delta_weight",
+      "owner_class": "Linear",
+      "source_range_sha256": "d4c3df93cf1995db22789a1ae046c461a96eaa68281f6553c69fbeba3b1307f9",
+      "start_line": 1146
+    },
+    {
+      "end_line": 1426,
+      "file": "peft/utils/other.py",
+      "function": "transpose",
+      "owner_class": null,
+      "source_range_sha256": "57c296d7dfb9b00dfb062842de40d4abdb4b393be46a174b77db169a76667eec",
+      "start_line": 1420
+    }
+  ],
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "runtime_guard": {
+    "after_merge": "Full audit repeats same guards and embeds identical source_identity. Accept only explicit nonservable structural snapshot; finalexport owns requiredPASS gate.",
+    "before_merge": "--source-preflight --output NEWPATH verifies installed package versions and exact4full source hashes; failclosed before merge ifdifferent. The exporter supplies parent timeout120within common1500s budget.",
+    "installed_peft_identity_verified_now": false,
+    "model_forward_executed": false,
+    "numerical_forward_equivalence_established": false,
+    "real_tensor_arithmetic_executed": false
+  },
+  "schema": 1
+}
