@@ -23,7 +23,7 @@ from competition.ledgerpay.modal_billing import SCOPE as MIXED_BILLING_SCOPE
 from competition.ledgerpay.modal_smoke import IMAGE, billing_evidence, build_failure_writer
 from competition.ledgerpay.run_smoke import bundle_inventory
 from competition.ledgerpay.serve_evaluate import build_aligned_training_validator
-from competition.ledgerpay.training_preflight import MODEL, REVISION
+from competition.ledgerpay.training_preflight import ALIGNED_EXPORT_STEPS, MODEL, REVISION
 
 RESOURCE_PARAMETERS = (
     ("cpu", (8.0, 8.0)),
@@ -373,7 +373,9 @@ def export_plan(
     arithmetic = None
     if arithmetic_audit_checker is not None or base_integrity_review is not None:
         if method != "sft-aligned" or arithmetic_audit_checker is None or base_integrity_review is None:
-            raise ValueError("Explicit arithmetic audit requires aligned SFT100 and both reviewed audit inputs")
+            raise ValueError(
+                "Explicit arithmetic audit requires an aligned SFT100 or SFT500 candidate and both reviewed audit inputs"
+            )
         arithmetic = arithmetic_inputs(arithmetic_audit_checker, base_integrity_review)
     training = None
     source_checkpoint = f"/source{SOURCE_CHECKPOINT}"
@@ -385,7 +387,10 @@ def export_plan(
         ):
             raise ValueError("Aligned export requires a reviewed source run and training evidence directory")
         training = build_training_reader()(training_review, source_run)
-        source_checkpoint = f"/source/{source_run}/checkpoint-{training['recipe']['max_steps']}"
+        expected_step = training["recipe"]["max_steps"]
+        if type(expected_step) is not int or expected_step not in ALIGNED_EXPORT_STEPS:
+            raise ValueError("Aligned export requires a reviewed 100-step or 500-step training recipe")
+        source_checkpoint = f"/source/{source_run}/checkpoint-{expected_step}"
     inventory = bundle_inventory(bundle)
     if set(inventory["files"]) != HELPERS:
         raise ValueError("Export bundle must contain exactly the four reviewed helper files")
@@ -463,7 +468,7 @@ def export_plan(
         plan.update(
             method=method,
             source_run=source_run,
-            expected_step=training["recipe"]["max_steps"],
+            expected_step=expected_step,
             training_review=str(training_review.resolve(strict=True)),
             training_provenance=training,
             aligned_validator_source_sha256=hashlib.sha256(
@@ -521,20 +526,29 @@ def make_export_worker(volume, arithmetic: bool = False):
             checkpoint = Path(plan["source_checkpoint"])
             if inspect_checkpoint(checkpoint, trusted_mount=Path("/source")) != plan["checkpoint_inventory"]:
                 raise ValueError("Source checkpoint differs from the reviewed inventory")
-            if (
-                plan.get("method") == "sft-aligned"
-                and inspect_training(checkpoint.parent, plan["source_run"], trusted_mount=Path("/source"))
-                != plan["training_provenance"]
-            ):
-                raise ValueError("Source training evidence differs from the reviewed provenance")
+            expected_step = 20
+            if plan.get("method") == "sft-aligned":
+                training = inspect_training(checkpoint.parent, plan["source_run"], trusted_mount=Path("/source"))
+                expected_step = training["recipe"]["max_steps"]
+                if (
+                    type(expected_step) is not int
+                    or expected_step not in ALIGNED_EXPORT_STEPS
+                    or type(plan.get("expected_step")) is not int
+                    or plan["expected_step"] != expected_step
+                    or plan["source_checkpoint"] != f"/source/{plan['source_run']}/checkpoint-{expected_step}"
+                    or training != plan["training_provenance"]
+                ):
+                    raise ValueError("Source checkpoint or training evidence differs from the reviewed recipe")
             arithmetic = plan.get("arithmetic_audit")
             if arithmetic:
                 if (
                     plan.get("method") != "sft-aligned"
-                    or plan.get("expected_step") != 100
+                    or expected_step not in ALIGNED_EXPORT_STEPS
                     or arithmetic.get("required") is not True
                 ):
-                    raise ValueError("Required arithmetic auditing is supported only for the aligned SFT100 candidate")
+                    raise ValueError(
+                        "Required arithmetic auditing is supported only for an aligned SFT100 or SFT500 candidate"
+                    )
                 for name, filename in ARITHMETIC_FILES:
                     record = arithmetic["inputs"][name]
                     source = Path("/inputs") / filename
@@ -567,7 +581,7 @@ def make_export_worker(volume, arithmetic: bool = False):
             )
             (run / "metadata.json").write_text(json.dumps({"status": "preflight", "training_verified": False}))
             checked = subprocess.run(
-                ["python", "-c", probe, str(checkpoint), str(run), str(plan.get("expected_step", 20))],
+                ["python", "-c", probe, str(checkpoint), str(run), str(expected_step)],
                 cwd="/workspace",
                 env=environment,
                 capture_output=True,
@@ -586,9 +600,10 @@ def make_export_worker(volume, arithmetic: bool = False):
                 (run / "train.log").write_bytes(b"".join(tails))
                 raise subprocess.CalledProcessError(checked.returncode, checked.args)
             checkpoint_metadata = json.loads(checked.stdout)
-            if type(checkpoint_metadata.get("global_step")) is not int or checkpoint_metadata[
-                "global_step"
-            ] != plan.get("expected_step", 20):
+            if (
+                type(checkpoint_metadata.get("global_step")) is not int
+                or checkpoint_metadata["global_step"] != expected_step
+            ):
                 raise ValueError("Export checkpoint step differs from the reviewed recipe")
             sidecars = {}
             shared_started = time.monotonic()
@@ -696,7 +711,7 @@ def make_export_worker(volume, arithmetic: bool = False):
                     "--merge-provenance",
                     str(snapshot_path),
                     "--expected-checkpoint-step",
-                    "100",
+                    str(expected_step),
                     "--output",
                     str(report_path),
                     "--threads",
@@ -724,7 +739,7 @@ def make_export_worker(volume, arithmetic: bool = False):
                     report,
                     model=plan["model"],
                     revision=plan["revision"],
-                    checkpoint_step=100,
+                    checkpoint_step=expected_step,
                     base_receipt_sha256=arithmetic["inputs"]["base_integrity_review"]["sha256"],
                     structural_snapshot_sha256=hashlib.sha256(sidecars[snapshot_path.name]).hexdigest(),
                 )

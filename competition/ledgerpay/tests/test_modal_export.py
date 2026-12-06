@@ -69,13 +69,13 @@ class ModalExportTests(unittest.TestCase):
         )
         return plan, checkpoint
 
-    def aligned_review(self):
+    def aligned_review(self, steps=100):
         root = self.root / "aligned-review"
         root.mkdir(exist_ok=True)
         recipe = {
             "model_name_or_path": MODEL,
             "model_revision": REVISION,
-            "max_steps": 100,
+            "max_steps": steps,
             "test_size": None,
             "force_chat_template": True,
             "train_on_last_assistant_only": True,
@@ -142,8 +142,11 @@ class ModalExportTests(unittest.TestCase):
             "status": "complete",
             "training_verified": True,
             "method": "sft-aligned",
-            "steps": 100,
-            "commands": [launch, [*launch, "--resume_from_checkpoint=/scratch/aligned-run/checkpoints/checkpoint-99"]],
+            "steps": steps,
+            "commands": [
+                launch,
+                [*launch, f"--resume_from_checkpoint=/scratch/aligned-run/checkpoints/checkpoint-{steps - 1}"],
+            ],
             "alignment_runtime_proof": proof,
             "preflight": {"dataset": {"row_count": 4, "split_row_counts": {"train": 2, "test": 2}}},
             "source": {
@@ -183,6 +186,39 @@ class ModalExportTests(unittest.TestCase):
             export_plan(
                 Path(legacy["bundle"]), "aligned-export", "private-training", "private-export", training_review=root
             )
+
+    def test_aligned_500_plan_derives_checkpoint_from_the_complete_training_recipe(self):
+        legacy, _ = self.prepare()
+        plan = export_plan(
+            Path(legacy["bundle"]),
+            "aligned-500-export",
+            "private-training",
+            "private-export",
+            method="sft-aligned",
+            source_run="aligned-run",
+            training_review=self.aligned_review(500),
+        )
+        self.assertEqual(500, plan["expected_step"])
+        self.assertEqual("/source/aligned-run/checkpoint-500", plan["source_checkpoint"])
+        self.assertIn(plan["source_checkpoint"], plan["command"])
+        self.assertEqual(500, plan["training_provenance"]["metadata"]["steps"])
+        self.assertIn("checkpoint-499", plan["training_provenance"]["metadata"]["commands"][1][-1])
+        self.assertEqual(dict(RESOURCE_PARAMETERS), plan["resources"])
+        self.assertEqual(64 * 1024**3, plan["max_durable_artifact_bytes"])
+
+    def test_coherent_but_unapproved_training_steps_do_not_become_export_steps(self):
+        legacy, _ = self.prepare()
+        for steps in (20, 99, 101, 499, 501, True, 100.0):
+            with self.subTest(steps=steps), self.assertRaises(ValueError):
+                export_plan(
+                    Path(legacy["bundle"]),
+                    "aligned-export",
+                    "private-training",
+                    "private-export",
+                    method="sft-aligned",
+                    source_run="aligned-run",
+                    training_review=self.aligned_review(steps),
+                )
 
     def test_aligned_review_accepts_only_the_selected_mount_alias(self):
         evidence = self.aligned_review()
@@ -411,7 +447,8 @@ class ModalExportTests(unittest.TestCase):
             plan["checkpoint_inventory"] = build_checkpoint_reader()(checkpoint)
             if evidence_changed:
                 (checkpoint.parent / "alignment-proof.json").write_text("{}")
-        plan["source_checkpoint"] = str(checkpoint)
+        if not aligned:
+            plan["source_checkpoint"] = str(checkpoint)
         plan["artifact_path"] = str(self.root / "durable/offline-export")
         if oversized:
             plan["max_durable_artifact_bytes"] = 1
@@ -445,6 +482,10 @@ class ModalExportTests(unittest.TestCase):
                 "competition.ledgerpay.modal_export.Path",
                 side_effect=lambda value: self.root / "scratch"
                 if value == "/tmp/ledgerpay-export"
+                else self.root / "source-volume"
+                if value == "/source" and aligned
+                else self.root / "source-volume" / str(value).removeprefix("/source/")
+                if aligned and str(value).startswith("/source/")
                 else self.root
                 if value == "/source"
                 else Path(value),

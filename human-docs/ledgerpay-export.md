@@ -113,12 +113,13 @@ Keep merged weights on Modal for local serving. Download only small reports
 and the original adapter, then remove temporary merged weights after evaluation
 within the reviewed retention period. Stopping compute does not delete storage.
 
-## Aligned 100-step candidate
+## Aligned 100-step and 500-step candidates
 
 The default `--method sft` keeps the original checkpoint-20 path. For a completed
 aligned run, select `--method sft-aligned` and supply `--source-run` with the
 reviewed training run name. The source Volume must contain that run's
-`checkpoint-100` and its unchanged `metadata.json`, `smoke.yaml`,
+`checkpoint-100` or `checkpoint-500`, as specified by the reviewed recipe, and
+its unchanged `metadata.json`, `smoke.yaml`,
 `alignment-proof.json` and `alignment-manifest.json` beside the checkpoint.
 
 Copy those four small evidence files into a local directory and pass it as
@@ -133,8 +134,10 @@ shown above. Add these options to the planning command:
 ```
 
 Choose the source run name from the actual reviewed training plan; the example
-name is not a default. The export derives step 100 from the generated recipe and
-requires completed `sft-aligned` metadata with the recorded checkpoint-99 resume.
+name is not a default. The export derives step 100 or 500 from the complete
+reviewed recipe. It requires completed `sft-aligned` metadata at the same step
+and the recorded checkpoint-99 or checkpoint-499 resume, respectively. Other
+training lengths are rejected; there is no user-supplied export-step option.
 It checks the pinned base, recipe, disjoint source-case identities, source and
 template hashes, and the successful native assistant-marker, JSON and terminator
 mask proof. The saved proof records a training check; export does not rerun its

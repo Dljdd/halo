@@ -40,7 +40,7 @@ class ArithmeticExportTests(unittest.TestCase):
         shutil.copyfile(source, receipt)
         return checker, receipt
 
-    def plan(self, billing=False):
+    def plan(self, billing=False, steps=100):
         legacy, _ = self.prepare(billing=billing)
         checker, receipt = self.inputs()
         return export_plan(
@@ -53,18 +53,20 @@ class ArithmeticExportTests(unittest.TestCase):
             Path(legacy["checkpoint_review_file"]),
             "sft-aligned",
             "aligned-run",
-            self.aligned_review(),
+            self.aligned_review(steps),
             checker,
             receipt,
         )
 
-    def worker(self, mode="passed", clock=(0, 100, 700)):
+    def worker(self, mode="passed", clock=(0, 100, 700), steps=100):
         """Exercise orchestration with tiny structural shards; no tensor arithmetic is simulated as evidence."""
-        plan = self.plan(billing=True)
-        checkpoint = self.root / "source/aligned-run/checkpoint-100"
+        plan = self.plan(billing=True, steps=steps)
+        if mode == "wrong_plan_step":
+            plan["expected_step"] = 100 if steps == 500 else 500
+        checkpoint = self.root / f"source/aligned-run/checkpoint-{steps}"
         checkpoint.parent.mkdir(parents=True)
         test_training_preflight._checkpoint(checkpoint)
-        (checkpoint / "trainer_state.json").write_text(json.dumps({"global_step": 100}))
+        (checkpoint / "trainer_state.json").write_text(json.dumps({"global_step": steps}))
         plan["checkpoint_inventory"] = build_checkpoint_reader()(checkpoint)
         Path(plan["checkpoint_review_file"]).write_text(json.dumps(plan["checkpoint_inventory"]))
         plan["sha256"] = hashlib.sha256(
@@ -136,6 +138,9 @@ class ArithmeticExportTests(unittest.TestCase):
                 return
             snapshot = Path(command[command.index("--merge-provenance") + 1])
             report = test_arithmetic_serving.arithmetic_report(hashlib.sha256(snapshot.read_bytes()).hexdigest())
+            report["checkpoint_step"] = steps
+            if mode == "wrong_report_step":
+                report["checkpoint_step"] = 100 if steps == 500 else 500
             report["base_integrity_receipt_sha256"] = plan["arithmetic_audit"]["inputs"]["base_integrity_review"][
                 "sha256"
             ]
@@ -168,7 +173,14 @@ class ArithmeticExportTests(unittest.TestCase):
             patch(
                 "competition.ledgerpay.modal_export.subprocess.run",
                 return_value=subprocess.CompletedProcess(
-                    [], 0, stdout=json.dumps({"passed": True, "global_step": 100})
+                    [],
+                    0,
+                    stdout=json.dumps(
+                        {
+                            "passed": True,
+                            "global_step": (100 if steps == 500 else 500) if mode == "wrong_actual_step" else steps,
+                        }
+                    ),
                 ),
             ),
             patch("competition.ledgerpay.modal_export.time.monotonic", side_effect=clock),
@@ -268,6 +280,33 @@ class ArithmeticExportTests(unittest.TestCase):
                 hashlib.sha256((destination / audit[name + "_file"]).read_bytes()).hexdigest(), audit[name + "_sha256"]
             )
         volume.commit.assert_called_once()
+
+    def test_500_step_audit_binds_recipe_checkpoint_metadata_and_report_without_larger_export_budgets(self):
+        plan, _, destination, calls, _ = self.worker(steps=500)
+        command = calls[2][0]
+        self.assertEqual("500", command[command.index("--expected-checkpoint-step") + 1])
+        self.assertTrue(command[command.index("--adapter-dir") + 1].endswith("/checkpoint-500"))
+        provenance = json.loads((destination / "provenance.json").read_text())
+        self.assertEqual(500, provenance["source_checkpoint"]["global_step"])
+        self.assertEqual(500, provenance["arithmetic_audit"]["report"]["checkpoint_step"])
+        self.assertEqual((120, 1320, 800), tuple(call[1]["timeout"] for call in calls))
+        self.assertEqual(1500, plan["arithmetic_audit"]["shared_merge_audit_seconds"])
+        self.assertEqual(900, plan["arithmetic_audit"]["maximum_audit_seconds"])
+
+    def test_500_step_export_rejects_plan_or_actual_trainer_step_mismatch_before_merge(self):
+        original = self.root
+        for mode in ("wrong_plan_step", "wrong_actual_step"):
+            with self.subTest(mode=mode):
+                self.root = original / mode
+                _, _, destination, calls, _ = self.worker(mode, steps=500)
+                self.assertFalse(destination.exists())
+                self.assertEqual([], calls)
+
+    def test_500_step_audit_rejects_a_valid_report_from_checkpoint_100(self):
+        _, _, destination, _, _ = self.worker("wrong_report_step", steps=500)
+        self.assertFalse(destination.exists())
+        failure = destination.with_name(destination.name + "-failure-artifacts")
+        self.assertTrue((failure / "arithmetic-audit.json").is_file())
 
     def test_mismatch_timeout_false_zero_exit_and_storage_failure_never_release_weights(self):
         original = self.root
