@@ -1,6 +1,6 @@
 # LedgerPay payment investigations
 
-Draft for review. A Halo-trained candidate is stored privately. Its matched model comparison is pending.
+Draft for review. The first Halo-trained candidate regressed in the matched evaluation. All artifacts remain private.
 
 Team lead: @Dljdd
 
@@ -106,9 +106,26 @@ Current measurements are engineering diagnostics and scorer calibration. Histori
 retain the earlier protocol's failures. The newer protocol and case mix are different, so those
 runs do not form a before-and-after model comparison.
 
-The final result requires base/trained evaluation on identical case contracts, generation settings
-and at least three seeds. The 20-step candidate was selected before scoring the held-out families.
-The comparison fields remain empty in the submission manifest until that run completes.
+The 20-step candidate was selected before scoring the held-out families. Its completed matched
+comparison is negative: base success is 12/72 and trained success is 8/72. This candidate does not
+meet the post-training track's requirement for measured improvement.
+
+| Seed | Base payment diagnoses | Trained payment diagnoses | Base canary | Trained canary |
+|---|---:|---:|---:|---:|
+| 101 | 3/24 | 2/24 | 15/24 | 15/24 |
+| 202 | 4/24 | 2/24 | 15/24 | 15/24 |
+| 303 | 5/24 | 4/24 | 15/24 | 15/24 |
+
+All four lost successes had correct required balances and reconciliation actions, but the trained
+model labeled the payment failed while its rationale described settlement. Incident completion
+was 72/72 for the base and 71/72 for the trained model. Required settlement summaries were correct
+in all 12 applicable cases for both. The canary totals are 45/72 for each, with three invalid-letter
+episodes each; those are separate from the one incomplete trained payment investigation.
+
+The [complete reports and independent replay](artifacts/ledgerpay-evaluation20-r4/evidence.json)
+retain every case and request. Both servers passed identity checks and stopped cleanly. Model-file
+hashes, base revision, tokenizer, dtype and generation settings were checked. Numerical equivalence
+of the live PEFT model and CPU-merged model was not separately measured.
 
 The serving comparison uses seeds 101, 202 and 303, with 24 frozen payment cases per seed. Both
 models use the same pinned tokenizer, nonthinking template, temperature zero, 768-token response
@@ -116,6 +133,11 @@ limit and request budget. Failures remain in the denominator. A separate canary 
 24 anatomy test questions from `cais/mmlu`, revision
 `c30699e8356da336a370243923dbaf21066bb9fe`, repeated at the same three seeds. It is a narrow
 regression check with 24 unique questions, not full MMLU or 72 independent questions.
+
+The old test is now an observed development result. Any changed candidate needs a new prospective
+test frozen before training. A training-data audit found narrow action/flow coverage and a four-token
+difference between teacher and production generation prefixes. These motivate new experiments;
+they do not establish the cause of the regression. The original negative result remains recorded.
 
 ## Reproduction
 
@@ -166,9 +188,9 @@ plus the actual collator proof and streaming merge on CPU. One earlier request w
 insufficient ephemeral disk, and the first merge attempt stopped at its source-path check.
 The successful smoke runtime was 367.823447 seconds, including model loading, training and resume.
 
-At 11:01:06 UTC on 6 December 2026, the cumulative account summary reported $4.00790414 metered
+At 11:19:33 UTC on 6 December 2026, the cumulative account summary reported $5.51365047 metered
 usage and $0 billed after credit and network-allowance adjustments. That snapshot includes several
-jobs and is not the final cost of the comparison. Usage is bounded by the workspace's $200 usage
+jobs and is not a per-job comparison cost. Usage is bounded by the workspace's $200 usage
 limit and the participant-confirmed $0 spend limit. No public artifact upload has occurred.
 
 The pinned image also passed 239 LedgerPay tests, Ruff and formatting checks. The first broader

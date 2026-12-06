@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="source-sha256" content="bc0854794ff0bd40aab63b46f2fea88c5af4a083a6c0501a659cc33123399324">
+<meta name="source-sha256" content="b7514e9ecadf914b538c3d0d9dee711d89833c9ece3956aa3acb1e1439f8de04">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="LedgerPay competition writeup. Draft for participant review.">
 <title>LedgerPay payment investigations | Halo Competition</title>
@@ -40,7 +40,7 @@ blockquote{margin:1.5rem 0;padding:.3rem 1.3rem;border-left:3px solid var(--acce
 <aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections"><ol class="toc"><li><a href="#problem">Problem</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li><a href="#training-status">Training status</a></li><li><a href="#results">Results</a></li><li><a href="#reproduction">Reproduction</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#limits-and-release-work">Limits and release work</a></li></ol></nav><p class="sidebar-note">Participant review<br><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Markdown source</a></p></aside>
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile"><ol class="toc"><li><a href="#problem">Problem</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li><a href="#training-status">Training status</a></li><li><a href="#results">Results</a></li><li><a href="#reproduction">Reproduction</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#limits-and-release-work">Limits and release work</a></li></ol></nav></details>
 <article><h1 id="ledgerpay-payment-investigations">LedgerPay payment investigations</h1>
-<p>Draft for review. A Halo-trained candidate is stored privately. Its matched model comparison is pending.</p>
+<p>Draft for review. The first Halo-trained candidate regressed in the matched evaluation. All artifacts remain private.</p>
 <p>Team lead: @Dljdd</p>
 <h2 id="problem">Problem</h2>
 <p>A pending internal status does not establish whether a payment failed. Provider acceptance,
@@ -121,15 +121,62 @@ that stored audit rewards reached an actual Halo training run, not improved mode
 <p>Current measurements are engineering diagnostics and scorer calibration. Historical artifacts
 retain the earlier protocol's failures. The newer protocol and case mix are different, so those
 runs do not form a before-and-after model comparison.</p>
-<p>The final result requires base/trained evaluation on identical case contracts, generation settings
-and at least three seeds. The 20-step candidate was selected before scoring the held-out families.
-The comparison fields remain empty in the submission manifest until that run completes.</p>
+<p>The 20-step candidate was selected before scoring the held-out families. Its completed matched
+comparison is negative: base success is 12/72 and trained success is 8/72. This candidate does not
+meet the post-training track's requirement for measured improvement.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align:right">Base payment diagnoses</th>
+<th style="text-align:right">Trained payment diagnoses</th>
+<th style="text-align:right">Base canary</th>
+<th style="text-align:right">Trained canary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td style="text-align:right">3/24</td>
+<td style="text-align:right">2/24</td>
+<td style="text-align:right">15/24</td>
+<td style="text-align:right">15/24</td>
+</tr>
+<tr>
+<td>202</td>
+<td style="text-align:right">4/24</td>
+<td style="text-align:right">2/24</td>
+<td style="text-align:right">15/24</td>
+<td style="text-align:right">15/24</td>
+</tr>
+<tr>
+<td>303</td>
+<td style="text-align:right">5/24</td>
+<td style="text-align:right">4/24</td>
+<td style="text-align:right">15/24</td>
+<td style="text-align:right">15/24</td>
+</tr>
+</tbody>
+</table></div>
+<p>All four lost successes had correct required balances and reconciliation actions, but the trained
+model labeled the payment failed while its rationale described settlement. Incident completion
+was 72/72 for the base and 71/72 for the trained model. Required settlement summaries were correct
+in all 12 applicable cases for both. The canary totals are 45/72 for each, with three invalid-letter
+episodes each; those are separate from the one incomplete trained payment investigation.</p>
+<p>The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-evaluation20-r4/evidence.json">complete reports and independent replay</a>
+retain every case and request. Both servers passed identity checks and stopped cleanly. Model-file
+hashes, base revision, tokenizer, dtype and generation settings were checked. Numerical equivalence
+of the live PEFT model and CPU-merged model was not separately measured.</p>
 <p>The serving comparison uses seeds 101, 202 and 303, with 24 frozen payment cases per seed. Both
 models use the same pinned tokenizer, nonthinking template, temperature zero, 768-token response
 limit and request budget. Failures remain in the denominator. A separate canary uses the first
 24 anatomy test questions from <code>cais/mmlu</code>, revision
 <code>c30699e8356da336a370243923dbaf21066bb9fe</code>, repeated at the same three seeds. It is a narrow
 regression check with 24 unique questions, not full MMLU or 72 independent questions.</p>
+<p>The old test is now an observed development result. Any changed candidate needs a new prospective
+test frozen before training. A training-data audit found narrow action/flow coverage and a four-token
+difference between teacher and production generation prefixes. These motivate new experiments;
+they do not establish the cause of the regression. The original negative result remains recorded.</p>
 <h2 id="reproduction">Reproduction</h2>
 <p>From the repository root, in the appropriate Python or Halo container:</p>
 <pre><code class="language-bash">python -m unittest discover -s competition/ledgerpay/tests
@@ -166,9 +213,9 @@ resume checks on one H200 per job,
 plus the actual collator proof and streaming merge on CPU. One earlier request was rejected for
 insufficient ephemeral disk, and the first merge attempt stopped at its source-path check.
 The successful smoke runtime was 367.823447 seconds, including model loading, training and resume.</p>
-<p>At 11:01:06 UTC on 6 December 2026, the cumulative account summary reported $4.00790414 metered
+<p>At 11:19:33 UTC on 6 December 2026, the cumulative account summary reported $5.51365047 metered
 usage and $0 billed after credit and network-allowance adjustments. That snapshot includes several
-jobs and is not the final cost of the comparison. Usage is bounded by the workspace's $200 usage
+jobs and is not a per-job comparison cost. Usage is bounded by the workspace's $200 usage
 limit and the participant-confirmed $0 spend limit. No public artifact upload has occurred.</p>
 <p>The pinned image also passed 239 LedgerPay tests, Ruff and formatting checks. The first broader
 convention run mixed current checkout tests with the image's older core sources and stopped at
