@@ -1,0 +1,78 @@
+{
+  "scope": "stock_halo_cpu_sft_alignment_and_presplit_mask_proof",
+  "attempt": 1,
+  "cpu_proof_only_override": {
+    "use_cpu": true
+  },
+  "original_training_recipe_modified": false,
+  "workspace": "dylanmoraes1502",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "builder_version": "2025.06",
+  "resources": {
+    "cpu": [
+      2.0,
+      2.0
+    ],
+    "memory": [
+      8192,
+      8192
+    ],
+    "gpu": null,
+    "timeout": 300,
+    "startup_timeout": 300,
+    "retries": 0,
+    "max_containers": 1,
+    "min_containers": 0,
+    "buffer_containers": 0,
+    "scaledown_window": 2,
+    "single_use_containers": true,
+    "include_source": false,
+    "serialized": true
+  },
+  "serialized_by_value": true,
+  "worker_pickle_bytes": 3573,
+  "worker_pickle_sha256": "4d36043c8d6760befb4fd3b954cf6976ec7266727dff06df83c3406d003e1e60",
+  "input_inventory": {
+    "ledgerpay-alignment-full-cpu-check.py": "2f776b998a4d1be785f5533d187bb6753a2bf1e0a0b6b906e515aaf7f1f211f2",
+    "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+    "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer/tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+    "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "bundle/source-trajectories.jsonl": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94",
+    "bundle/gemma-aligned.jinja": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+    "bundle/alignment-manifest.json": "2194013de8030f194446a636f73d623edea5d2b4ea692a4d3577eff6bea844f4",
+    "bundle/gemma-smoke.yaml": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956",
+    "bundle/aligned-dataset/dataset_dict.json": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362",
+    "bundle/aligned-dataset/train/state.json": "92038b974397e3322eb74434f5a6679dee291573b8f7f56c495cae0277595d44",
+    "bundle/aligned-dataset/train/data-00000-of-00001.arrow": "81b70952add6bce05751351c0a6ec06720c17f7c1d78f9cb62e89cef7c3948e1",
+    "bundle/aligned-dataset/train/dataset_info.json": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+    "bundle/aligned-dataset/test/state.json": "6277ae179e22dff0cde0e4ec21549adc8fc7d31e505f0ae561c44804e4fbee9f",
+    "bundle/aligned-dataset/test/data-00000-of-00001.arrow": "ad601cc58d68949c16bf79148ba2d9efbab9be6f0a9b5ad0ccf51df9e37ab4c6",
+    "bundle/aligned-dataset/test/dataset_info.json": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+    "bundle/competition/ledgerpay/training_preflight.py": "d9e540530d16f064738ae931a0527a270ff50fc79855741055bfef6f72ebbc09",
+    "bundle/competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "bundle/competition/ledgerpay/run_smoke.py": "49da766392689743e5c5e8222015454cf868a9d4ba26ae50c57e46bd1665ffcf",
+    "bundle/competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "bundle/competition/ledgerpay/training_alignment.py": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+    "bundle/competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+    "bundle/competition/ledgerpay/model_reference.py": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+  },
+  "input_file_count": 23,
+  "input_bytes": 38006765,
+  "launcher_sha256": "f98c918ad802da90febe2038b94a2a85621e766638ace9a1e09c4ccb41b201fe",
+  "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-development.json",
+  "billing_evidence_sha256": "ba946eda4cd6450968bc00805b52583686b24c8304ccfe46ee62ae15ac3c50e7",
+  "secrets": [],
+  "gpu_used": false,
+  "estimated_compute_usd": 0.02,
+  "estimate_is_not_actual_billing": true,
+  "creates_volumes_or_buckets": false,
+  "heldout_benchmark_input": false,
+  "expected_original_cases": 479,
+  "expected_decision_rows": 1118,
+  "expected_case_split": [
+    383,
+    96
+  ],
+  "sha256": "de46aae06a362835b1f463d84d38655995dbabfe519347846e9c24fe427914d1"
+}

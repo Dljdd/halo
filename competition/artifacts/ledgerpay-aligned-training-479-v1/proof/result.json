@@ -1,0 +1,332 @@
+{
+  "billing_evidence_verified_at_utc": "2026-12-06T11:41:59.020876+00:00",
+  "elapsed_seconds": 43.581,
+  "finished_at_utc": "2026-12-06T12:36:19.585181+00:00",
+  "gpu_used": false,
+  "modal_app_id": "ap-z8NU71IZaGQFdj8NnaP4Gf",
+  "plan": {
+    "attempt": 1,
+    "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-development.json",
+    "billing_evidence_sha256": "ba946eda4cd6450968bc00805b52583686b24c8304ccfe46ee62ae15ac3c50e7",
+    "builder_version": "2025.06",
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "creates_volumes_or_buckets": false,
+    "estimate_is_not_actual_billing": true,
+    "estimated_compute_usd": 0.02,
+    "expected_case_split": [
+      383,
+      96
+    ],
+    "expected_decision_rows": 1118,
+    "expected_original_cases": 479,
+    "gpu_used": false,
+    "heldout_benchmark_input": false,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "input_bytes": 38006765,
+    "input_file_count": 23,
+    "input_inventory": {
+      "bundle/aligned-dataset/dataset_dict.json": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362",
+      "bundle/aligned-dataset/test/data-00000-of-00001.arrow": "ad601cc58d68949c16bf79148ba2d9efbab9be6f0a9b5ad0ccf51df9e37ab4c6",
+      "bundle/aligned-dataset/test/dataset_info.json": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+      "bundle/aligned-dataset/test/state.json": "6277ae179e22dff0cde0e4ec21549adc8fc7d31e505f0ae561c44804e4fbee9f",
+      "bundle/aligned-dataset/train/data-00000-of-00001.arrow": "81b70952add6bce05751351c0a6ec06720c17f7c1d78f9cb62e89cef7c3948e1",
+      "bundle/aligned-dataset/train/dataset_info.json": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+      "bundle/aligned-dataset/train/state.json": "92038b974397e3322eb74434f5a6679dee291573b8f7f56c495cae0277595d44",
+      "bundle/alignment-manifest.json": "2194013de8030f194446a636f73d623edea5d2b4ea692a4d3577eff6bea844f4",
+      "bundle/competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+      "bundle/competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "bundle/competition/ledgerpay/model_reference.py": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e",
+      "bundle/competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "bundle/competition/ledgerpay/run_smoke.py": "49da766392689743e5c5e8222015454cf868a9d4ba26ae50c57e46bd1665ffcf",
+      "bundle/competition/ledgerpay/training_alignment.py": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+      "bundle/competition/ledgerpay/training_preflight.py": "d9e540530d16f064738ae931a0527a270ff50fc79855741055bfef6f72ebbc09",
+      "bundle/gemma-aligned.jinja": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+      "bundle/gemma-smoke.yaml": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956",
+      "bundle/source-trajectories.jsonl": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "ledgerpay-alignment-full-cpu-check.py": "2f776b998a4d1be785f5533d187bb6753a2bf1e0a0b6b906e515aaf7f1f211f2",
+      "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer/tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "launcher_sha256": "f98c918ad802da90febe2038b94a2a85621e766638ace9a1e09c4ccb41b201fe",
+    "original_training_recipe_modified": false,
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        2.0,
+        2.0
+      ],
+      "gpu": null,
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        8192,
+        8192
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 300
+    },
+    "scope": "stock_halo_cpu_sft_alignment_and_presplit_mask_proof",
+    "secrets": [],
+    "serialized_by_value": true,
+    "sha256": "de46aae06a362835b1f463d84d38655995dbabfe519347846e9c24fe427914d1",
+    "worker_pickle_bytes": 3573,
+    "worker_pickle_sha256": "4d36043c8d6760befb4fd3b954cf6976ec7266727dff06df83c3406d003e1e60",
+    "workspace": "dylanmoraes1502"
+  },
+  "proof": {
+    "actor_marker_examples": [
+      {
+        "decision_index": 0,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          653,
+          654,
+          655,
+          656,
+          657,
+          658,
+          659
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 1,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1157,
+          1158,
+          1159,
+          1160,
+          1161,
+          1162,
+          1163
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 2,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          877,
+          878,
+          879,
+          880,
+          881,
+          882,
+          883
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 3,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1445,
+          1446,
+          1447,
+          1448,
+          1449,
+          1450,
+          1451
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      }
+    ],
+    "actor_marker_token_count": 7,
+    "actor_marker_token_ids": [
+      105,
+      4368,
+      107,
+      100,
+      45518,
+      107,
+      101
+    ],
+    "alignment_manifest_sha256": "2194013de8030f194446a636f73d623edea5d2b4ea692a4d3577eff6bea844f4",
+    "bundle_inventory_sha256": "203e4278b0cdf0049f1e85bacda2c97b04b5ad5fceeb5d80487ded10048cf5c0",
+    "case_disjoint": true,
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "decision_rows": 1118,
+    "generation_or_scoring_api_calls": false,
+    "gpu_config_sha256": "25213312096f474d0a1b342fb806748bf4a76e54e48441aa6fba12bff86214b0",
+    "gpu_used": false,
+    "heldout_benchmark_input": false,
+    "historical_turns_unchanged": true,
+    "maximum_sequence_tokens": 2083,
+    "model_quality_validated": false,
+    "native_include_marker": true,
+    "original_gpu_bf16": true,
+    "original_recipe_sha256": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956",
+    "packages": {
+      "datasets": "5.0.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 7826,
+      "batch_size": 4,
+      "decision_rows": 1118,
+      "history_tokens_masked": 1202382,
+      "json_tokens_supervised": 101355,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 438665,
+      "passed": true,
+      "terminators_supervised": 1118
+    },
+    "passed": true,
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 7826,
+      "batch_size": 1,
+      "decision_rows": 1118,
+      "history_tokens_masked": 1202382,
+      "json_tokens_supervised": 101355,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 1118
+    },
+    "production_runtime_helpers": "exact frozen root c37d5f5e seven-file bundle",
+    "prospective_max_steps": 100,
+    "schema": 1,
+    "scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+    "source_cases": 479,
+    "source_sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94",
+    "split_case_counts": {
+      "test": 96,
+      "train": 383
+    },
+    "split_row_counts": {
+      "test": 230,
+      "train": 888
+    },
+    "stock_completion_policy_sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987",
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "tokenizer_files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "training_or_model_quality_claimed": false,
+    "verifier_sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+    "weights_loaded": false
+  },
+  "returncode": 0,
+  "started_at_utc": "2026-12-06T12:35:19.136407+00:00",
+  "status": "passed",
+  "stderr_tail": "",
+  "stdout_tail": "{\"passed\": true, \"decision_rows\": 1118, \"source_cases\": 479, \"output\": \"/tmp/alignment-full-cpu-proof.json\"}\n"
+}

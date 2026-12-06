@@ -1,0 +1,49 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2330,
+      "sha256": "0f58baa9f49fb001f59127463a1e2644291618d5b8129ae85e0b63dd76fb081e"
+    },
+    "alignment-manifest.json": {
+      "bytes": 75786,
+      "sha256": "2194013de8030f194446a636f73d623edea5d2b4ea692a4d3577eff6bea844f4"
+    },
+    "export-provenance.json": {
+      "bytes": 1785,
+      "sha256": "990d037e6f483d248cb9726d9aae509a7f8659deb5e2cf4193270c03cb519976"
+    },
+    "export-receipt.json": {
+      "bytes": 79342,
+      "sha256": "cb2e50bc66f77d79c603e2889300876570cf8ddb3022c86789c1405df372a12a"
+    },
+    "gemma-smoke.yaml": {
+      "bytes": 1366,
+      "sha256": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956"
+    },
+    "proof/check.py": {
+      "bytes": 3778,
+      "sha256": "2f776b998a4d1be785f5533d187bb6753a2bf1e0a0b6b906e515aaf7f1f211f2"
+    },
+    "proof/launch.py": {
+      "bytes": 10357,
+      "sha256": "f98c918ad802da90febe2038b94a2a85621e766638ace9a1e09c4ccb41b201fe"
+    },
+    "proof/plan.json": {
+      "bytes": 4261,
+      "sha256": "acf065ec2207c0671bafe34b59da271d2ea67dcbe201a2cf74bc0b1fb0add796"
+    },
+    "proof/result.json": {
+      "bytes": 10599,
+      "sha256": "0bb2c0a64814ddbbc78281cde67756898f8b617d800627e81ef5c6d8e52dbfe0"
+    },
+    "proof/training_alignment.py": {
+      "bytes": 33303,
+      "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+    },
+    "runner-plan.json": {
+      "bytes": 5723,
+      "sha256": "c67883701a303df039091478dc9f90cd54a0db47573179ad4448a07ea35659e6"
+    }
+  },
+  "schema": 1
+}
