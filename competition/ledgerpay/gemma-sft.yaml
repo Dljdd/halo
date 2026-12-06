@@ -1,10 +1,12 @@
 # Candidate recipe derived from examples/sft/gemma4/gemma4-26b-a4b-ultrachat-ep.yaml.
-# Not GPU-tested. Override dataset and output_dir for the training machine.
+# Not loaded by Halo or GPU-tested. See human-docs/ledgerpay-training.md.
 model_name_or_path: google/gemma-4-26B-A4B-it
+model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
 moe_balancing: none
 dataset:
   - /tmp/ledgerpay-halo/data/train.jsonl
 conversation_field: prompt
+train_on_completions_only: true
 test_size: 0.1
 expert_parallel_size: 1
 attn_implementation: sdpa
@@ -15,10 +17,20 @@ per_device_eval_batch_size: 1
 gradient_accumulation_steps: 4
 max_steps: 20
 learning_rate: 0.0001
+seed: 0
+data_seed: 0
+bf16: true
+gradient_checkpointing: true
 lr_scheduler_type: cosine
 warmup_steps: 2
 use_peft: true
-lora_target_modules: q_proj,k_proj,v_proj,o_proj
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
 save_strategy: steps
 save_steps: 10
 save_total_limit: 2

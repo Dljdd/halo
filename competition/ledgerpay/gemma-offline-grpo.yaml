@@ -1,0 +1,48 @@
+# Candidate only; no rewards dataset, Halo load, or GPU run has been verified.
+# Derived from examples/grpo/offline/gemma4/offline-grpo-gemma4-26b-a4b-gsm8k.yaml.
+model_name_or_path: google/gemma-4-26B-A4B-it
+model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+attn_implementation: sdpa
+moe_balancing: none
+expert_parallel_size: 1
+dataset:
+  - /tmp/ledgerpay-halo/data/offline-grpo.jsonl
+test_size: 0.1
+loss_type: dapo
+advantage_method: quantile_norm
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+max_prompt_length: 4096
+max_completion_length: 4096
+use_chunked_grpo_logprobs: true
+kl_beta: 0.0
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+bf16: true
+seed: 0
+data_seed: 0
+max_steps: 20
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 2
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+save_strategy: steps
+save_steps: 10
+save_total_limit: 2
+save_only_model: false
+eval_strategy: steps
+eval_steps: 10
+output_dir: /tmp/ledgerpay-halo/offline-grpo-checkpoints
+logging_steps: 1
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 0
