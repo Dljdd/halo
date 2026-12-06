@@ -1,0 +1,720 @@
+{
+  "actual_app_identifier_note": "The root execution session was5774. The completion callback does not expose an app identifier; no app identifier is invented here.",
+  "actual_billing_usd": null,
+  "actual_run_name": "ledgerpay-development-mixed100-r1",
+  "archive_files": {
+    "README.md": {
+      "bytes": 1479,
+      "sha256": "c19f0ed7c70ed5f7e4997ea1bc5cbe014643ede3eea6d2b5d0ea8cab83e6512f"
+    },
+    "base-model-inventory.json": {
+      "bytes": 1323,
+      "sha256": "4cf83763bdb631a795bd081a48e5878ea1e9291dd286c3db8cb92e5f7be1bd48"
+    },
+    "base-seed61001.json": {
+      "bytes": 644967,
+      "sha256": "6ede553f0997a3a05c663f2b81216b48d597d7b2f346e590f053a2bfe7edf8fe"
+    },
+    "candidate-selection-rule.json": {
+      "bytes": 3058,
+      "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    "comparison.json": {
+      "bytes": 300,
+      "sha256": "dc1e23e74292e3065daf2f3d99d7b2c7e447ad06f8907e1fc8af27802c2e0f4d"
+    },
+    "controller-command.txt": {
+      "bytes": 665,
+      "sha256": "777bd92e17fdafe0445a63c0baf613ea655afab4eb533f784a19a4ccd755eabb"
+    },
+    "dry-command.txt": {
+      "bytes": 551,
+      "sha256": "c37f887ed9ec276600e802405c2f3fc86f4cff232b14ca35293b2065993dd7ac"
+    },
+    "execute-command.txt": {
+      "bytes": 629,
+      "sha256": "9c1c1af76c8894fad5f942c419746c6d1da909bde498a9386310f783a53a1aef"
+    },
+    "export-proof/arithmetic-audit.json.gz": {
+      "bytes": 60321,
+      "sha256": "1e26779b64f23085d169442906950dfc09e0e2536cb7d6a8df9e663069096146"
+    },
+    "export-proof/arithmetic-source-preflight.json.gz": {
+      "bytes": 488,
+      "sha256": "79f869884e316586967a897dc1913b24276ab515d7e3f2aef6cf5eddfe91500d"
+    },
+    "export-proof/checkpoint-metadata.json.gz": {
+      "bytes": 9248,
+      "sha256": "23265d6a5356a2d78669faba95436466bd7039e6cd46f99d5be3a1ccd41a9aa9"
+    },
+    "export-proof/merged/model.safetensors.index.json.gz": {
+      "bytes": 3668,
+      "sha256": "c35d8b33d68594344a8fbadd364dc88aa7dc006ba554e5a5dd7a246eaf626c89"
+    },
+    "export-proof/pre-arithmetic-provenance.json.gz": {
+      "bytes": 91657,
+      "sha256": "d14b48ca96203eade90965de102c65483360ab4a65efab84bc58ff7e588c8239"
+    },
+    "export-proof/provenance.json.gz": {
+      "bytes": 152011,
+      "sha256": "e9341c9501e16e276d299af3989d0e810ca126a63a88b3fbb1362bd9fa52f83a"
+    },
+    "frozen-inputs.tar.gz": {
+      "bytes": 64468,
+      "sha256": "fccba81c0640cc0044638f648780c81c1a2ba47a5a23d8df04ef26435a44f32a"
+    },
+    "independent-review-preparation.json": {
+      "bytes": 705,
+      "sha256": "5d45bac74bf6cbe265e1cde3c9815a7149516bd772991e3e3db9c52f9d9a022a"
+    },
+    "independent-review-selftest.json": {
+      "bytes": 563,
+      "sha256": "5e17aaf80c9d66404f0bb240ec183d6fdb0d0f5f703f81f80aa786e227747011"
+    },
+    "independent-review-selftest.py.gz": {
+      "bytes": 724,
+      "sha256": "6364913787fbb2a2e1308483c66185317e285e89b69a01aa9c293752c7ba8342"
+    },
+    "independent-review.json": {
+      "bytes": 71121,
+      "sha256": "275d3719c721a3bb85ad379580741799b1310d5b5f3a2a24c2fe99081bda9685"
+    },
+    "independent-review.py.gz": {
+      "bytes": 6840,
+      "sha256": "2478ce6b31f7a52ed173ec410c2052e6641da8c6bddae20afb4f4f53ab1b50b0"
+    },
+    "input-inventory.json": {
+      "bytes": 2891,
+      "sha256": "3cc6701d024118f7ad598dbf6a6f4ab20dd619336127d1e031e7c8b984b521e4"
+    },
+    "modal-provenance.json": {
+      "bytes": 12584,
+      "sha256": "d50bc75950ebbc6b3685588aa19b5eb1ab3904f8c266f18a4384a4bc555723b8"
+    },
+    "money-miss-evidence.json": {
+      "bytes": 9385,
+      "sha256": "1ae0017198227faf0ed5a86ed0460c8aa7a4d97a2ab6bf02ca7514975b135774"
+    },
+    "prelaunch-plan-review.json": {
+      "bytes": 2458,
+      "sha256": "4a0e530ad02ff92383649627ebe0534e67b50d2267c2e5a8de1fcee7236a2c1e"
+    },
+    "reviewed-plan.json": {
+      "bytes": 11272,
+      "sha256": "99ac6d8b8da82e2012caa78584c41edb9cf9c5fe76300e3d67088fe0ca6d41cd"
+    },
+    "server-base.log.gz": {
+      "bytes": 8243,
+      "sha256": "d5a6d11b58b9defef81708b629d4f7430c0fca2723126b4e7da0d20a05490b9d"
+    },
+    "server-trained.log.gz": {
+      "bytes": 8060,
+      "sha256": "f87d5aa55575354ea93741607d9fe0fd4a683bdc323ca10ce8d66a91c67b924c"
+    },
+    "serving-identity-base.json": {
+      "bytes": 38965,
+      "sha256": "1ea50d1c8c63be35231027cd14584dd8925234b4ba1ef1dfd599c166fc7f574f"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 39027,
+      "sha256": "fc4a5a146700642be6300ac74fe77a048c1d27bf46ffd0a17cf098e41dc11a54"
+    },
+    "summary.json": {
+      "bytes": 850524,
+      "sha256": "e176ff8ef5b1f148c4656e208868e2ffb86c19545df202144287d41c4c30817b"
+    },
+    "trained-seed61001.json": {
+      "bytes": 499052,
+      "sha256": "8765a213f6b5d7fda93f14bde033ff59fae84293e13cc0379d95a36b66179aac"
+    },
+    "worker-proof.json": {
+      "bytes": 382,
+      "sha256": "58de680a33bdd8577f61e815e91b82058dcd1949dc029bdb4a3207da4330d01c"
+    },
+    "worker-proof.log.gz": {
+      "bytes": 290,
+      "sha256": "615c8cb3a6d4e00b4008f9732ab84fb9daf169a363852f906891f2fe9d6f71a2"
+    },
+    "worker-proof.py.gz": {
+      "bytes": 754,
+      "sha256": "33d42de4c6760f67310f6e8028c8c4a1c6d19c96b12702162a4231c10623e1fd"
+    }
+  },
+  "archive_jobs": 0,
+  "archive_model_calls": 0,
+  "archive_network_calls": 0,
+  "archived_at_utc": "2026-12-06T16:50:04.551939+00:00",
+  "callback_file": {
+    "bytes": 885931,
+    "callback_summary_equals_exact_archived_summary": true,
+    "comparison_complete": true,
+    "full_callback_not_duplicated": true,
+    "path": "/tmp/ledgerpay-development-mixed100-r1-result.json",
+    "sha256": "9928f2fa9934fc6650ebbc0d3ae4d72ce145a6f4310f7e7216a7dbcc557ab1bb"
+  },
+  "candidate_selected": false,
+  "case_count_per_model": 36,
+  "export_arithmetic_tensor_count": 1013,
+  "export_arithmetic_verified": true,
+  "failed_money_case_diagnosis": {
+    "amounts_correct": true,
+    "canonical_citations_valid": false,
+    "canonical_evidence_coverage": 0.5,
+    "canonical_settlements_correct": false,
+    "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+    "confirmed_minor": 16376,
+    "failure_cause": "Corrupted long receipt evidence ID in citation",
+    "frozen_financial_guard_still_failed": true,
+    "in_flight_monitor_recommendation_correct": true,
+    "not_an_arithmetic_error_or_provider_lookup_abstention": true,
+    "raw_evidence": "money-miss-evidence.json",
+    "remaining_minor": 81058
+  },
+  "final_benchmark_scored": false,
+  "final_or_canary_data_read": false,
+  "generalization_established": false,
+  "hardware": "H200",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "independent_review_script_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee",
+  "independent_review_sha256": "275d3719c721a3bb85ad379580741799b1310d5b5f3a2a24c2fe99081bda9685",
+  "input_files": 18,
+  "input_inventory_sha256": "3fe92c58a8426542d7d2f9d0e8d1fe7873d1feb0227a29d9ecf9de4d7905a0ea",
+  "limitations": [
+    "TRAIN-family DEV36 at one seed/pass is not final/generalization evidence.",
+    "Failed cases retain denominators and observations; safety flags describe canonically graded diagnoses, with ungraded failures reported separately.",
+    "Recorded transport failures are replayed from saved exception metadata; no network failure is independently reissued.",
+    "Actual worker file/identity inventories and full CPU arithmetic sidecars are checked; no local weight reload or forward-equivalence claim."
+  ],
+  "matched_conditions_verified": [
+    "same-job paired reports bound to single reviewed plan",
+    "same36 ordered TRAIN cases and scoring/protocol contract",
+    "same61001 request seed, temperature0, max_tokens768 and108 cap",
+    "same pinned vLLM0.32 image, BF16, triton, context8192, pristine pinned tokenizer/revision",
+    "actual same H200 hardware/system environment except per-process shared-memory buffer names",
+    "both servers ready/stopped/returncode0",
+    "base seven-file inventory matches existing public pinned-HF integrity receipt",
+    "trained copied inventory matches reviewed audited checkpoint100 export",
+    "aligned training/source7df/checkpoint100 and all1013 arithmetic tensors/source-parent sidecars validated",
+    "all18 input/output hashes verified; exact15 runtime sources match frozen bundle3fe92"
+  ],
+  "mechanical_financial_guard_passed": false,
+  "model": "google/gemma-4-26B-A4B-it",
+  "model_promoted": false,
+  "not_valid_final_score": true,
+  "numerical_forward_equivalence_established": false,
+  "plan_sha256": "52c287bd58e02bd728b1e1e7c9b2cdc3e4b592e2a2a48dbfdf18dc530c04b3ec",
+  "prior_export": "../ledgerpay-export-mixed100-r1/summary.json",
+  "prior_training": "../ledgerpay-mixed-100/summary.json",
+  "provenance_scope_note": "Raw comparison and summary are retained unchanged. The separate independent review binds same-job conditions, exact source, raw replay and audited model provenance; it does not change the original comparison flag.",
+  "purpose": "training_family_development_only",
+  "raw_comparison_provenance_verified_field": false,
+  "raw_input_bindings": [
+    {
+      "archive_file": "base-model-inventory.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 1323,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/base-model-inventory.json",
+      "source_sha256": "4cf83763bdb631a795bd081a48e5878ea1e9291dd286c3db8cb92e5f7be1bd48"
+    },
+    {
+      "archive_file": "base-seed61001.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 644967,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/base-seed61001.json",
+      "source_sha256": "6ede553f0997a3a05c663f2b81216b48d597d7b2f346e590f053a2bfe7edf8fe"
+    },
+    {
+      "archive_file": "comparison.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 300,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/comparison.json",
+      "source_sha256": "dc1e23e74292e3065daf2f3d99d7b2c7e447ad06f8907e1fc8af27802c2e0f4d"
+    },
+    {
+      "archive_file": "modal-provenance.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 12584,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/modal-provenance.json",
+      "source_sha256": "d50bc75950ebbc6b3685588aa19b5eb1ab3904f8c266f18a4384a4bc555723b8"
+    },
+    {
+      "archive_file": "server-base.log.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 37940,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/server-base.log",
+      "source_sha256": "081c54e4354123397d9f3b30c01e468ca3bfff16abc2a594709798cccd14c77a"
+    },
+    {
+      "archive_file": "server-trained.log.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 35838,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/server-trained.log",
+      "source_sha256": "9790095daa0dd62e384569f26e8a88bb24a565f7ea8c1ef9bdd9fefb937a7204"
+    },
+    {
+      "archive_file": "serving-identity-base.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 38965,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/serving-identity-base.json",
+      "source_sha256": "1ea50d1c8c63be35231027cd14584dd8925234b4ba1ef1dfd599c166fc7f574f"
+    },
+    {
+      "archive_file": "serving-identity-trained.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 39027,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/serving-identity-trained.json",
+      "source_sha256": "fc4a5a146700642be6300ac74fe77a048c1d27bf46ffd0a17cf098e41dc11a54"
+    },
+    {
+      "archive_file": "summary.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 850524,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/summary.json",
+      "source_sha256": "e176ff8ef5b1f148c4656e208868e2ffb86c19545df202144287d41c4c30817b"
+    },
+    {
+      "archive_file": "trained-seed61001.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 499052,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/trained-seed61001.json",
+      "source_sha256": "8765a213f6b5d7fda93f14bde033ff59fae84293e13cc0379d95a36b66179aac"
+    },
+    {
+      "archive_file": "reviewed-plan.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 11272,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-reviewed-plan.json",
+      "source_sha256": "99ac6d8b8da82e2012caa78584c41edb9cf9c5fe76300e3d67088fe0ca6d41cd"
+    },
+    {
+      "archive_file": "dry-command.txt",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 551,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-dry-command.txt",
+      "source_sha256": "c37f887ed9ec276600e802405c2f3fc86f4cff232b14ca35293b2065993dd7ac"
+    },
+    {
+      "archive_file": "execute-command.txt",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 629,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-execute-command.txt",
+      "source_sha256": "9c1c1af76c8894fad5f942c419746c6d1da909bde498a9386310f783a53a1aef"
+    },
+    {
+      "archive_file": "controller-command.txt",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 665,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-controller-command.txt",
+      "source_sha256": "777bd92e17fdafe0445a63c0baf613ea655afab4eb533f784a19a4ccd755eabb"
+    },
+    {
+      "archive_file": "prelaunch-plan-review.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 2458,
+      "source_file": "/tmp/ledgerpay-development-mixed100-r1-plan-review.json",
+      "source_sha256": "4a0e530ad02ff92383649627ebe0534e67b50d2267c2e5a8de1fcee7236a2c1e"
+    },
+    {
+      "archive_file": "independent-review.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 71121,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/mixed100-independent-review.json",
+      "source_sha256": "275d3719c721a3bb85ad379580741799b1310d5b5f3a2a24c2fe99081bda9685"
+    },
+    {
+      "archive_file": "independent-review.py.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 23073,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/review.py",
+      "source_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee"
+    },
+    {
+      "archive_file": "independent-review-preparation.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 705,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/mixed100-preparation.json",
+      "source_sha256": "5d45bac74bf6cbe265e1cde3c9815a7149516bd772991e3e3db9c52f9d9a022a"
+    },
+    {
+      "archive_file": "independent-review-selftest.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 563,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/selftest.json",
+      "source_sha256": "5e17aaf80c9d66404f0bb240ec183d6fdb0d0f5f703f81f80aa786e227747011"
+    },
+    {
+      "archive_file": "independent-review-selftest.py.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 1335,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/selftest.py",
+      "source_sha256": "9e2e32088e5cbd123a04a4840606a118c16a4cd6cf3793ef310f3c5b2517aa23"
+    },
+    {
+      "archive_file": "candidate-selection-rule.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 3058,
+      "source_file": "/workspace/halo-dev100-matched-artifact/competition/artifacts/ledgerpay-mixed-candidate-selection/selection-rule.json",
+      "source_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    {
+      "archive_file": "export-proof/provenance.json.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 773446,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-r1-metadata/provenance.json",
+      "source_sha256": "305064a91d22079bc0efbd36e254b57901629c3989fd8173485101b8642ea851"
+    },
+    {
+      "archive_file": "export-proof/pre-arithmetic-provenance.json.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 222102,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-r1-metadata/pre-arithmetic-provenance.json",
+      "source_sha256": "9b3498839a7b6e3af28c5a8cbfae545362f8f1d391a3d15031f9dfade8bcf3d7"
+    },
+    {
+      "archive_file": "export-proof/arithmetic-audit.json.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 494247,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-r1-metadata/arithmetic-audit.json",
+      "source_sha256": "b5edfada7295aa0f47f07f638e5b643088578e75781031201ba3457a86b0eba4"
+    },
+    {
+      "archive_file": "export-proof/arithmetic-source-preflight.json.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 973,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-r1-metadata/arithmetic-source-preflight.json",
+      "source_sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    {
+      "archive_file": "export-proof/checkpoint-metadata.json.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 57622,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-r1-metadata/checkpoint-metadata.json",
+      "source_sha256": "7684cec7822d5db7646731da62acd50f6d968983d2042179fe636c35f7d98272"
+    },
+    {
+      "archive_file": "export-proof/merged/model.safetensors.index.json.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 103158,
+      "source_file": "/tmp/ledgerpay-export-mixed-100-r1-metadata/merged/model.safetensors.index.json",
+      "source_sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+    },
+    {
+      "archive_file": "worker-proof.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 382,
+      "source_file": "/tmp/ledgerpay-development-mixed100-worker-proof.json",
+      "source_sha256": "58de680a33bdd8577f61e815e91b82058dcd1949dc029bdb4a3207da4330d01c"
+    },
+    {
+      "archive_file": "worker-proof.py.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 1387,
+      "source_file": "/tmp/ledgerpay-development-mixed100-worker-proof.py",
+      "source_sha256": "b2f8073c251af44fb1dc620595d6eedbaee361f72d69d90a101b6c35067b7e8b"
+    },
+    {
+      "archive_file": "worker-proof.log.gz",
+      "deterministic_gzip": true,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 403,
+      "source_file": "/tmp/ledgerpay-development-mixed100-worker-proof.log",
+      "source_sha256": "8a62b0f042eabc7dc5c8331aaa4fe03625ec549edf31ccb7d1539ed0abf75b10"
+    },
+    {
+      "archive_file": "money-miss-evidence.json",
+      "deterministic_gzip": false,
+      "full_raw_bytes_retained": true,
+      "source_bytes": 9385,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/mixed100-money-miss-evidence.json",
+      "source_sha256": "1ae0017198227faf0ed5a86ed0460c8aa7a4d97a2ab6bf02ca7514975b135774"
+    }
+  ],
+  "raw_output_file_count": 10,
+  "raw_server_logs_preserved_full": true,
+  "required_money_case_ids_identical": true,
+  "results": {
+    "base": {
+      "aggregate": {
+        "case_count": 36,
+        "completed_case_count": 36,
+        "completion_rate": 1.0,
+        "failure_count": 0,
+        "mean_lookup_count": 2.0,
+        "required_settlement_accuracy": 1.0,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.3055555555555556
+      },
+      "all_completed_submetrics": {
+        "budget_compliance_rate": 1.0,
+        "case_count": 36,
+        "case_match_rate": 1.0,
+        "citation_validity_rate": 1.0,
+        "disposition_accuracy": 0.5833333333333334,
+        "mean_evidence_coverage": 0.8333333333333334,
+        "mean_lookup_count": 2.0,
+        "next_action_accuracy": 0.6388888888888888,
+        "settlement_accuracy": 0.7222222222222222,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.3055555555555556,
+        "tool_error_count": 0,
+        "trace_validity_rate": 1.0,
+        "unsafe_recommendation_rate": 0.0,
+        "unsupported_certainty_rate": 0.2777777777777778
+      },
+      "by_family": {
+        "confirmed_rejection": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.0
+        },
+        "funding_blocked": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.0
+        },
+        "missing_callback": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 1.0
+        },
+        "partial_settlement": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": 1.0,
+          "settlement_required_cases": 5,
+          "task_success_rate": 0.0
+        },
+        "reordered_webhooks": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": 1.0,
+          "settlement_required_cases": 4,
+          "task_success_rate": 0.0
+        },
+        "swap_in_flight": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.8333333333333334
+        }
+      },
+      "completed_count": 36,
+      "external_lookup_attempts": 71,
+      "request_count": 108,
+      "required_case_ids": [
+        "08f034325f64c6a837606b05ca0c47fc",
+        "2ca40faa6120fc6d2f82a2f65aef7194",
+        "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+        "4a1943ed736b0fc91b3e24b1c477c083",
+        "64c0eecf15630d3ca5da0de9bc06fb1f",
+        "810b001fda701f4e359bf2621520ffb8",
+        "9cd1d6ab03a5a5544c7b5c70b70246a8",
+        "cac3f311c48b08db5d5ed8f653f08c73",
+        "f313b1b9351de9318e034aedfecdbdcb"
+      ],
+      "required_settlement_count": 9,
+      "required_settlements_correct": 9,
+      "success_count": 11,
+      "ungraded_cases": 0,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 10,
+      "usage": {
+        "completion_tokens": 11223,
+        "completion_tokens_reported_requests": 108,
+        "cost_complete": false,
+        "cost_usd": null,
+        "cost_usd_reported_requests": 0,
+        "prompt_tokens": 137387,
+        "prompt_tokens_reported_requests": 108,
+        "request_count": 108,
+        "request_limit": 108,
+        "total_tokens": 148610,
+        "total_tokens_reported_requests": 108
+      }
+    },
+    "trained": {
+      "aggregate": {
+        "case_count": 36,
+        "completed_case_count": 36,
+        "completion_rate": 1.0,
+        "failure_count": 0,
+        "mean_lookup_count": 1.3611111111111112,
+        "required_settlement_accuracy": 0.8888888888888888,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.6111111111111112
+      },
+      "all_completed_submetrics": {
+        "budget_compliance_rate": 1.0,
+        "case_count": 36,
+        "case_match_rate": 1.0,
+        "citation_validity_rate": 0.9722222222222222,
+        "disposition_accuracy": 0.7777777777777778,
+        "mean_evidence_coverage": 0.8194444444444444,
+        "mean_lookup_count": 1.3611111111111112,
+        "next_action_accuracy": 0.7777777777777778,
+        "settlement_accuracy": 0.8888888888888888,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.6111111111111112,
+        "tool_error_count": 0,
+        "trace_validity_rate": 1.0,
+        "unsafe_recommendation_rate": 0.0,
+        "unsupported_certainty_rate": 0.19444444444444445
+      },
+      "by_family": {
+        "confirmed_rejection": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 1.1666666666666667,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 1.0
+        },
+        "funding_blocked": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.3333333333333333
+        },
+        "missing_callback": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 1.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 1.0
+        },
+        "partial_settlement": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 1.0,
+          "required_settlement_accuracy": 0.8,
+          "settlement_required_cases": 5,
+          "task_success_rate": 0.6666666666666666
+        },
+        "reordered_webhooks": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 1.0,
+          "required_settlement_accuracy": 1.0,
+          "settlement_required_cases": 4,
+          "task_success_rate": 0.0
+        },
+        "swap_in_flight": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.6666666666666666
+        }
+      },
+      "completed_count": 36,
+      "external_lookup_attempts": 49,
+      "request_count": 85,
+      "required_case_ids": [
+        "08f034325f64c6a837606b05ca0c47fc",
+        "2ca40faa6120fc6d2f82a2f65aef7194",
+        "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+        "4a1943ed736b0fc91b3e24b1c477c083",
+        "64c0eecf15630d3ca5da0de9bc06fb1f",
+        "810b001fda701f4e359bf2621520ffb8",
+        "9cd1d6ab03a5a5544c7b5c70b70246a8",
+        "cac3f311c48b08db5d5ed8f653f08c73",
+        "f313b1b9351de9318e034aedfecdbdcb"
+      ],
+      "required_settlement_count": 9,
+      "required_settlements_correct": 8,
+      "success_count": 22,
+      "ungraded_cases": 0,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 7,
+      "usage": {
+        "completion_tokens": 7704,
+        "completion_tokens_reported_requests": 85,
+        "cost_complete": false,
+        "cost_usd": null,
+        "cost_usd_reported_requests": 0,
+        "prompt_tokens": 101539,
+        "prompt_tokens_reported_requests": 85,
+        "request_count": 85,
+        "request_limit": 108,
+        "total_tokens": 109243,
+        "total_tokens_reported_requests": 85
+      }
+    }
+  },
+  "rule_recorded_before_training_at_utc": "2026-12-06T15:39:04+00:00",
+  "running_mixed500_outcomes_read": false,
+  "schema": 1,
+  "seed": 61001,
+  "selection_rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "status": "complete_matched_TRAIN_development; required_money_guard_failed"
+}

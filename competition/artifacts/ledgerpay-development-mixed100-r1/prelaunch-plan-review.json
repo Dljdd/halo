@@ -1,0 +1,71 @@
+{
+  "all15_staged_python_sources_match_current_root": true,
+  "billing_fresh_until_utc": "2026-12-06T17:19:45.743303+00:00",
+  "billing_record": "/tmp/ledgerpay-mixed-followup-billing-1613/billing-evidence.json",
+  "bundle_files": 18,
+  "bundle_inventory_sha256": "3fe92c58a8426542d7d2f9d0e8d1fe7873d1feb0227a29d9ecf9de4d7905a0ea",
+  "canary_or_final_inputs_present": false,
+  "case_count": 36,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat:/inputs",
+    "VLLM_SERVER_DEV_MODE": "1"
+  },
+  "evaluation_ready": true,
+  "expected_checkpoint_step": 100,
+  "global_deadline_seconds": 3300,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "max_tokens": 768,
+  "metadata_review": "/tmp/ledgerpay-export-mixed-100-r1-metadata/download-review.json",
+  "model_provenance_sha256": "305064a91d22079bc0efbd36e254b57901629c3989fd8173485101b8642ea851",
+  "model_read_only": true,
+  "model_run": "ledgerpay-gemma-export-mixed-100-r1",
+  "model_volume": "ledgerpay-private-exports",
+  "not_valid_final_score": true,
+  "output_run": "ledgerpay-development-mixed100-r1",
+  "output_volume": "ledgerpay-private-development",
+  "plan_sha256": "52c287bd58e02bd728b1e1e7c9b2cdc3e4b592e2a2a48dbfdf18dc530c04b3ec",
+  "provider_jobs_started": false,
+  "purpose": "training_family_development_only",
+  "quality_results_available": false,
+  "request_limit_per_model": 108,
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "gpu": "H200",
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 3600
+  },
+  "schema": 1,
+  "sdk_worker_serialization": {
+    "below_65536": true,
+    "candidate_method": "sft-aligned",
+    "deserialized_with_exact_staged18file_development_bundle": true,
+    "jobs_created": 0,
+    "network": "disabled",
+    "payload_sha256": "c4362e2094cf02c92600bf5de452b06e49a37611a1d617750fedaaf4ec3aec7e",
+    "purpose": "training_family_development_only",
+    "schema": 1,
+    "sdk": "1.7.0",
+    "serialized_worker_bytes": 33366
+  },
+  "seed": 61001,
+  "source_changes": false,
+  "status": "prepared_only_no_execution",
+  "temperature": 0
+}

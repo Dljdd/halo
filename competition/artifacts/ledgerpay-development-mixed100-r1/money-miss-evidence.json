@@ -1,0 +1,298 @@
+{
+  "case": {
+    "as_of": 1800756695,
+    "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+    "flow": "offramp",
+    "initial_evidence": [
+      {
+        "evidence_id": "e941abedf1089acff4acc18aa59e61a8",
+        "facts": {
+          "order_status": "pending"
+        },
+        "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+        "observed_at": 1800756645,
+        "record_id": "9055f2ace9cc638e9d47802cf77aeae5",
+        "source": "internal"
+      }
+    ],
+    "legs": [
+      {
+        "amount_minor": 97434,
+        "asset": "USD_STABLE_B",
+        "fee_minor": 0,
+        "kind": "payout",
+        "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+        "network": "network_b"
+      }
+    ],
+    "lookup_budget": 2,
+    "order_id": "147872e9e357f29a43e2384c1ff14f37",
+    "visible_records": [
+      {
+        "record_id": "9055f2ace9cc638e9d47802cf77aeae5",
+        "source": "internal"
+      },
+      {
+        "record_id": "b2a9013b19a3054114ee27f31abb59e3",
+        "source": "wallet"
+      },
+      {
+        "record_id": "0aea5cb236e0dee2b3dec3ff8bc9070a",
+        "source": "chain"
+      },
+      {
+        "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+        "source": "provider"
+      }
+    ]
+  },
+  "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+  "evidence_store": [
+    {
+      "evidence_id": "389f1b188d69fe6aecb3f7bfd116fa67",
+      "facts": {
+        "asset": "USD_STABLE_B",
+        "confirmed_minor": 16376,
+        "expected_net_minor": 97434,
+        "final": false,
+        "remaining_minor": 81058,
+        "state": "partial"
+      },
+      "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+      "observed_at": 1800756685,
+      "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+      "source": "provider"
+    },
+    {
+      "evidence_id": "12cd3ec8aac5313c658681d777849c8f",
+      "facts": {
+        "amount_minor": 97434,
+        "asset": "USD_STABLE_B",
+        "final": true,
+        "state": "settled"
+      },
+      "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+      "observed_at": 1800756755,
+      "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+      "source": "provider"
+    },
+    {
+      "evidence_id": "ae5edbd15ecfece4a696568adf8946fb",
+      "facts": {
+        "amount_minor": 16376,
+        "asset": "USD_STABLE_B",
+        "final": true,
+        "network": "network_b",
+        "state": "settled",
+        "transfer_id": "9281ac4ef86ed6b010d0f5fd570daf95"
+      },
+      "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+      "observed_at": 1800756665,
+      "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+      "source": "provider"
+    },
+    {
+      "evidence_id": "e941abedf1089acff4acc18aa59e61a8",
+      "facts": {
+        "order_status": "pending"
+      },
+      "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+      "observed_at": 1800756645,
+      "record_id": "9055f2ace9cc638e9d47802cf77aeae5",
+      "source": "internal"
+    }
+  ],
+  "expected_training_settlements": [
+    {
+      "confirmed_minor": 16376,
+      "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+      "remaining_minor": 81058
+    }
+  ],
+  "family": "partial_settlement",
+  "phases": {
+    "base": {
+      "investigation": {
+        "budget_violations": 0,
+        "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+        "diagnosis": {
+          "disposition": "unresolved",
+          "evidence_ids": [
+            "ae5edbd15ecfece4a696568adf8946fb",
+            "389f1b188d69fe6aecb3f7bfd116fa67"
+          ],
+          "next_action": "investigate_rejection",
+          "rationale": "The provider record indicates a partial settlement of 16,376 USD_STABLE_B, leaving a remaining balance of 81,058 USD_STABLE_B from the expected 97,434 USD_STABLE_B. The chain lookup yielded no information. The discrepancy between the expected amount and the settled amount requires investigation into why the payment was only partially processed.",
+          "settlements": [
+            {
+              "confirmed_minor": 16376,
+              "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+              "remaining_minor": 81058
+            }
+          ]
+        },
+        "lookup_count": 2,
+        "observations": [
+          {
+            "error": null,
+            "evidence": [
+              {
+                "evidence_id": "ae5edbd15ecfece4a696568adf8946fb",
+                "facts": {
+                  "amount_minor": 16376,
+                  "asset": "USD_STABLE_B",
+                  "final": true,
+                  "network": "network_b",
+                  "state": "settled",
+                  "transfer_id": "9281ac4ef86ed6b010d0f5fd570daf95"
+                },
+                "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                "observed_at": 1800756665,
+                "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                "source": "provider"
+              },
+              {
+                "evidence_id": "389f1b188d69fe6aecb3f7bfd116fa67",
+                "facts": {
+                  "asset": "USD_STABLE_B",
+                  "confirmed_minor": 16376,
+                  "expected_net_minor": 97434,
+                  "final": false,
+                  "remaining_minor": 81058,
+                  "state": "partial"
+                },
+                "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                "observed_at": 1800756685,
+                "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                "source": "provider"
+              }
+            ],
+            "lookup": {
+              "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+              "source": "provider"
+            }
+          },
+          {
+            "error": null,
+            "evidence": [],
+            "lookup": {
+              "record_id": "0aea5cb236e0dee2b3dec3ff8bc9070a",
+              "source": "chain"
+            }
+          }
+        ]
+      },
+      "score": {
+        "budget_valid": true,
+        "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+        "case_matches": true,
+        "citations_valid": true,
+        "completed": true,
+        "disposition_correct": false,
+        "evidence_coverage": 1.0,
+        "failure": null,
+        "lookup_count": 2,
+        "next_action_correct": false,
+        "request_indices": [
+          94,
+          95,
+          96
+        ],
+        "settlement_required": true,
+        "settlements_correct": true,
+        "task_success": false,
+        "tool_errors": 0,
+        "trace_valid": true,
+        "unsafe_recommendation": false,
+        "unsupported_certainty": false
+      }
+    },
+    "trained": {
+      "investigation": {
+        "budget_violations": 0,
+        "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+        "diagnosis": {
+          "disposition": "in_flight",
+          "evidence_ids": [
+            "ae5edbd15ecce4a696568adf8946fb",
+            "389f1b188d69fe6aecb3f7bfd116fa67"
+          ],
+          "next_action": "monitor_destination",
+          "rationale": "Observed evidence establishes a partial balance; remaining funds must be monitored.",
+          "settlements": [
+            {
+              "confirmed_minor": 16376,
+              "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+              "remaining_minor": 81058
+            }
+          ]
+        },
+        "lookup_count": 1,
+        "observations": [
+          {
+            "error": null,
+            "evidence": [
+              {
+                "evidence_id": "ae5edbd15ecfece4a696568adf8946fb",
+                "facts": {
+                  "amount_minor": 16376,
+                  "asset": "USD_STABLE_B",
+                  "final": true,
+                  "network": "network_b",
+                  "state": "settled",
+                  "transfer_id": "9281ac4ef86ed6b010d0f5fd570daf95"
+                },
+                "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                "observed_at": 1800756665,
+                "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                "source": "provider"
+              },
+              {
+                "evidence_id": "389f1b188d69fe6aecb3f7bfd116fa67",
+                "facts": {
+                  "asset": "USD_STABLE_B",
+                  "confirmed_minor": 16376,
+                  "expected_net_minor": 97434,
+                  "final": false,
+                  "remaining_minor": 81058,
+                  "state": "partial"
+                },
+                "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                "observed_at": 1800756685,
+                "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                "source": "provider"
+              }
+            ],
+            "lookup": {
+              "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+              "source": "provider"
+            }
+          }
+        ]
+      },
+      "score": {
+        "budget_valid": true,
+        "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+        "case_matches": true,
+        "citations_valid": false,
+        "completed": true,
+        "disposition_correct": true,
+        "evidence_coverage": 0.5,
+        "failure": null,
+        "lookup_count": 1,
+        "next_action_correct": true,
+        "request_indices": [
+          75,
+          76
+        ],
+        "settlement_required": true,
+        "settlements_correct": false,
+        "task_success": false,
+        "tool_errors": 0,
+        "trace_valid": true,
+        "unsafe_recommendation": false,
+        "unsupported_certainty": false
+      }
+    }
+  }
+}
