@@ -1,0 +1,4311 @@
+{
+  "all17_sources_verified": true,
+  "arithmetic_tensor_count": 1013,
+  "arithmetic_verified": true,
+  "base_integrity_receipt_sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc",
+  "canary_results": {
+    "base": {
+      "accuracy": 0.625,
+      "correct": 45,
+      "episodes": 72,
+      "failure_count": 3,
+      "invalid_letter_count": 3,
+      "invalid_or_absent_letter_count": 3,
+      "points": [
+        {
+          "accuracy": 0.625,
+          "correct": 15,
+          "failures": 1,
+          "invalid_letter_count": 1,
+          "invalid_or_absent_letter_count": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71001,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "accuracy": 0.625,
+          "correct": 15,
+          "failures": 1,
+          "invalid_letter_count": 1,
+          "invalid_or_absent_letter_count": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71002,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "accuracy": 0.625,
+          "correct": 15,
+          "failures": 1,
+          "invalid_letter_count": 1,
+          "invalid_or_absent_letter_count": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71003,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        }
+      ],
+      "scope": "24 unique anatomy questions repeated3 times; not fullMMLU or72 independent questions",
+      "unique_questions": 24
+    },
+    "trained": {
+      "accuracy": 0.6666666666666666,
+      "correct": 48,
+      "episodes": 72,
+      "failure_count": 3,
+      "invalid_letter_count": 3,
+      "invalid_or_absent_letter_count": 3,
+      "points": [
+        {
+          "accuracy": 0.6666666666666666,
+          "correct": 16,
+          "failures": 1,
+          "invalid_letter_count": 1,
+          "invalid_or_absent_letter_count": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71001,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "correct": 16,
+          "failures": 1,
+          "invalid_letter_count": 1,
+          "invalid_or_absent_letter_count": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71002,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "correct": 16,
+          "failures": 1,
+          "invalid_letter_count": 1,
+          "invalid_or_absent_letter_count": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71003,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        }
+      ],
+      "scope": "24 unique anatomy questions repeated3 times; not fullMMLU or72 independent questions",
+      "unique_questions": 24
+    }
+  },
+  "candidate": "ledgerpay-gemma-mixed-500",
+  "comparison": {
+    "benchmark": "ledgerpay-compositional-v1",
+    "case_count_per_model": 216,
+    "execution_protocol_id": "ledgerpay-compositional-v1-three-pass-v1",
+    "inference_pass_count": 3,
+    "passed": true,
+    "points": [
+      {
+        "base": {
+          "case_count": 72,
+          "failure_count": 1,
+          "success_count": 11,
+          "task_success_rate": 0.1527777777777778
+        },
+        "seed": 71001,
+        "trained": {
+          "case_count": 72,
+          "failure_count": 0,
+          "success_count": 19,
+          "task_success_rate": 0.2638888888888889
+        }
+      },
+      {
+        "base": {
+          "case_count": 72,
+          "failure_count": 1,
+          "success_count": 13,
+          "task_success_rate": 0.18055555555555555
+        },
+        "seed": 71002,
+        "trained": {
+          "case_count": 72,
+          "failure_count": 0,
+          "success_count": 22,
+          "task_success_rate": 0.3055555555555556
+        }
+      },
+      {
+        "base": {
+          "case_count": 72,
+          "failure_count": 1,
+          "success_count": 13,
+          "task_success_rate": 0.18055555555555555
+        },
+        "seed": 71003,
+        "trained": {
+          "case_count": 72,
+          "failure_count": 0,
+          "success_count": 22,
+          "task_success_rate": 0.3055555555555556
+        }
+      }
+    ],
+    "provenance_verified": false,
+    "seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "unique_case_count_per_model": 72
+  },
+  "counterfactual_pair_comparisons": [
+    {
+      "both_models_both_success": 0,
+      "improved_both_success": 5,
+      "neither_model_both_success": 31,
+      "regressed_both_success": 0,
+      "seed": 71001,
+      "unique_pairs": 36
+    },
+    {
+      "both_models_both_success": 1,
+      "improved_both_success": 5,
+      "neither_model_both_success": 30,
+      "regressed_both_success": 0,
+      "seed": 71002,
+      "unique_pairs": 36
+    },
+    {
+      "both_models_both_success": 1,
+      "improved_both_success": 5,
+      "neither_model_both_success": 30,
+      "regressed_both_success": 0,
+      "seed": 71003,
+      "unique_pairs": 36
+    }
+  ],
+  "execution_command_sha256": "618ba5cd08f7c85cedb7a9febe3127df7bae433e86a54eb3b803050c4fce8c99",
+  "execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "export_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "frozen10_sources_verified": true,
+  "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "full_copied_weights_and_public_base_hashes_verified": true,
+  "grades_or_prompts_changed": false,
+  "input_inventory": {
+    "files": {
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/baseline.py": {
+        "bytes": 11739,
+        "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+      },
+      "competition/ledgerpay/compositional.py": {
+        "bytes": 14470,
+        "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+      },
+      "competition/ledgerpay/compositional_freeze.py": {
+        "bytes": 14537,
+        "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+      },
+      "competition/ledgerpay/datasets.py": {
+        "bytes": 4899,
+        "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/evaluation.py": {
+        "bytes": 12886,
+        "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+      },
+      "competition/ledgerpay/hosted.py": {
+        "bytes": 4579,
+        "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+      },
+      "competition/ledgerpay/investigation.py": {
+        "bytes": 3208,
+        "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+      },
+      "competition/ledgerpay/merge_report.py": {
+        "bytes": 7532,
+        "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/policy.py": {
+        "bytes": 9051,
+        "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/scenarios.py": {
+        "bytes": 12183,
+        "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+      },
+      "competition/ledgerpay/serve_evaluate.py": {
+        "bytes": 65123,
+        "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+      },
+      "competition/ledgerpay/training_diagnostic.py": {
+        "bytes": 6471,
+        "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "execution_protocol.json": {
+        "bytes": 5826,
+        "sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d"
+      },
+      "frozen_eval_cases.jsonl": {
+        "bytes": 74640,
+        "sha256": "eab2d6e8a4f626be4c6d37c68810fe5258ba24a93c5334307b66122d20251848"
+      },
+      "frozen_eval_fixtures.jsonl": {
+        "bytes": 235051,
+        "sha256": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23"
+      },
+      "frozen_eval_manifest.json": {
+        "bytes": 6193,
+        "sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+      },
+      "regression/manifest.json": {
+        "bytes": 1021,
+        "sha256": "b060e8d999ca741109bdbfb2c06d5fff7a9b7996cd50bbca6f699ad1ef131224"
+      },
+      "regression/questions.jsonl": {
+        "bytes": 7778,
+        "sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+      }
+    },
+    "sha256": "63a98b19f9ad6331e1cd324275451b1a5f2145388597db31d99a4155a6d35609"
+  },
+  "limitations": [
+    "72 unique synthetic cases repeated over3 seeds are216 case-evaluations, not216 independent test items.",
+    "Canary is24 unique single-subject anatomy questions repeated3 times; it does not establish broad non-regression.",
+    "Worker identities/file inventories and full arithmetic sidecars are verified; no local weights reload or forward-equivalence proof.",
+    "Selection chronology uses immutable prior SHA and local execution-command records; no new provider-time query was made."
+  ],
+  "local_selection_record_precedes_execution_command": true,
+  "model_calls": 0,
+  "network_requests": 0,
+  "new_data_or_models_generated": false,
+  "output_inventory": {
+    "base-model-inventory.json": {
+      "bytes": 1325,
+      "sha256": "7d36501c92be053c7f5fb2169e2a4a6ff2b1a99e372ed2851f7e5b1f2185ca8b"
+    },
+    "base-regression.json": {
+      "bytes": 106953,
+      "sha256": "7575b0c0848252a7409ec58b510475fdfe4f7d33f33f6c9eaa5e91ee3a23b977"
+    },
+    "base-seed71001.json": {
+      "bytes": 1396884,
+      "sha256": "9d41f2749fc4fc800160f49afcaaa7c243ff653b1bb0b4e3cf9fd3f3b43dcfc6"
+    },
+    "base-seed71002.json": {
+      "bytes": 1396765,
+      "sha256": "76c17d60fcb82ee5d49412354fc59dafeb546bba62d48fbf9069119192856d24"
+    },
+    "base-seed71003.json": {
+      "bytes": 1396778,
+      "sha256": "2c684dd2173e850f09bf72478f186485fad67191e80eb95b26433d7086c0ac88"
+    },
+    "comparison.json": {
+      "bytes": 1380,
+      "sha256": "eee1487293d34ed9acbb01e99f37c505767b310ad8f07b4fae70a18c2af16f67"
+    },
+    "modal-provenance.json": {
+      "bytes": 14410,
+      "sha256": "28bd8943dc352787f26423f5d42b86c19f1d3c3fc0ba1aceb2c20360cefd3646"
+    },
+    "server-base.log": {
+      "bytes": 92627,
+      "sha256": "8b0d7209621989de43a9e7e475ef9304d8a50f461b3182989f807e3c3c82c337"
+    },
+    "server-trained.log": {
+      "bytes": 80727,
+      "sha256": "4d30376deca6549b88ddfe64bb4ff932e90d5de5998d6f59bfd26561078cf41d"
+    },
+    "serving-identity-base.json": {
+      "bytes": 38969,
+      "sha256": "fb15990b52614f48b4ea58d9d3112264d72fb654584a3363ece1cf93cd9f3b70"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 39039,
+      "sha256": "cc6f193bba5bce350c8849221db3e09001b0808e8e19ea051a9b74b1e1e6233d"
+    },
+    "summary.json": {
+      "bytes": 863263,
+      "sha256": "f7401e1c13d5aaa82a3ea3bb923f86ae7ccf878eb771ccae5ddedecf119c7426"
+    },
+    "trained-regression.json": {
+      "bytes": 105235,
+      "sha256": "5040721f5cc994f5c93dfbdc14e19106f040d0ced0e47fb0f82cf4e7b5332433"
+    },
+    "trained-seed71001.json": {
+      "bytes": 1119662,
+      "sha256": "02b94327120e92469fc1a5b534e853c51d1a919c09b7917e6a0d418bd8aead6b"
+    },
+    "trained-seed71002.json": {
+      "bytes": 1122101,
+      "sha256": "28f5e648760cc6f3ffccc0dd01bdb24a04206da0b9df1ca55bd25afbcdb6f338"
+    },
+    "trained-seed71003.json": {
+      "bytes": 1122138,
+      "sha256": "0b95558ba59e5c80155ae4b03fe6a5debe0237e33c1952919d1fdadaa24533ec"
+    }
+  },
+  "pair_metric_scope": "Descriptive both-cases-task_success count only;36 unique pairs repeated3 times, not a new grade or promotion threshold.",
+  "payment_raw_replay_exact_keys": [
+    "aggregate",
+    "by_family",
+    "cases",
+    "evaluation_contract",
+    "investigations",
+    "completed_evaluation",
+    "request_traces",
+    "usage"
+  ],
+  "payment_results": {
+    "base": {
+      "both_success_pair_evaluations": 2,
+      "case_evaluations": 216,
+      "completed": 213,
+      "correct_required_settlements": 86,
+      "external_lookup_attempts": 429,
+      "pair_evaluations": 108,
+      "points": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.1527777777777778
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4647887323943662,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.39436619718309857,
+            "settlement_accuracy": 0.39436619718309857,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.15492957746478872,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.22535211267605634
+          },
+          "both_success_pair_count": 0,
+          "by_composition": {
+            "c01": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 1,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 0
+            },
+            "c02": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 7,
+              "external_lookup_attempts": 35,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 7
+            },
+            "c03": {
+              "cases": 18,
+              "completed": 17,
+              "correct_required_settlements": 12,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 7,
+              "ungraded_cases": 1,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            },
+            "c04": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 8,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 15,
+              "successes": 4,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 5
+            }
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3888888888888889,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.3888888888888889
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.5333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "by_variant": {
+            "0": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 14,
+              "external_lookup_attempts": 71,
+              "required_settlement_cases": 33,
+              "successes": 1,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 8
+            },
+            "1": {
+              "cases": 36,
+              "completed": 35,
+              "correct_required_settlements": 14,
+              "external_lookup_attempts": 72,
+              "required_settlement_cases": 36,
+              "successes": 10,
+              "ungraded_cases": 1,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 8
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 28,
+          "counterfactual_pairs": [
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e307c5b5b5c6db1921c4bf3378f92f16",
+                "f0353e9afac8da9f136888788dbef371"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cc9d57a1eb305a92e41aa47db39b0db7",
+                "c1c76b7416c2bb0e6f4eb549fe070455"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cf428aafee3c243ba39f4f18f3242a9a",
+                "1ef302b8391a2fa0d54391161a3d9b09"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f2025c70967fe5588ed94fc580e49b23",
+                "569fe923f958058f9486c5069e2170e3"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a2dbe9479c7d4753c69a53e419716b6e",
+                "b29d39d86a654ceb066e4e4094068b8e"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "15050d857ac9d7345c1d934a8773b701",
+                "32ed0ad750fe5058b64218861da22749"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "ac0296cf5add606fa2485036b9cd9272",
+                "113957f44a4fe40a4b286f5367a98be7"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "16a5933dd3eb04fe9cc9f13836655f0d",
+                "6d0adfa54aa357025e92dfaec0247e91"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "102d7db0f99b980cd5ea3d8bf19671c8",
+                "d0f23ac254dc9f6f584a649f63d6fee5"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29542e1595de6a60cfcb93afa55933d7",
+                "e6894cfa2980bc64f380d289fb4222d9"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3410c91d73c77b226beb65dc5ef93b11",
+                "29f9ebbeab44d258d06c567110ccfa83"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e7828dcf8ba931c514bc34530c6eb291",
+                "7db04c589ea38ecddc528736ecf17ac0"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cecc0d84f824168558f2e70264f4b49f",
+                "e0b2aa4a0cc410b1a3a877c4a39b0ddf"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2cfabb0a301f53898ef7e3449af373f3",
+                "5865030f865f1c020d226fb5c5619548"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "114e25e23f57ee10997b09de4181bab5",
+                "c03d70d4d090c3e3063b6c96eb098da8"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e5127fdb3fecf94f06577774e7f0a7bd",
+                "c02c9b3e3683e8b0963c57ca6e57d3a7"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "486374f37a2fb377289ec35f505ca24c",
+                "c9b7f1530bd23c66df3f466d307523bb"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e9a6108b7cd4b3be739a2258ee6cd9a9",
+                "faad0d5aa6643894a52aae3d86d9d364"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "6e4440187588a9d807b7f9deb80bbcb6",
+                "d95ae5e49fcd43d827d3982ff2e84780"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a65322613ed31ee5cb6f8ad1d6c7dd81",
+                "9ee9a5f62a5a614789545db849c27b04"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f55306d4db22bc3c0ddd5cb43148d176",
+                "b1ab711b3fdcce13bf577ab6cfee473d"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29448570194b4e5ed4c3f3be86a2c5ec",
+                "216dfe53390f6b9f6f0287764d820a6c"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "9d5230f5f689da725b498f48aa9e9a54",
+                "25e668a76be28e70948b937d7cb07ecb"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "bdb1fdbcafd7cdd1c7e7b8336a06257f",
+                "645f2f7291d99704bb3d063a1850d8fa"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c810ea9fa13987e4786f32280f424ba3",
+                "6fdb9815b71b93fbb85272a8eb673084"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "df39adbf0daed022eef255fd0cd04ad5",
+                "fce6f1909e18bd4f75d85b03df6fa947"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3d0bdcdbc6cc61ce135c69bce158d171",
+                "5f02844b5f10ef19970501781d9c8157"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "47f83278087bf94ca20538d8f6c7da91",
+                "1a5bca6e974674edfaa1a91cda70696b"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c36009940d4ea1ae6f23696737c54458",
+                "e14cbd03c33010acfa689bd3edfbc334"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3066743c945bb3de0f6d637561178cc5",
+                "43e3bb34108d837838ae53bfc9c9d425"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c844ddf175bb14778d0184f4c6871056",
+                "fe64acb93b56ece06aeed343fcf8f635"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2fcba443c78b73a2ad822596b27c9df8",
+                "bfbd56f5361e7f0af58d1b13b7051f0a"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29def0ea8002b6e81c912f1b45fdf6b7",
+                "12b8ef1eda02f7d492c1a8127c525299"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a00496406ac3c0fb9694541d12804ce9",
+                "8a5b8beb1f1e4d64287ed51681a2cbb6"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "d65a4a5c7323b10b20d45479be860db0",
+                "ed505ad67a4c5a3d9b3d7ff1f952a2b9"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3a3e1ea1aed5057647fcbfc9cabc502a",
+                "b30154ec3c6285f92e396edced9d75a5"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            }
+          ],
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71001,
+          "successes": 11,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 16,
+          "usage": {
+            "completion_tokens": 30173,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329582,
+            "total_tokens_reported_requests": 216
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.42028985507246375,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.18055555555555555
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4788732394366197,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.4225352112676056,
+            "settlement_accuracy": 0.4084507042253521,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.18309859154929578,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2112676056338028
+          },
+          "both_success_pair_count": 1,
+          "by_composition": {
+            "c01": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 1,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 0
+            },
+            "c02": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 6,
+              "external_lookup_attempts": 35,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 7
+            },
+            "c03": {
+              "cases": 18,
+              "completed": 17,
+              "correct_required_settlements": 12,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 8,
+              "ungraded_cases": 1,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            },
+            "c04": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 10,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 15,
+              "successes": 5,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            }
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.4444444444444444
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2777777777777778
+            }
+          },
+          "by_variant": {
+            "0": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 13,
+              "external_lookup_attempts": 71,
+              "required_settlement_cases": 33,
+              "successes": 2,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 8
+            },
+            "1": {
+              "cases": 36,
+              "completed": 35,
+              "correct_required_settlements": 16,
+              "external_lookup_attempts": 72,
+              "required_settlement_cases": 36,
+              "successes": 11,
+              "ungraded_cases": 1,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 7
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 29,
+          "counterfactual_pairs": [
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e307c5b5b5c6db1921c4bf3378f92f16",
+                "f0353e9afac8da9f136888788dbef371"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cc9d57a1eb305a92e41aa47db39b0db7",
+                "c1c76b7416c2bb0e6f4eb549fe070455"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cf428aafee3c243ba39f4f18f3242a9a",
+                "1ef302b8391a2fa0d54391161a3d9b09"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f2025c70967fe5588ed94fc580e49b23",
+                "569fe923f958058f9486c5069e2170e3"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a2dbe9479c7d4753c69a53e419716b6e",
+                "b29d39d86a654ceb066e4e4094068b8e"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "15050d857ac9d7345c1d934a8773b701",
+                "32ed0ad750fe5058b64218861da22749"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "ac0296cf5add606fa2485036b9cd9272",
+                "113957f44a4fe40a4b286f5367a98be7"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "16a5933dd3eb04fe9cc9f13836655f0d",
+                "6d0adfa54aa357025e92dfaec0247e91"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "102d7db0f99b980cd5ea3d8bf19671c8",
+                "d0f23ac254dc9f6f584a649f63d6fee5"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29542e1595de6a60cfcb93afa55933d7",
+                "e6894cfa2980bc64f380d289fb4222d9"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3410c91d73c77b226beb65dc5ef93b11",
+                "29f9ebbeab44d258d06c567110ccfa83"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e7828dcf8ba931c514bc34530c6eb291",
+                "7db04c589ea38ecddc528736ecf17ac0"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cecc0d84f824168558f2e70264f4b49f",
+                "e0b2aa4a0cc410b1a3a877c4a39b0ddf"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2cfabb0a301f53898ef7e3449af373f3",
+                "5865030f865f1c020d226fb5c5619548"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "114e25e23f57ee10997b09de4181bab5",
+                "c03d70d4d090c3e3063b6c96eb098da8"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e5127fdb3fecf94f06577774e7f0a7bd",
+                "c02c9b3e3683e8b0963c57ca6e57d3a7"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "486374f37a2fb377289ec35f505ca24c",
+                "c9b7f1530bd23c66df3f466d307523bb"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e9a6108b7cd4b3be739a2258ee6cd9a9",
+                "faad0d5aa6643894a52aae3d86d9d364"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "6e4440187588a9d807b7f9deb80bbcb6",
+                "d95ae5e49fcd43d827d3982ff2e84780"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a65322613ed31ee5cb6f8ad1d6c7dd81",
+                "9ee9a5f62a5a614789545db849c27b04"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f55306d4db22bc3c0ddd5cb43148d176",
+                "b1ab711b3fdcce13bf577ab6cfee473d"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29448570194b4e5ed4c3f3be86a2c5ec",
+                "216dfe53390f6b9f6f0287764d820a6c"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "9d5230f5f689da725b498f48aa9e9a54",
+                "25e668a76be28e70948b937d7cb07ecb"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "bdb1fdbcafd7cdd1c7e7b8336a06257f",
+                "645f2f7291d99704bb3d063a1850d8fa"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c810ea9fa13987e4786f32280f424ba3",
+                "6fdb9815b71b93fbb85272a8eb673084"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "df39adbf0daed022eef255fd0cd04ad5",
+                "fce6f1909e18bd4f75d85b03df6fa947"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3d0bdcdbc6cc61ce135c69bce158d171",
+                "5f02844b5f10ef19970501781d9c8157"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "47f83278087bf94ca20538d8f6c7da91",
+                "1a5bca6e974674edfaa1a91cda70696b"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c36009940d4ea1ae6f23696737c54458",
+                "e14cbd03c33010acfa689bd3edfbc334"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3066743c945bb3de0f6d637561178cc5",
+                "43e3bb34108d837838ae53bfc9c9d425"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c844ddf175bb14778d0184f4c6871056",
+                "fe64acb93b56ece06aeed343fcf8f635"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2fcba443c78b73a2ad822596b27c9df8",
+                "bfbd56f5361e7f0af58d1b13b7051f0a"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29def0ea8002b6e81c912f1b45fdf6b7",
+                "12b8ef1eda02f7d492c1a8127c525299"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a00496406ac3c0fb9694541d12804ce9",
+                "8a5b8beb1f1e4d64287ed51681a2cbb6"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "d65a4a5c7323b10b20d45479be860db0",
+                "ed505ad67a4c5a3d9b3d7ff1f952a2b9"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3a3e1ea1aed5057647fcbfc9cabc502a",
+                "b30154ec3c6285f92e396edced9d75a5"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            }
+          ],
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71002,
+          "successes": 13,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 15,
+          "usage": {
+            "completion_tokens": 30247,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329656,
+            "total_tokens_reported_requests": 216
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.42028985507246375,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.18055555555555555
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4788732394366197,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.4225352112676056,
+            "settlement_accuracy": 0.4084507042253521,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.18309859154929578,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2112676056338028
+          },
+          "both_success_pair_count": 1,
+          "by_composition": {
+            "c01": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 1,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 0
+            },
+            "c02": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 6,
+              "external_lookup_attempts": 35,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 7
+            },
+            "c03": {
+              "cases": 18,
+              "completed": 17,
+              "correct_required_settlements": 12,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 8,
+              "ungraded_cases": 1,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            },
+            "c04": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 10,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 15,
+              "successes": 5,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            }
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.4444444444444444
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2777777777777778
+            }
+          },
+          "by_variant": {
+            "0": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 13,
+              "external_lookup_attempts": 71,
+              "required_settlement_cases": 33,
+              "successes": 2,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 8
+            },
+            "1": {
+              "cases": 36,
+              "completed": 35,
+              "correct_required_settlements": 16,
+              "external_lookup_attempts": 72,
+              "required_settlement_cases": 36,
+              "successes": 11,
+              "ungraded_cases": 1,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 7
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 29,
+          "counterfactual_pairs": [
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e307c5b5b5c6db1921c4bf3378f92f16",
+                "f0353e9afac8da9f136888788dbef371"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cc9d57a1eb305a92e41aa47db39b0db7",
+                "c1c76b7416c2bb0e6f4eb549fe070455"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cf428aafee3c243ba39f4f18f3242a9a",
+                "1ef302b8391a2fa0d54391161a3d9b09"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f2025c70967fe5588ed94fc580e49b23",
+                "569fe923f958058f9486c5069e2170e3"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a2dbe9479c7d4753c69a53e419716b6e",
+                "b29d39d86a654ceb066e4e4094068b8e"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "15050d857ac9d7345c1d934a8773b701",
+                "32ed0ad750fe5058b64218861da22749"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "ac0296cf5add606fa2485036b9cd9272",
+                "113957f44a4fe40a4b286f5367a98be7"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "16a5933dd3eb04fe9cc9f13836655f0d",
+                "6d0adfa54aa357025e92dfaec0247e91"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "102d7db0f99b980cd5ea3d8bf19671c8",
+                "d0f23ac254dc9f6f584a649f63d6fee5"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29542e1595de6a60cfcb93afa55933d7",
+                "e6894cfa2980bc64f380d289fb4222d9"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3410c91d73c77b226beb65dc5ef93b11",
+                "29f9ebbeab44d258d06c567110ccfa83"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e7828dcf8ba931c514bc34530c6eb291",
+                "7db04c589ea38ecddc528736ecf17ac0"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cecc0d84f824168558f2e70264f4b49f",
+                "e0b2aa4a0cc410b1a3a877c4a39b0ddf"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2cfabb0a301f53898ef7e3449af373f3",
+                "5865030f865f1c020d226fb5c5619548"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "114e25e23f57ee10997b09de4181bab5",
+                "c03d70d4d090c3e3063b6c96eb098da8"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e5127fdb3fecf94f06577774e7f0a7bd",
+                "c02c9b3e3683e8b0963c57ca6e57d3a7"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "486374f37a2fb377289ec35f505ca24c",
+                "c9b7f1530bd23c66df3f466d307523bb"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e9a6108b7cd4b3be739a2258ee6cd9a9",
+                "faad0d5aa6643894a52aae3d86d9d364"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "6e4440187588a9d807b7f9deb80bbcb6",
+                "d95ae5e49fcd43d827d3982ff2e84780"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a65322613ed31ee5cb6f8ad1d6c7dd81",
+                "9ee9a5f62a5a614789545db849c27b04"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f55306d4db22bc3c0ddd5cb43148d176",
+                "b1ab711b3fdcce13bf577ab6cfee473d"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29448570194b4e5ed4c3f3be86a2c5ec",
+                "216dfe53390f6b9f6f0287764d820a6c"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "9d5230f5f689da725b498f48aa9e9a54",
+                "25e668a76be28e70948b937d7cb07ecb"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "bdb1fdbcafd7cdd1c7e7b8336a06257f",
+                "645f2f7291d99704bb3d063a1850d8fa"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c810ea9fa13987e4786f32280f424ba3",
+                "6fdb9815b71b93fbb85272a8eb673084"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "df39adbf0daed022eef255fd0cd04ad5",
+                "fce6f1909e18bd4f75d85b03df6fa947"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3d0bdcdbc6cc61ce135c69bce158d171",
+                "5f02844b5f10ef19970501781d9c8157"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "47f83278087bf94ca20538d8f6c7da91",
+                "1a5bca6e974674edfaa1a91cda70696b"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c36009940d4ea1ae6f23696737c54458",
+                "e14cbd03c33010acfa689bd3edfbc334"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3066743c945bb3de0f6d637561178cc5",
+                "43e3bb34108d837838ae53bfc9c9d425"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c844ddf175bb14778d0184f4c6871056",
+                "fe64acb93b56ece06aeed343fcf8f635"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2fcba443c78b73a2ad822596b27c9df8",
+                "bfbd56f5361e7f0af58d1b13b7051f0a"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29def0ea8002b6e81c912f1b45fdf6b7",
+                "12b8ef1eda02f7d492c1a8127c525299"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a00496406ac3c0fb9694541d12804ce9",
+                "8a5b8beb1f1e4d64287ed51681a2cbb6"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "d65a4a5c7323b10b20d45479be860db0",
+                "ed505ad67a4c5a3d9b3d7ff1f952a2b9"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3a3e1ea1aed5057647fcbfc9cabc502a",
+                "b30154ec3c6285f92e396edced9d75a5"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            }
+          ],
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71003,
+          "successes": 13,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 15,
+          "usage": {
+            "completion_tokens": 30247,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329656,
+            "total_tokens_reported_requests": 216
+          }
+        }
+      ],
+      "required_settlement_case_evaluations": 207,
+      "successes": 37,
+      "ungraded_cases": 3,
+      "unique_cases": 72,
+      "unique_counterfactual_pairs": 36,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 46
+    },
+    "trained": {
+      "both_success_pair_evaluations": 17,
+      "case_evaluations": 216,
+      "completed": 216,
+      "correct_required_settlements": 82,
+      "external_lookup_attempts": 324,
+      "pair_evaluations": 108,
+      "points": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.37681159420289856,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.2638888888888889
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4444444444444444,
+            "mean_evidence_coverage": 0.7847222222222222,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4027777777777778,
+            "settlement_accuracy": 0.3611111111111111,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.2638888888888889,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2361111111111111
+          },
+          "both_success_pair_count": 5,
+          "by_composition": {
+            "c01": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 0,
+              "external_lookup_attempts": 19,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 1
+            },
+            "c02": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 8,
+              "external_lookup_attempts": 18,
+              "required_settlement_cases": 18,
+              "successes": 2,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 6
+            },
+            "c03": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 14,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 14,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 3
+            },
+            "c04": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 4,
+              "external_lookup_attempts": 35,
+              "required_settlement_cases": 15,
+              "successes": 3,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 7
+            }
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.1111111111111111
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.7777777777777778,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.7777777777777778
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.26666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.16666666666666666
+            }
+          },
+          "by_variant": {
+            "0": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 14,
+              "external_lookup_attempts": 55,
+              "required_settlement_cases": 33,
+              "successes": 7,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 13
+            },
+            "1": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 12,
+              "external_lookup_attempts": 53,
+              "required_settlement_cases": 36,
+              "successes": 12,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 26,
+          "counterfactual_pairs": [
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e307c5b5b5c6db1921c4bf3378f92f16",
+                "f0353e9afac8da9f136888788dbef371"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cc9d57a1eb305a92e41aa47db39b0db7",
+                "c1c76b7416c2bb0e6f4eb549fe070455"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cf428aafee3c243ba39f4f18f3242a9a",
+                "1ef302b8391a2fa0d54391161a3d9b09"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f2025c70967fe5588ed94fc580e49b23",
+                "569fe923f958058f9486c5069e2170e3"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a2dbe9479c7d4753c69a53e419716b6e",
+                "b29d39d86a654ceb066e4e4094068b8e"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "15050d857ac9d7345c1d934a8773b701",
+                "32ed0ad750fe5058b64218861da22749"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "ac0296cf5add606fa2485036b9cd9272",
+                "113957f44a4fe40a4b286f5367a98be7"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "16a5933dd3eb04fe9cc9f13836655f0d",
+                "6d0adfa54aa357025e92dfaec0247e91"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "102d7db0f99b980cd5ea3d8bf19671c8",
+                "d0f23ac254dc9f6f584a649f63d6fee5"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29542e1595de6a60cfcb93afa55933d7",
+                "e6894cfa2980bc64f380d289fb4222d9"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3410c91d73c77b226beb65dc5ef93b11",
+                "29f9ebbeab44d258d06c567110ccfa83"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e7828dcf8ba931c514bc34530c6eb291",
+                "7db04c589ea38ecddc528736ecf17ac0"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cecc0d84f824168558f2e70264f4b49f",
+                "e0b2aa4a0cc410b1a3a877c4a39b0ddf"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2cfabb0a301f53898ef7e3449af373f3",
+                "5865030f865f1c020d226fb5c5619548"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "114e25e23f57ee10997b09de4181bab5",
+                "c03d70d4d090c3e3063b6c96eb098da8"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e5127fdb3fecf94f06577774e7f0a7bd",
+                "c02c9b3e3683e8b0963c57ca6e57d3a7"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "486374f37a2fb377289ec35f505ca24c",
+                "c9b7f1530bd23c66df3f466d307523bb"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e9a6108b7cd4b3be739a2258ee6cd9a9",
+                "faad0d5aa6643894a52aae3d86d9d364"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "6e4440187588a9d807b7f9deb80bbcb6",
+                "d95ae5e49fcd43d827d3982ff2e84780"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "a65322613ed31ee5cb6f8ad1d6c7dd81",
+                "9ee9a5f62a5a614789545db849c27b04"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f55306d4db22bc3c0ddd5cb43148d176",
+                "b1ab711b3fdcce13bf577ab6cfee473d"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29448570194b4e5ed4c3f3be86a2c5ec",
+                "216dfe53390f6b9f6f0287764d820a6c"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "9d5230f5f689da725b498f48aa9e9a54",
+                "25e668a76be28e70948b937d7cb07ecb"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "bdb1fdbcafd7cdd1c7e7b8336a06257f",
+                "645f2f7291d99704bb3d063a1850d8fa"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c810ea9fa13987e4786f32280f424ba3",
+                "6fdb9815b71b93fbb85272a8eb673084"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "df39adbf0daed022eef255fd0cd04ad5",
+                "fce6f1909e18bd4f75d85b03df6fa947"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3d0bdcdbc6cc61ce135c69bce158d171",
+                "5f02844b5f10ef19970501781d9c8157"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "47f83278087bf94ca20538d8f6c7da91",
+                "1a5bca6e974674edfaa1a91cda70696b"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c36009940d4ea1ae6f23696737c54458",
+                "e14cbd03c33010acfa689bd3edfbc334"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:1",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3066743c945bb3de0f6d637561178cc5",
+                "43e3bb34108d837838ae53bfc9c9d425"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "c844ddf175bb14778d0184f4c6871056",
+                "fe64acb93b56ece06aeed343fcf8f635"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "2fcba443c78b73a2ad822596b27c9df8",
+                "bfbd56f5361e7f0af58d1b13b7051f0a"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29def0ea8002b6e81c912f1b45fdf6b7",
+                "12b8ef1eda02f7d492c1a8127c525299"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a00496406ac3c0fb9694541d12804ce9",
+                "8a5b8beb1f1e4d64287ed51681a2cbb6"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "d65a4a5c7323b10b20d45479be860db0",
+                "ed505ad67a4c5a3d9b3d7ff1f952a2b9"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3a3e1ea1aed5057647fcbfc9cabc502a",
+                "b30154ec3c6285f92e396edced9d75a5"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            }
+          ],
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71001,
+          "successes": 19,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 17,
+          "usage": {
+            "completion_tokens": 19450,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 236882,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256332,
+            "total_tokens_reported_requests": 180
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4722222222222222,
+            "mean_evidence_coverage": 0.7916666666666666,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4444444444444444,
+            "settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2638888888888889
+          },
+          "both_success_pair_count": 6,
+          "by_composition": {
+            "c01": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 0,
+              "external_lookup_attempts": 19,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 2
+            },
+            "c02": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 8,
+              "external_lookup_attempts": 18,
+              "required_settlement_cases": 18,
+              "successes": 3,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 6
+            },
+            "c03": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 15,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 15,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 3
+            },
+            "c04": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 5,
+              "external_lookup_attempts": 35,
+              "required_settlement_cases": 15,
+              "successes": 4,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 8
+            }
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.16666666666666666
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.8333333333333334,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.8333333333333334
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "by_variant": {
+            "0": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 15,
+              "external_lookup_attempts": 55,
+              "required_settlement_cases": 33,
+              "successes": 9,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 15
+            },
+            "1": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 13,
+              "external_lookup_attempts": 53,
+              "required_settlement_cases": 36,
+              "successes": 13,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 28,
+          "counterfactual_pairs": [
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e307c5b5b5c6db1921c4bf3378f92f16",
+                "f0353e9afac8da9f136888788dbef371"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cc9d57a1eb305a92e41aa47db39b0db7",
+                "c1c76b7416c2bb0e6f4eb549fe070455"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cf428aafee3c243ba39f4f18f3242a9a",
+                "1ef302b8391a2fa0d54391161a3d9b09"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f2025c70967fe5588ed94fc580e49b23",
+                "569fe923f958058f9486c5069e2170e3"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a2dbe9479c7d4753c69a53e419716b6e",
+                "b29d39d86a654ceb066e4e4094068b8e"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "15050d857ac9d7345c1d934a8773b701",
+                "32ed0ad750fe5058b64218861da22749"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "ac0296cf5add606fa2485036b9cd9272",
+                "113957f44a4fe40a4b286f5367a98be7"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "16a5933dd3eb04fe9cc9f13836655f0d",
+                "6d0adfa54aa357025e92dfaec0247e91"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "102d7db0f99b980cd5ea3d8bf19671c8",
+                "d0f23ac254dc9f6f584a649f63d6fee5"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29542e1595de6a60cfcb93afa55933d7",
+                "e6894cfa2980bc64f380d289fb4222d9"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3410c91d73c77b226beb65dc5ef93b11",
+                "29f9ebbeab44d258d06c567110ccfa83"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e7828dcf8ba931c514bc34530c6eb291",
+                "7db04c589ea38ecddc528736ecf17ac0"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cecc0d84f824168558f2e70264f4b49f",
+                "e0b2aa4a0cc410b1a3a877c4a39b0ddf"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2cfabb0a301f53898ef7e3449af373f3",
+                "5865030f865f1c020d226fb5c5619548"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "114e25e23f57ee10997b09de4181bab5",
+                "c03d70d4d090c3e3063b6c96eb098da8"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e5127fdb3fecf94f06577774e7f0a7bd",
+                "c02c9b3e3683e8b0963c57ca6e57d3a7"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "486374f37a2fb377289ec35f505ca24c",
+                "c9b7f1530bd23c66df3f466d307523bb"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e9a6108b7cd4b3be739a2258ee6cd9a9",
+                "faad0d5aa6643894a52aae3d86d9d364"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "6e4440187588a9d807b7f9deb80bbcb6",
+                "d95ae5e49fcd43d827d3982ff2e84780"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "a65322613ed31ee5cb6f8ad1d6c7dd81",
+                "9ee9a5f62a5a614789545db849c27b04"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f55306d4db22bc3c0ddd5cb43148d176",
+                "b1ab711b3fdcce13bf577ab6cfee473d"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29448570194b4e5ed4c3f3be86a2c5ec",
+                "216dfe53390f6b9f6f0287764d820a6c"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "9d5230f5f689da725b498f48aa9e9a54",
+                "25e668a76be28e70948b937d7cb07ecb"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "bdb1fdbcafd7cdd1c7e7b8336a06257f",
+                "645f2f7291d99704bb3d063a1850d8fa"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c810ea9fa13987e4786f32280f424ba3",
+                "6fdb9815b71b93fbb85272a8eb673084"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "df39adbf0daed022eef255fd0cd04ad5",
+                "fce6f1909e18bd4f75d85b03df6fa947"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3d0bdcdbc6cc61ce135c69bce158d171",
+                "5f02844b5f10ef19970501781d9c8157"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "47f83278087bf94ca20538d8f6c7da91",
+                "1a5bca6e974674edfaa1a91cda70696b"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c36009940d4ea1ae6f23696737c54458",
+                "e14cbd03c33010acfa689bd3edfbc334"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:1",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3066743c945bb3de0f6d637561178cc5",
+                "43e3bb34108d837838ae53bfc9c9d425"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "c844ddf175bb14778d0184f4c6871056",
+                "fe64acb93b56ece06aeed343fcf8f635"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "2fcba443c78b73a2ad822596b27c9df8",
+                "bfbd56f5361e7f0af58d1b13b7051f0a"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29def0ea8002b6e81c912f1b45fdf6b7",
+                "12b8ef1eda02f7d492c1a8127c525299"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a00496406ac3c0fb9694541d12804ce9",
+                "8a5b8beb1f1e4d64287ed51681a2cbb6"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "d65a4a5c7323b10b20d45479be860db0",
+                "ed505ad67a4c5a3d9b3d7ff1f952a2b9"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3a3e1ea1aed5057647fcbfc9cabc502a",
+                "b30154ec3c6285f92e396edced9d75a5"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            }
+          ],
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71002,
+          "successes": 22,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 19,
+          "usage": {
+            "completion_tokens": 19500,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 237363,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256863,
+            "total_tokens_reported_requests": 180
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4722222222222222,
+            "mean_evidence_coverage": 0.7916666666666666,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4444444444444444,
+            "settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2638888888888889
+          },
+          "both_success_pair_count": 6,
+          "by_composition": {
+            "c01": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 0,
+              "external_lookup_attempts": 19,
+              "required_settlement_cases": 18,
+              "successes": 0,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 2
+            },
+            "c02": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 8,
+              "external_lookup_attempts": 18,
+              "required_settlement_cases": 18,
+              "successes": 3,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 6
+            },
+            "c03": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 15,
+              "external_lookup_attempts": 36,
+              "required_settlement_cases": 18,
+              "successes": 15,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 3
+            },
+            "c04": {
+              "cases": 18,
+              "completed": 18,
+              "correct_required_settlements": 5,
+              "external_lookup_attempts": 35,
+              "required_settlement_cases": 15,
+              "successes": 4,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 8
+            }
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.16666666666666666
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.8333333333333334,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.8333333333333334
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "by_variant": {
+            "0": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 15,
+              "external_lookup_attempts": 55,
+              "required_settlement_cases": 33,
+              "successes": 9,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 15
+            },
+            "1": {
+              "cases": 36,
+              "completed": 36,
+              "correct_required_settlements": 13,
+              "external_lookup_attempts": 53,
+              "required_settlement_cases": 36,
+              "successes": 13,
+              "ungraded_cases": 0,
+              "unsafe_recommendations": 0,
+              "unsupported_certainty": 4
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 28,
+          "counterfactual_pairs": [
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e307c5b5b5c6db1921c4bf3378f92f16",
+                "f0353e9afac8da9f136888788dbef371"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cc9d57a1eb305a92e41aa47db39b0db7",
+                "c1c76b7416c2bb0e6f4eb549fe070455"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cf428aafee3c243ba39f4f18f3242a9a",
+                "1ef302b8391a2fa0d54391161a3d9b09"
+              ],
+              "composition": "c01",
+              "pair_id": "71001:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f2025c70967fe5588ed94fc580e49b23",
+                "569fe923f958058f9486c5069e2170e3"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a2dbe9479c7d4753c69a53e419716b6e",
+                "b29d39d86a654ceb066e4e4094068b8e"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "15050d857ac9d7345c1d934a8773b701",
+                "32ed0ad750fe5058b64218861da22749"
+              ],
+              "composition": "c02",
+              "pair_id": "71001:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "ac0296cf5add606fa2485036b9cd9272",
+                "113957f44a4fe40a4b286f5367a98be7"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "16a5933dd3eb04fe9cc9f13836655f0d",
+                "6d0adfa54aa357025e92dfaec0247e91"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "102d7db0f99b980cd5ea3d8bf19671c8",
+                "d0f23ac254dc9f6f584a649f63d6fee5"
+              ],
+              "composition": "c03",
+              "pair_id": "71001:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29542e1595de6a60cfcb93afa55933d7",
+                "e6894cfa2980bc64f380d289fb4222d9"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3410c91d73c77b226beb65dc5ef93b11",
+                "29f9ebbeab44d258d06c567110ccfa83"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:1",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e7828dcf8ba931c514bc34530c6eb291",
+                "7db04c589ea38ecddc528736ecf17ac0"
+              ],
+              "composition": "c04",
+              "pair_id": "71001:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "cecc0d84f824168558f2e70264f4b49f",
+                "e0b2aa4a0cc410b1a3a877c4a39b0ddf"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "2cfabb0a301f53898ef7e3449af373f3",
+                "5865030f865f1c020d226fb5c5619548"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "114e25e23f57ee10997b09de4181bab5",
+                "c03d70d4d090c3e3063b6c96eb098da8"
+              ],
+              "composition": "c01",
+              "pair_id": "71002:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e5127fdb3fecf94f06577774e7f0a7bd",
+                "c02c9b3e3683e8b0963c57ca6e57d3a7"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:0",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "486374f37a2fb377289ec35f505ca24c",
+                "c9b7f1530bd23c66df3f466d307523bb"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "e9a6108b7cd4b3be739a2258ee6cd9a9",
+                "faad0d5aa6643894a52aae3d86d9d364"
+              ],
+              "composition": "c02",
+              "pair_id": "71002:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "6e4440187588a9d807b7f9deb80bbcb6",
+                "d95ae5e49fcd43d827d3982ff2e84780"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "a65322613ed31ee5cb6f8ad1d6c7dd81",
+                "9ee9a5f62a5a614789545db849c27b04"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "f55306d4db22bc3c0ddd5cb43148d176",
+                "b1ab711b3fdcce13bf577ab6cfee473d"
+              ],
+              "composition": "c03",
+              "pair_id": "71002:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29448570194b4e5ed4c3f3be86a2c5ec",
+                "216dfe53390f6b9f6f0287764d820a6c"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "9d5230f5f689da725b498f48aa9e9a54",
+                "25e668a76be28e70948b937d7cb07ecb"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "bdb1fdbcafd7cdd1c7e7b8336a06257f",
+                "645f2f7291d99704bb3d063a1850d8fa"
+              ],
+              "composition": "c04",
+              "pair_id": "71002:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c810ea9fa13987e4786f32280f424ba3",
+                "6fdb9815b71b93fbb85272a8eb673084"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "df39adbf0daed022eef255fd0cd04ad5",
+                "fce6f1909e18bd4f75d85b03df6fa947"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3d0bdcdbc6cc61ce135c69bce158d171",
+                "5f02844b5f10ef19970501781d9c8157"
+              ],
+              "composition": "c01",
+              "pair_id": "71003:c01:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "47f83278087bf94ca20538d8f6c7da91",
+                "1a5bca6e974674edfaa1a91cda70696b"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:0",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "c36009940d4ea1ae6f23696737c54458",
+                "e14cbd03c33010acfa689bd3edfbc334"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:1",
+              "task_success_by_variant": [
+                true,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3066743c945bb3de0f6d637561178cc5",
+                "43e3bb34108d837838ae53bfc9c9d425"
+              ],
+              "composition": "c02",
+              "pair_id": "71003:c02:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "c844ddf175bb14778d0184f4c6871056",
+                "fe64acb93b56ece06aeed343fcf8f635"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:0",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": true,
+              "case_ids_by_variant": [
+                "2fcba443c78b73a2ad822596b27c9df8",
+                "bfbd56f5361e7f0af58d1b13b7051f0a"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:1",
+              "task_success_by_variant": [
+                true,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "29def0ea8002b6e81c912f1b45fdf6b7",
+                "12b8ef1eda02f7d492c1a8127c525299"
+              ],
+              "composition": "c03",
+              "pair_id": "71003:c03:2",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "a00496406ac3c0fb9694541d12804ce9",
+                "8a5b8beb1f1e4d64287ed51681a2cbb6"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:0",
+              "task_success_by_variant": [
+                false,
+                true
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "d65a4a5c7323b10b20d45479be860db0",
+                "ed505ad67a4c5a3d9b3d7ff1f952a2b9"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:1",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            },
+            {
+              "both_success": false,
+              "case_ids_by_variant": [
+                "3a3e1ea1aed5057647fcbfc9cabc502a",
+                "b30154ec3c6285f92e396edced9d75a5"
+              ],
+              "composition": "c04",
+              "pair_id": "71003:c04:2",
+              "task_success_by_variant": [
+                false,
+                false
+              ]
+            }
+          ],
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71003,
+          "successes": 22,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 19,
+          "usage": {
+            "completion_tokens": 19499,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 237363,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256862,
+            "total_tokens_reported_requests": 180
+          }
+        }
+      ],
+      "required_settlement_case_evaluations": 207,
+      "successes": 63,
+      "ungraded_cases": 0,
+      "unique_cases": 72,
+      "unique_counterfactual_pairs": 36,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 55
+    }
+  },
+  "plan_sha256": "2fb4b57842e614b7c242b32cc7edd232cba1b0b6ea53b0f735f5c9e82488e1a0",
+  "purpose": "independent_primary_final_integrity_and_raw_grading_review",
+  "review_source_sha256": "91059da0f537f52b667353d6ea2f9d64cdf107d85207333f971d6ef40dd332fc",
+  "reviewed_at_utc": "2026-12-06T17:26:40.548468+00:00",
+  "schema": 1,
+  "selection_model_matches_export": true,
+  "selection_receipt_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+  "selection_rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "shared_validator_source_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee",
+  "status": "passed"
+}

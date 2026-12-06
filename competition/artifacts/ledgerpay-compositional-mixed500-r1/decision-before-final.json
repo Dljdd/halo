@@ -1,0 +1,12 @@
+{
+  "competition_eligibility_or_generalization_established": false,
+  "decision_basis": "Frozen pretraining rule applied after both complete paired DEV reviews; no final or canary scores used.",
+  "frozen_execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "frozen_final_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "primary_final_inference_started": false,
+  "recorded_at_utc": "2026-12-06T16:54:16.883542+00:00",
+  "rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "schema": 1,
+  "selected_candidate": "ledgerpay-gemma-mixed-500",
+  "selection_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+}

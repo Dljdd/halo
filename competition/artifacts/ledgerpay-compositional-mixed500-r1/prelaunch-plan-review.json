@@ -1,0 +1,81 @@
+{
+  "action_attempt_cap_per_model": 720,
+  "all17_source_files_match_current_root": true,
+  "benchmark": "ledgerpay-compositional-v1",
+  "billing_record": "/tmp/ledgerpay-mixed-followup-billing-1613/billing-evidence.json",
+  "billing_valid_until_utc": "2026-12-06T17:19:45.743303+00:00",
+  "bundle_files": 23,
+  "bundle_inventory_sha256": "63a98b19f9ad6331e1cd324275451b1a5f2145388597db31d99a4155a6d35609",
+  "canary_episodes_per_model": 72,
+  "canary_generation": {
+    "max_tokens": 8,
+    "temperature": 0
+  },
+  "canary_unique_questions": 24,
+  "candidate_method": "sft-aligned",
+  "episodes_per_model": 216,
+  "execution_authorized": false,
+  "execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "expected_checkpoint_step": 500,
+  "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "funding_and_source_readiness": true,
+  "generation": {
+    "max_tokens": 768,
+    "temperature": 0
+  },
+  "global_deadline_seconds": 3300,
+  "inference_seeds": [
+    71001,
+    71002,
+    71003
+  ],
+  "model_mount_read_only": true,
+  "model_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "model_run": "ledgerpay-gemma-export-mixed-500-r1",
+  "model_volume": "ledgerpay-private-exports",
+  "no_model_calls_performed": true,
+  "output_run": "ledgerpay-compositional-mixed500-r1",
+  "output_volume": "ledgerpay-private-final-reports",
+  "plan_sha256": "2fb4b57842e614b7c242b32cc7edd232cba1b0b6ea53b0f735f5c9e82488e1a0",
+  "provider_jobs_started": false,
+  "purpose": "final_evaluation (backend default)",
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "gpu": "H200",
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 3600
+  },
+  "same_ordered72_cases_each_seed": true,
+  "schema": 1,
+  "selection_gate": "Root must receive independent review and frozen selector PASS before execution. This preparation does not select the model.",
+  "source_or_input_changes": false,
+  "status": "prepared_only_pending_root_review_and_independent_candidate_selection",
+  "worker_sdk_proof": {
+    "below_65536": true,
+    "candidate_method": "sft-aligned",
+    "deserialized_with_exact_staged23file_final_bundle": true,
+    "jobs_created": 0,
+    "network": "disabled",
+    "payload_sha256": "4cfbe03e74f476e517787012c6c6c8e07eef1215f3dd25b476e0f038e73bff13",
+    "purpose": "final_evaluation",
+    "schema": 1,
+    "sdk": "1.7.0",
+    "serialized_worker_bytes": 33796
+  }
+}

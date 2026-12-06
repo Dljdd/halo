@@ -1,0 +1,12 @@
+{
+  "below_65536": true,
+  "candidate_method": "sft-aligned",
+  "deserialized_with_exact_staged23file_final_bundle": true,
+  "jobs_created": 0,
+  "network": "disabled",
+  "payload_sha256": "4cfbe03e74f476e517787012c6c6c8e07eef1215f3dd25b476e0f038e73bff13",
+  "purpose": "final_evaluation",
+  "schema": 1,
+  "sdk": "1.7.0",
+  "serialized_worker_bytes": 33796
+}

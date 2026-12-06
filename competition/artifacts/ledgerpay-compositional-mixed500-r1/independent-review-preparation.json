@@ -1,0 +1,25 @@
+{
+  "arithmetic_tensor_count": 1013,
+  "bundle_inventory_sha256": "63a98b19f9ad6331e1cd324275451b1a5f2145388597db31d99a4155a6d35609",
+  "canary_unique_questions": 24,
+  "composition_counts": {
+    "c01": 18,
+    "c02": 18,
+    "c03": 18,
+    "c04": 18
+  },
+  "episodes_per_model": 216,
+  "execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "model_calls": 0,
+  "network_requests": 0,
+  "new_actual_outputs_read": false,
+  "passes_per_model": 3,
+  "plan_sha256": "2fb4b57842e614b7c242b32cc7edd232cba1b0b6ea53b0f735f5c9e82488e1a0",
+  "pool_cases": 72,
+  "review_source_sha256": "91059da0f537f52b667353d6ea2f9d64cdf107d85207333f971d6ef40dd332fc",
+  "schema": 1,
+  "selection_receipt_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+  "status": "final_review_preparation_passed_no_actual_outputs_read",
+  "unique_counterfactual_pairs": 36
+}

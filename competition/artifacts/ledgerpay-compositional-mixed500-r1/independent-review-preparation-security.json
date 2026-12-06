@@ -1,0 +1,17 @@
+{
+  "files": {
+    "preparation.json": {
+      "bytes": 1007,
+      "sha256": "dc72c2f511efb532570263d06cc9238bb9f67d317fc3f52e0da3ac61d522b7b1"
+    },
+    "review.py": {
+      "bytes": 33337,
+      "sha256": "91059da0f537f52b667353d6ea2f9d64cdf107d85207333f971d6ef40dd332fc"
+    }
+  },
+  "matches": 0,
+  "schema": 1,
+  "scope": "preparation source and count-only receipt; no actual outputs",
+  "secret_values_checked": 6,
+  "status": "passed"
+}

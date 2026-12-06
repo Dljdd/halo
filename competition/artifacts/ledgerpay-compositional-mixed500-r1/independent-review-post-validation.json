@@ -1,0 +1,14 @@
+{
+  "all_output_hashes_rechecked": true,
+  "files_secret_scanned": 20,
+  "independent_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "matches": 0,
+  "no_model_calls": true,
+  "no_network_requests": true,
+  "report_files_checked": 16,
+  "review_source_sha256": "91059da0f537f52b667353d6ea2f9d64cdf107d85207333f971d6ef40dd332fc",
+  "schema": 1,
+  "secret_values_checked": 6,
+  "source_unchanged": true,
+  "status": "passed"
+}

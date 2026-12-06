@@ -1,0 +1,61 @@
+{
+  "benchmark": "ledgerpay-compositional-v1",
+  "case_count_per_model": 216,
+  "execution_protocol_id": "ledgerpay-compositional-v1-three-pass-v1",
+  "inference_pass_count": 3,
+  "passed": true,
+  "points": [
+    {
+      "base": {
+        "case_count": 72,
+        "failure_count": 1,
+        "success_count": 11,
+        "task_success_rate": 0.1527777777777778
+      },
+      "seed": 71001,
+      "trained": {
+        "case_count": 72,
+        "failure_count": 0,
+        "success_count": 19,
+        "task_success_rate": 0.2638888888888889
+      }
+    },
+    {
+      "base": {
+        "case_count": 72,
+        "failure_count": 1,
+        "success_count": 13,
+        "task_success_rate": 0.18055555555555555
+      },
+      "seed": 71002,
+      "trained": {
+        "case_count": 72,
+        "failure_count": 0,
+        "success_count": 22,
+        "task_success_rate": 0.3055555555555556
+      }
+    },
+    {
+      "base": {
+        "case_count": 72,
+        "failure_count": 1,
+        "success_count": 13,
+        "task_success_rate": 0.18055555555555555
+      },
+      "seed": 71003,
+      "trained": {
+        "case_count": 72,
+        "failure_count": 0,
+        "success_count": 22,
+        "task_success_rate": 0.3055555555555556
+      }
+    }
+  ],
+  "provenance_verified": false,
+  "seeds": [
+    71001,
+    71002,
+    71003
+  ],
+  "unique_case_count_per_model": 72
+}
