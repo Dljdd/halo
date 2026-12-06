@@ -114,6 +114,155 @@ def _volume_descendant(path: Path, trusted_mount: Path) -> Path:
     return canonical
 
 
+def build_aligned_training_validator():
+    """Return one pure, by-value validator shared by aligned export and serving review."""
+    model, revision = MODEL, REVISION
+
+    def validate(reviewed: dict, source_run: str) -> dict:
+        if (
+            not isinstance(reviewed, dict)
+            or set(reviewed) != {"files", "metadata", "recipe", "alignment_proof", "alignment_manifest"}
+            or any(not isinstance(value, dict) for value in reviewed.values())
+            or not isinstance(source_run, str)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", source_run)
+        ):
+            raise ValueError("Aligned review must identify the complete typed training evidence and source run")
+        names = {"metadata.json", "smoke.yaml", "alignment-proof.json", "alignment-manifest.json"}
+        if set(reviewed["files"]) != names:
+            raise ValueError("Aligned review must inventory exactly four training sidecars")
+        for entry in reviewed["files"].values():
+            if (
+                not isinstance(entry, dict)
+                or set(entry) != {"bytes", "sha256"}
+                or type(entry["bytes"]) is not int
+                or not 0 < entry["bytes"] <= 4 * 1024**2
+                or not isinstance(entry["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])
+            ):
+                raise ValueError("Aligned training sidecar inventory has an invalid size or digest")
+        files = reviewed["files"]
+        metadata, recipe = reviewed["metadata"], reviewed["recipe"]
+        proof, manifest = reviewed["alignment_proof"], reviewed["alignment_manifest"]
+        expected = {
+            "model_name_or_path": model,
+            "model_revision": revision,
+            "max_steps": 100,
+            "test_size": None,
+            "force_chat_template": True,
+            "train_on_last_assistant_only": True,
+            "train_on_completions_only": True,
+            "assistant_message_template": "<|turn>model\n<|channel>thought\n<channel|>",
+            "report_to": "none",
+            "push_to_hub": False,
+            "trust_remote_code": False,
+            "lora_r": 16,
+            "use_peft": True,
+            "bf16": True,
+            "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+        }
+        if any(
+            recipe.get(key) != value or type(recipe.get(key)) is not type(value) for key, value in expected.items()
+        ):
+            raise ValueError("Aligned export requires the pinned 100-step SFT recipe")
+        output = Path(recipe.get("output_dir", ""))
+        template = Path(recipe.get("chat_template", ""))
+        if output.name != "checkpoints" or output.parent.name != source_run or template.name != "gemma-aligned.jinja":
+            raise ValueError("Aligned recipe must identify the reviewed source run and template")
+        launch = ["halo", "launch", "sft", str(output.parent / "smoke.yaml"), "-n", "1"]
+        if (
+            metadata.get("status") != "complete"
+            or metadata.get("training_verified") is not True
+            or metadata.get("method") != "sft-aligned"
+            or type(metadata.get("steps")) is not int
+            or metadata["steps"] != recipe["max_steps"]
+            or metadata.get("commands") != [launch, [*launch, f"--resume_from_checkpoint={output / 'checkpoint-99'}"]]
+            or metadata.get("alignment_runtime_proof") != proof
+        ):
+            raise ValueError("Aligned training completion or resume provenance is invalid")
+        splits = manifest.get("splits", {})
+        if set(splits) != {"train", "test"}:
+            raise ValueError("Aligned manifest must contain exactly train and test")
+        counts, case_ids = {}, set()
+        for name, split in splits.items():
+            ids, hashes = split.get("case_ids"), split.get("source_row_sha256")
+            if (
+                not isinstance(ids, list)
+                or not ids
+                or not all(isinstance(value, str) and value for value in ids)
+                or len(set(ids)) != len(ids)
+                or case_ids.intersection(ids)
+                or type(split.get("case_count")) is not int
+                or split["case_count"] != len(ids)
+                or type(split.get("row_count")) is not int
+                or split["row_count"] < len(ids)
+                or not isinstance(hashes, dict)
+                or set(hashes) != set(ids)
+                or not all(
+                    isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) for value in hashes.values()
+                )
+            ):
+                raise ValueError("Aligned manifest split identity is invalid")
+            counts[name] = split["row_count"]
+            case_ids.update(ids)
+        if (
+            type(manifest.get("schema")) is not int
+            or manifest["schema"] != 1
+            or manifest.get("model") != model
+            or manifest.get("revision") != revision
+            or manifest.get("datasets_version") != "5.0.1"
+            or type(manifest.get("split_seed")) is not int
+            or manifest["split_seed"] != 42
+            or type(manifest.get("validation_cases")) is not int
+            or manifest["validation_cases"] != splits["test"]["case_count"]
+            or manifest.get("pristine_template_sha256")
+            != "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+            or type(proof.get("schema")) is not int
+            or proof["schema"] != 1
+            or any(
+                proof.get(key) is not True
+                for key in (
+                    "case_disjoint",
+                    "production_and_training_prefix_byte_and_token_equal",
+                    "historical_turns_unchanged",
+                )
+            )
+            or proof.get("split_case_counts") != {name: split["case_count"] for name, split in splits.items()}
+            or proof.get("passed") is not True
+            or proof.get("supervision_contract") != "native_final_assistant_marker_json_terminator"
+            or type(proof.get("decision_rows")) is not int
+            or proof["decision_rows"] != sum(counts.values())
+            or proof.get("split_row_counts") != counts
+            or metadata.get("preflight", {}).get("dataset", {}).get("row_count") != sum(counts.values())
+            or metadata.get("preflight", {}).get("dataset", {}).get("split_row_counts") != counts
+        ):
+            raise ValueError("Aligned manifest or actual runtime mask proof is invalid")
+        source = metadata.get("source", {})
+        source_files = source.get("files", {})
+        if (
+            source.get("sha256")
+            != hashlib.sha256(json.dumps(source_files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        ):
+            raise ValueError("Aligned source inventory digest is invalid")
+        bindings = {
+            "alignment-manifest.json": files["alignment-manifest.json"]["sha256"],
+            "source-trajectories.jsonl": manifest.get("source_sha256"),
+            "gemma-aligned.jinja": manifest.get("template_sha256"),
+        }
+        tokenizer = manifest.get("tokenizer_files", {})
+        if set(tokenizer) != {"tokenizer.json", "tokenizer_config.json", "chat_template.jinja"} or (
+            tokenizer.get("chat_template.jinja") != manifest["pristine_template_sha256"]
+        ):
+            raise ValueError("Aligned pinned tokenizer identity is invalid")
+        for digest in [*bindings.values(), *tokenizer.values()]:
+            if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise ValueError("Aligned evidence requires complete SHA256 hashes")
+        if any(source_files.get(name, {}).get("sha256") != digest for name, digest in bindings.items()):
+            raise ValueError("Aligned source inventory differs from the manifest")
+        return reviewed
+
+    return validate
+
+
 def copy_verified_model(
     source: Path, provenance_path: Path, destination: Path, *, trusted_mount: Path | None = None
 ) -> dict:
