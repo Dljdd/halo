@@ -147,3 +147,44 @@ streaming merger, resource limits, output checks and storage budget are identica
 to the original path. Export provenance keeps the aligned training evidence in
 its plan, with serving verification still false. Production evaluation uses the
 original pinned tokenizer template for every model.
+
+## Required arithmetic check for an aligned export
+
+For an aligned checkpoint, you can require the independent tensor audit before
+the exporter releases any merged weights. Add both reviewed inputs:
+
+```bash
+--arithmetic-audit-checker /absolute/checkout/competition/ledgerpay/merge_arithmetic.py \
+--base-integrity-review /absolute/private/path/base-hf-integrity.json
+```
+
+The checker must match the checkout's reviewed source bytes. The public-base
+receipt must identify the pinned model revision and complete successful file
+checks. The plan hashes both inputs. This option rejects the legacy SFT20 path;
+omitting it preserves the existing export behavior.
+
+The worker first verifies the installed Halo and PEFT versions and four reviewed
+source files. It then runs the stock merge and audits the existing local base
+cache, adapter and merged output. The audit downloads nothing and keeps Hugging
+Face access offline. It checks all 230 adapter tensors across 115 projections,
+the exact stored arithmetic and 898 untouched tensors, including the five
+full-attention K=V layers' storage geometry.
+
+The criterion follows Halo's linear merge: saved A/B tensors become FP32,
+`2 * (B @ A)` stays FP32, and the base addition rounds once to BF16. PEFT's
+separate safe-merge routine can round the delta earlier; any optional comparison
+with it is diagnostic and does not replace the Halo criterion. Tensor agreement
+does not establish forward, logits or serving-backend equivalence.
+
+Source preflight, merge, structural inspection and arithmetic share a 1,500-second
+wall budget. Source preflight is capped at 120 seconds; arithmetic receives only
+the remaining time, capped at 900 seconds. The worker's 1,800-second timeout,
+resources and 64 GiB durable-output limit stay the same. Subprocess groups are
+killed on timeout, and failures never trigger automatic retries or a clean
+export.
+
+The pre-audit structural snapshot is explicitly unservable. A successful export
+keeps the source preflight, snapshot and arithmetic report beside the weights;
+final provenance binds their hashes and records arithmetic verification. Serving
+checks the required report and sidecars before copying weights. Failed attempts
+retain bounded complete arithmetic JSON evidence alongside sanitized logs.

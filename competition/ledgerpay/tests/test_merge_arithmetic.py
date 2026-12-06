@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ledgerpay import merge_arithmetic as audit
+from competition.ledgerpay import merge_arithmetic as audit
 
 
 class Reader:

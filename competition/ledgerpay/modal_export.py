@@ -1,23 +1,27 @@
 """Plan or submit a private CPU-only stock Halo streaming checkpoint merge."""
 
 import argparse
+import ast
 import hashlib
 import json
 import math
 import os
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
 import tempfile
+import time
+from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from competition.ledgerpay.modal_billing import SCOPE as MIXED_BILLING_SCOPE
 from competition.ledgerpay.modal_smoke import IMAGE, billing_evidence, build_failure_writer
 from competition.ledgerpay.run_smoke import bundle_inventory
-from competition.ledgerpay.serve_evaluate import build_aligned_training_validator
+from competition.ledgerpay.serve_evaluate import build_aligned_training_validator, build_arithmetic_report_validator
 from competition.ledgerpay.training_preflight import MODEL, REVISION
 
 RESOURCE_PARAMETERS = (
@@ -40,6 +44,122 @@ HELPERS = frozenset(
     for name in ("__init__.py", "run_smoke.py", "training_preflight.py", "model_reference.py")
 )
 SOURCE_CHECKPOINT = "/ledgerpay-gemma-sft-20/checkpoint-20"
+ARITHMETIC_FILES = (("checker", "arithmetic-audit.py"), ("base_integrity_review", "base-integrity-review.json"))
+
+
+def arithmetic_inputs(checker: Path, base_integrity_review: Path) -> dict:
+    """Hash the explicitly reviewed small checker and prior public-base integrity receipt."""
+    records = {}
+    for name, path in (("checker", checker), ("base_integrity_review", base_integrity_review)):
+        if path.is_symlink() or path.resolve() != path or not path.is_file() or not 0 < path.stat().st_size <= 131072:
+            raise ValueError("Arithmetic inputs must be small, regular files without symlink parents")
+        raw = path.read_bytes()
+        records[name] = {"path": str(path), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    ast.parse(checker.read_bytes())
+    if (
+        records["checker"]["sha256"]
+        != hashlib.sha256(Path(__file__).with_name("merge_arithmetic.py").read_bytes()).hexdigest()
+    ):
+        raise ValueError("Arithmetic checker differs from the reviewed arithmetic checker module")
+    receipt = json.loads(base_integrity_review.read_text())
+    if not isinstance(receipt, dict):
+        raise ValueError("Public-base integrity receipt must contain a JSON object")
+    checks = receipt.get("checks", {})
+    required = {
+        "config.json",
+        "model.safetensors.index.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+    }
+    allowed = required | {"tokenizer.json", "tokenizer_config.json", "chat_template.jinja"}
+    if (
+        receipt.get("model") != MODEL
+        or receipt.get("revision") != REVISION
+        or receipt.get("all_served_inventory_files_independently_matched") is not True
+        or not isinstance(checks, dict)
+        or not required <= checks.keys() <= allowed
+    ):
+        raise ValueError("Arithmetic audit requires the reviewed pinned public-base integrity receipt")
+    for record in checks.values():
+        if (
+            not isinstance(record, dict)
+            or type(record.get("recorded_bytes")) is not int
+            or not 0 < record["recorded_bytes"] <= 64 * 1024**3
+            or not isinstance(record.get("recorded_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", record["recorded_sha256"])
+            or record.get("sha256_matches") is not True
+            or record.get("size_matches") is not True
+        ):
+            raise ValueError("Public-base receipt has an incomplete file verification")
+    return {
+        "required": True,
+        "inputs": records,
+        "base_integrity_receipt": receipt,
+        "shared_merge_audit_seconds": 1500,
+        "maximum_audit_seconds": 900,
+        "source_preflight_maximum_seconds": 120,
+        "cpu_threads": 2,
+        "chunk_mib": 16,
+        "numerical_forward_equivalence_established": False,
+    }
+
+
+def build_bounded_command_runner():
+    """Run an owned CPU subprocess and always terminate its complete process group."""
+
+    def run(command: list[str], *, environment: dict, log, timeout: float) -> None:
+        if not 0 < timeout <= 1500:
+            raise ValueError("Merge and audit subprocesses require the bounded shared time budget")
+        process = subprocess.Popen(
+            command,
+            cwd="/workspace",
+            env=environment,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        try:
+            code = process.wait(timeout=timeout)
+        finally:
+            with suppress(ProcessLookupError):
+                os.killpg(process.pid, signal.SIGKILL)
+            process.wait(timeout=10)
+        if code:
+            raise subprocess.CalledProcessError(code, command)
+
+    return run
+
+
+def build_arithmetic_failure_writer():
+    """Preserve bounded complete arithmetic JSON evidence after ordinary diagnostics exist."""
+    names = ("arithmetic-source-preflight.json", "pre-arithmetic-provenance.json", "arithmetic-audit.json")
+
+    def persist(run: Path, destination: Path, volume) -> None:
+        failure = destination.with_name(destination.name + "-failure-artifacts")
+        if failure.is_symlink() or not failure.is_dir():
+            raise ValueError("Arithmetic failure evidence requires an owned regular diagnostics directory")
+        inventory = {"status": "failed", "arithmetic_verified": False, "files": {}, "unavailable": {}}
+        for name in names:
+            source, target = run / name, failure / name
+            if not source.exists() and not source.is_symlink():
+                inventory["unavailable"][name] = "not_written"
+                continue
+            if source.is_symlink() or not source.is_file() or target.exists() or target.is_symlink():
+                raise ValueError("Arithmetic failure reports must be new regular files")
+            if source.stat().st_size > 8 * 1024**2:
+                inventory["unavailable"][name] = "exceeds_8MiB_cap_not_truncated"
+                continue
+            raw = source.read_bytes()
+            target.write_bytes(raw)
+            if target.read_bytes() != raw:
+                raise ValueError("Arithmetic failure report copy differs from its source")
+            inventory["files"][name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        (failure / "arithmetic-failure-inventory.json").write_text(
+            json.dumps(inventory, indent=2, sort_keys=True) + "\n"
+        )
+        volume.commit()
+
+    return persist
 
 
 def build_checkpoint_reader():
@@ -229,6 +349,8 @@ def export_plan(
     method: str = "sft",
     source_run: str | None = None,
     training_review: Path | None = None,
+    arithmetic_audit_checker: Path | None = None,
+    base_integrity_review: Path | None = None,
 ) -> dict:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_name):
         raise ValueError("Invalid export run name")
@@ -240,6 +362,11 @@ def export_plan(
         raise ValueError("Export method must be sft or sft-aligned")
     if method == "sft" and (source_run is not None or training_review is not None):
         raise ValueError("Legacy SFT20 export does not accept aligned training options")
+    arithmetic = None
+    if arithmetic_audit_checker is not None or base_integrity_review is not None:
+        if method != "sft-aligned" or arithmetic_audit_checker is None or base_integrity_review is None:
+            raise ValueError("Explicit arithmetic audit requires aligned SFT100 and both reviewed audit inputs")
+        arithmetic = arithmetic_inputs(arithmetic_audit_checker, base_integrity_review)
     training = None
     source_checkpoint = f"/source{SOURCE_CHECKPOINT}"
     if method == "sft-aligned":
@@ -339,6 +466,8 @@ def export_plan(
         plan["billing_provenance_source_sha256"] = hashlib.sha256(
             Path(__file__).with_name("modal_billing.py").read_bytes()
         ).hexdigest()
+    if arithmetic is not None:
+        plan["arithmetic_audit"] = arithmetic
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 
@@ -346,7 +475,11 @@ def export_plan(
 def make_export_worker(volume):
     inspect_checkpoint, inspect_merged = build_checkpoint_reader(), build_merged_reader()
     inspect_training = build_training_reader()
+    validate_arithmetic = build_arithmetic_report_validator()
+    run_bounded = build_bounded_command_runner()
     persist_failure = build_failure_writer()
+    persist_audit_failure = build_failure_writer(("train.log", "resume.log", "arithmetic-audit.log"))
+    persist_audit_reports = build_arithmetic_failure_writer()
 
     def worker(plan: dict) -> dict:
         record = plan["billing_evidence"]
@@ -381,6 +514,24 @@ def make_export_worker(volume):
                 != plan["training_provenance"]
             ):
                 raise ValueError("Source training evidence differs from the reviewed provenance")
+            arithmetic = plan.get("arithmetic_audit")
+            if arithmetic:
+                if (
+                    plan.get("method") != "sft-aligned"
+                    or plan.get("expected_step") != 100
+                    or arithmetic.get("required") is not True
+                ):
+                    raise ValueError("Required arithmetic auditing is supported only for the aligned SFT100 candidate")
+                for name, filename in ARITHMETIC_FILES:
+                    record = arithmetic["inputs"][name]
+                    source = Path("/inputs") / filename
+                    if (
+                        source.is_symlink()
+                        or not source.is_file()
+                        or source.stat().st_size != record["bytes"]
+                        or hashlib.sha256(source.read_bytes()).hexdigest() != record["sha256"]
+                    ):
+                        raise ValueError("Runtime arithmetic input differs from its reviewed hash")
             environment = {**os.environ, **plan["environment"]}
             for key, folder in {
                 "HF_HOME": "cache/hf",
@@ -426,17 +577,65 @@ def make_export_worker(volume):
                 "global_step"
             ] != plan.get("expected_step", 20):
                 raise ValueError("Export checkpoint step differs from the reviewed recipe")
+            sidecars = {}
+            shared_started = time.monotonic()
+            if arithmetic:
+                audit_environment = {
+                    **environment,
+                    "HF_HUB_OFFLINE": "1",
+                    "HF_DATASETS_OFFLINE": "1",
+                    "TRANSFORMERS_OFFLINE": "1",
+                }
+                (run / "metadata.json").write_text(
+                    json.dumps({"status": "arithmetic_source_preflight", "arithmetic_verified": False})
+                )
+                with (run / "arithmetic-audit.log").open("wb") as log:
+                    run_bounded(
+                        [
+                            "python",
+                            "/inputs/arithmetic-audit.py",
+                            "--source-preflight",
+                            "--output",
+                            str(run / "arithmetic-source-preflight.json"),
+                        ],
+                        environment=audit_environment,
+                        log=log,
+                        timeout=120,
+                    )
+                proof = run / "arithmetic-source-preflight.json"
+                if proof.is_symlink() or not proof.is_file() or not 0 < proof.stat().st_size <= 131072:
+                    raise ValueError("Source preflight must produce a bounded regular implementation receipt")
+                sidecars[proof.name] = proof.read_bytes()
+                source_proof = json.loads(sidecars[proof.name])
+                if (
+                    type(source_proof.get("schema")) is not int
+                    or source_proof["schema"] != 1
+                    or source_proof.get("purpose") != "merge_arithmetic_source_preflight"
+                    or source_proof.get("status") != "source_identity_verified"
+                    or source_proof.get("arithmetic_verified") is not False
+                    or source_proof.get("numerical_forward_equivalence_established") is not False
+                    or source_proof.get("source_identity", {}).get("verified") is not True
+                ):
+                    raise ValueError("Reviewed implementation source preflight did not verify the installed fold")
             (run / "metadata.json").write_text(json.dumps({"status": "merge", "training_verified": False}))
             with (run / "train.log").open("wb") as log:
-                subprocess.run(
-                    plan["command"],
-                    cwd="/workspace",
-                    env=environment,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    timeout=1320,
-                    check=True,
-                )
+                if arithmetic:
+                    run_bounded(
+                        plan["command"],
+                        environment=environment,
+                        log=log,
+                        timeout=min(1320, 1500 - (time.monotonic() - shared_started)),
+                    )
+                else:
+                    subprocess.run(
+                        plan["command"],
+                        cwd="/workspace",
+                        env=environment,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        timeout=1320,
+                        check=True,
+                    )
             merged = run / "merged"
             base_index = (
                 run
@@ -451,10 +650,93 @@ def make_export_worker(volume):
                 "source_checkpoint": checkpoint_metadata,
                 "merged": result,
             }
+            if arithmetic:
+                if result["tensor_count"] != 1013:
+                    raise ValueError("Required arithmetic verification needs the complete pinned 1013-tensor layout")
+                snapshot = {
+                    **provenance,
+                    "status": "structural_snapshot",
+                    "purpose": "pre_arithmetic_structural_snapshot",
+                    "arithmetic_verified": False,
+                }
+                snapshot_path = run / "pre-arithmetic-provenance.json"
+                sidecars[snapshot_path.name] = (json.dumps(snapshot, indent=2, sort_keys=True) + "\n").encode()
+                snapshot_path.write_bytes(sidecars[snapshot_path.name])
+                timeout = min(900, math.floor(1500 - (time.monotonic() - shared_started)))
+                if timeout < 1:
+                    raise TimeoutError("The shared merge and arithmetic budget was exhausted")
+                (run / "metadata.json").write_text(
+                    json.dumps({"status": "arithmetic_audit", "arithmetic_verified": False})
+                )
+                report_path = run / "arithmetic-audit.json"
+                command = [
+                    "python",
+                    "/inputs/arithmetic-audit.py",
+                    "--base-dir",
+                    str(base_index.parent),
+                    "--adapter-dir",
+                    str(checkpoint),
+                    "--merged-dir",
+                    str(merged),
+                    "--base-hf-integrity",
+                    "/inputs/base-integrity-review.json",
+                    "--merge-provenance",
+                    str(snapshot_path),
+                    "--expected-checkpoint-step",
+                    "100",
+                    "--output",
+                    str(report_path),
+                    "--threads",
+                    "2",
+                    "--chunk-mib",
+                    "16",
+                    "--deadline-seconds",
+                    str(timeout),
+                ]
+                with (run / "arithmetic-audit.log").open("ab") as log:
+                    run_bounded(command, environment=audit_environment, log=log, timeout=timeout)
+                if (
+                    report_path.is_symlink()
+                    or not report_path.is_file()
+                    or not 0 < report_path.stat().st_size <= 8 * 1024**2
+                ):
+                    raise ValueError("Arithmetic audit must produce a bounded regular report")
+                sidecars[report_path.name] = report_path.read_bytes()
+                report = json.loads(sidecars[report_path.name])
+                if report.get("source_identity") != source_proof["source_identity"]:
+                    raise ValueError(
+                        "Fold implementation identity changed between source preflight and arithmetic audit"
+                    )
+                validate_arithmetic(
+                    report,
+                    model=plan["model"],
+                    revision=plan["revision"],
+                    checkpoint_step=100,
+                    base_receipt_sha256=arithmetic["inputs"]["base_integrity_review"]["sha256"],
+                    structural_snapshot_sha256=hashlib.sha256(sidecars[snapshot_path.name]).hexdigest(),
+                )
+                provenance.update(
+                    arithmetic_verified=True,
+                    arithmetic_audit={
+                        "passed": True,
+                        "report_file": report_path.name,
+                        "report_sha256": hashlib.sha256(sidecars[report_path.name]).hexdigest(),
+                        "structural_snapshot_file": snapshot_path.name,
+                        "structural_snapshot_sha256": hashlib.sha256(sidecars[snapshot_path.name]).hexdigest(),
+                        "source_preflight_file": "arithmetic-source-preflight.json",
+                        "source_preflight_sha256": hashlib.sha256(
+                            sidecars["arithmetic-source-preflight.json"]
+                        ).hexdigest(),
+                        "report": report,
+                    },
+                )
             provenance_json = json.dumps(provenance, indent=2, sort_keys=True) + "\n"
             state = (checkpoint / "trainer_state.json").read_bytes()
             size = (
-                sum(value["bytes"] for value in result["files"].values()) + len(provenance_json.encode()) + len(state)
+                sum(value["bytes"] for value in result["files"].values())
+                + len(provenance_json.encode())
+                + len(state)
+                + sum(map(len, sidecars.values()))
             )
             if size > plan["max_durable_artifact_bytes"]:
                 raise ValueError("Merged artifacts exceed the 64 GiB storage budget")
@@ -462,19 +744,28 @@ def make_export_worker(volume):
             created = True
             shutil.copytree(merged, destination / "merged")
             (destination / "checkpoint-metadata.json").write_bytes(state)
+            for name, raw in sidecars.items():
+                (destination / name).write_bytes(raw)
             (destination / "provenance.json").write_text(provenance_json)
             volume.commit()
-            return {
+            response = {
                 "structural_verified": True,
                 "serving_verified": False,
                 "volume": plan["output_volume"],
                 "path": f"/{plan['run_name']}",
             }
+            if arithmetic:
+                response.update(arithmetic_verified=True, numerical_forward_equivalence_established=False)
+            return response
         except Exception as exc:
             try:
                 if created:
                     shutil.rmtree(destination)
-                persist_failure(run, destination, volume, exc)
+                if plan.get("arithmetic_audit"):
+                    persist_audit_failure(run, destination, volume, exc)
+                    persist_audit_reports(run, destination, volume)
+                else:
+                    persist_failure(run, destination, volume, exc)
             except Exception as diagnostic_error:
                 sys.stderr.write(f"Export failure diagnostics unavailable: {type(diagnostic_error).__name__}\n")
             raise RuntimeError("Export failed; inspect sanitized diagnostics") from None
@@ -494,6 +785,10 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         plan.get("method", "sft"),
         plan.get("source_run"),
         Path(plan["training_review"]) if plan.get("training_review") else None,
+        Path(plan["arithmetic_audit"]["inputs"]["checker"]["path"]) if plan.get("arithmetic_audit") else None,
+        Path(plan["arithmetic_audit"]["inputs"]["base_integrity_review"]["path"])
+        if plan.get("arithmetic_audit")
+        else None,
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256 or not actual["export_ready"]:
         raise ValueError("Export requires the complete unchanged reviewed plan")
@@ -511,6 +806,13 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             shutil.copyfile(Path(plan["bundle"]) / relative, target)
         if bundle_inventory(staged) != plan["bundle_inventory"]:
             raise ValueError("Export helper files changed during staging")
+        if plan.get("arithmetic_audit"):
+            for name, target in ARITHMETIC_FILES:
+                record = plan["arithmetic_audit"]["inputs"][name]
+                raw = Path(record["path"]).read_bytes()
+                if len(raw) != record["bytes"] or hashlib.sha256(raw).hexdigest() != record["sha256"]:
+                    raise ValueError("Reviewed arithmetic input changed during staging")
+                (staged / target).write_bytes(raw)
         app = modal.App(f"ledgerpay-export-{plan['run_name']}")
         image = (
             modal.Image.from_registry(IMAGE, platform="linux/amd64")
@@ -543,6 +845,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--method", choices=("sft", "sft-aligned"), default="sft")
     parser.add_argument("--source-run")
     parser.add_argument("--training-review", type=Path)
+    parser.add_argument("--arithmetic-audit-checker", type=Path)
+    parser.add_argument("--base-integrity-review", type=Path)
     parser.add_argument("--expected-plan-sha256")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -558,6 +862,8 @@ def main(argv: list[str] | None = None) -> int:
             args.method,
             args.source_run,
             args.training_review,
+            args.arithmetic_audit_checker,
+            args.base_integrity_review,
         )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan}
