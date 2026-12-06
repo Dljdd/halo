@@ -1,0 +1,161 @@
+{
+  "actual_billing_usd": null,
+  "artifacts": {
+    "actual-result.json": {
+      "bytes": 705732,
+      "sha256": "56f691e62d2da31c3a302fc46a87b88178c7f41309973753004b32f3cb40868d"
+    },
+    "client-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "client-stdout.txt": {
+      "bytes": 116,
+      "sha256": "d4f3388b0a03ea24eac4afb766e1a3d6a0bc7a2f2440cab84c5e1d98d1a4f114"
+    },
+    "controller.py.gz": {
+      "bytes": 5611,
+      "sha256": "d1072994eb3a4497bf2c3c7cb136af2f5b9463f8837182607b3d858924d0d36e"
+    },
+    "conventions.log.gz": {
+      "bytes": 30280,
+      "sha256": "984cf9788e55a1a051e5f1d01bd9cb1b52b653b33ec990f46aa4fce9c718a5fc"
+    },
+    "core-source-identity.json": {
+      "bytes": 13181,
+      "sha256": "bed934070bd79d52409766d89f929990a9b2ec0679baf36b7ee55e0808257d27"
+    },
+    "failure-analysis.json": {
+      "bytes": 53121,
+      "sha256": "194223571d1c654f0fdbe31fc273780cdff286e853aa511b12946079b4b70b72"
+    },
+    "reviewed-plan.json": {
+      "bytes": 596755,
+      "sha256": "bedb0de655ab42dc7827758753a799c25d5f7603065baba990f3417c88bb16d4"
+    },
+    "source-metadata.json.gz": {
+      "bytes": 275028,
+      "sha256": "446daba267263bef2bbc47334a9e31773ecf17165ad831500e5e337d7ea05168"
+    },
+    "tracked-git-tree.gz": {
+      "bytes": 118548,
+      "sha256": "df1a6e249ef4bd1266239d517e0c4a2858972ce88a9fd958c76259ce29a76775"
+    }
+  },
+  "audited_commit": "6b9819e64e0c8107666360f6fbaa1f7a56543393",
+  "base_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "base_image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "checkout_import_proof": {
+    "halo_module": "/tmp/ledgerpay-checkout-conventions/audit/halo/__init__.py",
+    "test_repo_root": "/tmp/ledgerpay-checkout-conventions/audit"
+  },
+  "controller_uncompressed_sha256": "33c7f1f435ec889d03868520f00c812ae816c34760da14c313ba7281a841888c",
+  "failure_categories": {
+    "offline_model_cache": {
+      "errors": 0,
+      "failed": 9
+    },
+    "port_range": {
+      "errors": 19,
+      "failed": 22
+    },
+    "procfs_peak_rss": {
+      "errors": 0,
+      "failed": 1
+    },
+    "unresolved_gpt_oss_bf16_numerical": {
+      "errors": 0,
+      "failed": 1
+    }
+  },
+  "framework_and_test_sources_unchanged_from_base": true,
+  "image_derivative_command": "python -m pip install --no-cache-dir --no-deps 'modal==1.7.0'",
+  "image_workspace_overwritten": false,
+  "modal_app_id": "ap-rD19tE4t5De21okm0HV9kt",
+  "no_additional_jobs_or_dependencies_changed_during_diagnosis": true,
+  "outcomes": {
+    "collected_top_level_items": 770,
+    "errors": 19,
+    "failed": 33,
+    "junit_test_count_includes_subtests": 4941,
+    "passed": 714,
+    "passed_subtests": 4171,
+    "skipped": 4
+  },
+  "plan_sha256": "df9a1d35674818d0997be6ccd22d05650a6334d4bb54e649a5d3b03b15061e0f",
+  "prior_own_image_evidence": "../ledgerpay-halo-cpu-checks-6b9819e6/summary.json",
+  "private_preparation_only": true,
+  "purpose": "complete_convention_suite_CPU_checkout_overlay_evidence",
+  "pytest_elapsed_seconds_reported": 549.18,
+  "resources": {
+    "block_network": true,
+    "buffer_containers": 0,
+    "cpu": [
+      4.0,
+      4.0
+    ],
+    "gpu": null,
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      16384,
+      16384
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 900
+  },
+  "returncode": 1,
+  "scope_boundary": [
+    "This run checks the unmodified current-checkout Halo/test sources at /audit under the pinned image dependencies. It does not test the stock-image Halo core as imported from /workspace.",
+    "All 33 failures and 19 errors are retained. The convention gate remains failed. No roster filters, skips or assertion changes were introduced for this job.",
+    "No framework/test/root source file outside competition and human-docs changed from the base. No failure was a sweep violation caused by those two changed trees.",
+    "Prior 239 LedgerPay image tests and Ruff evidence remains separate; this convention-only job did not repeat them.",
+    "Model training and serving jobs still concern their explicitly pinned images and provided data, not this CPU source overlay."
+  ],
+  "skips": [
+    {
+      "count": 3,
+      "reason": "unsloth/gpt-oss-20b-BF16 tokenizer absent from local HF cache"
+    },
+    {
+      "count": 1,
+      "reason": "Qwen/Qwen3-0.6B tokenizer absent from local HF cache"
+    }
+  ],
+  "source_inventory": {
+    "bundle_bytes": 54230681,
+    "bundle_file_count": 3397,
+    "git_tree_listing_sha256": "132c4be386bd8ea8d25e86d36d2b24f392d7434a8e4d84ab61fe63458bd628c9",
+    "omitted_symlinks": {
+      ".agents/skills": {
+        "git_blob_sha1": "42c5394a18a882778ebf50eb940fb5a96bc4a6d9",
+        "target": "../skills"
+      },
+      ".claude/skills": {
+        "git_blob_sha1": "42c5394a18a882778ebf50eb940fb5a96bc4a6d9",
+        "target": "../skills"
+      }
+    },
+    "tracked_regular_file_count": 3396,
+    "verified": true
+  },
+  "status": "FAILED",
+  "submission_change_failure_found": false,
+  "timed_out": false,
+  "unresolved_item": "GPT-OSS bf16 routing-replay cosine assertion failed; its exact underlying cause remains unresolved.",
+  "versions": {
+    "halo": "1.3.0",
+    "modal": "1.7.0",
+    "pytest": "9.0.3",
+    "ruff": "0.9.10",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "worker_elapsed_seconds": 599.727
+}

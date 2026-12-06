@@ -1,0 +1,440 @@
+{
+  "category_counts": {
+    "offline_model_cache": {
+      "errors": 0,
+      "failed": 9
+    },
+    "port_range": {
+      "errors": 19,
+      "failed": 22
+    },
+    "procfs_peak_rss": {
+      "errors": 0,
+      "failed": 1
+    },
+    "unresolved_gpt_oss_bf16_numerical": {
+      "errors": 0,
+      "failed": 1
+    }
+  },
+  "causality_limit": "No clean-baseline rerun was performed. Source Git identities prove no framework/test/source changes; specific environment errors account for 51 items and the remaining numerical assertion is unresolved. No failed/error item is a source/documentation sweep violation of competition or human-doc changes.",
+  "items": [
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_the_layout_holds_plain_replicas_and_plain_routed_params[qwen3_moe]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_the_layout_holds_plain_replicas_and_plain_routed_params[gpt_oss]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[qwen3_moe]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[gpt_oss]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_the_captured_gradient_is_the_references[qwen3_moe]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_the_captured_gradient_is_the_references[gpt_oss]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_a_hand_sliced_parameter_is_gathered_over_the_tp_group",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_left_out_of_the_capture_fails_dense_coverage[qwen3_moe]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_left_out_of_the_capture_fails_dense_coverage[gpt_oss]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_without_its_gradient_raises[qwen3_moe]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_without_its_gradient_raises[gpt_oss]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_a_dropped_expert_tp_reduce_fails_the_outputs_a_clear_factor_past",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_an_uncompared_router_or_an_expert_zero_on_one_side_fails",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_a_token_naming_one_expert_twice_fails_by_name",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_a_step_with_nothing_recorded_or_pinned_fails_by_name",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_weight_update_checks.py::test_a_healthy_run_steps_every_tensor_and_moves_the_movable_ones",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_weight_update_checks.py::test_norms_the_optimizer_never_steps_fail[no_decay_group_unstepped]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_weight_update_checks.py::test_norms_the_optimizer_never_steps_fail[norm_gradients_dropped]",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_weight_update_checks.py::test_a_zero_learning_rate_fails_the_movable_tensors",
+      "status": "error",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "unresolved_gpt_oss_bf16_numerical",
+      "error_excerpt": "E           AssertionError: model.layers.0.self_attn.k_proj.bias\nE           assert tensor(0.9999) > 0.9999\nE            +  where tensor(0.9999) = <built-in method cosine_similarity of type object at 0x2b2ebec5e180>(tensor([ 0.2539, -0.0771,  0.0188, -0.0110,  0.0270,  0.0608,  0.0228,  0.0503,\\n         0.0449, -0.0327, -0.0095,  0....8,  0.0023,  0.0776,  0.0903,  0.0250,\\n         0.0481, -0.0398, -0.0065,  0.0064,  0.0084,  0.0287, -0.0156, -0.0713]), tensor([ 2.5781e-01, -7.6172e-02,  1.9165e-02, -1.2695e-02,  2.6855e-02,\\n         6.1523e-02,  2.3071e-02,  5.1025e-02...        4.8340e-02, -4.0039e-02, -6.9580e-03,  5.9814e-03,  9.2163e-03,\\n         2.8564e-02, -1.6113e-02, -7.1777e-02]), dim=0)\nE            +    where <built-in method cosine_similarity of type object at 0x2b2ebec5e180> = F.cosine_similarity\nE            +    and   tensor([ 0.2539, -0.0771,  0.0188, -0.0110,  0.0270,  0.0608,  0.0228,  0.0503,\\n         0.0449, -0.0327, -0.0095,  0....8,  0.0023,  0.0776,  0.0903,  0.0250,\\n         0.0481, -0.0398, -0.0065,  0.0064,  0.0084,  0.0287, -0.0156, -0.0713]) = <built-in method flatten of Tensor object at 0x2b2f33096620>()\nE            +      where <built-in method flatten of Tensor object at 0x2b2f33096620> = tensor([ 0.2539, -0.0771,  0.0188, -0.0110,  0.0270,  0.0608,  0.0228,  0.0503,\\n         0.0449, -0.0327, -0.0095,  0....8,  0.0023,  0.0776,  0.0903,  0.0250,\\n         0.0481, -0.0398, -0.0065,  0.0064,  0.0084,  0.0287, -0.0156, -0.0713]).flatten\nE            +        where tensor([ 0.2539, -0.0771,  0.0188, -0.0110,  0.0270,  0.0608,  0.0228,  0.0503,\\n         0.0449, -0.0327, -0.0095,  0....8,  0.0023,  0.0776,  0.0903,  0.0250,\\n         0.0481, -0.0398, -0.0065,  0.0064,  0.0084,  0.0287, -0.0156, -0.0713]) = <built-in method float of Tensor object at 0x2b2f33096e40>()\nE            +          where <built-in method float of Tensor object at 0x2b2f33096e40> = tensor([ 0.2539, -0.0771,  0.0188, -0.0110,  0.0270,  0.0608,  0.0228,  0.0503,\\n         0.0449, -0.0327, -0.0095,  0....  0.0250,\\n         0.0481, -0.0398, -0.0065,  0.0064,  0.0084,  0.0287, -0.0156, -0.0713],\\n       dtype=torch.bfloat16).float\nE            +            where tensor([ 0.2539, -0.0771,  0.0188, -0.0110,  0.0270,  0.0608,  0.0228,  0.0503,\\n         0.0449, -0.0327, -0.0095,  0....  0.0250,\\n         0.0481, -0.0398, -0.0065,  0.0064,  0.0084,  0.0287, -0.0156, -0.0713],\\n       dtype=torch.bfloat16) = Parameter containing:\\ntensor([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., ..., 0., 0., 0., 0., 0., 0., 0.,\\n        0., 0., 0., 0., 0., 0., 0., 0.], dtype=torch.bfloat16,\\n       requires_grad=True).grad\nE            +    and   tensor([ 2.5781e-01, -7.6172e-02,  1.9165e-02, -1.2695e-02,  2.6855e-02,\\n         6.1523e-02,  2.3071e-02,  5.1025e-02...        4.8340e-02, -4.0039e-02, -6.9580e-03,  5.9814e-03,  9.2163e-03,\\n         2.8564e-02, -1.6113e-02, -7.1777e-02]) = <built-in method flatten of Tensor object at 0x2b2f330e0550>()\nE            +      where <built-in method flatten of Tensor object at 0x2b2f330e0550> = tensor([ 2.5781e-01, -7.6172e-02,  1.9165e-02, -1.2695e-02,  2.6855e-02,\\n         6.1523e-02,  2.3071e-02,  5.1025e-02...        4.8340e-02, -4.0039e-02, -6.9580e-03,  5.9814e-03,  9.2163e-03,\\n         2.8564e-02, -1.6113e-02, -7.1777e-02]).flatten",
+      "evidence": "Unchanged tiny GPT-OSS routing replay test fails its strict cosine > 0.9999 comparison for model.layers.0.self_attn.k_proj.bias; printed cosine is rounded to 0.9999. Exact underlying cause is unresolved.",
+      "nodeid": "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_first_step_checks.py::test_routing_dependent_params_are_each_roster_familys_routers_and_routed_experts[bailing_moe]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_first_step_checks.py::test_the_recorder_catches_a_backward_through_an_in_place_collective",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_gloo_harness.py::test_the_store_outlives_the_first_rank_to_exit",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-one_rank]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-two_ranks]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-one_rank]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-two_ranks]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_gloo_harness.py::test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_group_max_abs_diff.py::test_group_max_abs_diff_reads_identity_difference_and_nan",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_harness_family_rosters.py::test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-checkout]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_harness_family_rosters.py::test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-head]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "procfs_peak_rss",
+      "error_excerpt": "E       AssertionError: probe subprocess died:\nE\nE       Traceback (most recent call last):\nE         File \"<string>\", line 10, in <module>\nE         File \"/tmp/ledgerpay-checkout-conventions/audit/tests/common/memory.py\", line 40, in reset_host_peak_rss\nE           pathlib.Path(\"/proc/self/clear_refs\").write_text(_RESET_PEAK_RSS)\nE         File \"/usr/lib/python3.12/pathlib.py\", line 1049, in write_text\nE           with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\nE                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE         File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\nE           return io.open(self, mode, buffering, encoding, errors, newline)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/clear_refs'",
+      "evidence": "The unmodified peak-RSS helper attempts /proc/self/clear_refs, which the runtime does not expose.",
+      "nodeid": "tests/cpu/conventions/test_host_peak_rss.py::test_the_peak_follows_an_allocation_and_restarts_on_a_reset",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_offline_grpo_oracles.py::test_every_rank_collates_rank_zeros_kl_rows",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_offline_grpo_oracles.py::test_a_scan_that_raises_on_rank_zero_raises_on_every_rank",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_offline_grpo_oracles.py::test_kl_rows_of_a_tied_moe_clear_on_the_doubled_head_the_check_compares",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_port_allocation.py::test_ports_lie_below_the_ephemeral_range",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 4 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_port_allocation.py::test_concurrent_xdist_workers_never_share_a_port",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E       AssertionError: ['Traceback (most recent call last):\nE           File \"<string>\", line 1, in <module>\nE           File \"/tmp/ledgerpay-checkout-conventi...ntainer shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.\nE         ']\nE       assert False\nE        +  where False = all(<generator object test_sessions_that_share_a_pid_draw_apart.<locals>.<genexpr> at 0x2b2f5a057370>)",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_port_allocation.py::test_sessions_that_share_a_pid_draw_apart",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_port_allocation.py::test_a_listening_port_is_never_handed_out",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_port_allocation.py::test_a_port_in_time_wait_is_never_handed_out",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_pp_family_roster.py::test_every_validated_pp_moe_family_has_a_row_with_its_experts_distributed",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[ep1]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[etp2]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[ep1]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "port_range",
+      "error_excerpt": "E           RuntimeError: net.ipv4.ip_local_port_range starts at 16000, which leaves 1 test worker(s) no port between 20000 and the range. Move the range up to the Linux default: `sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"` on the host (a --network host container shares it), or `docker run --sysctl net.ipv4.ip_local_port_range=\"32768 60999\"` for a container of its own.",
+      "evidence": "Kernel ephemeral range starts at 16000 while unchanged port allocator reserves from 20000; the guard fails before Gloo can bind. The shared-PID test has truncated stderr containing the same sysctl remedy and calls that allocator.",
+      "nodeid": "tests/cpu/conventions/test_routed_first_step.py::test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[etp2]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_tiny_family_roster.py::test_a_tiny_checkpoint_reloads_under_its_family_spec[bailing_moe]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_tiny_family_roster.py::test_a_tiny_checkpoint_reloads_under_its_family_spec[bailing_moe_linear]",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_tiny_family_roster.py::test_the_precompute_resume_rows_cover_every_family",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_tiny_family_roster.py::test_the_tp_reference_rows_run_every_tp_planned_moe_family_alone_and_beside_ep",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_tiny_family_roster.py::test_the_cp_roster_reaches_every_ulysses_wrapper",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    },
+    {
+      "category": "offline_model_cache",
+      "error_excerpt": "E               huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.\nE                   OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nE                   Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+      "evidence": "The traceback requests inclusionAI/Ling-mini-2.0 config.json with local_files_only=True and token=None; required config/remote-code assets are absent from the isolated offline cache.",
+      "nodeid": "tests/cpu/conventions/test_tiny_family_roster.py::test_ring_is_refused_for_its_own_linear_attention_class",
+      "status": "failed",
+      "test_and_helpers_unchanged_from_base": true
+    }
+  ],
+  "submission_change_failure_found": false
+}

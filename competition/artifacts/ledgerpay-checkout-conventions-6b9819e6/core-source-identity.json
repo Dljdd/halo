@@ -1,0 +1,295 @@
+{
+  "all_listed_entries_identical": true,
+  "all_submission_changed_paths": [
+    "competition/DATASET_CARD.md",
+    "competition/MODEL_CARD.md",
+    "competition/SUBMISSION.md",
+    "competition/WRITEUP.md",
+    "competition/artifacts/ledgerpay-collator-proof/README.md",
+    "competition/artifacts/ledgerpay-collator-proof/check.py",
+    "competition/artifacts/ledgerpay-collator-proof/result.json",
+    "competition/artifacts/ledgerpay-export20/initial-failure.json",
+    "competition/artifacts/ledgerpay-export20/readonly-diagnostic.json",
+    "competition/artifacts/ledgerpay-export20/retry-r2-provenance.json",
+    "competition/artifacts/ledgerpay-export20/summary.json",
+    "competition/artifacts/ledgerpay-foundation.json",
+    "competition/artifacts/ledgerpay-hosted/gemma-development-probe.json",
+    "competition/artifacts/ledgerpay-hosted/gemma-development.json",
+    "competition/artifacts/ledgerpay-hosted/gemma-heldout.json",
+    "competition/artifacts/ledgerpay-hosted/readiness.json",
+    "competition/artifacts/ledgerpay-hosted/summary.json",
+    "competition/artifacts/ledgerpay-modal-smoke-01/account-after-attempt.json",
+    "competition/artifacts/ledgerpay-modal-smoke-01/app-output.txt",
+    "competition/artifacts/ledgerpay-modal-smoke-01/apps-after-attempt.json",
+    "competition/artifacts/ledgerpay-modal-smoke-01/apps-at-launch.json",
+    "competition/artifacts/ledgerpay-modal-smoke-01/launch-plan.json",
+    "competition/artifacts/ledgerpay-modal-smoke-01/status.json",
+    "competition/artifacts/ledgerpay-modal-smoke-01/storage-after-attempt.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/adapter_config.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/apps-at-launch.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/checkpoint-structure.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/containers-at-launch.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/launch-plan.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/metadata.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/private-checkpoint-upload.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/resume.log.gz",
+    "competition/artifacts/ledgerpay-modal-smoke-02/runtime-start.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/smoke.yaml",
+    "competition/artifacts/ledgerpay-modal-smoke-02/summary.json",
+    "competition/artifacts/ledgerpay-modal-smoke-02/train.log.gz",
+    "competition/artifacts/ledgerpay-modal-smoke-02/trainer_state.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/billing-status.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/machine-readiness-600.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/modal-account-readiness.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/modal-plan.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/offline-validation.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/smoke-plan.json",
+    "competition/artifacts/ledgerpay-preparation-v2/checks/tokenizer-600.json",
+    "competition/artifacts/ledgerpay-preparation-v2/datasets/dataset_manifest.json",
+    "competition/artifacts/ledgerpay-preparation-v2/hosted/contract-freeze.json",
+    "competition/artifacts/ledgerpay-preparation-v2/hosted/development-seed42.json",
+    "competition/artifacts/ledgerpay-preparation-v2/hosted/heldout-seed101.json",
+    "competition/artifacts/ledgerpay-preparation-v2/hosted/heldout-seed202.json",
+    "competition/artifacts/ledgerpay-preparation-v2/hosted/heldout-seed303.json",
+    "competition/artifacts/ledgerpay-preparation-v2/inventory.json",
+    "competition/artifacts/ledgerpay-preparation-v2/rollouts/pilot-report.json",
+    "competition/artifacts/ledgerpay-preparation-v2/rollouts/training-report.json",
+    "competition/artifacts/ledgerpay-preparation-v2/summary.json",
+    "competition/artifacts/ledgerpay-preparation-v2/whitecircle/calibration.json",
+    "competition/artifacts/ledgerpay-preparation-v2/whitecircle/configuration.json",
+    "competition/artifacts/ledgerpay-preparation-v2/whitecircle/failure.json",
+    "competition/artifacts/ledgerpay-preparation-v2/whitecircle/idempotence.json",
+    "competition/artifacts/ledgerpay-preparation-v2/whitecircle/provider-error.json",
+    "competition/artifacts/ledgerpay-private-hf/canary-upload.json",
+    "competition/artifacts/ledgerpay-private-hf/collection-manifest.json",
+    "competition/artifacts/ledgerpay-private-hf/frozen-evaluation-manifest.json",
+    "competition/artifacts/ledgerpay-private-hf/frozen-evaluation-upload.json",
+    "competition/artifacts/ledgerpay-private-hf/initial-upload.json",
+    "competition/artifacts/ledgerpay-private-hf/remote-integrity.json",
+    "competition/artifacts/ledgerpay-private-hf/rl-tokenizer-bounds.json",
+    "competition/artifacts/ledgerpay-serving-startup/cpu-python-probe.json",
+    "competition/artifacts/ledgerpay-serving-startup/cpu-python-probe.py",
+    "competition/artifacts/ledgerpay-serving-startup/evidence.json",
+    "competition/artifacts/ledgerpay-serving-startup/initial-app-build.log.gz",
+    "competition/artifacts/ledgerpay-serving-startup/initial-evaluation-plan.json",
+    "competition/artifacts/ledgerpay-sft20/README.md",
+    "competition/artifacts/ledgerpay-sft20/account-snapshot.json",
+    "competition/artifacts/ledgerpay-sft20/adapter_config.json",
+    "competition/artifacts/ledgerpay-sft20/checkpoint-inventory.json",
+    "competition/artifacts/ledgerpay-sft20/checkpoint-structure.json",
+    "competition/artifacts/ledgerpay-sft20/inspection.json",
+    "competition/artifacts/ledgerpay-sft20/metadata.json",
+    "competition/artifacts/ledgerpay-sft20/private-candidate-upload.json",
+    "competition/artifacts/ledgerpay-sft20/resume.log.gz",
+    "competition/artifacts/ledgerpay-sft20/smoke.yaml",
+    "competition/artifacts/ledgerpay-sft20/summary.json",
+    "competition/artifacts/ledgerpay-sft20/train.log.gz",
+    "competition/artifacts/ledgerpay-sft20/trainer_state.json",
+    "competition/artifacts/ledgerpay-whitecircle-access.json",
+    "competition/ledgerpay/__init__.py",
+    "competition/ledgerpay/__main__.py",
+    "competition/ledgerpay/baseline.py",
+    "competition/ledgerpay/chaos.py",
+    "competition/ledgerpay/datasets.py",
+    "competition/ledgerpay/domain.py",
+    "competition/ledgerpay/evaluation.py",
+    "competition/ledgerpay/gemma-offline-grpo.yaml",
+    "competition/ledgerpay/gemma-sft.yaml",
+    "competition/ledgerpay/hosted.py",
+    "competition/ledgerpay/investigation.py",
+    "competition/ledgerpay/modal_evaluate.py",
+    "competition/ledgerpay/modal_export.py",
+    "competition/ledgerpay/modal_smoke.py",
+    "competition/ledgerpay/policy.py",
+    "competition/ledgerpay/protocol.py",
+    "competition/ledgerpay/readiness.py",
+    "competition/ledgerpay/rollouts.py",
+    "competition/ledgerpay/run_smoke.py",
+    "competition/ledgerpay/scenarios.py",
+    "competition/ledgerpay/serve_evaluate.py",
+    "competition/ledgerpay/tests/__init__.py",
+    "competition/ledgerpay/tests/test_chaos.py",
+    "competition/ledgerpay/tests/test_commands.py",
+    "competition/ledgerpay/tests/test_datasets.py",
+    "competition/ledgerpay/tests/test_evaluation.py",
+    "competition/ledgerpay/tests/test_hosted.py",
+    "competition/ledgerpay/tests/test_investigation.py",
+    "competition/ledgerpay/tests/test_modal_evaluate.py",
+    "competition/ledgerpay/tests/test_modal_export.py",
+    "competition/ledgerpay/tests/test_modal_smoke.py",
+    "competition/ledgerpay/tests/test_policy.py",
+    "competition/ledgerpay/tests/test_rollouts.py",
+    "competition/ledgerpay/tests/test_run_smoke.py",
+    "competition/ledgerpay/tests/test_serve_evaluate.py",
+    "competition/ledgerpay/tests/test_settlements.py",
+    "competition/ledgerpay/tests/test_training_preflight.py",
+    "competition/ledgerpay/tests/test_whitecircle.py",
+    "competition/ledgerpay/tests/test_whitecircle_scoring.py",
+    "competition/ledgerpay/training_preflight.py",
+    "competition/ledgerpay/whitecircle-calibration.json",
+    "competition/ledgerpay/whitecircle-policies.json",
+    "competition/ledgerpay/whitecircle.py",
+    "competition/ledgerpay/whitecircle_scoring.py",
+    "competition/submission.yaml",
+    "competition/writeup/README.md",
+    "competition/writeup/build.py",
+    "competition/writeup/index.html",
+    "competition/writeup/test_build.py",
+    "human-docs/ledgerpay-evaluation.md",
+    "human-docs/ledgerpay-export.md",
+    "human-docs/ledgerpay-modal.md",
+    "human-docs/ledgerpay-reproduction.md",
+    "human-docs/ledgerpay-training.md",
+    "human-docs/ledgerpay.md"
+  ],
+  "audited_commit": "6b9819e64e0c8107666360f6fbaa1f7a56543393",
+  "base_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "changed_paths_outside_competition_and_human_docs": [],
+  "commands": [
+    "git ls-tree -z <commit> -- <listed paths>",
+    "git diff --name-only f08583f65e4bb927f0f3d61d6d16daaa01ef7824 6b9819e64e0c8107666360f6fbaa1f7a56543393 -- . :(exclude)competition :(exclude)human-docs"
+  ],
+  "comparison": "Git object identity for complete framework/test/source subtrees and root metadata",
+  "unchanged_entries": {
+    ".devcontainer": {
+      "git_object_sha1": "c728ae18f18c707c495185dc65151ae72fc1a675",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    ".dockerignore": {
+      "git_object_sha1": "83596381874a201021e47e3d43c43c9392a95626",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    ".env.example": {
+      "git_object_sha1": "cf293b06de19a25ee529a32eb43a71c240a8f76a",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    ".github": {
+      "git_object_sha1": "ed7d30fcd5830b51966ea0efd3db7e5f8a2c3c61",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    ".gitignore": {
+      "git_object_sha1": "37bcf5411415beec9f67e89501a73d6a66aaab4c",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    ".pre-commit-config.yaml": {
+      "git_object_sha1": "fb7bf59c23964ce8811b1768c956123e0b986be6",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "AGENTS.md": {
+      "git_object_sha1": "5b9519ad84509013a1d051ceac525fd1e4105fa0",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "CLAUDE.md": {
+      "git_object_sha1": "8cd428a912c4610eb5c5ac774dc12817a9eb5e65",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "git_object_sha1": "9eff90079319197d8d0221321733bb20002fb5b4",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "CONTRIBUTING.md": {
+      "git_object_sha1": "9df52530fd232ab4022aefc0e4b7b29b6746d2a5",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "Dockerfile": {
+      "git_object_sha1": "6abbdd6e35db011bd2edb9e208fad87b1c768eee",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "Dockerfile.sglang": {
+      "git_object_sha1": "def7ac3010b17da524d9a6dbb33d247d5e55c09c",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "Dockerfile.vllm": {
+      "git_object_sha1": "2d475916365d2c235afc73c4d77af357b41651f1",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "Makefile": {
+      "git_object_sha1": "d68b1f2b7eac06da4d1b28016e2e74a8a40b0ce0",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "README.md": {
+      "git_object_sha1": "485b5e7263c615546389c05a34213995012bc473",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "SECURITY.md": {
+      "git_object_sha1": "411d4830e36cef41517b3189206f17fdd7f907ea",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "agent-docs": {
+      "git_object_sha1": "73e10a00c82a04f9918b6771da5f20196877755b",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "docker": {
+      "git_object_sha1": "04ff7ff8d6ed8b40da83e3302fe0fd66933cf119",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "examples": {
+      "git_object_sha1": "e8a707d55b4adb89a753752c1a2fcdc2ac201723",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "halo": {
+      "git_object_sha1": "50a3eb712be4d28e5431c4fc139036b44741cfa8",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "jinja-templates": {
+      "git_object_sha1": "02b9ee128b97467df9a456424b5695fefb7668cc",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "launcher-configs": {
+      "git_object_sha1": "489c00ce559a1b3c8c2de0f8e339fae77509e83e",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "packages": {
+      "git_object_sha1": "89380e6531381e45926f2c71ce2d693167070fb9",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "pyproject.toml": {
+      "git_object_sha1": "1a0532c107e6f0dc7386b26c0561e6e02c888db4",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "scripts": {
+      "git_object_sha1": "d0ad477516a9d64cdf9f65e86b87ebd385abc212",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "skills": {
+      "git_object_sha1": "946ec221312c7c5480d28e1938875fb444a8e6ba",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "tests": {
+      "git_object_sha1": "b1802f9078f4cab144e47991a33872e95651b438",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "uv.lock": {
+      "git_object_sha1": "ebfa6b12cba7e7c20808bf51c69381681e17cad4",
+      "kind": "blob",
+      "mode": "100644"
+    }
+  }
+}
