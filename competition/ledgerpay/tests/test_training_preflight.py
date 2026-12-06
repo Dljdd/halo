@@ -47,6 +47,7 @@ def _aligned_bundle(path: Path) -> Path:
         "__init__.py",
         "run_smoke.py",
         "training_preflight.py",
+        "model_reference.py",
         "training_alignment.py",
         "domain.py",
         "protocol.py",

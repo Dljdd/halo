@@ -57,7 +57,7 @@ class SmokeRunnerTests(unittest.TestCase):
         (self.bundle / "train.jsonl").write_text((json.dumps(row) + "\n") * 10)
         package = self.bundle / "competition/ledgerpay"
         package.mkdir(parents=True)
-        for name in ("run_smoke.py", "training_preflight.py"):
+        for name in ("run_smoke.py", "training_preflight.py", "model_reference.py"):
             (package / name).write_text("# Offline bundle fixture")
         self.halo = self.root / "stock"
         (self.halo / "scripts/training").mkdir(parents=True)
@@ -234,7 +234,7 @@ class SmokeRunnerTests(unittest.TestCase):
     def test_documented_module_entrypoint_works_outside_the_bundle_directory(self):
         package = self.bundle / "competition/ledgerpay"
         source = Path(__file__).resolve().parents[1]
-        for name in ("run_smoke.py", "training_preflight.py", "__init__.py"):
+        for name in ("run_smoke.py", "training_preflight.py", "model_reference.py", "__init__.py"):
             shutil.copy2(source / name, package / name)
         result = subprocess.run(
             [

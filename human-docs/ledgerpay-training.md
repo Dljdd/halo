@@ -121,7 +121,8 @@ training-family validation split. Freeze the recipe and protocol before scoring 
 
 ## Bounded job entrypoint
 
-You can stage `competition/ledgerpay/run_smoke.py`, `training_preflight.py`, and `__init__.py` in a private input
+You can stage `competition/ledgerpay/run_smoke.py`, `training_preflight.py`,
+`model_reference.py`, and `__init__.py` in a private input
 bundle with `train.jsonl` and `gemma-smoke.yaml` at its root. Serialize the reviewed SFT recipe as
 JSON in that `.yaml` file using a YAML parser during staging. JSON is valid YAML 1.2, so stock Halo
 reads it while the runner's dry run needs only the standard library. Include the required Python
@@ -172,7 +173,7 @@ saves steps 99 and 100, moves the initial final checkpoint aside, and replays st
 Its input bundle contains `source-trajectories.jsonl`, `gemma-aligned.jinja`,
 `alignment-manifest.json`, the JSON-serialized aligned recipe as `gemma-smoke.yaml`,
 and the actual `aligned-dataset/{train,test}` DatasetDict files. Include only
-`__init__.py`, `run_smoke.py`, `training_preflight.py`, `training_alignment.py`,
+`__init__.py`, `run_smoke.py`, `training_preflight.py`, `model_reference.py`, `training_alignment.py`,
 `domain.py`, and `protocol.py` under `competition/ledgerpay`. Each shard and other
 file must be at most 10 MB; use an 8 MB shard target. The entire bundle must be at
 most 100 MB. Extra receipts, fixture answers, credentials, caches, symlinks, and

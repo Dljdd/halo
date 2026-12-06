@@ -14,8 +14,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-MODEL = "google/gemma-4-26B-A4B-it"
-REVISION = "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+from competition.ledgerpay.model_reference import MODEL as MODEL
+from competition.ledgerpay.model_reference import REVISION as REVISION
+
 GIB = 1024**3
 CUDA_PROBE = """
 import importlib.metadata, json
@@ -71,24 +72,19 @@ def _messages(value: object) -> bool:
     )
 
 
-def aligned_dataset_inputs(path: Path) -> tuple[dict, dict[str, list[dict]]]:
-    """Delegate optional binary validation without changing the legacy stdlib-only boundary."""
-    from competition.ledgerpay import training_alignment  # noqa: PLC0415
-
-    return training_alignment.aligned_dataset_inputs(path)
-
-
 def verify_aligned_runtime(path: Path, config: dict, cache_dir: Path) -> dict:
     """Execute the stock all-row render and label proof; never substitute a manifest receipt."""
-    from competition.ledgerpay import training_alignment  # noqa: PLC0415
+    from competition.ledgerpay import training_alignment  # noqa: PLC0415 -- legacy stdlib bundles exclude alignment.
 
-    manifest, expected = aligned_dataset_inputs(path)
+    manifest, expected = training_alignment.aligned_dataset_inputs(path)
     return training_alignment.verify_runtime_alignment(path, expected, config, cache_dir, manifest["tokenizer_files"])
 
 
 def check_dataset(path: Path, method: str) -> dict:
     if method == "sft-aligned":
-        manifest, splits = aligned_dataset_inputs(path)
+        from competition.ledgerpay import training_alignment  # noqa: PLC0415 -- legacy bundles exclude alignment.
+
+        manifest, splits = training_alignment.aligned_dataset_inputs(path)
         return {
             "passed": True,
             "row_count": sum(map(len, splits.values())),

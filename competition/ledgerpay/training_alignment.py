@@ -16,8 +16,8 @@ from dataclasses import asdict, fields
 from pathlib import Path
 
 from competition.ledgerpay.domain import Case, Diagnosis
+from competition.ledgerpay.model_reference import MODEL, REVISION
 from competition.ledgerpay.protocol import PROTOCOL_VERSION, SYSTEM_PROMPT, parse_action
-from competition.ledgerpay.training_preflight import MODEL, REVISION
 
 PRISTINE_TEMPLATE_SHA256 = "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
 ASSISTANT_PREFIX = "<|turn>model\n<|channel>thought\n<channel|>"

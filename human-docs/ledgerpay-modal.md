@@ -115,8 +115,8 @@ and storage changes out of the reviewed allowance until artifacts are removed.
 ## Review the exact job
 
 Prepare the bundle described in the smoke runner documentation. Its only code
-files are `competition/ledgerpay/__init__.py`, `run_smoke.py` and
-`training_preflight.py`, alongside the JSON-serialized `gemma-smoke.yaml`,
+files are `competition/ledgerpay/__init__.py`, `run_smoke.py`,
+`training_preflight.py`, and `model_reference.py`, alongside the JSON-serialized `gemma-smoke.yaml`,
 `train.jsonl` and optional allowlisted manifests. For `--method offline-grpo`, supply only
 `offline-grpo.jsonl` as the dataset and serialize the offline GRPO recipe into
 `gemma-smoke.yaml`. Mixed datasets or fields from the other method are rejected. Hidden files, caches, symlinks,

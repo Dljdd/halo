@@ -102,7 +102,7 @@ ROOT_FILES = frozenset(
         "README.md",
     }
 )
-PACKAGE_FILES = frozenset({"__init__.py", "run_smoke.py", "training_preflight.py"})
+PACKAGE_FILES = frozenset({"__init__.py", "run_smoke.py", "training_preflight.py", "model_reference.py"})
 TRAINING_STEPS = (2, 20)
 ALIGNED_TRAINING_STEPS = (2, 20, 100)
 TRAINING_METHODS = ("sft", "offline-grpo", "sft-aligned")
@@ -182,6 +182,7 @@ def build_plan(
         "gemma-smoke.yaml",
         "competition/ledgerpay/run_smoke.py",
         "competition/ledgerpay/training_preflight.py",
+        "competition/ledgerpay/model_reference.py",
     }
     if method == "sft-aligned":
         required_files.remove(data_name)
