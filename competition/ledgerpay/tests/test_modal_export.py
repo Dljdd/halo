@@ -3,11 +3,12 @@
 import builtins
 import io
 import json
+import os
 import shutil
 import struct
 import subprocess
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -121,6 +122,33 @@ class ModalExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             export_plan(Path(plan["bundle"]), "offline-export", "private-training", "private-export")
 
+    def test_only_the_explicit_platform_mount_alias_is_allowed(self):
+        _, checkpoint = self.prepare()
+        target = self.root / "volume/run/checkpoint-20"
+        target.parent.mkdir(parents=True)
+        shutil.copytree(checkpoint, target)
+        mount = self.root / "source"
+        mount.symlink_to(self.root / "volume", target_is_directory=True)
+        logical = mount / "run/checkpoint-20"
+        reader = build_checkpoint_reader()
+        self.assertEqual(reader(checkpoint), reader(logical, trusted_mount=mount))
+        for path in (
+            logical,
+            mount,
+            mount / "run/../run/checkpoint-20",
+            checkpoint,
+            self.root / "source-sibling/run/checkpoint-20",
+        ):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                reader(path) if path == logical else reader(path, trusted_mount=mount)
+        escape = self.root / "volume/escape"
+        escape.symlink_to(checkpoint.parent, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            reader(mount / "escape/checkpoint-20", trusted_mount=mount)
+        (target / "README.md").symlink_to(checkpoint / "trainer_state.json")
+        with self.assertRaises(ValueError):
+            reader(logical, trusted_mount=mount)
+
     def test_merged_reader_requires_complete_pinned_base_tensor_coverage(self):
         root, base = self.root / "merged", self.root / "base/index.json"
         merged_fixture(root, base)
@@ -172,7 +200,7 @@ class ModalExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_merged_reader()(root, base)
 
-    def _worker(self, fail=False, oversized=False):
+    def _worker(self, fail=False, oversized=False, probe_fail=False):
         plan, checkpoint = self.prepare(billing=True)
         plan["source_checkpoint"] = str(checkpoint)
         plan["artifact_path"] = str(self.root / "durable/offline-export")
@@ -183,6 +211,10 @@ class ModalExportTests(unittest.TestCase):
 
         def command(arguments, **kwargs):
             if arguments[0] == "python":
+                if probe_fail:
+                    return subprocess.CompletedProcess(
+                        arguments, 1, stdout="preflight stdout\n", stderr="failure offline-only-hf-key\n"
+                    )
                 return subprocess.CompletedProcess(
                     arguments, 0, stdout=json.dumps({"global_step": 20, "passed": True})
                 )
@@ -200,15 +232,26 @@ class ModalExportTests(unittest.TestCase):
         with (
             patch(
                 "competition.ledgerpay.modal_export.Path",
-                side_effect=lambda value: self.root / "scratch" if value == "/tmp/ledgerpay-export" else Path(value),
+                side_effect=lambda value: self.root / "scratch"
+                if value == "/tmp/ledgerpay-export"
+                else self.root
+                if value == "/source"
+                else Path(value),
             ),
             patch("competition.ledgerpay.modal_export.subprocess.run", side_effect=command),
         ):
-            if fail or oversized:
+            if fail or oversized or probe_fail:
                 with self.assertRaises(RuntimeError):
                     make_export_worker(volume)(plan)
                 self.assertFalse(Path(plan["artifact_path"]).exists())
                 self.assertTrue(Path(plan["artifact_path"] + "-failure-artifacts/metadata.json").exists())
+                if probe_fail:
+                    failure = Path(plan["artifact_path"] + "-failure-artifacts")
+                    self.assertEqual(
+                        "preflight", json.loads((failure / "metadata.json").read_text())["runner"]["status"]
+                    )
+                    self.assertIn("preflight stdout", (failure / "train.log").read_text())
+                    self.assertNotIn("offline-only-hf-key", (failure / "train.log").read_text())
             else:
                 result = make_export_worker(volume)(plan)
                 self.assertTrue(result["structural_verified"])
@@ -226,6 +269,10 @@ class ModalExportTests(unittest.TestCase):
 
     def test_output_budget_is_checked_before_durable_copy(self):
         self._worker(oversized=True)
+
+    def test_failed_preflight_keeps_phase_and_redacted_captured_output(self):
+        with patch.dict(os.environ, {"HF_TOKEN": "offline-only-hf-key"}), redirect_stderr(io.StringIO()):
+            self._worker(probe_fail=True)
 
 
 if __name__ == "__main__":

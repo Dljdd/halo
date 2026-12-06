@@ -42,7 +42,7 @@ SOURCE_CHECKPOINT = "/ledgerpay-gemma-sft-20/checkpoint-20"
 def build_checkpoint_reader():
     """Return a by-value reader for small, regular-file-only PEFT checkpoint inventories."""
 
-    def inspect(path: Path) -> dict:
+    def inspect(path: Path, trusted_mount: Path | None = None) -> dict:
         allowed = {
             "adapter_config.json",
             "adapter_model.safetensors",
@@ -59,6 +59,26 @@ def build_checkpoint_reader():
             "tokenizer.model",
             "training_args.bin",
         }
+        if trusted_mount is not None:
+            if (
+                not path.is_absolute()
+                or not trusted_mount.is_absolute()
+                or ".." in path.parts
+                or ".." in trusted_mount.parts
+            ):
+                raise ValueError("Checkpoint must be a lexical descendant of the trusted mount")
+            relative = path.relative_to(trusted_mount)
+            if not relative.parts:
+                raise ValueError("Checkpoint cannot be the trusted mount itself")
+            current = trusted_mount
+            for component in relative.parts:
+                current = current / component
+                if current.is_symlink():
+                    raise ValueError("Checkpoint contains a symlink below the trusted mount")
+            canonical_mount, canonical = trusted_mount.resolve(strict=True), path.resolve(strict=True)
+            if canonical == canonical_mount or not canonical.is_relative_to(canonical_mount):
+                raise ValueError("Checkpoint escapes the trusted mount")
+            path = canonical
         if path.is_symlink() or path.resolve() != path or not path.is_dir():
             raise ValueError("Source checkpoint must be a regular directory")
         files = {}
@@ -270,8 +290,9 @@ def make_export_worker(volume):
         run.mkdir(parents=True)
         created = False
         try:
+            (run / "metadata.json").write_text(json.dumps({"status": "source_checkpoint", "training_verified": False}))
             checkpoint = Path(plan["source_checkpoint"])
-            if inspect_checkpoint(checkpoint) != plan["checkpoint_inventory"]:
+            if inspect_checkpoint(checkpoint, trusted_mount=Path("/source")) != plan["checkpoint_inventory"]:
                 raise ValueError("Source checkpoint differs from the reviewed inventory")
             environment = {**os.environ, **plan["environment"]}
             for key, folder in {
@@ -293,6 +314,7 @@ def make_export_worker(volume):
                 "if _available_ram(Path('/proc/meminfo'),Path('/sys/fs/cgroup'))<96*1024**3: raise ValueError('Insufficient RAM')\n"
                 "print(json.dumps(c))"
             )
+            (run / "metadata.json").write_text(json.dumps({"status": "preflight", "training_verified": False}))
             checked = subprocess.run(
                 ["python", "-c", probe, str(checkpoint), str(run)],
                 cwd="/workspace",
@@ -300,8 +322,18 @@ def make_export_worker(volume):
                 capture_output=True,
                 text=True,
                 timeout=120,
-                check=True,
+                check=False,
             )
+            if checked.returncode:
+                tails = []
+                for label, text in (("stdout", checked.stdout), ("stderr", checked.stderr)):
+                    data = text.encode(errors="replace")
+                    if len(data) > 192 * 1024:
+                        data = data[-192 * 1024 :]
+                        data = data.split(b"\n", 1)[1] if b"\n" in data else b""
+                    tails.append(label.encode() + b":\n" + data + b"\n")
+                (run / "train.log").write_bytes(b"".join(tails))
+                raise subprocess.CalledProcessError(checked.returncode, checked.args)
             checkpoint_metadata = json.loads(checked.stdout)
             (run / "metadata.json").write_text(json.dumps({"status": "merge", "training_verified": False}))
             with (run / "train.log").open("wb") as log:
