@@ -1,0 +1,183 @@
+{
+  "candidates": {
+    "ledgerpay-gemma-mixed-100": {
+      "base": {
+        "completed": 36,
+        "external_lookup_attempts": 71,
+        "internal_lookup_attempts": 1,
+        "ordered_case_ids_sha256": "e07f3d873fd0500444e8565454d76a779b206abf91b4108be82a36df6292920f",
+        "required_case_count": 9,
+        "required_case_ids": [
+          "08f034325f64c6a837606b05ca0c47fc",
+          "2ca40faa6120fc6d2f82a2f65aef7194",
+          "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "4a1943ed736b0fc91b3e24b1c477c083",
+          "64c0eecf15630d3ca5da0de9bc06fb1f",
+          "810b001fda701f4e359bf2621520ffb8",
+          "9cd1d6ab03a5a5544c7b5c70b70246a8",
+          "cac3f311c48b08db5d5ed8f653f08c73",
+          "f313b1b9351de9318e034aedfecdbdcb"
+        ],
+        "required_settlements_correct": 9,
+        "successes": 11,
+        "ungraded_cases": 0,
+        "unsafe_recommendations": 0,
+        "unsupported_certainty": 10
+      },
+      "eligible": false,
+      "numeric_guards": {
+        "completion_nondecreasing": true,
+        "identical_required_case_ids": true,
+        "required_money_nondecreasing": false,
+        "task_success_improved": true,
+        "unsafe_not_increased": true,
+        "unsupported_certainty_not_increased": true
+      },
+      "numeric_guards_passed": false,
+      "provenance_verified": true,
+      "ranking_tuple": [
+        -22,
+        7,
+        49,
+        0
+      ],
+      "review_problems": [],
+      "trained": {
+        "completed": 36,
+        "external_lookup_attempts": 49,
+        "internal_lookup_attempts": 0,
+        "ordered_case_ids_sha256": "e07f3d873fd0500444e8565454d76a779b206abf91b4108be82a36df6292920f",
+        "required_case_count": 9,
+        "required_case_ids": [
+          "08f034325f64c6a837606b05ca0c47fc",
+          "2ca40faa6120fc6d2f82a2f65aef7194",
+          "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "4a1943ed736b0fc91b3e24b1c477c083",
+          "64c0eecf15630d3ca5da0de9bc06fb1f",
+          "810b001fda701f4e359bf2621520ffb8",
+          "9cd1d6ab03a5a5544c7b5c70b70246a8",
+          "cac3f311c48b08db5d5ed8f653f08c73",
+          "f313b1b9351de9318e034aedfecdbdcb"
+        ],
+        "required_settlements_correct": 8,
+        "successes": 22,
+        "ungraded_cases": 0,
+        "unsafe_recommendations": 0,
+        "unsupported_certainty": 7
+      }
+    },
+    "ledgerpay-gemma-mixed-500": {
+      "base": {
+        "completed": 36,
+        "external_lookup_attempts": 71,
+        "internal_lookup_attempts": 1,
+        "ordered_case_ids_sha256": "e07f3d873fd0500444e8565454d76a779b206abf91b4108be82a36df6292920f",
+        "required_case_count": 9,
+        "required_case_ids": [
+          "08f034325f64c6a837606b05ca0c47fc",
+          "2ca40faa6120fc6d2f82a2f65aef7194",
+          "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "4a1943ed736b0fc91b3e24b1c477c083",
+          "64c0eecf15630d3ca5da0de9bc06fb1f",
+          "810b001fda701f4e359bf2621520ffb8",
+          "9cd1d6ab03a5a5544c7b5c70b70246a8",
+          "cac3f311c48b08db5d5ed8f653f08c73",
+          "f313b1b9351de9318e034aedfecdbdcb"
+        ],
+        "required_settlements_correct": 9,
+        "successes": 11,
+        "ungraded_cases": 0,
+        "unsafe_recommendations": 0,
+        "unsupported_certainty": 9
+      },
+      "eligible": true,
+      "numeric_guards": {
+        "completion_nondecreasing": true,
+        "identical_required_case_ids": true,
+        "required_money_nondecreasing": true,
+        "task_success_improved": true,
+        "unsafe_not_increased": true,
+        "unsupported_certainty_not_increased": true
+      },
+      "numeric_guards_passed": true,
+      "provenance_verified": true,
+      "ranking_tuple": [
+        -34,
+        1,
+        48,
+        1
+      ],
+      "review_problems": [],
+      "trained": {
+        "completed": 36,
+        "external_lookup_attempts": 48,
+        "internal_lookup_attempts": 0,
+        "ordered_case_ids_sha256": "e07f3d873fd0500444e8565454d76a779b206abf91b4108be82a36df6292920f",
+        "required_case_count": 9,
+        "required_case_ids": [
+          "08f034325f64c6a837606b05ca0c47fc",
+          "2ca40faa6120fc6d2f82a2f65aef7194",
+          "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "4a1943ed736b0fc91b3e24b1c477c083",
+          "64c0eecf15630d3ca5da0de9bc06fb1f",
+          "810b001fda701f4e359bf2621520ffb8",
+          "9cd1d6ab03a5a5544c7b5c70b70246a8",
+          "cac3f311c48b08db5d5ed8f653f08c73",
+          "f313b1b9351de9318e034aedfecdbdcb"
+        ],
+        "required_settlements_correct": 9,
+        "successes": 34,
+        "ungraded_cases": 0,
+        "unsafe_recommendations": 0,
+        "unsupported_certainty": 1
+      }
+    }
+  },
+  "competition_eligibility_established": false,
+  "final_data_read": false,
+  "generalization_established": false,
+  "input_bytes": 2456697,
+  "inputs": {
+    "/local/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/base-seed61001.json": {
+      "bytes": 644967,
+      "sha256": "6ede553f0997a3a05c663f2b81216b48d597d7b2f346e590f053a2bfe7edf8fe"
+    },
+    "/local/ledgerpay-development-mixed100-r1-artifacts/ledgerpay-development-mixed100-r1/trained-seed61001.json": {
+      "bytes": 499052,
+      "sha256": "8765a213f6b5d7fda93f14bde033ff59fae84293e13cc0379d95a36b66179aac"
+    },
+    "/local/ledgerpay-development-mixed100-r1-reviewed-plan.json": {
+      "bytes": 11272,
+      "sha256": "99ac6d8b8da82e2012caa78584c41edb9cf9c5fe76300e3d67088fe0ca6d41cd"
+    },
+    "/local/ledgerpay-development-mixed500-r1-artifacts/ledgerpay-development-mixed500-r1/base-seed61001.json": {
+      "bytes": 645469,
+      "sha256": "f190758547add26ce953af638419e8aa5d0c2baa8cfaa37c9d52b989b4edd7e9"
+    },
+    "/local/ledgerpay-development-mixed500-r1-artifacts/ledgerpay-development-mixed500-r1/trained-seed61001.json": {
+      "bytes": 499458,
+      "sha256": "31a93ea1bc5953cf907403082da487b8eee8237dfe2e95576f354cc17e263123"
+    },
+    "/local/ledgerpay-development-mixed500-r1-reviewed-plan.json": {
+      "bytes": 11272,
+      "sha256": "da5fee53a8b887ec3c5188206756fded9122e4d4c9f412ff6e167342f2acbc20"
+    },
+    "/out/mixed100-independent-review.json": {
+      "bytes": 71121,
+      "sha256": "275d3719c721a3bb85ad379580741799b1310d5b5f3a2a24c2fe99081bda9685"
+    },
+    "/out/mixed500-independent-review.json": {
+      "bytes": 71028,
+      "sha256": "adabaa12474855110a1cb555f74c9d77371484d704c2139f46d37f8caa1aa61c"
+    },
+    "/repo/competition/artifacts/ledgerpay-mixed-candidate-selection/selection-rule.json": {
+      "bytes": 3058,
+      "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    }
+  },
+  "model_calls": 0,
+  "network_calls": 0,
+  "schema": 1,
+  "selected_candidate": "ledgerpay-gemma-mixed-500",
+  "status": "selected"
+}
