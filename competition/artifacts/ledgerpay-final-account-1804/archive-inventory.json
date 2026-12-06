@@ -1,0 +1,106 @@
+{
+  "combined_receipt_source_sha256": "d1d7caea195e067d9257d67a020b9df7b34897e9284b14c6bc840b80bdaf479f",
+  "compressed_files": "gzip with mtime=0; complete original bytes retained",
+  "entries": {
+    "account-snapshot.json": {
+      "archive_bytes": 46788,
+      "archive_file": "account-snapshot.json",
+      "archive_sha256": "2cc72731e006344ffb4ea7a3bc96420b4a7d73bb3d2b3336f39777e9febbaf67",
+      "source_bytes": 46788,
+      "source_sha256": "2cc72731e006344ffb4ea7a3bc96420b4a7d73bb3d2b3336f39777e9febbaf67"
+    },
+    "app-state-collector.py": {
+      "archive_bytes": 781,
+      "archive_file": "app-state-collector.py.gz",
+      "archive_sha256": "4f30d2c13f2d2d2e8345f37dbd9e143dd15cd5e4a1f6c6d85b659c48135fdad7",
+      "source_bytes": 1484,
+      "source_sha256": "b23e4805a46ef055beca54011e35fde7eb3f7bceda3518ad236739ba48010940"
+    },
+    "app-state-collector.stderr.log": {
+      "archive_bytes": 0,
+      "archive_file": "app-state-collector.stderr.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "app-states.json": {
+      "archive_bytes": 2159,
+      "archive_file": "app-states.json",
+      "archive_sha256": "03b79d1529601609384cbb3d35d3d7acf4c94011ffb7608919787784ccc821f0",
+      "source_bytes": 2159,
+      "source_sha256": "03b79d1529601609384cbb3d35d3d7acf4c94011ffb7608919787784ccc821f0"
+    },
+    "billing-evidence.json": {
+      "archive_bytes": 766,
+      "archive_file": "billing-evidence.json",
+      "archive_sha256": "6c01072110684c6394b744b06dfc1e0553c3eccac26f7c160b6c7e7e46f492b0",
+      "source_bytes": 766,
+      "source_sha256": "6c01072110684c6394b744b06dfc1e0553c3eccac26f7c160b6c7e7e46f492b0"
+    },
+    "collector.py": {
+      "archive_bytes": 4624,
+      "archive_file": "collector.py.gz",
+      "archive_sha256": "405d5481d9b7c29263f81f0657e7e67b19bc991d0c0bb8ca7de08a7b98530bdb",
+      "source_bytes": 15615,
+      "source_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d"
+    },
+    "collector.stderr.log": {
+      "archive_bytes": 0,
+      "archive_file": "collector.stderr.log",
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "derive-evidence.py": {
+      "archive_bytes": 2416,
+      "archive_file": "derive-evidence.py.gz",
+      "archive_sha256": "b58f2da492f21d8190b1158c21e610362b4b9d69ab007c6d02f04c98b2905913",
+      "source_bytes": 7255,
+      "source_sha256": "7082e14cf6b0bb45c21a6154bf4376e0e13e8460d7c3b978b7ada02f0458c128"
+    },
+    "pricing-source.json": {
+      "archive_bytes": 229,
+      "archive_file": "pricing-source.json",
+      "archive_sha256": "c515afc4f76d8b9659fe748106207be2e916d25c6198c832517a7f0f4116b690",
+      "source_bytes": 229,
+      "source_sha256": "c515afc4f76d8b9659fe748106207be2e916d25c6198c832517a7f0f4116b690"
+    },
+    "pricing.html": {
+      "archive_bytes": 60782,
+      "archive_file": "pricing.html.gz",
+      "archive_sha256": "0da16c69f2cdeae4379fada060df93bdbd2e730e3b66f377a906437deba4d582",
+      "source_bytes": 413696,
+      "source_sha256": "9ca28b161c16be216ef7fa120be9eb9b5956217921bd311c777c2d8abee721f4"
+    },
+    "provenance.json": {
+      "archive_bytes": 1928,
+      "archive_file": "provenance.json",
+      "archive_sha256": "85d3cc089546d29ca310cfd33babb5ae0c404b85d1ca0caceb57caf1a1a8fbbd",
+      "source_bytes": 1928,
+      "source_sha256": "85d3cc089546d29ca310cfd33babb5ae0c404b85d1ca0caceb57caf1a1a8fbbd"
+    },
+    "readiness-summary.json": {
+      "archive_bytes": 668,
+      "archive_file": "readiness-summary.json",
+      "archive_sha256": "0719b2142e1b3201d6c0bace8ef46df5923d924bc934da3f6deab4ba734ed81d",
+      "source_bytes": 668,
+      "source_sha256": "0719b2142e1b3201d6c0bace8ef46df5923d924bc934da3f6deab4ba734ed81d"
+    },
+    "storage-ledger.json": {
+      "archive_bytes": 1807,
+      "archive_file": "storage-ledger.json",
+      "archive_sha256": "eddc42c72c08c90161cedb4bd29748bebecb1994f9a4472cea973df270086ffc",
+      "source_bytes": 1807,
+      "source_sha256": "eddc42c72c08c90161cedb4bd29748bebecb1994f9a4472cea973df270086ffc"
+    },
+    "validation.json": {
+      "archive_bytes": 2229,
+      "archive_file": "validation.json",
+      "archive_sha256": "26be51e81faa062829b96b2bd7ca7447f18ecbcdd3421c373b8bfe1b3efac2d4",
+      "source_bytes": 2229,
+      "source_sha256": "26be51e81faa062829b96b2bd7ca7447f18ecbcdd3421c373b8bfe1b3efac2d4"
+    }
+  },
+  "schema": 1,
+  "source_directory": "/tmp/ledgerpay-final-account-1804"
+}

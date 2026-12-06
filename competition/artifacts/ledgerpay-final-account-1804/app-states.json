@@ -1,0 +1,76 @@
+{
+  "all_listed_apps_inactive": true,
+  "apps": [
+    {
+      "description": "ledgerpay-clean-reproduction-mixed500-r1",
+      "environment": "main",
+      "id": "ap-DD3UnIy8rQUecNqWMGvJZl",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-evaluation-ledgerpay-compositional-mixed500-r1",
+      "environment": "main",
+      "id": "ap-CL3BbxUe8fGbqAHGPXtgsX",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-evaluation-ledgerpay-development-mixed500-r1",
+      "environment": "main",
+      "id": "ap-CN80sSdyHm6C69BxeGud5N",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-evaluation-ledgerpay-development-mixed100-r1",
+      "environment": "main",
+      "id": "ap-smLOJSi1JmViGNYsiw8apn",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-export-ledgerpay-gemma-export-mixed-500-r1",
+      "environment": "main",
+      "id": "ap-cXykdLosxrujWJYPyBRyV9",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-export-ledgerpay-gemma-export-mixed-100-r1",
+      "environment": "main",
+      "id": "ap-D57E5QijWtbksEOFVCuowE",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-mixed-500",
+      "environment": "main",
+      "id": "ap-vYQawcQTgsjrnxdY3SyD0G",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-smoke-ledgerpay-gemma-mixed-100",
+      "environment": "main",
+      "id": "ap-1QFl7JiTFU9oPqpoz2J4bh",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    }
+  ],
+  "checked_at_utc": "2026-12-06T18:04:39.958820+00:00",
+  "collector_sha256": "b23e4805a46ef055beca54011e35fde7eb3f7bceda3518ad236739ba48010940",
+  "jobs_started": false,
+  "mutations_performed": false,
+  "purpose": "read_only_cumulative_final_account_app_states",
+  "schema": 1,
+  "workspace": "dylanmoraes1502"
+}

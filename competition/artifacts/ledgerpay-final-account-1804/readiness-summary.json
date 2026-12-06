@@ -1,0 +1,16 @@
+{
+  "api_observed_at_utc": "2026-12-06T18:04:43.817969+00:00",
+  "app_states_checked": false,
+  "billing_evidence_file": "billing-evidence.json",
+  "billing_evidence_sha256": "6c01072110684c6394b744b06dfc1e0553c3eccac26f7c160b6c7e7e46f492b0",
+  "claimed_storage_headroom_gib": 700,
+  "credit_lower_bound_usd": 140,
+  "evidence_valid_until_utc": "2026-12-06T19:04:43.817969+00:00",
+  "jobs_launched": false,
+  "no_new_limit_or_expiry_verification_claim": true,
+  "not_a_provider_cost_cap": true,
+  "pending_compute_reserve_usd": 60,
+  "purpose": "fresh_read_only_funding_and_storage_evidence_for_root_review",
+  "schema": 1,
+  "status": "common_billing_guard_passed"
+}

@@ -1,0 +1,70 @@
+{
+  "conservative_headroom_bytes": 795858379299,
+  "free_allowance_bytes": 1099511627776,
+  "observed_bytes_upper_bound": 155476876765,
+  "reservations": {
+    "development": 4294967296,
+    "final": 2147483648,
+    "next_merge": 137438953472,
+    "pending_training": 4294967296
+  },
+  "schema": 1,
+  "volumes": [
+    {
+      "entries": 20,
+      "environment": "main",
+      "id": "vo-ajkRzIKHmyH9iHrbCLlo8u",
+      "name": "ledgerpay-private-aligned",
+      "upper_bound_bytes": 102035211
+    },
+    {
+      "entries": 44,
+      "environment": "main",
+      "id": "vo-UzIpLnW5fCmekraq5Gfwq2",
+      "name": "ledgerpay-private-development",
+      "upper_bound_bytes": 7799083
+    },
+    {
+      "entries": 26,
+      "environment": "main",
+      "id": "vo-Ry2346mjCs2AwJTM2RYgwE",
+      "name": "ledgerpay-private-evaluation",
+      "upper_bound_bytes": 2792120
+    },
+    {
+      "entries": 97,
+      "environment": "main",
+      "id": "vo-tafSBVnxUssquIv4PoawNB",
+      "name": "ledgerpay-private-exports",
+      "upper_bound_bytes": 154937825496
+    },
+    {
+      "entries": 44,
+      "environment": "main",
+      "id": "vo-uOKweGlbPRSGVADDw10uyy",
+      "name": "ledgerpay-private-final-reports",
+      "upper_bound_bytes": 17880746
+    },
+    {
+      "entries": 40,
+      "environment": "main",
+      "id": "vo-lClPLgm6HK87Jz3ogjajRx",
+      "name": "ledgerpay-private-mixed-aligned",
+      "upper_bound_bytes": 205152432
+    },
+    {
+      "entries": 18,
+      "environment": "main",
+      "id": "vo-dYNa5hSqjhOr1GGjZW60qF",
+      "name": "ledgerpay-private-rl-smoke",
+      "upper_bound_bytes": 101655305
+    },
+    {
+      "entries": 18,
+      "environment": "main",
+      "id": "vo-WoHuxDJ737Z6E7PGJg6WM9",
+      "name": "ledgerpay-private-smoke",
+      "upper_bound_bytes": 101736372
+    }
+  ]
+}

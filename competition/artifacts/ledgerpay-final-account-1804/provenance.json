@@ -1,0 +1,46 @@
+{
+  "billing_fields_sha256": "4cb95d15e099433cd3af80712435c46ed2eedc0e5d594d26607abd8c94d54891",
+  "collector": {
+    "file": "collector.py",
+    "sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d"
+  },
+  "credit_accounting_period_start_utc": "2026-12-01 00:00:00+00:00",
+  "ledger": {
+    "file": "storage-ledger.json",
+    "sha256": "eddc42c72c08c90161cedb4bd29748bebecb1994f9a4472cea973df270086ffc"
+  },
+  "method": "participant_confirmed_limits_plus_modal_api_usage",
+  "observed_at_utc": "2026-12-06T18:04:43.817969+00:00",
+  "participant_confirmations": {
+    "explicit_net_spend_limit_usd": {
+      "confirmed_at_utc": null,
+      "reference": "User confirmation in this conversation that the explicit Modal spend limit was set to $0. This is a persistent participant confirmation, not an API or new UI observation.",
+      "value_usd": 0
+    },
+    "initial_applicable_compute_credit_usd": {
+      "confirmed_at_utc": null,
+      "reference": "User-provided Modal billing screenshot in this conversation showing Credits $230; treated as the initial participant-confirmed applicable compute credit amount. Original confirmation time is unknown.",
+      "value_usd": 230
+    },
+    "usage_limit_usd": {
+      "confirmed_at_utc": null,
+      "reference": "User-provided Modal billing screenshot in this conversation showing Usage limit $200. Original confirmation time is unknown.",
+      "value_usd": 200
+    }
+  },
+  "pending_usage_reserve_usd": 60,
+  "pricing": {
+    "document": {
+      "file": "pricing.html",
+      "sha256": "9ca28b161c16be216ef7fa120be9eb9b5956217921bd311c777c2d8abee721f4"
+    },
+    "retrieved_at_utc": "2026-12-06T18:04:28.182419+00:00",
+    "url": "https://modal.com/pricing"
+  },
+  "schema": 1,
+  "snapshot": {
+    "file": "account-snapshot.json",
+    "sha256": "2cc72731e006344ffb4ea7a3bc96420b4a7d73bb3d2b3336f39777e9febbaf67"
+  },
+  "workspace": "dylanmoraes1502"
+}

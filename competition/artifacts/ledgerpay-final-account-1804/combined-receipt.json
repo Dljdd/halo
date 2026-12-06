@@ -1,0 +1,126 @@
+{
+  "account_settings_or_limits_changed": false,
+  "all_environments_fully_listed": 1,
+  "all_listed_apps_inactive": true,
+  "all_listed_running_tasks": 0,
+  "api_observed_at_utc": "2026-12-06T18:04:43.817969+00:00",
+  "app_state_scope": "Modal AppList in every available environment includes active and recently stopped Apps; this is not a lifetime history.",
+  "app_states_observed_at_utc": "2026-12-06T18:04:39.958820+00:00",
+  "billed_cost_usd": "0E-8",
+  "billing_adjustments": {
+    "Credits": "-23.56000000",
+    "Free Storage": "-0E-8",
+    "Network Egress Allowance": "-1.43277120",
+    "Plan Cost": "0E-8",
+    "Reservation Adjustment": "-0E-8"
+  },
+  "claimed_free_headroom_gib": 700,
+  "collector_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d",
+  "conservative_headroom_after_reservations_bytes": 795858379299,
+  "conservative_headroom_after_reservations_gib": "741.2008748380467295646667480",
+  "cost_scope": "Cumulative account-month observations, not a per-job estimate or final invoice.",
+  "deletions_performed": false,
+  "derived_compute_credit_lower_bound_usd": 140,
+  "files": {
+    "account-snapshot.json": {
+      "bytes": 46788,
+      "sha256": "2cc72731e006344ffb4ea7a3bc96420b4a7d73bb3d2b3336f39777e9febbaf67"
+    },
+    "app-state-collector.py": {
+      "bytes": 1484,
+      "sha256": "b23e4805a46ef055beca54011e35fde7eb3f7bceda3518ad236739ba48010940"
+    },
+    "app-state-collector.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "app-states.json": {
+      "bytes": 2159,
+      "sha256": "03b79d1529601609384cbb3d35d3d7acf4c94011ffb7608919787784ccc821f0"
+    },
+    "billing-evidence.json": {
+      "bytes": 766,
+      "sha256": "6c01072110684c6394b744b06dfc1e0553c3eccac26f7c160b6c7e7e46f492b0"
+    },
+    "collector.py": {
+      "bytes": 15615,
+      "sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d"
+    },
+    "collector.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "derive-evidence.py": {
+      "bytes": 7255,
+      "sha256": "7082e14cf6b0bb45c21a6154bf4376e0e13e8460d7c3b978b7ada02f0458c128"
+    },
+    "pricing-source.json": {
+      "bytes": 229,
+      "sha256": "c515afc4f76d8b9659fe748106207be2e916d25c6198c832517a7f0f4116b690"
+    },
+    "pricing.html": {
+      "bytes": 413696,
+      "sha256": "9ca28b161c16be216ef7fa120be9eb9b5956217921bd311c777c2d8abee721f4"
+    },
+    "provenance.json": {
+      "bytes": 1928,
+      "sha256": "85d3cc089546d29ca310cfd33babb5ae0c404b85d1ca0caceb57caf1a1a8fbbd"
+    },
+    "readiness-summary.json": {
+      "bytes": 668,
+      "sha256": "0719b2142e1b3201d6c0bace8ef46df5923d924bc934da3f6deab4ba734ed81d"
+    },
+    "storage-ledger.json": {
+      "bytes": 1807,
+      "sha256": "eddc42c72c08c90161cedb4bd29748bebecb1994f9a4472cea973df270086ffc"
+    },
+    "validation.json": {
+      "bytes": 2229,
+      "sha256": "26be51e81faa062829b96b2bd7ca7447f18ecbcdd3421c373b8bfe1b3efac2d4"
+    }
+  },
+  "free_allowance_bytes": 1099511627776,
+  "fresh_evidence_valid_until_utc": "2026-12-06T19:04:43.817969+00:00",
+  "future_reservations_bytes": {
+    "development": 4294967296,
+    "final": 2147483648,
+    "next_merge": 137438953472,
+    "pending_training": 4294967296
+  },
+  "headroom_before_future_reservations_bytes": 944034751011,
+  "headroom_before_future_reservations_gib": "879.2008748380467295646667480",
+  "jobs_started": false,
+  "known_secret_and_generic_credential_scan_passed": true,
+  "listed_apps": 8,
+  "metered_cost_breakdown": {
+    "Ephemeral Apps": "23.55651577",
+    "LLM Tokens": "0E-8",
+    "Network Egress": "1.43277120",
+    "Volumes": "0E-8"
+  },
+  "metered_cost_usd": "24.99277120",
+  "old_evidence_preserved": true,
+  "pending_compute_reserve_usd": 60,
+  "persistent_participant_limits": {
+    "credit_expiry": null,
+    "cycle_usage_cap_usd": 200,
+    "explicit_net_spend_limit_usd": 0,
+    "initial_grant_usd": 230,
+    "original_confirmation_times": null
+  },
+  "pricing_retrieved_at_utc": "2026-12-06T18:04:28.182419+00:00",
+  "pricing_sha256": "9ca28b161c16be216ef7fa120be9eb9b5956217921bd311c777c2d8abee721f4",
+  "pricing_url": "https://modal.com/pricing",
+  "provenance_sha256": "85d3cc089546d29ca310cfd33babb5ae0c404b85d1ca0caceb57caf1a1a8fbbd",
+  "provider_credit_balance_or_limits_api_verified": false,
+  "public_actions_performed": false,
+  "record_sha256": "6c01072110684c6394b744b06dfc1e0553c3eccac26f7c160b6c7e7e46f492b0",
+  "schema": 1,
+  "status": "source_bound_account_billing_and_all_listed_app_states_verified",
+  "volume_charges_usd": "0E-8",
+  "volume_logical_usage_upper_bound_bytes": 155476876765,
+  "volume_logical_usage_upper_bound_gib": "144.7991251619532704353332520",
+  "volume_metadata_entries": 307,
+  "volumes_fully_listed": 8,
+  "workspace": "dylanmoraes1502"
+}

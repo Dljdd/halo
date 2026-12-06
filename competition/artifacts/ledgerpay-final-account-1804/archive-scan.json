@@ -1,0 +1,102 @@
+{
+  "absent_credential_names": [],
+  "app_state_separate_scope_preserved": true,
+  "artifact_files": {
+    "README.md": {
+      "bytes": 2729,
+      "sha256": "d18eab7c577687a0792438a95c353d216ec37e23d18bdc08716eead9bd619ecd"
+    },
+    "account-snapshot.json": {
+      "bytes": 46788,
+      "sha256": "2cc72731e006344ffb4ea7a3bc96420b4a7d73bb3d2b3336f39777e9febbaf67"
+    },
+    "app-state-collector.py.gz": {
+      "bytes": 781,
+      "sha256": "4f30d2c13f2d2d2e8345f37dbd9e143dd15cd5e4a1f6c6d85b659c48135fdad7"
+    },
+    "app-state-collector.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "app-states.json": {
+      "bytes": 2159,
+      "sha256": "03b79d1529601609384cbb3d35d3d7acf4c94011ffb7608919787784ccc821f0"
+    },
+    "archive-inventory.json": {
+      "bytes": 4746,
+      "sha256": "0e1888b8406393ee4ecc572621a0e69718fae624d5bd0ef0342d515f422d28d7"
+    },
+    "billing-evidence.json": {
+      "bytes": 766,
+      "sha256": "6c01072110684c6394b744b06dfc1e0553c3eccac26f7c160b6c7e7e46f492b0"
+    },
+    "collector.py.gz": {
+      "bytes": 4624,
+      "sha256": "405d5481d9b7c29263f81f0657e7e67b19bc991d0c0bb8ca7de08a7b98530bdb"
+    },
+    "collector.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "combined-receipt.json": {
+      "bytes": 4904,
+      "sha256": "d1d7caea195e067d9257d67a020b9df7b34897e9284b14c6bc840b80bdaf479f"
+    },
+    "derive-evidence.py.gz": {
+      "bytes": 2416,
+      "sha256": "b58f2da492f21d8190b1158c21e610362b4b9d69ab007c6d02f04c98b2905913"
+    },
+    "pricing-source.json": {
+      "bytes": 229,
+      "sha256": "c515afc4f76d8b9659fe748106207be2e916d25c6198c832517a7f0f4116b690"
+    },
+    "pricing.html.gz": {
+      "bytes": 60782,
+      "sha256": "0da16c69f2cdeae4379fada060df93bdbd2e730e3b66f377a906437deba4d582"
+    },
+    "provenance.json": {
+      "bytes": 1928,
+      "sha256": "85d3cc089546d29ca310cfd33babb5ae0c404b85d1ca0caceb57caf1a1a8fbbd"
+    },
+    "readiness-summary.json": {
+      "bytes": 668,
+      "sha256": "0719b2142e1b3201d6c0bace8ef46df5923d924bc934da3f6deab4ba734ed81d"
+    },
+    "storage-ledger.json": {
+      "bytes": 1807,
+      "sha256": "eddc42c72c08c90161cedb4bd29748bebecb1994f9a4472cea973df270086ffc"
+    },
+    "validation.json": {
+      "bytes": 2229,
+      "sha256": "26be51e81faa062829b96b2bd7ca7447f18ecbcdd3421c373b8bfe1b3efac2d4"
+    }
+  },
+  "credential_value_matches": 0,
+  "every_source_hash_and_length_matches": true,
+  "explicit_configured_credential_names": [
+    "OPENROUTER_API_KEY",
+    "WHITECIRCLE_API_KEY",
+    "MODAL_TOKEN_ID",
+    "MODAL_TOKEN_SECRET",
+    "MODAL_CREDIT_CODE",
+    "HF_TOKEN"
+  ],
+  "explicit_supplemental_credential_names": [
+    "GH_TOKEN"
+  ],
+  "files_scanned_including_full_gzip_contents": 17,
+  "full_gzip_content_scanned": true,
+  "generic_credential_scan_passed": true,
+  "individual_files_below_10MB": true,
+  "known_environment_credential_value_scan_passed": true,
+  "present_configured_credential_values_scanned": 6,
+  "present_supplemental_credential_values_scanned": 1,
+  "provider_actions_during_archiving": false,
+  "schema": 1,
+  "sources_are_complete_not_truncated": true,
+  "status": "passed",
+  "stored_bytes_scanned": 137553,
+  "uncompressed_bytes_scanned": 507000,
+  "unknown_participant_confirmation_times_and_credit_expiry_preserved": true,
+  "voice_review": "No strong tells. Four money-pattern hits are literal pricing and net-spend terminology, retained after manual reading."
+}
