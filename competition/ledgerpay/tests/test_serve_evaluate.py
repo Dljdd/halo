@@ -271,6 +271,9 @@ class ServingRuntimeTests(unittest.TestCase):
         trained = server_command("/tmp/merged", TRAINED_ALIAS)
         self.assertEqual(REVISION, base[base.index("--revision") + 1])
         self.assertNotIn("--enable-lora", trained)
+        for command in (base, trained):
+            self.assertIn("--no-enable-log-requests", command)
+            self.assertNotIn("--disable-log-requests", command)
         for flag in (
             "--tokenizer",
             "--tokenizer-revision",

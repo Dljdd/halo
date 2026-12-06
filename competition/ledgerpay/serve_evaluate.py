@@ -221,7 +221,7 @@ def server_command(model: str, alias: str) -> list[str]:
         "vllm",
         "--default-chat-template-kwargs",
         '{"enable_thinking":false}',
-        "--disable-log-requests",
+        "--no-enable-log-requests",
     ]
     if model == MODEL:
         command.extend(["--revision", REVISION])

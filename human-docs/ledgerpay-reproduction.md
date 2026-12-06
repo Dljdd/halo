@@ -99,7 +99,7 @@ python3 -m vllm.entrypoints.openai.api_server \
   --dtype bfloat16 --max-model-len 8192 --max-num-seqs 1 \
   --max-num-batched-tokens 8192 --gpu-memory-utilization 0.9 \
   --moe-backend triton --seed 0 --generation-config vllm \
-  --default-chat-template-kwargs '{"enable_thinking":false}' --disable-log-requests \
+  --default-chat-template-kwargs '{"enable_thinking":false}' --no-enable-log-requests \
   "${MODEL_REVISION[@]}"
 ```
 
