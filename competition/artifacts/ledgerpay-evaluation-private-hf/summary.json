@@ -1,0 +1,44 @@
+{
+  "archive_sha256": "5727c46aaeee5266875bd6cd35f4b85743044e325a1d0a727210561621f04bfb",
+  "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+  "candidate_selected_by_this_operation": false,
+  "existing_repositories_modified": true,
+  "initial_created_at_utc": "2026-12-06T14:33:10+00:00",
+  "initial_empty_revision": "0247221f8a86eb2f2eb0d2bcb77d99b91d859135",
+  "initial_error_log": {
+    "archived": false,
+    "bytes": 2014,
+    "sha256": "dbdef91e7da822d9cb08210b406c5cc890d9a61b70c5695b352c7d6566025727"
+  },
+  "limitations": [
+    "No anonymous public retrieval performed",
+    "No served model or weight identity checked by upload",
+    "No task quality or candidate selection claim"
+  ],
+  "local_card_binding_note": "evaluation-bindings.json is preserved byte-for-byte from the uploaded staging payload; its pre-upload hf_revision remains null. upload-receipt.json supplies the actual immutable repository revision.",
+  "model_calls_for_this_operation": 0,
+  "model_quality_measured": false,
+  "operations_note": "Initial README validation rejected a relative license_link with HTTP400 before file upload. The task-created private repository contained only .gitattributes; the verified retry used an HTTPS license_link and uploaded eight files. No publication occurred.",
+  "payload_archived_in_git": false,
+  "previously_populated_repositories_modified": false,
+  "private": true,
+  "public_anonymous_availability_verified": false,
+  "publication_performed": false,
+  "raw_final_data_archived_in_git": false,
+  "recovery_of_empty_private_repository_created_by_this_task": true,
+  "remote_file_count": 8,
+  "remote_jobs_for_this_operation": 0,
+  "remote_total_bytes": 160331,
+  "repo_id": "dylowisp/ledgerpay-halo-evaluation",
+  "repo_type": "dataset",
+  "revision": "a3ef26c5cedd774dc083ceaf54d65c99cf9ab9e1",
+  "schema": 1,
+  "source_manifest_sha256": "50fab40e0f5c4c3663d8612d4b547a51e6882e77f842a604174cc17dbae9dc1d",
+  "status": "private_evaluation_assets_uploaded_and_metadata_verified",
+  "upload_checked_at_utc": "2026-12-06T14:37:50.056580+00:00",
+  "verification": {
+    "archive": "remote_LFS_SHA256",
+    "other_files": "remote_Git_blob_SHA1_of_manifest_bound_bytes"
+  },
+  "weights_archived_in_git": false
+}

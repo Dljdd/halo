@@ -1,0 +1,41 @@
+{
+  "file_count": 8,
+  "files": {
+    "APACHE-2.0.txt": {
+      "bytes": 11344,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "LICENSE": {
+      "bytes": 5338,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "MMLU-LICENSE.txt": {
+      "bytes": 1070,
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    "NOTICE.md": {
+      "bytes": 1919,
+      "sha256": "bf54b1b19e93895af43041d3edbc02899ae9b13ac92bcf0776d06288c5401af7"
+    },
+    "README.md": {
+      "bytes": 4118,
+      "sha256": "35e74be54914fd4d95dae079035b8f35e945a981e8647091e50a4b7e0e41ea37"
+    },
+    "evaluation-bindings.json": {
+      "bytes": 1784,
+      "sha256": "6bd564e30709d635b03ac7249f7e946e05f6896bce2b0e1733cd552afd5aef99"
+    },
+    "evaluation-harness.zip": {
+      "bytes": 117808,
+      "sha256": "5727c46aaeee5266875bd6cd35f4b85743044e325a1d0a727210561621f04bfb"
+    },
+    "reproduce.py": {
+      "bytes": 16950,
+      "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+    }
+  },
+  "files_sha256": "07ddb9dfcf906b3c079da15f8b9947c466af357031699443009b7f383f52bb61",
+  "intended_repo_id": "dylowisp/ledgerpay-halo-evaluation",
+  "schema": 1,
+  "total_bytes": 160331
+}

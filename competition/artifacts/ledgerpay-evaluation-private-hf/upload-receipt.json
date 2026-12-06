@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-12-06T14:37:50.056580+00:00",
+  "existing_repositories_modified": true,
+  "file_count": 8,
+  "files": {
+    "APACHE-2.0.txt": {
+      "bytes": 11344,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "LICENSE": {
+      "bytes": 5338,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "MMLU-LICENSE.txt": {
+      "bytes": 1070,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    "NOTICE.md": {
+      "bytes": 1919,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "bf54b1b19e93895af43041d3edbc02899ae9b13ac92bcf0776d06288c5401af7"
+    },
+    "README.md": {
+      "bytes": 4118,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "35e74be54914fd4d95dae079035b8f35e945a981e8647091e50a4b7e0e41ea37"
+    },
+    "evaluation-bindings.json": {
+      "bytes": 1784,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "6bd564e30709d635b03ac7249f7e946e05f6896bce2b0e1733cd552afd5aef99"
+    },
+    "evaluation-harness.zip": {
+      "bytes": 117808,
+      "remote_verification": "remote_LFS_SHA256",
+      "sha256": "5727c46aaeee5266875bd6cd35f4b85743044e325a1d0a727210561621f04bfb"
+    },
+    "reproduce.py": {
+      "bytes": 16950,
+      "remote_verification": "remote_Git_blob_SHA1_of_manifest_bound_bytes",
+      "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+    }
+  },
+  "initial_created_at_utc": "2026-12-06T14:33:10+00:00",
+  "initial_empty_revision": "0247221f8a86eb2f2eb0d2bcb77d99b91d859135",
+  "previously_populated_repositories_modified": false,
+  "private": true,
+  "publication_performed": false,
+  "recovery_of_empty_private_repository_created_by_this_task": true,
+  "repo_id": "dylowisp/ledgerpay-halo-evaluation",
+  "repo_type": "dataset",
+  "revision": "a3ef26c5cedd774dc083ceaf54d65c99cf9ab9e1",
+  "source_manifest_sha256": "50fab40e0f5c4c3663d8612d4b547a51e6882e77f842a604174cc17dbae9dc1d"
+}

@@ -1,0 +1,82 @@
+---
+pretty_name: LedgerPay Halo evaluation harness
+license: other
+license_name: mixed-halo-apache-2.0-mit
+license_link: https://huggingface.co/datasets/dylowisp/ledgerpay-halo-evaluation/blob/main/NOTICE.md
+language:
+- en
+tags:
+- white-circle-halo-competition
+- evaluation
+- code
+- synthetic
+- payment-investigation
+---
+
+# LedgerPay Halo evaluation harness
+
+This repository is prepared for the White Circle Halo Competition. It contains
+**executable evaluation code**, frozen fictional payment-investigation fixtures
+and a narrow public MMLU anatomy canary. It is an evaluation package. It contains
+no trained weights or training dataset.
+
+This private evaluation package awaits publication review. The final model
+candidate and its revision remain pending. There is no model-quality or
+measured-improvement claim. Anonymous public access remains unverified.
+
+## Contents and evaluation scope
+
+- `evaluation-harness.zip`: the exact shared evaluator, source inventory and
+  frozen inputs, containing 17 source files and six input files.
+- `reproduce.py`: the standalone standard-library packager and verified downloader.
+- `evaluation-bindings.json`: exact archive, bootstrap, source, freeze and protocol
+  pins. The future HF revision remains `TO_BE_FILLED_AFTER_PRIVATE_UPLOAD`.
+- `LICENSE`, `APACHE-2.0.txt`, `MMLU-LICENSE.txt`, `NOTICE.md`: complete license texts
+  and third-party attribution, including the primary dataset card's citations.
+
+The existing scorer runs the same ordered pool of 72 unique synthetic cases at
+three inference seeds per model, giving 216 repeated case-evaluations per model.
+It also runs 24 unique anatomy questions at three seeds, giving 72 canary
+episodes per model. Repeated episodes are not additional independent test items.
+This single-subject canary cannot establish broad capability or non-regression.
+All protocol and transport failures remain in the scoring denominators.
+
+The bootstrap requires an already served model on an unauthenticated loopback
+endpoint. It verifies pinned archive bytes before extraction and delegates to the
+existing scoring interface. It installs nothing and leaves the checkout unchanged.
+It does not serve models, verify endpoint weights or establish a complete paired
+comparison. Keep serving identities and all base/trained reports separately.
+
+## Exact preparation pins
+
+| Item | Pin |
+|---|---|
+| Evaluation runtime source | `a97856884273d47a92f527ec9774f6a22d1c6ed6` |
+| Base Halo commit | `f08583f65e4bb927f0f3d61d6d16daaa01ef7824` |
+| Archive SHA256 | `5727c46aaeee5266875bd6cd35f4b85743044e325a1d0a727210561621f04bfb` |
+| Bootstrap SHA256 | `048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c` |
+| Frozen manifest SHA256 | `b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e` |
+| Execution protocol SHA256 | `c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d` |
+| MMLU source revision | `c30699e8356da336a370243923dbaf21066bb9fe` |
+| MMLU transformed questions SHA256 | `04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd` |
+
+## Staged check
+
+The archive passed local contract preflight from clean base and submission clones
+with networking disabled. That check invoked the existing frozen-input validators;
+it made no model requests and did not measure model performance. A later approved
+release must verify anonymous retrieval at its actual immutable HF revision. A
+real matched GPU evaluation, selected-candidate binding and publication review
+remain separate steps.
+
+The repository is intended to be `dylowisp/ledgerpay-halo-evaluation` with type
+`dataset`. Public bootstrap commands must contain the actual future revision and
+both SHA256 pins. A placeholder revision is not a completed reproduction command.
+
+## Attribution and limits
+
+Halo: https://github.com/whitecircle/halo. The canary source is `cais/mmlu`, anatomy
+test at the pinned revision. Its license and original citation request are
+preserved in `MMLU-LICENSE.txt` and `NOTICE.md`. These fictional incidents have no
+production-payment reliability claim. This package does not select or endorse a
+model candidate.

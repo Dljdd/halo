@@ -1,0 +1,42 @@
+{
+  "api_calls_for_staging": 0,
+  "archive": {
+    "bytes": 117808,
+    "filename": "evaluation-harness.zip",
+    "sha256": "5727c46aaeee5266875bd6cd35f4b85743044e325a1d0a727210561621f04bfb"
+  },
+  "base_halo_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "benchmark_id": "ledgerpay-compositional-v1",
+  "bootstrap": {
+    "filename": "reproduce.py",
+    "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+    "transport": "standard_system_proxy_no_hf_authorization"
+  },
+  "canary_episodes_per_model": 72,
+  "canary_questions_sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd",
+  "canary_source_dataset": "cais/mmlu",
+  "canary_source_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "canary_unique_questions": 24,
+  "candidate_selection": null,
+  "case_evaluations_per_model": 216,
+  "evaluation_source_commit": "a97856884273d47a92f527ec9774f6a22d1c6ed6",
+  "execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "hf_revision": null,
+  "hf_revision_placeholder": "TO_BE_FILLED_AFTER_PRIVATE_UPLOAD",
+  "input_file_count": 23,
+  "input_inventory_sha256": "08ee0a3c4b3824ff90d23dc9b37f84d08623becb7a7f703ad3d93f7916909d57",
+  "input_source_file_count": 17,
+  "intended_repo_id": "dylowisp/ledgerpay-halo-evaluation",
+  "model_calls_for_staging": 0,
+  "model_quality_measured": false,
+  "passes_per_model": 3,
+  "public_access_verified": false,
+  "remote_jobs_for_staging": 0,
+  "repo_type": "dataset",
+  "same_ordered_pool_each_pass": true,
+  "schema": 1,
+  "selected_model_or_adapter_revision": null,
+  "status": "local_private_upload_stage_only",
+  "unique_incidents": 72
+}

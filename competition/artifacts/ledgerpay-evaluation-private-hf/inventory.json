@@ -1,0 +1,36 @@
+{
+  "file_count": 7,
+  "files": {
+    "README.md": {
+      "bytes": 1959,
+      "sha256": "0e82c33c6dee9dd52e48546bc8f371829afefcd6769b8d3c6750d99ae8ed1037"
+    },
+    "dataset-card.md.txt": {
+      "bytes": 4118,
+      "sha256": "35e74be54914fd4d95dae079035b8f35e945a981e8647091e50a4b7e0e41ea37"
+    },
+    "evaluation-bindings.json": {
+      "bytes": 1784,
+      "sha256": "6bd564e30709d635b03ac7249f7e946e05f6896bce2b0e1733cd552afd5aef99"
+    },
+    "initial-empty-repository-review.json": {
+      "bytes": 215,
+      "sha256": "2efb131c5da9116385edd683bbe2eaf427af61dbf16fdb0dd28f65779b1c31cb"
+    },
+    "stage-inventory.json": {
+      "bytes": 1310,
+      "sha256": "50fab40e0f5c4c3663d8612d4b547a51e6882e77f842a604174cc17dbae9dc1d"
+    },
+    "summary.json": {
+      "bytes": 2269,
+      "sha256": "905cb7983396387cabbd238052d4a5eaae82fcc843f7a4ecc140b09d4799a398"
+    },
+    "upload-receipt.json": {
+      "bytes": 2348,
+      "sha256": "53ab1bbeb090712990f7a4ce36164005eb36df6abd27a327e4769cceb9b96019"
+    }
+  },
+  "files_sha256": "ee1fba0eb5079a2ff4cc5a2b2d0e29fbbc079a984f4caceeb2e30787b820906a",
+  "schema": 1,
+  "total_bytes": 14003
+}
