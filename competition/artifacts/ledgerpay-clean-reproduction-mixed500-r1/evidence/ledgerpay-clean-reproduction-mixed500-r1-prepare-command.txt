@@ -1,0 +1,1 @@
+bash /tmp/ledgerpay-modal-client.sh /local/ledgerpay-reproduction-verification-stage-r1/ledgerpay_reproduction_plan.py --prepare --billing-file /local/ledgerpay-clean-repro-billing-1714/billing-evidence.json --primary-result /local/ledgerpay-compositional-mixed500-r1-result.json --plan-file /local/ledgerpay-clean-reproduction-mixed500-r1-plan.json

@@ -1,0 +1,46 @@
+{
+  "actual_provider_function_definition_validated_offline": true,
+  "api_calls": 0,
+  "changed_helper_rejected_before_upload": true,
+  "exact_provider_staged_module_deserialization_passed": true,
+  "existing_output_volume_create_false": true,
+  "helper_count": 17,
+  "model_calls": 0,
+  "mounted_sources": [
+    {
+      "copy": false,
+      "source": "/tmp/tmpnxdo2fup/inputs",
+      "target": "/inputs"
+    },
+    {
+      "copy": false,
+      "source": "/tmp/tmpnxdo2fup/verify",
+      "target": "/verify"
+    }
+  ],
+  "network": "disabled",
+  "pending_primary_rejected_before_provider_definition": true,
+  "provider_jobs": 0,
+  "resource_binding": {
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "disk_mib": 524288,
+    "gpu": "H200",
+    "memory_mib": [
+      131072,
+      131072
+    ],
+    "retries": 0,
+    "startup_timeout": 600,
+    "worker_timeout": 3600
+  },
+  "runtime_sha256": "4e1de57b30231eb3254da85fdae8b963447923435be838081124ce6310729faf",
+  "schema": 1,
+  "sdk": "1.7.0",
+  "secrets_count": 0,
+  "serialized_worker_bytes": 2167,
+  "source_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+  "source_volume_read_only": true
+}

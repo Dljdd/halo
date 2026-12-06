@@ -1,0 +1,590 @@
+{
+  "clone_inventory_git_path_hashes_are_metadata_only": true,
+  "clone_plan_inventory_hashes": {
+    "base": {
+      "archive_sha256": "9adc8284d47784bc1103cfbec26ae39534acc2c397b1707f7336e00497cda91e",
+      "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+      "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371"
+    },
+    "trained": {
+      "archive_sha256": "b7df83cce2cc2490472932f534a2a485cc07f3e5e638ce8ddb473c82a7ebea2b",
+      "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+      "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424"
+    }
+  },
+  "committed": false,
+  "excluded_staged_file_metadata_only": {
+    "clone-base.tar.gz": {
+      "bytes": 51993181,
+      "sha256": "9adc8284d47784bc1103cfbec26ae39534acc2c397b1707f7336e00497cda91e"
+    },
+    "clone-trained.tar.gz": {
+      "bytes": 58412317,
+      "sha256": "b7df83cce2cc2490472932f534a2a485cc07f3e5e638ce8ddb473c82a7ebea2b"
+    },
+    "evaluation-harness.zip": {
+      "bytes": 118332,
+      "sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
+    }
+  },
+  "new_model_jobs_or_api_calls": 0,
+  "original_static_bindings": [
+    {
+      "archive_file": "evidence/reviewed-plan.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 11525,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-plan.json",
+      "source_sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    {
+      "archive_file": "evidence/staged/base-hf-integrity.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 6838,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/base-hf-integrity.json",
+      "source_sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+    },
+    {
+      "archive_file": "evidence/staged/clone-base-inventory.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 543894,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/clone-base-inventory.json",
+      "source_sha256": "7e088a72691aff22392582ee8f52a2465ee54705737d2752be2ed0cc3980bb03"
+    },
+    {
+      "archive_file": "evidence/staged/clone-preparation.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 3038,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/clone-preparation.json",
+      "source_sha256": "6eae9400ba9e485d3da6f44824c58178580ca3b92de3b32d58f1c89350a89d1b"
+    },
+    {
+      "archive_file": "evidence/staged/clone-trained-inventory.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 638963,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/clone-trained-inventory.json",
+      "source_sha256": "3de5e33e9df3f1c3859d465448cea49e836fc2104f49e449ba609ebabd3fcc3b"
+    },
+    {
+      "archive_file": "evidence/staged/ledgerpay_reproduction_plan.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 19177,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/ledgerpay_reproduction_plan.py",
+      "source_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28"
+    },
+    {
+      "archive_file": "evidence/staged/ledgerpay_reproduction_verification.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 18933,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/ledgerpay_reproduction_verification.py",
+      "source_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7"
+    },
+    {
+      "archive_file": "evidence/staged/registration.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1665,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/registration.json",
+      "source_sha256": "7df430d5ee81d840b22386803b07b943078162a6063a53569250ef12db757f66"
+    },
+    {
+      "archive_file": "evidence/staged/reproduce.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 16950,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/reproduce.py",
+      "source_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+    },
+    {
+      "archive_file": "evidence/staged/selected-export-review.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 773399,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/selected-export-review.json",
+      "source_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+    },
+    {
+      "archive_file": "evidence/staged/selection-decision.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 748,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/selection-decision.json",
+      "source_sha256": "6fbc5fb7d84af7398ab1a8ec845e2795c4743e997246355f3bc46c04c1cba54d"
+    },
+    {
+      "archive_file": "evidence/staged/selection-rule.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 3058,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/selection-rule.json",
+      "source_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    {
+      "archive_file": "evidence/staged/selection.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 6772,
+      "source_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/selection.json",
+      "source_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/__init__.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 75,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/__init__.py",
+      "source_sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/baseline.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 11739,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/baseline.py",
+      "source_sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/compositional.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 14470,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/compositional.py",
+      "source_sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/compositional_freeze.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 14537,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/compositional_freeze.py",
+      "source_sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/datasets.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 4899,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/datasets.py",
+      "source_sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/domain.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 3401,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/domain.py",
+      "source_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/evaluation.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 12886,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/evaluation.py",
+      "source_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/hosted.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 4579,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/hosted.py",
+      "source_sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/investigation.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 3208,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/investigation.py",
+      "source_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/merge_report.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 7532,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/merge_report.py",
+      "source_sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/model_reference.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 170,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/model_reference.py",
+      "source_sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/policy.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 9051,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/policy.py",
+      "source_sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/protocol.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 6908,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/protocol.py",
+      "source_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/scenarios.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 12183,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/scenarios.py",
+      "source_sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/serve_evaluate.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 65123,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/serve_evaluate.py",
+      "source_sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/training_diagnostic.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 6471,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/training_diagnostic.py",
+      "source_sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+    },
+    {
+      "archive_file": "evidence/helpers/competition/ledgerpay/training_preflight.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 22788,
+      "source_file": "/tmp/ledgerpay-compositional-final-inputs-5ecb3c4b/competition/ledgerpay/training_preflight.py",
+      "source_sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-launch-review-r1.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 6368,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-launch-review-r1.json",
+      "source_sha256": "6a12adca7ebd26e9ed21ef88864c26f967fc4bc365a1644fbef4e1bfc54b1939"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-gate-proof.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 605,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-gate-proof.json",
+      "source_sha256": "d410a87a9a976a486b167a5cb5b5c1fd6c992f847ecc47391f18cc809019cbb7"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-gate-proof.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 4261,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-gate-proof.py",
+      "source_sha256": "43bf4a59e1f8bdaef774612e7ea2c461733f568aa52b3dfa2af39519034323c8"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-provider-binding-proof.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1170,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-provider-binding-proof.json",
+      "source_sha256": "78e3e0c7beb98b61792f1cec95a2e3c6bb9b1a51ba297cab8578a1bcc3b8daf3"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-provider-binding-proof.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 5368,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-provider-binding-proof.py",
+      "source_sha256": "583ca4b931f22473e1f0fead51b6b07d1f3f58b5fc4f06b1e18c1003456ebdc4"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-loopback-fix-review.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1531,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-loopback-fix-review.json",
+      "source_sha256": "a204b09697422094b66dd9cca862a2d8e9c1a03f8e43f6b8799d1f597d6e2093"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-loopback-fix.diff",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 595,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-loopback-fix.diff",
+      "source_sha256": "9902598cb19734ac0fc9263adfcad96ee580a9aa57585abf811374ea45f49989"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-loopback-environment-proof.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 460,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-loopback-environment-proof.json",
+      "source_sha256": "95f255a44e3b28d6f9f53040ece9734f71fa1525219a632c7b5949624aea21a4"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-loopback-environment-proof.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 2271,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-loopback-environment-proof.py",
+      "source_sha256": "27317befd2813f3fd9463dce9389263b25b0455bfe739ba462f12e1ffc270a34"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-mixed500-r1-prepare-command.txt",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 350,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-prepare-command.txt",
+      "source_sha256": "e367b432e6e394386b9ed1ad941adcf74f8faba687d10feab950267601ea7b1a"
+    },
+    {
+      "archive_file": "evidence/ledgerpay-clean-reproduction-mixed500-r1-submit-command.txt",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 364,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-submit-command.txt",
+      "source_sha256": "d3327f45cdf122bc263808b5c285d3a4dc583645fc5e1d82f234c7e97a60053a"
+    },
+    {
+      "archive_file": "evidence/retired-942660/retirement.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 328,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-retired-942660/retirement.json",
+      "source_sha256": "dfcccfe93e938283023d32d9cff261068c955edba1116b43884ffadb65478af9"
+    },
+    {
+      "archive_file": "evidence/retired-942660/unexecuted-plan.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 11525,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-retired-942660/unexecuted-plan.json",
+      "source_sha256": "3e4b219d5f75c0a6d21c71db22dc44a0f7d1134fbc62a33ebff2a07eb096ba61"
+    },
+    {
+      "archive_file": "evidence/retired-942660/unexecuted-submit-command.txt",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 357,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-retired-942660/unexecuted-submit-command.txt",
+      "source_sha256": "4a6520b29bfbbff0156952bdcc6c04e961dba31803b0386b9de405c8f5471d08"
+    },
+    {
+      "archive_file": "evidence/retired-942660/ledgerpay_reproduction_verification.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 18933,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-retired-942660/ledgerpay_reproduction_verification.py",
+      "source_sha256": "4e1de57b30231eb3254da85fdae8b963447923435be838081124ce6310729faf"
+    }
+  ],
+  "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+  "prepared_at_utc": "2026-12-06T18:08:02.962384+00:00",
+  "primary_result_unchanged": {
+    "archive": "../ledgerpay-compositional-mixed500-r1/independent-review.json",
+    "independent_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+    "replaced": false
+  },
+  "procedure_sha256": "b93345bd8f3b1e7bb6866ce7cf34d96897cce58179bb9f58653d4618e1077215",
+  "raw_clone_tarballs_opened_or_archived": false,
+  "raw_git_history_content_archived": false,
+  "retired942660_executed": false,
+  "run_name": "ledgerpay-clean-reproduction-mixed500-r1",
+  "run_outputs_read": false,
+  "schema": 1,
+  "static_archive_inventory": {
+    "evidence/helpers/competition/ledgerpay/__init__.py.gz": {
+      "bytes": 86,
+      "sha256": "060762ceca3916eda57ba0ef7b0bee71e12b65918fd929a8001c508da0f77ef9"
+    },
+    "evidence/helpers/competition/ledgerpay/baseline.py.gz": {
+      "bytes": 2772,
+      "sha256": "4885e26bdd068326599f5768b081c619945f415f6fb24239e47014faa81efb96"
+    },
+    "evidence/helpers/competition/ledgerpay/compositional.py.gz": {
+      "bytes": 3909,
+      "sha256": "7dedcced1d0aab12ec55fe2dc508732e438d7e9393aebf799e4b939194dd5264"
+    },
+    "evidence/helpers/competition/ledgerpay/compositional_freeze.py.gz": {
+      "bytes": 4495,
+      "sha256": "5ef729ac034cbc2d2556c9d2772d3c2b97fc8be7a01875f30034bc18e53dbd33"
+    },
+    "evidence/helpers/competition/ledgerpay/datasets.py.gz": {
+      "bytes": 1734,
+      "sha256": "00163c8dcb58b572111fe32bb0f729054f8f5b38f9a133e71b8184ef181165cd"
+    },
+    "evidence/helpers/competition/ledgerpay/domain.py.gz": {
+      "bytes": 1303,
+      "sha256": "3388e0f27d56e1ffd5828af61c2a1c9f125cd01cca9a737a0b7ae8f807ce3754"
+    },
+    "evidence/helpers/competition/ledgerpay/evaluation.py.gz": {
+      "bytes": 3144,
+      "sha256": "bd6c1a317a1b59852a24ebd4b775edff7cde49e4e11d81197ddd1d3e3f0edf5f"
+    },
+    "evidence/helpers/competition/ledgerpay/hosted.py.gz": {
+      "bytes": 1403,
+      "sha256": "5be7ea4d03b5340c8d76d049b8d1c3326496ee724d76e23d604d0bfefb7907f1"
+    },
+    "evidence/helpers/competition/ledgerpay/investigation.py.gz": {
+      "bytes": 887,
+      "sha256": "0e006a2a18dcb8b7eb235672a293f18467feb41221fb5fc9af58a2a83b38377f"
+    },
+    "evidence/helpers/competition/ledgerpay/merge_report.py.gz": {
+      "bytes": 2418,
+      "sha256": "9c750dfd7ce5fa5133d203e700847da05193e8faa1550caf44e3acc78bee6819"
+    },
+    "evidence/helpers/competition/ledgerpay/model_reference.py.gz": {
+      "bytes": 166,
+      "sha256": "365d104ca6032dff336cffb74d0d44fa15d791a8430875e2da9d5af9c4d04f79"
+    },
+    "evidence/helpers/competition/ledgerpay/policy.py.gz": {
+      "bytes": 2729,
+      "sha256": "ad0ab7d5a533cf715f52d71091d02deb1148de67a0b0dc3b7b213263d3d63f4f"
+    },
+    "evidence/helpers/competition/ledgerpay/protocol.py.gz": {
+      "bytes": 2441,
+      "sha256": "f413bf6eecff9c6948f7523f3e63cdd61558e49209981b50f824fdc55e71b8bf"
+    },
+    "evidence/helpers/competition/ledgerpay/scenarios.py.gz": {
+      "bytes": 2783,
+      "sha256": "d72a945ed809ec458fb23e1efed81ea5891798711b24020a8bf1309da58899a3"
+    },
+    "evidence/helpers/competition/ledgerpay/serve_evaluate.py.gz": {
+      "bytes": 15548,
+      "sha256": "c2b9fcb2d244b06c4510e8e06a9d0df02678ee2724113be902d91f2260de2b4c"
+    },
+    "evidence/helpers/competition/ledgerpay/training_diagnostic.py.gz": {
+      "bytes": 2127,
+      "sha256": "143907305662bb0fbe6a3a34a9681ed70a562ec0d049bd7d41d91d44e2d0e7a2"
+    },
+    "evidence/helpers/competition/ledgerpay/training_preflight.py.gz": {
+      "bytes": 6783,
+      "sha256": "94d9ef9d4fe84b15911d66f6fa1e77a95a49080b3f5f830adeccd4b441193445"
+    },
+    "evidence/ledgerpay-clean-reproduction-gate-proof.json": {
+      "bytes": 605,
+      "sha256": "d410a87a9a976a486b167a5cb5b5c1fd6c992f847ecc47391f18cc809019cbb7"
+    },
+    "evidence/ledgerpay-clean-reproduction-gate-proof.py.gz": {
+      "bytes": 1801,
+      "sha256": "a0e6906d9f72ec8ca2804556090341b583bc68c73208575074fe2d63734ff6f4"
+    },
+    "evidence/ledgerpay-clean-reproduction-launch-review-r1.json": {
+      "bytes": 6368,
+      "sha256": "6a12adca7ebd26e9ed21ef88864c26f967fc4bc365a1644fbef4e1bfc54b1939"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-environment-proof.json": {
+      "bytes": 460,
+      "sha256": "95f255a44e3b28d6f9f53040ece9734f71fa1525219a632c7b5949624aea21a4"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-environment-proof.py.gz": {
+      "bytes": 1082,
+      "sha256": "e70e252b7b12ceb422d485e44a3d46339b46ce7b90a6dcec45f0c9171ed6732a"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-fix-review.json": {
+      "bytes": 1531,
+      "sha256": "a204b09697422094b66dd9cca862a2d8e9c1a03f8e43f6b8799d1f597d6e2093"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-fix.diff": {
+      "bytes": 595,
+      "sha256": "9902598cb19734ac0fc9263adfcad96ee580a9aa57585abf811374ea45f49989"
+    },
+    "evidence/ledgerpay-clean-reproduction-mixed500-r1-prepare-command.txt": {
+      "bytes": 350,
+      "sha256": "e367b432e6e394386b9ed1ad941adcf74f8faba687d10feab950267601ea7b1a"
+    },
+    "evidence/ledgerpay-clean-reproduction-mixed500-r1-submit-command.txt": {
+      "bytes": 364,
+      "sha256": "d3327f45cdf122bc263808b5c285d3a4dc583645fc5e1d82f234c7e97a60053a"
+    },
+    "evidence/ledgerpay-clean-reproduction-provider-binding-proof.json": {
+      "bytes": 1170,
+      "sha256": "78e3e0c7beb98b61792f1cec95a2e3c6bb9b1a51ba297cab8578a1bcc3b8daf3"
+    },
+    "evidence/ledgerpay-clean-reproduction-provider-binding-proof.py.gz": {
+      "bytes": 2251,
+      "sha256": "229ac59a68097e556008cb85f15aa1536f543c6bbd0f823bb622457ec57ebd4e"
+    },
+    "evidence/retired-942660/ledgerpay_reproduction_verification.py.gz": {
+      "bytes": 5320,
+      "sha256": "c39979299db7241fca0eb5335835dc472a3966854f3747e055a470ba29272594"
+    },
+    "evidence/retired-942660/retirement.json": {
+      "bytes": 328,
+      "sha256": "dfcccfe93e938283023d32d9cff261068c955edba1116b43884ffadb65478af9"
+    },
+    "evidence/retired-942660/unexecuted-plan.json": {
+      "bytes": 11525,
+      "sha256": "3e4b219d5f75c0a6d21c71db22dc44a0f7d1134fbc62a33ebff2a07eb096ba61"
+    },
+    "evidence/retired-942660/unexecuted-submit-command.txt": {
+      "bytes": 357,
+      "sha256": "4a6520b29bfbbff0156952bdcc6c04e961dba31803b0386b9de405c8f5471d08"
+    },
+    "evidence/reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "evidence/staged/base-hf-integrity.json": {
+      "bytes": 6838,
+      "sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+    },
+    "evidence/staged/clone-base-inventory.json.gz": {
+      "bytes": 176691,
+      "sha256": "8fbb5c0119a9699697e8b794b2c916d4eb966e4943865331ff373309926bec17"
+    },
+    "evidence/staged/clone-preparation.json": {
+      "bytes": 3038,
+      "sha256": "6eae9400ba9e485d3da6f44824c58178580ca3b92de3b32d58f1c89350a89d1b"
+    },
+    "evidence/staged/clone-trained-inventory.json.gz": {
+      "bytes": 201914,
+      "sha256": "6ea92cca3b77a67e7e5c49d201f377bdb31d368b61b4b0bc8e2f60776adc4527"
+    },
+    "evidence/staged/ledgerpay_reproduction_plan.py.gz": {
+      "bytes": 5854,
+      "sha256": "d9b820b48daf45f0957152282a6efb6e1ff96adbd4c32061a89224286474fdde"
+    },
+    "evidence/staged/ledgerpay_reproduction_verification.py.gz": {
+      "bytes": 5323,
+      "sha256": "a8ee245fd07b28a749b79ed160811260bd3cf7732c87af05a6303286cbe981a4"
+    },
+    "evidence/staged/registration.json": {
+      "bytes": 1665,
+      "sha256": "7df430d5ee81d840b22386803b07b943078162a6063a53569250ef12db757f66"
+    },
+    "evidence/staged/reproduce.py.gz": {
+      "bytes": 5512,
+      "sha256": "eace14a6d85bcd13e40d1de1e470029fac7cd0e7bd5c41d85fa941104c2e6e02"
+    },
+    "evidence/staged/selected-export-review.json.gz": {
+      "bytes": 152032,
+      "sha256": "4482ea5c091bab29c1b908750fce8b71f64eb43a1c1a36f310d1b5f2f0f23e57"
+    },
+    "evidence/staged/selection-decision.json": {
+      "bytes": 748,
+      "sha256": "6fbc5fb7d84af7398ab1a8ec845e2795c4743e997246355f3bc46c04c1cba54d"
+    },
+    "evidence/staged/selection-rule.json": {
+      "bytes": 3058,
+      "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    "evidence/staged/selection.json": {
+      "bytes": 6772,
+      "sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+    }
+  },
+  "status": "prepared_only_no_run_outputs_read_no_commit"
+}

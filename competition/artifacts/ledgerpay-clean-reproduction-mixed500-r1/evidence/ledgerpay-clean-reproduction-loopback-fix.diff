@@ -1,0 +1,13 @@
+--- retired942660-runtime.py
++++ loopback-fixed-runtime.py
+@@ -338,9 +338,9 @@
+                 checkpoint_mode="sft-aligned",
+             )
+             write(output / "verification-summary.json", status)
+-            environment = server_environment(scratch)
+             os.environ["NO_PROXY"] = "127.0.0.1,localhost,::1"
+             os.environ["no_proxy"] = os.environ["NO_PROXY"]
++            environment = server_environment(scratch)
+             for phase, model, alias in (
+                 ("base", MODEL, MODEL),
+                 ("trained", str(scratch / "merged"), TRAINED_ALIAS),

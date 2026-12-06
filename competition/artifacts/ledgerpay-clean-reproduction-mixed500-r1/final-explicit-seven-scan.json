@@ -1,0 +1,23 @@
+{
+  "all_clear_raw_and_gzip_artifact_inputs_scanned": true,
+  "bytes": 1755704,
+  "configured_names": [
+    "OPENROUTER_API_KEY",
+    "WHITECIRCLE_API_KEY",
+    "MODAL_CREDIT_CODE",
+    "MODAL_TOKEN_ID",
+    "MODAL_TOKEN_SECRET",
+    "HF_TOKEN"
+  ],
+  "configured_secret_values_scanned": 6,
+  "files": 92,
+  "final_archive_receipt_sha256": "91eaf8c777c7c9bf5416fecd95ae671651b35b76bbf45543c5cece780b580b5a",
+  "matches": 0,
+  "record_generated_at_utc": "2026-12-06T18:12:50.774083+00:00",
+  "root_review_receipt_sha256": "6f2df29437426494d6713b5672462a1d6a5d17e4b6b8701ecdc65feec839c96d",
+  "scan_receipt_itself_excluded_from_input_count": true,
+  "status": "passed",
+  "supplemental_GH_TOKEN_scanned": true,
+  "total_exact_values_scanned": 7,
+  "values_printed": false
+}

@@ -1,0 +1,9 @@
+{
+  "extracted_field": "callback",
+  "output": "/tmp/ledgerpay-clean-reproduction-independent-review/callback-extracted.json",
+  "output_sha256": "fd5e7a9cc0a9200fcbff8d6c2721a90efbaea90f275a42f0fed60c6c4a773542",
+  "schema": 1,
+  "source": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-result.json",
+  "source_sha256": "c5b09df7c983252356caf59219476c2e88cc7a0ecafcebbbfc5282d3d1208e14",
+  "source_unchanged": true
+}

@@ -1,0 +1,380 @@
+{
+  "files": {
+    "base-model-inventory.json": {
+      "bytes": 1345,
+      "sha256": "58b5423db00f41a9bd6942c126df93518771129f689bf24eea4e71b412915604"
+    },
+    "base/model-regression.json": {
+      "bytes": 106947,
+      "sha256": "0e99332198f6b0a0f613e9595a3247e01e54e7ac3ff231a9b925cc0d90e4b079"
+    },
+    "base/model-seed71001.json": {
+      "bytes": 1396919,
+      "sha256": "075a399e0d1af856b884bb45e4fc9632bee3d9c5d16392f6cbe017b200326f69"
+    },
+    "base/model-seed71002.json": {
+      "bytes": 1396807,
+      "sha256": "67481da88bf2aece927c94e4a5eb7e213e1c9ea460bafbf0a4b82da8bedf48cd"
+    },
+    "base/model-seed71003.json": {
+      "bytes": 1396812,
+      "sha256": "4a8edf6be39cdff78ae564dbf9e663c9ca3a7e1468d5348fde9063d0c6dbd099"
+    },
+    "base/summary.json": {
+      "bytes": 15101,
+      "sha256": "be89359493afac44e1e7c17a21bac07cd356f41f2670f46e1bd3d7d573493efb"
+    },
+    "bootstrap-base-receipt.json": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "bootstrap-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bootstrap-base.stdout": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "bootstrap-trained-receipt.json": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "bootstrap-trained.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bootstrap-trained.stdout": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "server-base.log": {
+      "bytes": 92895,
+      "sha256": "c58ac9ab43477012888ea9b194ba27d34010c03cc2b3e66d17c36844a2a6cc62"
+    },
+    "server-trained.log": {
+      "bytes": 80622,
+      "sha256": "e5eaf50d862b77ae1d9f35470014838a3bde3d0a6b8e96c0e97f000dded9a11f"
+    },
+    "serving-identity-base.json": {
+      "bytes": 38791,
+      "sha256": "905b215182fe8b455054473a5e10fea66dc181979ac3db76ce9df3b55e42df91"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 38940,
+      "sha256": "6f0c2beb90d2e31047e4af5be75387d66c11b0ecc49a0e5a48e68a2d007676b9"
+    },
+    "trained/model-regression.json": {
+      "bytes": 105220,
+      "sha256": "141e27ac47e2f6b90d007a0dc0b72b066c0d94b834bc5f3da55f6f3d669ed809"
+    },
+    "trained/model-seed71001.json": {
+      "bytes": 1119706,
+      "sha256": "b50dc40b7ec16bce329c11a8af98ae6db67999b1791f2ddfd3455087f2464e8f"
+    },
+    "trained/model-seed71002.json": {
+      "bytes": 1122139,
+      "sha256": "2a7171b6ba1afd6eaa93e98768c28af429b78b9a49d40e52af711e86e05c66fc"
+    },
+    "trained/model-seed71003.json": {
+      "bytes": 1122178,
+      "sha256": "47c20b89eda65b663877e10bf3f14f5ebe6f38e2b1d328bf1dfdca391253cfcb"
+    },
+    "trained/summary.json": {
+      "bytes": 15091,
+      "sha256": "3186f1717e09de31010aa37af20cdd7d928e4f04d375497d76640eb3fc0112b0"
+    },
+    "verification-summary.json": {
+      "bytes": 884128,
+      "sha256": "d96b80b6e1ffd6e8bb659f137a3d39cfc4ce06570d7343eb30366418a815e702"
+    }
+  },
+  "plan": {
+    "all_reproduction_points_retained": true,
+    "archive_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+    "billing_evidence": {
+      "applicable_compute_credit_expires_at_utc": null,
+      "applicable_compute_credit_remaining_usd": 140,
+      "artifact_cleanup_planned_within_hours": 4,
+      "compute_credit_active": true,
+      "compute_credit_applicable": true,
+      "cycle_usage_usd": 20.73,
+      "free_volume_storage_headroom_gib": 700,
+      "net_spend_limit_explicitly_set": true,
+      "net_spend_limit_usd": 0,
+      "provenance_file": "provenance.json",
+      "provenance_sha256": "b69f1f48686b853e5ab6f71b6d336605ae5f07c248fc9c2bfc902825d025c5c2",
+      "schema": 2,
+      "storage_overage_usd": 0,
+      "token_workspace_verified": true,
+      "usage_limit_usd": 200,
+      "verification_method": "participant_confirmed_limits_plus_modal_api_usage",
+      "verified_at_utc": "2026-12-06T17:14:40.689903+00:00",
+      "workspace": "dylanmoraes1502"
+    },
+    "billing_evidence_file": "/local/ledgerpay-clean-repro-billing-1714/billing-evidence.json",
+    "billing_evidence_file_sha256": "e34866ee8e9ceafdf885d4115c6b554ef8aca54ba5b435fed88d2e79065181cd",
+    "billing_provenance_sidecars": {
+      "account-snapshot.json": {
+        "bytes": 40280,
+        "sha256": "f73ddd115a2a6adcf9e53ace4b751f36d5c8c74570605b31fed655d17ccb8a42"
+      },
+      "billing-evidence.json": {
+        "bytes": 767,
+        "sha256": "e34866ee8e9ceafdf885d4115c6b554ef8aca54ba5b435fed88d2e79065181cd"
+      },
+      "collector.py": {
+        "bytes": 15615,
+        "sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d"
+      },
+      "pricing.html": {
+        "bytes": 413696,
+        "sha256": "7b4e2520e8cc59a6aa9922d8517cbef1f6460af1f7ed578d93e1586f44cf0b50"
+      },
+      "provenance.json": {
+        "bytes": 1928,
+        "sha256": "b69f1f48686b853e5ab6f71b6d336605ae5f07c248fc9c2bfc902825d025c5c2"
+      },
+      "storage-ledger.json": {
+        "bytes": 1799,
+        "sha256": "381f6983a006bd3791a70ab9c5ca58a846ead8fecdf5f422f0f4ecab12586c4e"
+      }
+    },
+    "billing_provenance_source_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d",
+    "billing_verification_scope": "fresh API identity, usage and storage-charge observations; limits and grant remain participant-confirmed, not API-verified",
+    "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+    "candidate_locked_before_primary": "ledgerpay-gemma-mixed-500",
+    "candidate_selection_after_final_allowed": false,
+    "checkpoint_step": 500,
+    "clones": {
+      "base": {
+        "archive_sha256": "9adc8284d47784bc1103cfbec26ae39534acc2c397b1707f7336e00497cda91e",
+        "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+        "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371"
+      },
+      "trained": {
+        "archive_sha256": "b7df83cce2cc2490472932f534a2a485cc07f3e5e638ce8ddb473c82a7ebea2b",
+        "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+        "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424"
+      }
+    },
+    "common_source_sha256": "7aa6bec50ca644d36ed521f0b745f1cf38ed62d0ebc2ed9a10823522586923ea",
+    "controller_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+    "durable_reports_limit_bytes": 2147483648,
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat:/inputs:/verify",
+      "VLLM_SERVER_DEV_MODE": "1"
+    },
+    "execution_ready": true,
+    "export_review_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+    "global_deadline_seconds": 3300,
+    "helper_bundle": "/local/ledgerpay-compositional-final-inputs-5ecb3c4b",
+    "helper_files": {
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/baseline.py": {
+        "bytes": 11739,
+        "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+      },
+      "competition/ledgerpay/compositional.py": {
+        "bytes": 14470,
+        "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+      },
+      "competition/ledgerpay/compositional_freeze.py": {
+        "bytes": 14537,
+        "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+      },
+      "competition/ledgerpay/datasets.py": {
+        "bytes": 4899,
+        "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/evaluation.py": {
+        "bytes": 12886,
+        "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+      },
+      "competition/ledgerpay/hosted.py": {
+        "bytes": 4579,
+        "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+      },
+      "competition/ledgerpay/investigation.py": {
+        "bytes": 3208,
+        "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+      },
+      "competition/ledgerpay/merge_report.py": {
+        "bytes": 7532,
+        "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/policy.py": {
+        "bytes": 9051,
+        "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/scenarios.py": {
+        "bytes": 12183,
+        "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+      },
+      "competition/ledgerpay/serve_evaluate.py": {
+        "bytes": 65123,
+        "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+      },
+      "competition/ledgerpay/training_diagnostic.py": {
+        "bytes": 6471,
+        "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      }
+    },
+    "helper_inventory_sha256": "63a98b19f9ad6331e1cd324275451b1a5f2145388597db31d99a4155a6d35609",
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "image_build_commands": [
+      "if ! command -v python >/dev/null 2>&1; then ln -s \"$(command -v python3)\" /usr/local/bin/python; fi",
+      "python3 -m pip install --no-cache-dir 'modal==1.7.0'"
+    ],
+    "image_builder_version": "2025.06",
+    "launch_policy": "Require exact root-reviewed plan hash, actual primary completion, unchanged selection and sources, and fresh source43 billing before one bounded private job.",
+    "maximum_actions_both_models": 1440,
+    "maximum_actions_per_model": 720,
+    "modal_version": "1.7.0",
+    "model_run": "ledgerpay-gemma-export-mixed-500-r1",
+    "model_source_run": "ledgerpay-gemma-mixed-500",
+    "model_volume": "ledgerpay-private-exports",
+    "model_volume_read_only": true,
+    "output_volume": "ledgerpay-private-final-reports",
+    "primary_completed": true,
+    "primary_completion": {
+      "completed": true,
+      "file": "/local/ledgerpay-compositional-mixed500-r1-result.json",
+      "file_sha256": "5b58bbdbf30d23b83bfc82459fd488d2e7b53d3c84d9cd2a3366ac70f1940ad5",
+      "run_name": "ledgerpay-compositional-mixed500-r1",
+      "selected_export_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+    },
+    "primary_result_file": "/local/ledgerpay-compositional-mixed500-r1-result.json",
+    "primary_results_replaced": false,
+    "purpose": "post_selection_reproduction_verification",
+    "registration_commit": "131f270a61d9e916cce7826934388575d4bf62bd",
+    "registration_sha256": "7df430d5ee81d840b22386803b07b943078162a6063a53569250ef12db757f66",
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        8.0,
+        8.0
+      ],
+      "ephemeral_disk": 524288,
+      "gpu": "H200",
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        131072,
+        131072
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 600,
+      "timeout": 3600
+    },
+    "run_name": "ledgerpay-clean-reproduction-mixed500-r1",
+    "runtime_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7",
+    "schema": 1,
+    "scoring_points": [
+      {
+        "checkout_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+        "phase": "base"
+      },
+      {
+        "checkout_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+        "phase": "trained"
+      }
+    ],
+    "selection_decision_sha256": "6fbc5fb7d84af7398ab1a8ec845e2795c4743e997246355f3bc46c04c1cba54d",
+    "selection_rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+    "selection_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+    "sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+    "staged_files": {
+      "base-hf-integrity.json": {
+        "bytes": 6838,
+        "sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+      },
+      "clone-base-inventory.json": {
+        "bytes": 543894,
+        "sha256": "7e088a72691aff22392582ee8f52a2465ee54705737d2752be2ed0cc3980bb03"
+      },
+      "clone-base.tar.gz": {
+        "bytes": 51993181,
+        "sha256": "9adc8284d47784bc1103cfbec26ae39534acc2c397b1707f7336e00497cda91e"
+      },
+      "clone-preparation.json": {
+        "bytes": 3038,
+        "sha256": "6eae9400ba9e485d3da6f44824c58178580ca3b92de3b32d58f1c89350a89d1b"
+      },
+      "clone-trained-inventory.json": {
+        "bytes": 638963,
+        "sha256": "3de5e33e9df3f1c3859d465448cea49e836fc2104f49e449ba609ebabd3fcc3b"
+      },
+      "clone-trained.tar.gz": {
+        "bytes": 58412317,
+        "sha256": "b7df83cce2cc2490472932f534a2a485cc07f3e5e638ce8ddb473c82a7ebea2b"
+      },
+      "evaluation-harness.zip": {
+        "bytes": 118332,
+        "sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
+      },
+      "ledgerpay_reproduction_plan.py": {
+        "bytes": 19177,
+        "sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28"
+      },
+      "ledgerpay_reproduction_verification.py": {
+        "bytes": 18933,
+        "sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7"
+      },
+      "registration.json": {
+        "bytes": 1665,
+        "sha256": "7df430d5ee81d840b22386803b07b943078162a6063a53569250ef12db757f66"
+      },
+      "reproduce.py": {
+        "bytes": 16950,
+        "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+      },
+      "selected-export-review.json": {
+        "bytes": 773399,
+        "sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+      },
+      "selection-decision.json": {
+        "bytes": 748,
+        "sha256": "6fbc5fb7d84af7398ab1a8ec845e2795c4743e997246355f3bc46c04c1cba54d"
+      },
+      "selection-rule.json": {
+        "bytes": 3058,
+        "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+      },
+      "selection.json": {
+        "bytes": 6772,
+        "sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+      }
+    },
+    "workspace": "dylanmoraes1502"
+  },
+  "status": "complete"
+}

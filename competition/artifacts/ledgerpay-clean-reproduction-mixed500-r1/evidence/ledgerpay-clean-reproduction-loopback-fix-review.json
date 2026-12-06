@@ -1,0 +1,33 @@
+{
+  "account_calls": 0,
+  "all_17_helpers_and_public_zip_unchanged": true,
+  "child_environment_proof": {
+    "actual_run_score_child_environment": {
+      "NO_PROXY": "127.0.0.1,localhost,::1",
+      "no_proxy": "127.0.0.1,localhost,::1"
+    },
+    "adversarial_inherited_proxy_bypass_values_overridden": true,
+    "exact_runtime_assignments_executed_before_server_environment": true,
+    "model_calls": 0,
+    "network_calls": 0,
+    "provider_jobs": 0,
+    "runtime_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7",
+    "schema": 1,
+    "status": "passed"
+  },
+  "controller_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+  "exact_minimal_diff_verified": true,
+  "execution_ready": true,
+  "model_calls": 0,
+  "new_plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+  "only_runtime_change": "Move both NO_PROXY assignments before server_environment snapshot.",
+  "plan_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-plan.json",
+  "provider_jobs": 0,
+  "resources_and_deadlines_unchanged": true,
+  "retired_history": "/tmp/ledgerpay-clean-reproduction-retired-942660",
+  "retired_unexecuted_plan_sha256": "94266095106ace09e73e3cef45bfa76b2d17fcb1022e89f125f58ae7f708f3c3",
+  "runtime_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7",
+  "schema": 1,
+  "status": "minimal_loopback_ordering_fix_ready_not_executed",
+  "submit_command_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-submit-command.txt"
+}

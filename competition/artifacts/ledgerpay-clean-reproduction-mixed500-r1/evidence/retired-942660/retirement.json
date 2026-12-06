@@ -1,0 +1,7 @@
+{
+  "executed": false,
+  "plan_sha256": "94266095106ace09e73e3cef45bfa76b2d17fcb1022e89f125f58ae7f708f3c3",
+  "reason": "Retired before execution: loopback NO_PROXY assignments must precede the child environment snapshot.",
+  "runtime_sha256": "4e1de57b30231eb3254da85fdae8b963447923435be838081124ce6310729faf",
+  "schema": 1
+}

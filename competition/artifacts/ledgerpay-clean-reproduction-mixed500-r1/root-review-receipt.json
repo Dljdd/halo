@@ -1,0 +1,17 @@
+{
+  "authorization_scope": "Finalize README/archive receipt and commit only competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1 in its own worktree; no provider/public actions.",
+  "independent_review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "no_new_model_jobs_api_calls_or_runtime_edits": true,
+  "record_generated_at_utc": "2026-12-06T18:12:50.674205+00:00",
+  "review_status": "passed_authorized_artifact_only_commit",
+  "reviewed_draft_and_history_bytes_preserved": true,
+  "reviewed_draft_receipt_sha256": "927dc9abcccf227a98b054b6982c232b03df0fcc4f150a6139effafbf59685fd",
+  "reviewed_explicit_seven_scan_sha256": "415908fba3556e15c78ea60076219a15eed8aec3e9f017da7ffb7dcdf47b2836",
+  "reviewed_stage_bytes": 1670990,
+  "reviewed_stage_files": 89,
+  "root_message_timestamp_or_external_signature_claimed": false,
+  "root_seven_value_scan_reported_matches": 0,
+  "schema": 1,
+  "source": "Root-agent approval message in this conversation; recorded locally after that message.",
+  "standalone_scoring_scope": "Staged bootstrap048e/evaluation archive3345; anonymous public HTTP download verification is pending."
+}

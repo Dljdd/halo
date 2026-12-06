@@ -1,0 +1,14 @@
+{
+  "actual_run_score_child_environment": {
+    "NO_PROXY": "127.0.0.1,localhost,::1",
+    "no_proxy": "127.0.0.1,localhost,::1"
+  },
+  "adversarial_inherited_proxy_bypass_values_overridden": true,
+  "exact_runtime_assignments_executed_before_server_environment": true,
+  "model_calls": 0,
+  "network_calls": 0,
+  "provider_jobs": 0,
+  "runtime_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7",
+  "schema": 1,
+  "status": "passed"
+}

@@ -1,0 +1,171 @@
+{
+  "actual_complete_primary_callback_validated_only_protocol_and_source_fields": {
+    "completed": true,
+    "file": "/local/ledgerpay-compositional-mixed500-r1-result.json",
+    "file_sha256": "5b58bbdbf30d23b83bfc82459fd488d2e7b53d3c84d9cd2a3366ac70f1940ad5",
+    "run_name": "ledgerpay-compositional-mixed500-r1",
+    "selected_export_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+  },
+  "api_calls": 0,
+  "billing_provenance_sidecars": {
+    "account-snapshot.json": {
+      "bytes": 40280,
+      "sha256": "f73ddd115a2a6adcf9e53ace4b751f36d5c8c74570605b31fed655d17ccb8a42"
+    },
+    "billing-evidence.json": {
+      "bytes": 767,
+      "sha256": "e34866ee8e9ceafdf885d4115c6b554ef8aca54ba5b435fed88d2e79065181cd"
+    },
+    "collector.py": {
+      "bytes": 15615,
+      "sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d"
+    },
+    "pricing.html": {
+      "bytes": 413696,
+      "sha256": "7b4e2520e8cc59a6aa9922d8517cbef1f6460af1f7ed578d93e1586f44cf0b50"
+    },
+    "provenance.json": {
+      "bytes": 1928,
+      "sha256": "b69f1f48686b853e5ab6f71b6d336605ae5f07c248fc9c2bfc902825d025c5c2"
+    },
+    "storage-ledger.json": {
+      "bytes": 1799,
+      "sha256": "381f6983a006bd3791a70ab9c5ca58a846ead8fecdf5f422f0f4ecab12586c4e"
+    }
+  },
+  "billing_provenance_source_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d",
+  "billing_record_sha256": "e34866ee8e9ceafdf885d4115c6b554ef8aca54ba5b435fed88d2e79065181cd",
+  "billing_valid_until_utc": "2026-12-06T18:14:40.689903+00:00",
+  "clone_and_cleanup_proof": {
+    "actual_clone_extraction_and_clean_git_proofs": [
+      {
+        "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+        "exact_after_git_checks": true,
+        "file_count": 3265,
+        "phase": "base"
+      },
+      {
+        "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+        "exact_after_git_checks": true,
+        "file_count": 3767,
+        "phase": "trained"
+      }
+    ],
+    "actual_score_command_not_check_only": true,
+    "model_calls": 0,
+    "network": "disabled",
+    "provider_jobs": 0,
+    "schema": 1,
+    "source_sha256": "4e1de57b30231eb3254da85fdae8b963447923435be838081124ce6310729faf",
+    "unready_primary_and_billing_gate_rejected_before_model_work": true,
+    "unsafe_archive_rejected_before_escape": true,
+    "whole_bootstrap_process_group_cleanup_after_timeout": true
+  },
+  "controller_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/ledgerpay_reproduction_plan.py",
+  "controller_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+  "execution_ready": true,
+  "hf_or_public_changes": 0,
+  "model_calls": 0,
+  "plan_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-plan.json",
+  "plan_file_sha256": "3e4b219d5f75c0a6d21c71db22dc44a0f7d1134fbc62a33ebff2a07eb096ba61",
+  "plan_sha256": "94266095106ace09e73e3cef45bfa76b2d17fcb1022e89f125f58ae7f708f3c3",
+  "prepare_command_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-prepare-command.txt",
+  "primary_scores_or_canary_grades_manually_inspected": false,
+  "production_or_frozen_source_changes": 0,
+  "provider_binding_proof": {
+    "actual_provider_function_definition_validated_offline": true,
+    "api_calls": 0,
+    "changed_helper_rejected_before_upload": true,
+    "exact_provider_staged_module_deserialization_passed": true,
+    "existing_output_volume_create_false": true,
+    "helper_count": 17,
+    "model_calls": 0,
+    "mounted_sources": [
+      {
+        "copy": false,
+        "source": "/tmp/tmpnxdo2fup/inputs",
+        "target": "/inputs"
+      },
+      {
+        "copy": false,
+        "source": "/tmp/tmpnxdo2fup/verify",
+        "target": "/verify"
+      }
+    ],
+    "network": "disabled",
+    "pending_primary_rejected_before_provider_definition": true,
+    "provider_jobs": 0,
+    "resource_binding": {
+      "cpu": [
+        8.0,
+        8.0
+      ],
+      "disk_mib": 524288,
+      "gpu": "H200",
+      "memory_mib": [
+        131072,
+        131072
+      ],
+      "retries": 0,
+      "startup_timeout": 600,
+      "worker_timeout": 3600
+    },
+    "runtime_sha256": "4e1de57b30231eb3254da85fdae8b963447923435be838081124ce6310729faf",
+    "schema": 1,
+    "sdk": "1.7.0",
+    "secrets_count": 0,
+    "serialized_worker_bytes": 2167,
+    "source_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+    "source_volume_read_only": true
+  },
+  "provider_jobs": 0,
+  "registration_commit": "131f270a61d9e916cce7826934388575d4bf62bd",
+  "registration_sha256": "7df430d5ee81d840b22386803b07b943078162a6063a53569250ef12db757f66",
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "gpu": "H200",
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 3600
+  },
+  "root_exact_plan_review_required_before_execution": true,
+  "rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "runtime_file": "/tmp/ledgerpay-reproduction-verification-stage-r1/ledgerpay_reproduction_verification.py",
+  "runtime_secret_exact_value_scan_not_performed": true,
+  "runtime_sha256": "4e1de57b30231eb3254da85fdae8b963447923435be838081124ce6310729faf",
+  "schema": 1,
+  "selection_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+  "status": "launchable_controller_prepared_not_executed",
+  "submission_gate_proof": {
+    "actual_primary_callback_ready": true,
+    "actual_source43_billing_and_six_sidecars_bound": true,
+    "api_calls": 0,
+    "controller_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+    "model_calls": 0,
+    "modified_pricing_sidecar_rejected": true,
+    "network": "disabled",
+    "provider_jobs": 0,
+    "schema": 1,
+    "status": "passed",
+    "synthetic_pending_plan_gated_before_provider": true,
+    "unmatched_or_incomplete_callback_mutants_rejected": 14,
+    "valid_synthetic_callback_only_used_inside_unit_test": true,
+    "wrong_hash_and_pending_primary_rejected_before_provider": true
+  },
+  "submit_command_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-submit-command.txt"
+}

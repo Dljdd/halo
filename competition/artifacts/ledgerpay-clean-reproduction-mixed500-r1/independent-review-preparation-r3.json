@@ -1,0 +1,27 @@
+{
+  "actual_clean_reports_read": false,
+  "archive_files": 23,
+  "archive_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+  "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+  "checkout_proofs": {
+    "base": {
+      "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+      "file_count": 3265,
+      "independent_extraction_git_fsck_clean_status_passed": true,
+      "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371"
+    },
+    "trained": {
+      "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+      "file_count": 3767,
+      "independent_extraction_git_fsck_clean_status_passed": true,
+      "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424"
+    }
+  },
+  "model_calls": 0,
+  "network_requests": 0,
+  "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+  "review_source_sha256": "eec94a449592ae6915cef3de2464bdcc5df3cda1fd01cb630c14555abfca0bc6",
+  "runtime_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7",
+  "schema": 1,
+  "status": "preparation_passed_no_actual_clean_outputs_read"
+}

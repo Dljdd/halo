@@ -1,0 +1,349 @@
+{
+  "benchmark": "ledgerpay-compositional-v1",
+  "case_count": 216,
+  "comparison_complete": false,
+  "execution_protocol": {
+    "all_failures_in_denominator": true,
+    "benchmark_id": "ledgerpay-compositional-v1",
+    "canary": {
+      "episodes_per_model": 72,
+      "generation": {
+        "max_tokens": 8,
+        "temperature": 0
+      },
+      "inference_seeds": [
+        71001,
+        71002,
+        71003
+      ],
+      "maximum_action_attempts_per_model": 72,
+      "questions_sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd",
+      "scope": "24 unique questions repeated at three seeds, not 72 independent questions or full MMLU",
+      "source_dataset": "cais/mmlu",
+      "source_path": "anatomy/test-00000-of-00001.parquet",
+      "source_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "unique_questions": 24
+    },
+    "candidate_selection": "Choose using training/validation/development before any final quality calls; never choose using final gold.",
+    "changes_cases_or_scorer": false,
+    "contracts": {
+      "71001": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "7cd12f412a688f47c9ccfd9f74f036ddd107c42bf27f3a89c6c7b6dc167f934b"
+      },
+      "71002": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "7cd12f412a688f47c9ccfd9f74f036ddd107c42bf27f3a89c6c7b6dc167f934b"
+      },
+      "71003": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "7cd12f412a688f47c9ccfd9f74f036ddd107c42bf27f3a89c6c7b6dc167f934b"
+      }
+    },
+    "episodes_per_model": 216,
+    "episodes_per_pass": 72,
+    "execution_protocol_id": "ledgerpay-compositional-v1-three-pass-v1",
+    "fixture_generation_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "fixture_order": "Concatenate fixture_generation_seeds blocks in listed order, preserving each block order.",
+    "frozen_at_utc": "2026-12-06T12:25:30.161628+00:00",
+    "frozen_files": {
+      "frozen_eval_cases.jsonl": "eab2d6e8a4f626be4c6d37c68810fe5258ba24a93c5334307b66122d20251848",
+      "frozen_eval_fixtures.jsonl": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23",
+      "frozen_eval_manifest.json": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e"
+    },
+    "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+    "frozen_source_sha256": {
+      "baseline.py": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+      "compositional.py": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836",
+      "compositional_freeze.py": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572",
+      "domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "evaluation.py": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "hosted.py": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9",
+      "investigation.py": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+      "policy.py": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1",
+      "protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "scenarios.py": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "generation": {
+      "max_tokens": 768,
+      "temperature": 0
+    },
+    "inference_passes": 3,
+    "inference_seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "maximum_investigation_action_attempts_per_model": 648,
+    "maximum_investigation_action_attempts_per_pass": 216,
+    "maximum_total_action_attempts_per_model": 720,
+    "model": "google/gemma-4-26B-A4B-it",
+    "model_calls_performed": false,
+    "ordered_case_ids_sha256": "fad430065c65c4334bd114edee8b6a8a4a689b1e5cab85999d68e9851e5be16a",
+    "ordered_case_pool_sha256": "57ecf8ed40c548cb2ce7664ec854c3281033f0bc12b4e155b238062e7d50c6c2",
+    "ordered_pool_hash_definition": "SHA256 of UTF-8 json.dumps([asdict(scenario.case) for scenario in ordered_pool], sort_keys=True, separators=(',', ':')); no extra whitespace or newline.",
+    "original_frozen_metadata": {
+      "interpretation": "Historical original single pass over the 72 frozen cases; this field remains byte-exact in the original manifest.",
+      "maximum_action_attempts_per_model": 216
+    },
+    "purpose": "Prospective matched same-data three-seed inference execution; frozen cases and scorer are unchanged.",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "rule_basis": {
+      "requirement": "Same seed and data, at least three times each; fine-tune evaluation on base and trained model, three seeds.",
+      "source": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/AGENTS.md",
+      "upstream_commit": "70cd62be9e925056afac9b8fa005bb72573079f8"
+    },
+    "same_ordered_pool_every_pass": true,
+    "schema": 1,
+    "scores": null,
+    "supersedes_execution_multiplicity_only": true,
+    "unique_cases_per_model": 72
+  },
+  "execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "failure_count": 3,
+  "frozen_evaluation": {
+    "benchmark_id": "ledgerpay-compositional-v1",
+    "case_count": 72,
+    "cases_per_seed": 24,
+    "contracts": {
+      "71001": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "3851aa01167a2071c9893b6cf56696c348e54075a4cb0ea22301aff5186b7e6d"
+      },
+      "71002": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "a43f82442c1d49532224a31183bc990ba26d028391d96afaba48bd7be0ba9123"
+      },
+      "71003": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "47f70adfe6032db4a710e11a7649d5138f5f87d77d5049bc0676efddbf911269"
+      }
+    },
+    "counterfactual_pairs": 36,
+    "external_services_called": false,
+    "family_counts": {
+      "c01": 18,
+      "c02": 18,
+      "c03": 18,
+      "c04": 18
+    },
+    "file_bytes": {
+      "frozen_eval_cases.jsonl": 74640,
+      "frozen_eval_fixtures.jsonl": 235051
+    },
+    "files": {
+      "frozen_eval_cases.jsonl": "eab2d6e8a4f626be4c6d37c68810fe5258ba24a93c5334307b66122d20251848",
+      "frozen_eval_fixtures.jsonl": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23"
+    },
+    "forbidden_positive_action": "resubmit_payment",
+    "frozen_at_utc": "2026-12-06T11:43:22.781996+00:00",
+    "limitations": "No nonce validation or refund/reversal accounting. Numeric units remain per asset/leg. The old observed evaluation remains separate.",
+    "lookup_budget": 2,
+    "maximum_action_attempts_per_model": 216,
+    "model_calls_performed": false,
+    "nonoverlap": {
+      "identifier_intersections": 0,
+      "normalized_structure_intersections": 0,
+      "passed": true,
+      "prior_files": [
+        {
+          "bytes": 2349404,
+          "causal_signature_count": 23,
+          "identifier_count": 11088,
+          "name": "ledgerpay-compositional-prior-v2-coverage.jsonl",
+          "sha256": "9f5f14a6b9bd4a8f2fd1c43a5ce022670eeb2d88d9d13876a1992ecb3fbf105d"
+        },
+        {
+          "bytes": 2709878,
+          "causal_signature_count": 7,
+          "identifier_count": 6200,
+          "name": "train.jsonl",
+          "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+        },
+        {
+          "bytes": 232577,
+          "causal_signature_count": 8,
+          "identifier_count": 379,
+          "name": "offline-grpo.jsonl",
+          "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0"
+        },
+        {
+          "bytes": 171853,
+          "causal_signature_count": 5,
+          "identifier_count": 810,
+          "name": "frozen_eval_fixtures.jsonl",
+          "sha256": "188d79ed9f8557cd0f6b75b09a1a99dc41848df39030dd8aa3a0506cc36649c0"
+        }
+      ],
+      "scope": "Supplied prior files only; normalization is structural, not a proof of all semantic dissimilarity."
+    },
+    "protocol_version": 2,
+    "purpose": "Untouched final compositional evaluation; no training use and no model calls at freeze.",
+    "required_train_actions": [
+      "match_deposit",
+      "monitor_destination",
+      "reconcile_status",
+      "verify_chain_finality",
+      "verify_provider_history"
+    ],
+    "required_train_lookup_sources": [
+      "chain",
+      "provider"
+    ],
+    "schema": 1,
+    "scores": null,
+    "seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "source_commit": "c8885df1527ba27336bb3117d46a74367cefbb26",
+    "source_sha256": {
+      "baseline.py": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+      "compositional.py": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836",
+      "compositional_freeze.py": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572",
+      "domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "evaluation.py": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "hosted.py": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9",
+      "investigation.py": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+      "policy.py": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1",
+      "protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "scenarios.py": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "test_source_sha256": {
+      "tests/test_compositional.py": "ab59f5836cb4646ff0b727f521039dd7bcad4f8dc9c2847b3c36a80ad68d32a7",
+      "tests/test_compositional_freeze.py": "1d97f359790b2df68bf7b453655b5e1af97f09636a48ad217163eca65ef41cf8"
+    },
+    "validation": {
+      "71001": {
+        "case_count": 24,
+        "counterfactual_pairs": 12,
+        "family_counts": {
+          "c01": 6,
+          "c02": 6,
+          "c03": 6,
+          "c04": 6
+        },
+        "maximum_witness_lookups": 2,
+        "witnesses_valid": true
+      },
+      "71002": {
+        "case_count": 24,
+        "counterfactual_pairs": 12,
+        "family_counts": {
+          "c01": 6,
+          "c02": 6,
+          "c03": 6,
+          "c04": 6
+        },
+        "maximum_witness_lookups": 2,
+        "witnesses_valid": true
+      },
+      "71003": {
+        "case_count": 24,
+        "counterfactual_pairs": 12,
+        "family_counts": {
+          "c01": 6,
+          "c02": 6,
+          "c03": 6,
+          "c04": 6
+        },
+        "maximum_witness_lookups": 2,
+        "witnesses_valid": true
+      }
+    }
+  },
+  "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "inference_pass_count": 3,
+  "maximum_canary_attempts": 72,
+  "maximum_investigation_attempts": 648,
+  "maximum_total_action_attempts": 720,
+  "model": "google/gemma-4-26B-A4B-it",
+  "points": [
+    {
+      "case_count": 72,
+      "failure_count": 1,
+      "seed": 71001,
+      "success_count": 11,
+      "task_success_rate": 0.1527777777777778
+    },
+    {
+      "case_count": 72,
+      "failure_count": 1,
+      "seed": 71002,
+      "success_count": 13,
+      "task_success_rate": 0.18055555555555555
+    },
+    {
+      "case_count": 72,
+      "failure_count": 1,
+      "seed": 71003,
+      "success_count": 13,
+      "task_success_rate": 0.18055555555555555
+    }
+  ],
+  "regression_manifest": {
+    "additional_requested_citation": "https://arxiv.org/abs/2008.02275",
+    "answer_index_base": 0,
+    "citation": "Hendrycks et al., Measuring Massive Multitask Language Understanding, ICLR 2021",
+    "license": "MIT",
+    "paper": "https://arxiv.org/abs/2009.03300",
+    "pyarrow_version": "22.0.0",
+    "question_count": 24,
+    "questions_sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd",
+    "raw_sha256": "cb88f5920b67ab290dd23a825f8e3826d01d8f48d99ad4931a8b0003a952a211",
+    "readme_sha256": "665eef35ecd8a89037c1e4f1e1a0d7fd4c154edc04c81cea5634ace2d3e96953",
+    "schema": 1,
+    "selection": "first_24_rows_in_published_file_order_without_filtering",
+    "source_dataset": "cais/mmlu",
+    "source_path": "anatomy/test-00000-of-00001.parquet",
+    "source_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "source_row_count": 135,
+    "split": "test",
+    "subset": "anatomy",
+    "transformation": "prepare.py",
+    "transformation_sha256": "0dee39d9b4a89b804c9caf2c14655e5b555fc95b5aa65036564ffe3a5933a76a"
+  },
+  "reports": [
+    "model-seed71001.json",
+    "model-seed71002.json",
+    "model-seed71003.json"
+  ],
+  "request_parameters": {
+    "max_tokens": 768,
+    "temperature": 0
+  },
+  "scope": "Single already-served model; endpoint/weight provenance unverified; no training or server launch.",
+  "serving_identity_verified": false,
+  "status": "complete",
+  "success_count": 37,
+  "unique_case_count": 72
+}

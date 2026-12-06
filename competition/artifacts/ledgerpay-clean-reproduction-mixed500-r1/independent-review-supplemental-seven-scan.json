@@ -1,0 +1,147 @@
+{
+  "configured_secret_values_checked": 6,
+  "files": {
+    "/tmp/ledgerpay-clean-reproduction-independent-review/callback-extracted.json": {
+      "bytes": 206,
+      "sha256": "fd5e7a9cc0a9200fcbff8d6c2721a90efbaea90f275a42f0fed60c6c4a773542"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/callback-extraction-receipt.json": {
+      "bytes": 418,
+      "sha256": "88a6ad00854ef554c1e250387a7fcfe052a02a45140df9a3a15cc75ce6b5197f"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/independent-review.json": {
+      "bytes": 33412,
+      "sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/post-review-validation.json": {
+      "bytes": 537,
+      "sha256": "9672aba6ce410d30eca175a1bb35b6f00cf368954c2a85c0f430df133913d882"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/preparation-r2.json": {
+      "bytes": 1196,
+      "sha256": "7e28431b8d057636bd389e5ba010f7d99b377f7d537829cf70d622b0b8f5ad9d"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/preparation-r3.json": {
+      "bytes": 1196,
+      "sha256": "f3c99596be408a30c7744dd3c8d1f4170dc3987f81a8b390663081265ac7a687"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/preparation.json": {
+      "bytes": 196,
+      "sha256": "7e199ea038dba9f800e12b3a790dac7df2e4bc6833f0b02703bbc134db03f5ea"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/review.py": {
+      "bytes": 26323,
+      "sha256": "eec94a449592ae6915cef3de2464bdcc5df3cda1fd01cb630c14555abfca0bc6"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/run-review.sh": {
+      "bytes": 1476,
+      "sha256": "54584b74a761e53d8ce654dac140cdf3b12aff3445931a5b3a677000548096ed"
+    },
+    "/tmp/ledgerpay-clean-reproduction-independent-review/seed_replay.tmp": {
+      "bytes": 1449,
+      "sha256": "baa0c66f4fbc4076656503a361ef5346cfdefe88b3e577a281ac2e0ebb3f6c47"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base-model-inventory.json": {
+      "bytes": 1345,
+      "sha256": "58b5423db00f41a9bd6942c126df93518771129f689bf24eea4e71b412915604"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-regression.json": {
+      "bytes": 106947,
+      "sha256": "0e99332198f6b0a0f613e9595a3247e01e54e7ac3ff231a9b925cc0d90e4b079"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71001.json": {
+      "bytes": 1396919,
+      "sha256": "075a399e0d1af856b884bb45e4fc9632bee3d9c5d16392f6cbe017b200326f69"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71002.json": {
+      "bytes": 1396807,
+      "sha256": "67481da88bf2aece927c94e4a5eb7e213e1c9ea460bafbf0a4b82da8bedf48cd"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71003.json": {
+      "bytes": 1396812,
+      "sha256": "4a8edf6be39cdff78ae564dbf9e663c9ca3a7e1468d5348fde9063d0c6dbd099"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/summary.json": {
+      "bytes": 15101,
+      "sha256": "be89359493afac44e1e7c17a21bac07cd356f41f2670f46e1bd3d7d573493efb"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base-receipt.json": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base.stdout": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained-receipt.json": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained.stdout": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/server-base.log": {
+      "bytes": 92895,
+      "sha256": "c58ac9ab43477012888ea9b194ba27d34010c03cc2b3e66d17c36844a2a6cc62"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/server-trained.log": {
+      "bytes": 80622,
+      "sha256": "e5eaf50d862b77ae1d9f35470014838a3bde3d0a6b8e96c0e97f000dded9a11f"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/serving-identity-base.json": {
+      "bytes": 38791,
+      "sha256": "905b215182fe8b455054473a5e10fea66dc181979ac3db76ce9df3b55e42df91"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/serving-identity-trained.json": {
+      "bytes": 38940,
+      "sha256": "6f0c2beb90d2e31047e4af5be75387d66c11b0ecc49a0e5a48e68a2d007676b9"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-regression.json": {
+      "bytes": 105220,
+      "sha256": "141e27ac47e2f6b90d007a0dc0b72b066c0d94b834bc5f3da55f6f3d669ed809"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71001.json": {
+      "bytes": 1119706,
+      "sha256": "b50dc40b7ec16bce329c11a8af98ae6db67999b1791f2ddfd3455087f2464e8f"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71002.json": {
+      "bytes": 1122139,
+      "sha256": "2a7171b6ba1afd6eaa93e98768c28af429b78b9a49d40e52af711e86e05c66fc"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71003.json": {
+      "bytes": 1122178,
+      "sha256": "47c20b89eda65b663877e10bf3f14f5ebe6f38e2b1d328bf1dfdca391253cfcb"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/summary.json": {
+      "bytes": 15091,
+      "sha256": "3186f1717e09de31010aa37af20cdd7d928e4f04d375497d76640eb3fc0112b0"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/verification-summary.json": {
+      "bytes": 884128,
+      "sha256": "d96b80b6e1ffd6e8bb659f137a3d39cfc4ce06570d7343eb30366418a815e702"
+    },
+    "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/worker-provenance.json": {
+      "bytes": 15506,
+      "sha256": "76c882b894609c94df469430fc9034f623b9693c9c2a4601ec67c37292acd4a1"
+    }
+  },
+  "matches": 0,
+  "prior_validation_preserved": true,
+  "schema": 1,
+  "status": "passed",
+  "supplemental_GitHub_credential_checked": true,
+  "total_secret_values_checked": 7
+}

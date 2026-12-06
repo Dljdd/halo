@@ -1,0 +1,917 @@
+{
+  "actual_checkout_inventories_unchanged": true,
+  "archive_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+  "arithmetic_tensor_count": 1013,
+  "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+  "canary_results": {
+    "base": {
+      "correct": 45,
+      "episodes": 72,
+      "failures": 3,
+      "invalid_letters": 3,
+      "invalid_or_absent_letters": 3,
+      "points": [
+        {
+          "correct": 15,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71001,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 15,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71002,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 15,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71003,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        }
+      ],
+      "request_count": 72,
+      "unique_questions": 24
+    },
+    "trained": {
+      "correct": 48,
+      "episodes": 72,
+      "failures": 3,
+      "invalid_letters": 3,
+      "invalid_or_absent_letters": 3,
+      "points": [
+        {
+          "correct": 16,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71001,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 16,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71002,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 16,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71003,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        }
+      ],
+      "request_count": 72,
+      "unique_questions": 24
+    }
+  },
+  "candidate_reselection_allowed": false,
+  "checkout_proofs": {
+    "base": {
+      "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+      "file_count": 3265,
+      "independent_extraction_git_fsck_clean_status_passed": true,
+      "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371"
+    },
+    "trained": {
+      "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+      "file_count": 3767,
+      "independent_extraction_git_fsck_clean_status_passed": true,
+      "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424"
+    }
+  },
+  "comparison": {
+    "passed": true,
+    "provenance_verified": false,
+    "seeds": [
+      71001,
+      71002,
+      71003
+    ]
+  },
+  "execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "frozen_manifest_sha256": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+  "limitations": [
+    "These are additional reproduction points, not replacements for primary final results or checkpoint-selection evidence.",
+    "72 unique payment cases and24 unique anatomy questions are each repeated3 times; repeated episodes are not independent items.",
+    "The staged archive and bootstrap were exercised; anonymous public availability remains unverified until separately authorized release.",
+    "Wrapper identities and hash inventories verify serving/model bindings; public one-model score and bootstrap deliberately do not independently claim weight identity."
+  ],
+  "model_calls": 0,
+  "network_requests": 0,
+  "output_inventory": {
+    "base-model-inventory.json": {
+      "bytes": 1345,
+      "sha256": "58b5423db00f41a9bd6942c126df93518771129f689bf24eea4e71b412915604"
+    },
+    "base/model-regression.json": {
+      "bytes": 106947,
+      "sha256": "0e99332198f6b0a0f613e9595a3247e01e54e7ac3ff231a9b925cc0d90e4b079"
+    },
+    "base/model-seed71001.json": {
+      "bytes": 1396919,
+      "sha256": "075a399e0d1af856b884bb45e4fc9632bee3d9c5d16392f6cbe017b200326f69"
+    },
+    "base/model-seed71002.json": {
+      "bytes": 1396807,
+      "sha256": "67481da88bf2aece927c94e4a5eb7e213e1c9ea460bafbf0a4b82da8bedf48cd"
+    },
+    "base/model-seed71003.json": {
+      "bytes": 1396812,
+      "sha256": "4a8edf6be39cdff78ae564dbf9e663c9ca3a7e1468d5348fde9063d0c6dbd099"
+    },
+    "base/summary.json": {
+      "bytes": 15101,
+      "sha256": "be89359493afac44e1e7c17a21bac07cd356f41f2670f46e1bd3d7d573493efb"
+    },
+    "bootstrap-base-receipt.json": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "bootstrap-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bootstrap-base.stdout": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "bootstrap-trained-receipt.json": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "bootstrap-trained.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bootstrap-trained.stdout": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "server-base.log": {
+      "bytes": 92895,
+      "sha256": "c58ac9ab43477012888ea9b194ba27d34010c03cc2b3e66d17c36844a2a6cc62"
+    },
+    "server-trained.log": {
+      "bytes": 80622,
+      "sha256": "e5eaf50d862b77ae1d9f35470014838a3bde3d0a6b8e96c0e97f000dded9a11f"
+    },
+    "serving-identity-base.json": {
+      "bytes": 38791,
+      "sha256": "905b215182fe8b455054473a5e10fea66dc181979ac3db76ce9df3b55e42df91"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 38940,
+      "sha256": "6f0c2beb90d2e31047e4af5be75387d66c11b0ecc49a0e5a48e68a2d007676b9"
+    },
+    "trained/model-regression.json": {
+      "bytes": 105220,
+      "sha256": "141e27ac47e2f6b90d007a0dc0b72b066c0d94b834bc5f3da55f6f3d669ed809"
+    },
+    "trained/model-seed71001.json": {
+      "bytes": 1119706,
+      "sha256": "b50dc40b7ec16bce329c11a8af98ae6db67999b1791f2ddfd3455087f2464e8f"
+    },
+    "trained/model-seed71002.json": {
+      "bytes": 1122139,
+      "sha256": "2a7171b6ba1afd6eaa93e98768c28af429b78b9a49d40e52af711e86e05c66fc"
+    },
+    "trained/model-seed71003.json": {
+      "bytes": 1122178,
+      "sha256": "47c20b89eda65b663877e10bf3f14f5ebe6f38e2b1d328bf1dfdca391253cfcb"
+    },
+    "trained/summary.json": {
+      "bytes": 15091,
+      "sha256": "3186f1717e09de31010aa37af20cdd7d928e4f04d375497d76640eb3fc0112b0"
+    },
+    "verification-summary.json": {
+      "bytes": 884128,
+      "sha256": "d96b80b6e1ffd6e8bb659f137a3d39cfc4ce06570d7343eb30366418a815e702"
+    },
+    "worker-provenance.json": {
+      "bytes": 15506,
+      "sha256": "76c882b894609c94df469430fc9034f623b9693c9c2a4601ec67c37292acd4a1"
+    }
+  },
+  "payment_results": {
+    "base": {
+      "case_evaluations": 216,
+      "completed": 213,
+      "correct_required_settlements": 86,
+      "external_lookup_attempts": 429,
+      "points": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.1527777777777778
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4647887323943662,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.39436619718309857,
+            "settlement_accuracy": 0.39436619718309857,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.15492957746478872,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.22535211267605634
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3888888888888889,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.3888888888888889
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.5333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 28,
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71001,
+          "successes": 11,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 16,
+          "usage": {
+            "completion_tokens": 30173,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329582,
+            "total_tokens_reported_requests": 216
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.42028985507246375,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.18055555555555555
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4788732394366197,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.4225352112676056,
+            "settlement_accuracy": 0.4084507042253521,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.18309859154929578,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2112676056338028
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.4444444444444444
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2777777777777778
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 29,
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71002,
+          "successes": 13,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 15,
+          "usage": {
+            "completion_tokens": 30247,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329656,
+            "total_tokens_reported_requests": 216
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.42028985507246375,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.18055555555555555
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4788732394366197,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.4225352112676056,
+            "settlement_accuracy": 0.4084507042253521,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.18309859154929578,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2112676056338028
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.4444444444444444
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2777777777777778
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 29,
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71003,
+          "successes": 13,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 15,
+          "usage": {
+            "completion_tokens": 30247,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329656,
+            "total_tokens_reported_requests": 216
+          }
+        }
+      ],
+      "request_count": 648,
+      "required_settlement_cases": 207,
+      "successes": 37,
+      "ungraded_cases": 3,
+      "unique_cases": 72,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 46
+    },
+    "trained": {
+      "case_evaluations": 216,
+      "completed": 216,
+      "correct_required_settlements": 82,
+      "external_lookup_attempts": 324,
+      "points": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.37681159420289856,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.2638888888888889
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4444444444444444,
+            "mean_evidence_coverage": 0.7847222222222222,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4027777777777778,
+            "settlement_accuracy": 0.3611111111111111,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.2638888888888889,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2361111111111111
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.1111111111111111
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.7777777777777778,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.7777777777777778
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.26666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.16666666666666666
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 26,
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71001,
+          "successes": 19,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 17,
+          "usage": {
+            "completion_tokens": 19450,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 236882,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256332,
+            "total_tokens_reported_requests": 180
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4722222222222222,
+            "mean_evidence_coverage": 0.7916666666666666,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4444444444444444,
+            "settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2638888888888889
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.16666666666666666
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.8333333333333334,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.8333333333333334
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 28,
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71002,
+          "successes": 22,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 19,
+          "usage": {
+            "completion_tokens": 19500,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 237363,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256863,
+            "total_tokens_reported_requests": 180
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4722222222222222,
+            "mean_evidence_coverage": 0.7916666666666666,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4444444444444444,
+            "settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2638888888888889
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.16666666666666666
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.8333333333333334,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.8333333333333334
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 28,
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71003,
+          "successes": 22,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 19,
+          "usage": {
+            "completion_tokens": 19499,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 237363,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256862,
+            "total_tokens_reported_requests": 180
+          }
+        }
+      ],
+      "request_count": 540,
+      "required_settlement_cases": 207,
+      "successes": 63,
+      "ungraded_cases": 0,
+      "unique_cases": 72,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 55
+    }
+  },
+  "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+  "primary_results_replaced": false,
+  "primary_reviewer_sha256": "91059da0f537f52b667353d6ea2f9d64cdf107d85207333f971d6ef40dd332fc",
+  "purpose": "post_selection_reproduction_verification",
+  "raw_replay_exact_keys": [
+    "aggregate",
+    "by_family",
+    "cases",
+    "evaluation_contract",
+    "investigations",
+    "completed_evaluation",
+    "request_traces",
+    "usage"
+  ],
+  "review_source_sha256": "eec94a449592ae6915cef3de2464bdcc5df3cda1fd01cb630c14555abfca0bc6",
+  "reviewed_at_utc": "2026-12-06T18:04:29.158531+00:00",
+  "runtime_sha256": "50f6a1be85c7fe50f7c0540b2fec00b354f9ad7bb1306e0fc752520306634ac7",
+  "schema": 1,
+  "selected_export_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "selection_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+  "status": "passed"
+}

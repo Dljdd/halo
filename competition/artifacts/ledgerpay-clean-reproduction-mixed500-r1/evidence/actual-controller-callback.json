@@ -1,0 +1,12 @@
+{
+  "callback": {
+    "comparison_complete": true,
+    "path": "/reports/ledgerpay-clean-reproduction-mixed500-r1",
+    "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+    "status": "complete"
+  },
+  "path": "/ledgerpay-clean-reproduction-mixed500-r1",
+  "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+  "status": "complete",
+  "volume": "ledgerpay-private-final-reports"
+}

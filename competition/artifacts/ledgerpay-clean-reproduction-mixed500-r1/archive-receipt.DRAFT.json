@@ -1,0 +1,1612 @@
+{
+  "additional_independent_test_items_claimed": false,
+  "all_original_points_retained_separately": true,
+  "all_three_metric_points_equal_primary": true,
+  "archive_inventory": {
+    "README.DRAFT.md": {
+      "bytes": 2246,
+      "sha256": "b965aca54941aecab6b4d82478db33e2a8ac6e58b7b2e4ba107cc264090ad884"
+    },
+    "archive-procedure-explicit-credentials.py.gz": {
+      "bytes": 5511,
+      "sha256": "2161a28c16ae6fb4f28e90874926e11fd029439ba0a536ab41e2670699dd1e45"
+    },
+    "callback-extracted.json": {
+      "bytes": 206,
+      "sha256": "fd5e7a9cc0a9200fcbff8d6c2721a90efbaea90f275a42f0fed60c6c4a773542"
+    },
+    "callback-extraction-receipt.json": {
+      "bytes": 418,
+      "sha256": "88a6ad00854ef554c1e250387a7fcfe052a02a45140df9a3a15cc75ce6b5197f"
+    },
+    "evidence/actual-controller-callback.json": {
+      "bytes": 445,
+      "sha256": "c5b09df7c983252356caf59219476c2e88cc7a0ecafcebbbfc5282d3d1208e14"
+    },
+    "evidence/helpers/competition/ledgerpay/__init__.py.gz": {
+      "bytes": 86,
+      "sha256": "060762ceca3916eda57ba0ef7b0bee71e12b65918fd929a8001c508da0f77ef9"
+    },
+    "evidence/helpers/competition/ledgerpay/baseline.py.gz": {
+      "bytes": 2772,
+      "sha256": "4885e26bdd068326599f5768b081c619945f415f6fb24239e47014faa81efb96"
+    },
+    "evidence/helpers/competition/ledgerpay/compositional.py.gz": {
+      "bytes": 3909,
+      "sha256": "7dedcced1d0aab12ec55fe2dc508732e438d7e9393aebf799e4b939194dd5264"
+    },
+    "evidence/helpers/competition/ledgerpay/compositional_freeze.py.gz": {
+      "bytes": 4495,
+      "sha256": "5ef729ac034cbc2d2556c9d2772d3c2b97fc8be7a01875f30034bc18e53dbd33"
+    },
+    "evidence/helpers/competition/ledgerpay/datasets.py.gz": {
+      "bytes": 1734,
+      "sha256": "00163c8dcb58b572111fe32bb0f729054f8f5b38f9a133e71b8184ef181165cd"
+    },
+    "evidence/helpers/competition/ledgerpay/domain.py.gz": {
+      "bytes": 1303,
+      "sha256": "3388e0f27d56e1ffd5828af61c2a1c9f125cd01cca9a737a0b7ae8f807ce3754"
+    },
+    "evidence/helpers/competition/ledgerpay/evaluation.py.gz": {
+      "bytes": 3144,
+      "sha256": "bd6c1a317a1b59852a24ebd4b775edff7cde49e4e11d81197ddd1d3e3f0edf5f"
+    },
+    "evidence/helpers/competition/ledgerpay/hosted.py.gz": {
+      "bytes": 1403,
+      "sha256": "5be7ea4d03b5340c8d76d049b8d1c3326496ee724d76e23d604d0bfefb7907f1"
+    },
+    "evidence/helpers/competition/ledgerpay/investigation.py.gz": {
+      "bytes": 887,
+      "sha256": "0e006a2a18dcb8b7eb235672a293f18467feb41221fb5fc9af58a2a83b38377f"
+    },
+    "evidence/helpers/competition/ledgerpay/merge_report.py.gz": {
+      "bytes": 2418,
+      "sha256": "9c750dfd7ce5fa5133d203e700847da05193e8faa1550caf44e3acc78bee6819"
+    },
+    "evidence/helpers/competition/ledgerpay/model_reference.py.gz": {
+      "bytes": 166,
+      "sha256": "365d104ca6032dff336cffb74d0d44fa15d791a8430875e2da9d5af9c4d04f79"
+    },
+    "evidence/helpers/competition/ledgerpay/policy.py.gz": {
+      "bytes": 2729,
+      "sha256": "ad0ab7d5a533cf715f52d71091d02deb1148de67a0b0dc3b7b213263d3d63f4f"
+    },
+    "evidence/helpers/competition/ledgerpay/protocol.py.gz": {
+      "bytes": 2441,
+      "sha256": "f413bf6eecff9c6948f7523f3e63cdd61558e49209981b50f824fdc55e71b8bf"
+    },
+    "evidence/helpers/competition/ledgerpay/scenarios.py.gz": {
+      "bytes": 2783,
+      "sha256": "d72a945ed809ec458fb23e1efed81ea5891798711b24020a8bf1309da58899a3"
+    },
+    "evidence/helpers/competition/ledgerpay/serve_evaluate.py.gz": {
+      "bytes": 15548,
+      "sha256": "c2b9fcb2d244b06c4510e8e06a9d0df02678ee2724113be902d91f2260de2b4c"
+    },
+    "evidence/helpers/competition/ledgerpay/training_diagnostic.py.gz": {
+      "bytes": 2127,
+      "sha256": "143907305662bb0fbe6a3a34a9681ed70a562ec0d049bd7d41d91d44e2d0e7a2"
+    },
+    "evidence/helpers/competition/ledgerpay/training_preflight.py.gz": {
+      "bytes": 6783,
+      "sha256": "94d9ef9d4fe84b15911d66f6fa1e77a95a49080b3f5f830adeccd4b441193445"
+    },
+    "evidence/ledgerpay-clean-reproduction-gate-proof.json": {
+      "bytes": 605,
+      "sha256": "d410a87a9a976a486b167a5cb5b5c1fd6c992f847ecc47391f18cc809019cbb7"
+    },
+    "evidence/ledgerpay-clean-reproduction-gate-proof.py.gz": {
+      "bytes": 1801,
+      "sha256": "a0e6906d9f72ec8ca2804556090341b583bc68c73208575074fe2d63734ff6f4"
+    },
+    "evidence/ledgerpay-clean-reproduction-launch-review-r1.json": {
+      "bytes": 6368,
+      "sha256": "6a12adca7ebd26e9ed21ef88864c26f967fc4bc365a1644fbef4e1bfc54b1939"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-environment-proof.json": {
+      "bytes": 460,
+      "sha256": "95f255a44e3b28d6f9f53040ece9734f71fa1525219a632c7b5949624aea21a4"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-environment-proof.py.gz": {
+      "bytes": 1082,
+      "sha256": "e70e252b7b12ceb422d485e44a3d46339b46ce7b90a6dcec45f0c9171ed6732a"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-fix-review.json": {
+      "bytes": 1531,
+      "sha256": "a204b09697422094b66dd9cca862a2d8e9c1a03f8e43f6b8799d1f597d6e2093"
+    },
+    "evidence/ledgerpay-clean-reproduction-loopback-fix.diff": {
+      "bytes": 595,
+      "sha256": "9902598cb19734ac0fc9263adfcad96ee580a9aa57585abf811374ea45f49989"
+    },
+    "evidence/ledgerpay-clean-reproduction-mixed500-r1-prepare-command.txt": {
+      "bytes": 350,
+      "sha256": "e367b432e6e394386b9ed1ad941adcf74f8faba687d10feab950267601ea7b1a"
+    },
+    "evidence/ledgerpay-clean-reproduction-mixed500-r1-submit-command.txt": {
+      "bytes": 364,
+      "sha256": "d3327f45cdf122bc263808b5c285d3a4dc583645fc5e1d82f234c7e97a60053a"
+    },
+    "evidence/ledgerpay-clean-reproduction-provider-binding-proof.json": {
+      "bytes": 1170,
+      "sha256": "78e3e0c7beb98b61792f1cec95a2e3c6bb9b1a51ba297cab8578a1bcc3b8daf3"
+    },
+    "evidence/ledgerpay-clean-reproduction-provider-binding-proof.py.gz": {
+      "bytes": 2251,
+      "sha256": "229ac59a68097e556008cb85f15aa1536f543c6bbd0f823bb622457ec57ebd4e"
+    },
+    "evidence/retired-942660/ledgerpay_reproduction_verification.py.gz": {
+      "bytes": 5320,
+      "sha256": "c39979299db7241fca0eb5335835dc472a3966854f3747e055a470ba29272594"
+    },
+    "evidence/retired-942660/retirement.json": {
+      "bytes": 328,
+      "sha256": "dfcccfe93e938283023d32d9cff261068c955edba1116b43884ffadb65478af9"
+    },
+    "evidence/retired-942660/unexecuted-plan.json": {
+      "bytes": 11525,
+      "sha256": "3e4b219d5f75c0a6d21c71db22dc44a0f7d1134fbc62a33ebff2a07eb096ba61"
+    },
+    "evidence/retired-942660/unexecuted-submit-command.txt": {
+      "bytes": 357,
+      "sha256": "4a6520b29bfbbff0156952bdcc6c04e961dba31803b0386b9de405c8f5471d08"
+    },
+    "evidence/reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "evidence/staged/base-hf-integrity.json": {
+      "bytes": 6838,
+      "sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+    },
+    "evidence/staged/clone-base-inventory.json.gz": {
+      "bytes": 176691,
+      "sha256": "8fbb5c0119a9699697e8b794b2c916d4eb966e4943865331ff373309926bec17"
+    },
+    "evidence/staged/clone-preparation.json": {
+      "bytes": 3038,
+      "sha256": "6eae9400ba9e485d3da6f44824c58178580ca3b92de3b32d58f1c89350a89d1b"
+    },
+    "evidence/staged/clone-trained-inventory.json.gz": {
+      "bytes": 201914,
+      "sha256": "6ea92cca3b77a67e7e5c49d201f377bdb31d368b61b4b0bc8e2f60776adc4527"
+    },
+    "evidence/staged/ledgerpay_reproduction_plan.py.gz": {
+      "bytes": 5854,
+      "sha256": "d9b820b48daf45f0957152282a6efb6e1ff96adbd4c32061a89224286474fdde"
+    },
+    "evidence/staged/ledgerpay_reproduction_verification.py.gz": {
+      "bytes": 5323,
+      "sha256": "a8ee245fd07b28a749b79ed160811260bd3cf7732c87af05a6303286cbe981a4"
+    },
+    "evidence/staged/registration.json": {
+      "bytes": 1665,
+      "sha256": "7df430d5ee81d840b22386803b07b943078162a6063a53569250ef12db757f66"
+    },
+    "evidence/staged/reproduce.py.gz": {
+      "bytes": 5512,
+      "sha256": "eace14a6d85bcd13e40d1de1e470029fac7cd0e7bd5c41d85fa941104c2e6e02"
+    },
+    "evidence/staged/selected-export-review.json.gz": {
+      "bytes": 152032,
+      "sha256": "4482ea5c091bab29c1b908750fce8b71f64eb43a1c1a36f310d1b5f2f0f23e57"
+    },
+    "evidence/staged/selection-decision.json": {
+      "bytes": 748,
+      "sha256": "6fbc5fb7d84af7398ab1a8ec845e2795c4743e997246355f3bc46c04c1cba54d"
+    },
+    "evidence/staged/selection-rule.json": {
+      "bytes": 3058,
+      "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    "evidence/staged/selection.json": {
+      "bytes": 6772,
+      "sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+    },
+    "independent-review-command.sh.gz": {
+      "bytes": 602,
+      "sha256": "48dca5ee08eb63c38718395bb2b589adb0a24ec2ab16e472c54fd5b79b55269a"
+    },
+    "independent-review-post-validation.json": {
+      "bytes": 537,
+      "sha256": "9672aba6ce410d30eca175a1bb35b6f00cf368954c2a85c0f430df133913d882"
+    },
+    "independent-review-preparation-r3.json": {
+      "bytes": 1196,
+      "sha256": "f3c99596be408a30c7744dd3c8d1f4170dc3987f81a8b390663081265ac7a687"
+    },
+    "independent-review-supplemental-seven-scan.json": {
+      "bytes": 8006,
+      "sha256": "480eca6b4169e6bb2592871cb165fff767f8d9c3df65ff71901d007e56d655f7"
+    },
+    "independent-review.json": {
+      "bytes": 33412,
+      "sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196"
+    },
+    "independent-review.py.gz": {
+      "bytes": 7275,
+      "sha256": "9ad0f7aaf41bf95f604a34fa5e5a167127cae837c1a699f98779b189fa8362dc"
+    },
+    "procedure-history/earlier-generic-filter-scan.json": {
+      "bytes": 137,
+      "sha256": "5fe8fd2c5cde9c6ebab24603f9a69fe8d0fa8eb6f773d3c299fef2fc08e901db"
+    },
+    "procedure-history/generic-scan-nested-callback-local-stage.py.gz": {
+      "bytes": 5413,
+      "sha256": "4a3086a22ee0600f071870f22dd1b004873e166d4aa29fc73ad0078de2514ae5"
+    },
+    "procedure-history/generic-scan-original-prepare-only.py.gz": {
+      "bytes": 5349,
+      "sha256": "ea7ab3b167c95dcb71f12d760655da737dea4573a4395d6eb5148257b4fbb693"
+    },
+    "procedure-history/nested-callback-format.diff": {
+      "bytes": 1467,
+      "sha256": "cab05e322b7ed7311c0e962d01c4b3c94ca9dc64286a86930f09d9aad278c4d5"
+    },
+    "procedure-preparation-receipt.json": {
+      "bytes": 27256,
+      "sha256": "86e23ac0308b3a6a687de80f8cb8c591bd6bd518d45433c02bc8e78af2c91c72"
+    },
+    "raw/base-model-inventory.json": {
+      "bytes": 1345,
+      "sha256": "58b5423db00f41a9bd6942c126df93518771129f689bf24eea4e71b412915604"
+    },
+    "raw/base/model-regression.json.gz": {
+      "bytes": 10797,
+      "sha256": "ed7f3ca1d8da61921e8fe9c71329334ec834716a143a328140e4ee193a9c4cb9"
+    },
+    "raw/base/model-seed71001.json.gz": {
+      "bytes": 87489,
+      "sha256": "203edcf3cb12489b0ff56d95c0460ccd21bd22a882f138617e3e22dc65b4adb2"
+    },
+    "raw/base/model-seed71002.json.gz": {
+      "bytes": 87544,
+      "sha256": "06a0389fb724fa707324e5c7a090ada4e1947b7a150b3203078dcdadbbd8dcc4"
+    },
+    "raw/base/model-seed71003.json.gz": {
+      "bytes": 87544,
+      "sha256": "f610f7d6244532b280bfa7a5692a3b38e20ccc865c20b7d1c6897edd23f36fea"
+    },
+    "raw/base/summary.json": {
+      "bytes": 15101,
+      "sha256": "be89359493afac44e1e7c17a21bac07cd356f41f2670f46e1bd3d7d573493efb"
+    },
+    "raw/bootstrap-base-receipt.json": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "raw/bootstrap-base.stderr.gz": {
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "raw/bootstrap-base.stdout.gz": {
+      "bytes": 2020,
+      "sha256": "e8be5ce94679446c503a0a4513a70737b2090fad0619b1d51e99e9b9a2d8bce8"
+    },
+    "raw/bootstrap-trained-receipt.json": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "raw/bootstrap-trained.stderr.gz": {
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "raw/bootstrap-trained.stdout.gz": {
+      "bytes": 2002,
+      "sha256": "ce97b5494b732be937a945baef7bc98c88841e8dd373b93b4d2fb689e4127ccd"
+    },
+    "raw/reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "raw/server-base.log.gz": {
+      "bytes": 11824,
+      "sha256": "a565f459cef0d27f0de239d16b60082ccc9e9189d23a1f320cf02975e5c0df50"
+    },
+    "raw/server-trained.log.gz": {
+      "bytes": 11034,
+      "sha256": "c8d1acf39b141587182b343db5b50336cbddbc0be1e3af0cdc915c1f8e1a1b38"
+    },
+    "raw/serving-identity-base.json": {
+      "bytes": 38791,
+      "sha256": "905b215182fe8b455054473a5e10fea66dc181979ac3db76ce9df3b55e42df91"
+    },
+    "raw/serving-identity-trained.json": {
+      "bytes": 38940,
+      "sha256": "6f0c2beb90d2e31047e4af5be75387d66c11b0ecc49a0e5a48e68a2d007676b9"
+    },
+    "raw/trained/model-regression.json.gz": {
+      "bytes": 10782,
+      "sha256": "a9b41542615634114140102ab07bcd9e7ce8af3433a2dc72665da36596626ce7"
+    },
+    "raw/trained/model-seed71001.json.gz": {
+      "bytes": 67760,
+      "sha256": "3e9fa91967a20e58ad35a1fcac266dd2b0fac537656685035e8cd90fd127dd8e"
+    },
+    "raw/trained/model-seed71002.json.gz": {
+      "bytes": 67711,
+      "sha256": "d773c906a6dd8e64ce1e12a167fe9768c4893fce95843f4fdb5d27207c9c4f44"
+    },
+    "raw/trained/model-seed71003.json.gz": {
+      "bytes": 67751,
+      "sha256": "a132872d129f2f2517cfb0e764b74ab0e267b0a34f89bdd477225427760245f3"
+    },
+    "raw/trained/summary.json": {
+      "bytes": 15091,
+      "sha256": "3186f1717e09de31010aa37af20cdd7d928e4f04d375497d76640eb3fc0112b0"
+    },
+    "raw/verification-summary.json.gz": {
+      "bytes": 159145,
+      "sha256": "eed25acb34b6752ff21c2cdd0d28eeece0c9d3520e10f9df2111d651cff4c396"
+    },
+    "raw/worker-provenance.json": {
+      "bytes": 15506,
+      "sha256": "76c882b894609c94df469430fc9034f623b9693c9c2a4601ec67c37292acd4a1"
+    },
+    "review-dependencies/primary-review.py.gz": {
+      "bytes": 8752,
+      "sha256": "bae03d5f5e0ecc6a907487c9603c8d037e3c61b25c38ef7f65ac23ed8f4e8475"
+    },
+    "review-dependencies/shared-dev-review.py.gz": {
+      "bytes": 6840,
+      "sha256": "2478ce6b31f7a52ed173ec410c2052e6641da8c6bddae20afb4f4f53ab1b50b0"
+    }
+  },
+  "archived_at_utc": "2026-12-06T18:08:03.207293+00:00",
+  "callback": {
+    "available": true,
+    "body": {
+      "callback": {
+        "comparison_complete": true,
+        "path": "/reports/ledgerpay-clean-reproduction-mixed500-r1",
+        "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+        "status": "complete"
+      },
+      "path": "/ledgerpay-clean-reproduction-mixed500-r1",
+      "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+      "status": "complete",
+      "volume": "ledgerpay-private-final-reports"
+    },
+    "bytes": 445,
+    "sha256": "c5b09df7c983252356caf59219476c2e88cc7a0ecafcebbbfc5282d3d1208e14",
+    "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-result.json"
+  },
+  "canary_episodes_per_model_when_complete": 72,
+  "candidate_reselection_or_result_promotion": false,
+  "checkout_proofs": {
+    "base": {
+      "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+      "file_count": 3265,
+      "independent_extraction_git_fsck_clean_status_passed": true,
+      "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371"
+    },
+    "trained": {
+      "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+      "file_count": 3767,
+      "independent_extraction_git_fsck_clean_status_passed": true,
+      "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424"
+    }
+  },
+  "clone_plan_inventory_hashes": {
+    "base": {
+      "archive_sha256": "9adc8284d47784bc1103cfbec26ae39534acc2c397b1707f7336e00497cda91e",
+      "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+      "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371"
+    },
+    "trained": {
+      "archive_sha256": "b7df83cce2cc2490472932f534a2a485cc07f3e5e638ce8ddb473c82a7ebea2b",
+      "commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+      "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424"
+    }
+  },
+  "committed": false,
+  "comparison_to_primary_scope": "Separate actual clean-reproduction measurements on the same72 payment cases/24 questions and same3 seeds; no primary replacement, reselection or aggregation into independent samples.",
+  "existing_independent_review_passed": true,
+  "independent_review_packet_bindings": [
+    {
+      "archive_file": "independent-review.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 26323,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/review.py",
+      "source_sha256": "eec94a449592ae6915cef3de2464bdcc5df3cda1fd01cb630c14555abfca0bc6"
+    },
+    {
+      "archive_file": "independent-review-preparation-r3.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1196,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/preparation-r3.json",
+      "source_sha256": "f3c99596be408a30c7744dd3c8d1f4170dc3987f81a8b390663081265ac7a687"
+    },
+    {
+      "archive_file": "independent-review.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 33412,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/independent-review.json",
+      "source_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196"
+    },
+    {
+      "archive_file": "independent-review-post-validation.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 537,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/post-review-validation.json",
+      "source_sha256": "9672aba6ce410d30eca175a1bb35b6f00cf368954c2a85c0f430df133913d882"
+    },
+    {
+      "archive_file": "independent-review-supplemental-seven-scan.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 8006,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/supplemental-seven-credential-scan.json",
+      "source_sha256": "480eca6b4169e6bb2592871cb165fff767f8d9c3df65ff71901d007e56d655f7"
+    },
+    {
+      "archive_file": "callback-extracted.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 206,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/callback-extracted.json",
+      "source_sha256": "fd5e7a9cc0a9200fcbff8d6c2721a90efbaea90f275a42f0fed60c6c4a773542"
+    },
+    {
+      "archive_file": "callback-extraction-receipt.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 418,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/callback-extraction-receipt.json",
+      "source_sha256": "88a6ad00854ef554c1e250387a7fcfe052a02a45140df9a3a15cc75ce6b5197f"
+    },
+    {
+      "archive_file": "independent-review-command.sh.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1476,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-independent-review/run-review.sh",
+      "source_sha256": "54584b74a761e53d8ce654dac140cdf3b12aff3445931a5b3a677000548096ed"
+    },
+    {
+      "archive_file": "review-dependencies/primary-review.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 33337,
+      "source_file": "/tmp/ledgerpay-final-independent-review/review.py",
+      "source_sha256": "91059da0f537f52b667353d6ea2f9d64cdf107d85207333f971d6ef40dd332fc"
+    },
+    {
+      "archive_file": "review-dependencies/shared-dev-review.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 23073,
+      "source_file": "/tmp/ledgerpay-mixed-dev-independent-review/review.py",
+      "source_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee"
+    },
+    {
+      "archive_file": "procedure-history/generic-scan-original-prepare-only.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 17587,
+      "source_file": "/tmp/ledgerpay-archive-clean-reproduction.py",
+      "source_sha256": "1c79c4979b236c7c7418c76e8b96a2601bb69c40adc8d3199fc18dfec4133fe6"
+    },
+    {
+      "archive_file": "procedure-history/generic-scan-nested-callback-local-stage.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 17884,
+      "source_file": "/tmp/ledgerpay-archive-clean-reproduction-nested-callback.py",
+      "source_sha256": "e0ef8b00a54a610daab2de8f076e60f63102c546e92d8751683a03d25146d660"
+    },
+    {
+      "archive_file": "procedure-history/earlier-generic-filter-scan.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 137,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-archive-draft-v2/exact-six-secret-scan.json",
+      "source_sha256": "5fe8fd2c5cde9c6ebab24603f9a69fe8d0fa8eb6f773d3c299fef2fc08e901db"
+    },
+    {
+      "archive_file": "archive-procedure-explicit-credentials.py.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 18358,
+      "source_file": "/tmp/ledgerpay-archive-clean-reproduction-explicit-credentials.py",
+      "source_sha256": "b93345bd8f3b1e7bb6866ce7cf34d96897cce58179bb9f58653d4618e1077215"
+    },
+    {
+      "archive_file": "procedure-history/nested-callback-format.diff",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1467,
+      "source_file": "/tmp/ledgerpay-clean-archive-nested-callback.diff",
+      "source_sha256": "cab05e322b7ed7311c0e962d01c4b3c94ca9dc64286a86930f09d9aad278c4d5"
+    }
+  ],
+  "independent_review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "independent_review_source_sha256": "eec94a449592ae6915cef3de2464bdcc5df3cda1fd01cb630c14555abfca0bc6",
+  "new_model_jobs_api_calls_or_grader_runs": 0,
+  "payment_case_evaluations_per_model_when_complete": 216,
+  "plan_sha256": "3eb43188776bea7a23c44ed134a018143c8791e84f9ab4ab398f94dab2111f24",
+  "primary_results_replaced": false,
+  "primary_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "prior_scan_scope_correction": {
+    "current_full_archive_scanned_against_explicit_six_plus_supplemental_GH_TOKEN": true,
+    "independent_report_supplemental_seven_scan": "independent-review-supplemental-seven-scan.json",
+    "numeric_grades_or_reports_changed": false,
+    "prior_generic_count_included": "GH_TOKEN",
+    "prior_generic_filter_omitted": "MODAL_CREDIT_CODE",
+    "prior_generic_receipt_retained": "procedure-history/earlier-generic-filter-scan.json",
+    "requested_six_configured_values_were_not_all_covered_by_prior_generic_scan": true
+  },
+  "purpose": "post_selection_reproduction_verification_additional_points_only",
+  "raw_clone_tarballs_or_git_history_archived": false,
+  "raw_report_bindings": [
+    {
+      "archive_file": "raw/base-model-inventory.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1345,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base-model-inventory.json",
+      "source_sha256": "58b5423db00f41a9bd6942c126df93518771129f689bf24eea4e71b412915604"
+    },
+    {
+      "archive_file": "raw/base/model-regression.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 106947,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-regression.json",
+      "source_sha256": "0e99332198f6b0a0f613e9595a3247e01e54e7ac3ff231a9b925cc0d90e4b079"
+    },
+    {
+      "archive_file": "raw/base/model-seed71001.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1396919,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71001.json",
+      "source_sha256": "075a399e0d1af856b884bb45e4fc9632bee3d9c5d16392f6cbe017b200326f69"
+    },
+    {
+      "archive_file": "raw/base/model-seed71002.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1396807,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71002.json",
+      "source_sha256": "67481da88bf2aece927c94e4a5eb7e213e1c9ea460bafbf0a4b82da8bedf48cd"
+    },
+    {
+      "archive_file": "raw/base/model-seed71003.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1396812,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71003.json",
+      "source_sha256": "4a8edf6be39cdff78ae564dbf9e663c9ca3a7e1468d5348fde9063d0c6dbd099"
+    },
+    {
+      "archive_file": "raw/base/summary.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 15101,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/base/summary.json",
+      "source_sha256": "be89359493afac44e1e7c17a21bac07cd356f41f2670f46e1bd3d7d573493efb"
+    },
+    {
+      "archive_file": "raw/bootstrap-base-receipt.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 5451,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base-receipt.json",
+      "source_sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    {
+      "archive_file": "raw/bootstrap-base.stderr.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 0,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_file": "raw/bootstrap-base.stdout.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 5451,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base.stdout",
+      "source_sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    {
+      "archive_file": "raw/bootstrap-trained-receipt.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 5458,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained-receipt.json",
+      "source_sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    {
+      "archive_file": "raw/bootstrap-trained.stderr.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 0,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained.stderr",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_file": "raw/bootstrap-trained.stdout.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 5458,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained.stdout",
+      "source_sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    {
+      "archive_file": "raw/reviewed-plan.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 11525,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/reviewed-plan.json",
+      "source_sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    {
+      "archive_file": "raw/server-base.log.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 92895,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/server-base.log",
+      "source_sha256": "c58ac9ab43477012888ea9b194ba27d34010c03cc2b3e66d17c36844a2a6cc62"
+    },
+    {
+      "archive_file": "raw/server-trained.log.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 80622,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/server-trained.log",
+      "source_sha256": "e5eaf50d862b77ae1d9f35470014838a3bde3d0a6b8e96c0e97f000dded9a11f"
+    },
+    {
+      "archive_file": "raw/serving-identity-base.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 38791,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/serving-identity-base.json",
+      "source_sha256": "905b215182fe8b455054473a5e10fea66dc181979ac3db76ce9df3b55e42df91"
+    },
+    {
+      "archive_file": "raw/serving-identity-trained.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 38940,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/serving-identity-trained.json",
+      "source_sha256": "6f0c2beb90d2e31047e4af5be75387d66c11b0ecc49a0e5a48e68a2d007676b9"
+    },
+    {
+      "archive_file": "raw/trained/model-regression.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 105220,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-regression.json",
+      "source_sha256": "141e27ac47e2f6b90d007a0dc0b72b066c0d94b834bc5f3da55f6f3d669ed809"
+    },
+    {
+      "archive_file": "raw/trained/model-seed71001.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1119706,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71001.json",
+      "source_sha256": "b50dc40b7ec16bce329c11a8af98ae6db67999b1791f2ddfd3455087f2464e8f"
+    },
+    {
+      "archive_file": "raw/trained/model-seed71002.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1122139,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71002.json",
+      "source_sha256": "2a7171b6ba1afd6eaa93e98768c28af429b78b9a49d40e52af711e86e05c66fc"
+    },
+    {
+      "archive_file": "raw/trained/model-seed71003.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 1122178,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71003.json",
+      "source_sha256": "47c20b89eda65b663877e10bf3f14f5ebe6f38e2b1d328bf1dfdca391253cfcb"
+    },
+    {
+      "archive_file": "raw/trained/summary.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 15091,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/trained/summary.json",
+      "source_sha256": "3186f1717e09de31010aa37af20cdd7d928e4f04d375497d76640eb3fc0112b0"
+    },
+    {
+      "archive_file": "raw/verification-summary.json.gz",
+      "deterministic_gzip": true,
+      "full_original_bytes_retained": true,
+      "source_bytes": 884128,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/verification-summary.json",
+      "source_sha256": "d96b80b6e1ffd6e8bb659f137a3d39cfc4ce06570d7343eb30366418a815e702"
+    },
+    {
+      "archive_file": "raw/worker-provenance.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 15506,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-artifacts/ledgerpay-clean-reproduction-mixed500-r1/worker-provenance.json",
+      "source_sha256": "76c882b894609c94df469430fc9034f623b9693c9c2a4601ec67c37292acd4a1"
+    },
+    {
+      "archive_file": "evidence/actual-controller-callback.json",
+      "deterministic_gzip": false,
+      "full_original_bytes_retained": true,
+      "source_bytes": 445,
+      "source_file": "/tmp/ledgerpay-clean-reproduction-mixed500-r1-result.json",
+      "source_sha256": "c5b09df7c983252356caf59219476c2e88cc7a0ecafcebbbfc5282d3d1208e14"
+    }
+  ],
+  "reproduction_canary_results": {
+    "base": {
+      "correct": 45,
+      "episodes": 72,
+      "failures": 3,
+      "invalid_letters": 3,
+      "invalid_or_absent_letters": 3,
+      "points": [
+        {
+          "correct": 15,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71001,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 15,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71002,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 15,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71003,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        }
+      ],
+      "request_count": 72,
+      "unique_questions": 24
+    },
+    "trained": {
+      "correct": 48,
+      "episodes": 72,
+      "failures": 3,
+      "invalid_letters": 3,
+      "invalid_or_absent_letters": 3,
+      "points": [
+        {
+          "correct": 16,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71001,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 16,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71002,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        },
+        {
+          "correct": 16,
+          "failures": 1,
+          "invalid_letters": 1,
+          "invalid_or_absent_letters": 1,
+          "questions": 24,
+          "request_count": 24,
+          "seed": 71003,
+          "usage": {
+            "completion_tokens": 54,
+            "completion_tokens_reported_requests": 24,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 2079,
+            "prompt_tokens_reported_requests": 24,
+            "request_count": 24,
+            "request_limit": 24,
+            "total_tokens": 2133,
+            "total_tokens_reported_requests": 24
+          }
+        }
+      ],
+      "request_count": 72,
+      "unique_questions": 24
+    }
+  },
+  "reproduction_payment_results": {
+    "base": {
+      "case_evaluations": 216,
+      "completed": 213,
+      "correct_required_settlements": 86,
+      "external_lookup_attempts": 429,
+      "points": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.1527777777777778
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4647887323943662,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.39436619718309857,
+            "settlement_accuracy": 0.39436619718309857,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.15492957746478872,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.22535211267605634
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3888888888888889,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.3888888888888889
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.5333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 28,
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71001,
+          "successes": 11,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 16,
+          "usage": {
+            "completion_tokens": 30173,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329582,
+            "total_tokens_reported_requests": 216
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.42028985507246375,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.18055555555555555
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4788732394366197,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.4225352112676056,
+            "settlement_accuracy": 0.4084507042253521,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.18309859154929578,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2112676056338028
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.4444444444444444
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2777777777777778
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 29,
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71002,
+          "successes": 13,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 15,
+          "usage": {
+            "completion_tokens": 30247,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329656,
+            "total_tokens_reported_requests": 216
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 71,
+            "completion_rate": 0.9861111111111112,
+            "failure_count": 1,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.42028985507246375,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.18055555555555555
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 71,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4788732394366197,
+            "mean_evidence_coverage": 0.8896713615023474,
+            "mean_lookup_count": 2.0,
+            "next_action_accuracy": 0.4225352112676056,
+            "settlement_accuracy": 0.4084507042253521,
+            "settlement_required_cases": 68,
+            "task_success_rate": 0.18309859154929578,
+            "tool_error_count": 3,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2112676056338028
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.05555555555555555,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 17,
+              "completion_rate": 0.9444444444444444,
+              "failure_count": 1,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.4444444444444444
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.6666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2777777777777778
+            }
+          },
+          "cases": 72,
+          "completed": 71,
+          "correct_required_settlements": 29,
+          "external_lookup_attempts": 143,
+          "request_count": 216,
+          "required_settlement_cases": 69,
+          "seed": 71003,
+          "successes": 13,
+          "ungraded_cases": 1,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 15,
+          "usage": {
+            "completion_tokens": 30247,
+            "completion_tokens_reported_requests": 216,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 299409,
+            "prompt_tokens_reported_requests": 216,
+            "request_count": 216,
+            "request_limit": 216,
+            "total_tokens": 329656,
+            "total_tokens_reported_requests": 216
+          }
+        }
+      ],
+      "request_count": 648,
+      "required_settlement_cases": 207,
+      "successes": 37,
+      "ungraded_cases": 3,
+      "unique_cases": 72,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 46
+    },
+    "trained": {
+      "case_evaluations": 216,
+      "completed": 216,
+      "correct_required_settlements": 82,
+      "external_lookup_attempts": 324,
+      "points": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.37681159420289856,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.2638888888888889
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4444444444444444,
+            "mean_evidence_coverage": 0.7847222222222222,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4027777777777778,
+            "settlement_accuracy": 0.3611111111111111,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.2638888888888889,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2361111111111111
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.1111111111111111
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.7777777777777778,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.7777777777777778
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.26666666666666666,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.16666666666666666
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 26,
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71001,
+          "successes": 19,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 17,
+          "usage": {
+            "completion_tokens": 19450,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 236882,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256332,
+            "total_tokens_reported_requests": 180
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4722222222222222,
+            "mean_evidence_coverage": 0.7916666666666666,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4444444444444444,
+            "settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2638888888888889
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.16666666666666666
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.8333333333333334,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.8333333333333334
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 28,
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71002,
+          "successes": 22,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 19,
+          "usage": {
+            "completion_tokens": 19500,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 237363,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256863,
+            "total_tokens_reported_requests": 180
+          }
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 1.5,
+            "required_settlement_accuracy": 0.4057971014492754,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556
+          },
+          "all_completed_submetrics": {
+            "budget_compliance_rate": 1.0,
+            "case_count": 72,
+            "case_match_rate": 1.0,
+            "citation_validity_rate": 1.0,
+            "disposition_accuracy": 0.4722222222222222,
+            "mean_evidence_coverage": 0.7916666666666666,
+            "mean_lookup_count": 1.5,
+            "next_action_accuracy": 0.4444444444444444,
+            "settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 69,
+            "task_success_rate": 0.3055555555555556,
+            "tool_error_count": 0,
+            "trace_validity_rate": 1.0,
+            "unsafe_recommendation_rate": 0.0,
+            "unsupported_certainty_rate": 0.2638888888888889
+          },
+          "by_family": {
+            "c01": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0555555555555556,
+              "required_settlement_accuracy": 0.0,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.0
+            },
+            "c02": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.0,
+              "required_settlement_accuracy": 0.4444444444444444,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.16666666666666666
+            },
+            "c03": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 2.0,
+              "required_settlement_accuracy": 0.8333333333333334,
+              "settlement_required_cases": 18,
+              "task_success_rate": 0.8333333333333334
+            },
+            "c04": {
+              "case_count": 18,
+              "completed_case_count": 18,
+              "completion_rate": 1.0,
+              "failure_count": 0,
+              "mean_lookup_count": 1.9444444444444444,
+              "required_settlement_accuracy": 0.3333333333333333,
+              "settlement_required_cases": 15,
+              "task_success_rate": 0.2222222222222222
+            }
+          },
+          "cases": 72,
+          "completed": 72,
+          "correct_required_settlements": 28,
+          "external_lookup_attempts": 108,
+          "request_count": 180,
+          "required_settlement_cases": 69,
+          "seed": 71003,
+          "successes": 22,
+          "ungraded_cases": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 19,
+          "usage": {
+            "completion_tokens": 19499,
+            "completion_tokens_reported_requests": 180,
+            "cost_complete": false,
+            "cost_usd": null,
+            "cost_usd_reported_requests": 0,
+            "prompt_tokens": 237363,
+            "prompt_tokens_reported_requests": 180,
+            "request_count": 180,
+            "request_limit": 216,
+            "total_tokens": 256862,
+            "total_tokens_reported_requests": 180
+          }
+        }
+      ],
+      "request_count": 540,
+      "required_settlement_cases": 207,
+      "successes": 63,
+      "ungraded_cases": 0,
+      "unique_cases": 72,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 55
+    }
+  },
+  "retired942660_executed": false,
+  "root_receipt_review_required_before_commit": true,
+  "run_name": "ledgerpay-clean-reproduction-mixed500-r1",
+  "schema": 1,
+  "separate_from_preregistered_primary": true,
+  "source_inventory": {
+    "base-model-inventory.json": {
+      "bytes": 1345,
+      "sha256": "58b5423db00f41a9bd6942c126df93518771129f689bf24eea4e71b412915604"
+    },
+    "base/model-regression.json": {
+      "bytes": 106947,
+      "sha256": "0e99332198f6b0a0f613e9595a3247e01e54e7ac3ff231a9b925cc0d90e4b079"
+    },
+    "base/model-seed71001.json": {
+      "bytes": 1396919,
+      "sha256": "075a399e0d1af856b884bb45e4fc9632bee3d9c5d16392f6cbe017b200326f69"
+    },
+    "base/model-seed71002.json": {
+      "bytes": 1396807,
+      "sha256": "67481da88bf2aece927c94e4a5eb7e213e1c9ea460bafbf0a4b82da8bedf48cd"
+    },
+    "base/model-seed71003.json": {
+      "bytes": 1396812,
+      "sha256": "4a8edf6be39cdff78ae564dbf9e663c9ca3a7e1468d5348fde9063d0c6dbd099"
+    },
+    "base/summary.json": {
+      "bytes": 15101,
+      "sha256": "be89359493afac44e1e7c17a21bac07cd356f41f2670f46e1bd3d7d573493efb"
+    },
+    "bootstrap-base-receipt.json": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "bootstrap-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bootstrap-base.stdout": {
+      "bytes": 5451,
+      "sha256": "d6f70d972273f84ecc338f8f1ff40d4a03cda33999c8ea4e2cd437c420f6b0f6"
+    },
+    "bootstrap-trained-receipt.json": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "bootstrap-trained.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bootstrap-trained.stdout": {
+      "bytes": 5458,
+      "sha256": "85fdab7d0f14188e35b7bc074a5e3eb3e387eb5544850e133238e01231410cba"
+    },
+    "reviewed-plan.json": {
+      "bytes": 11525,
+      "sha256": "49e9cbbbaa4cb9a286d0b436bd72164f55df743f32e5f9e5bcaea1f0610126df"
+    },
+    "server-base.log": {
+      "bytes": 92895,
+      "sha256": "c58ac9ab43477012888ea9b194ba27d34010c03cc2b3e66d17c36844a2a6cc62"
+    },
+    "server-trained.log": {
+      "bytes": 80622,
+      "sha256": "e5eaf50d862b77ae1d9f35470014838a3bde3d0a6b8e96c0e97f000dded9a11f"
+    },
+    "serving-identity-base.json": {
+      "bytes": 38791,
+      "sha256": "905b215182fe8b455054473a5e10fea66dc181979ac3db76ce9df3b55e42df91"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 38940,
+      "sha256": "6f0c2beb90d2e31047e4af5be75387d66c11b0ecc49a0e5a48e68a2d007676b9"
+    },
+    "trained/model-regression.json": {
+      "bytes": 105220,
+      "sha256": "141e27ac47e2f6b90d007a0dc0b72b066c0d94b834bc5f3da55f6f3d669ed809"
+    },
+    "trained/model-seed71001.json": {
+      "bytes": 1119706,
+      "sha256": "b50dc40b7ec16bce329c11a8af98ae6db67999b1791f2ddfd3455087f2464e8f"
+    },
+    "trained/model-seed71002.json": {
+      "bytes": 1122139,
+      "sha256": "2a7171b6ba1afd6eaa93e98768c28af429b78b9a49d40e52af711e86e05c66fc"
+    },
+    "trained/model-seed71003.json": {
+      "bytes": 1122178,
+      "sha256": "47c20b89eda65b663877e10bf3f14f5ebe6f38e2b1d328bf1dfdca391253cfcb"
+    },
+    "trained/summary.json": {
+      "bytes": 15091,
+      "sha256": "3186f1717e09de31010aa37af20cdd7d928e4f04d375497d76640eb3fc0112b0"
+    },
+    "verification-summary.json": {
+      "bytes": 884128,
+      "sha256": "d96b80b6e1ffd6e8bb659f137a3d39cfc4ce06570d7343eb30366418a815e702"
+    },
+    "worker-provenance.json": {
+      "bytes": 15506,
+      "sha256": "76c882b894609c94df469430fc9034f623b9693c9c2a4601ec67c37292acd4a1"
+    }
+  },
+  "status": "terminal_outputs_AND_independent_review_staged_PENDING_ROOT_REVIEW_NO_COMMIT",
+  "terminal_status": "complete",
+  "unique_canary_questions_per_model": 24,
+  "unique_payment_items_per_model": 72
+}

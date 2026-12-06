@@ -1,0 +1,88 @@
+{
+  "base": {
+    "archive": {
+      "bytes": 51993181,
+      "path": "/tmp/ledgerpay-reproduction-verification-stage-r1/clone-base.tar.gz",
+      "sha256": "9adc8284d47784bc1103cfbec26ae39534acc2c397b1707f7336e00497cda91e"
+    },
+    "clean_status": true,
+    "clone_path": "/tmp/ledgerpay-reproduction-clean-clone-base-r1",
+    "file_count": 3265,
+    "inventory_sha256": "681eb530807411ff29e9bfac7022db1394c50e81051feebc66d867f28e729371",
+    "no_remotes_or_credentials_or_hooks": true,
+    "object_pattern_scan": {
+      "exact_runtime_secret_value_scan_not_performed": true,
+      "hits": [
+        {
+          "object": "99d3d5f974f354b974753b17eab67b42c382dd8b",
+          "pattern": "private_key",
+          "type": "blob"
+        }
+      ],
+      "nonsecret_baseline_fixture_exception": {
+        "object": "99d3d5f974f354b974753b17eab67b42c382dd8b",
+        "path": "packages/whitehalo/tests/test_tcp_transport.py",
+        "reason": "Tracked invalid PEM literal uses NOTAKEY0123 for TLS error redaction test; identical public baseline blob in both snapshots."
+      },
+      "object_count": 3553,
+      "patterns": [
+        "provider_key",
+        "hf_token",
+        "github_token",
+        "private_key",
+        "aws_key"
+      ],
+      "unexplained_hits": 0
+    },
+    "shallow_commit_count": 1,
+    "source_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+    "symlinks": {
+      ".agents/skills": "../skills",
+      ".claude/skills": "../skills"
+    },
+    "uncompressed_bytes": 77077708
+  },
+  "trained": {
+    "archive": {
+      "bytes": 58412317,
+      "path": "/tmp/ledgerpay-reproduction-verification-stage-r1/clone-trained.tar.gz",
+      "sha256": "b7df83cce2cc2490472932f534a2a485cc07f3e5e638ce8ddb473c82a7ebea2b"
+    },
+    "clean_status": true,
+    "clone_path": "/tmp/ledgerpay-reproduction-clean-clone-trained-r1",
+    "file_count": 3767,
+    "inventory_sha256": "cf8692f2c44a933f75c3cf5f26a99171d81accf38c10ffa325b76f9839694424",
+    "no_remotes_or_credentials_or_hooks": true,
+    "object_pattern_scan": {
+      "exact_runtime_secret_value_scan_not_performed": true,
+      "hits": [
+        {
+          "object": "99d3d5f974f354b974753b17eab67b42c382dd8b",
+          "pattern": "private_key",
+          "type": "blob"
+        }
+      ],
+      "nonsecret_baseline_fixture_exception": {
+        "object": "99d3d5f974f354b974753b17eab67b42c382dd8b",
+        "path": "packages/whitehalo/tests/test_tcp_transport.py",
+        "reason": "Tracked invalid PEM literal uses NOTAKEY0123 for TLS error redaction test; identical public baseline blob in both snapshots."
+      },
+      "object_count": 4088,
+      "patterns": [
+        "provider_key",
+        "hf_token",
+        "github_token",
+        "private_key",
+        "aws_key"
+      ],
+      "unexplained_hits": 0
+    },
+    "shallow_commit_count": 1,
+    "source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+    "symlinks": {
+      ".agents/skills": "../skills",
+      ".claude/skills": "../skills"
+    },
+    "uncompressed_bytes": 93422997
+  }
+}

@@ -1,0 +1,17 @@
+--- /tmp/ledgerpay-archive-clean-reproduction.py	2026-12-06 18:03:10.193991128 +0000
++++ /tmp/ledgerpay-archive-clean-reproduction-nested-callback.py	2026-12-06 18:05:34.426201341 +0000
+@@ -255,8 +255,12 @@
+     if callback is not None:
+         raw = load(callback)
+         result = json.loads(raw)
+-        if result.get("plan_sha256") != plan["sha256"] or result.get("status") != terminal_status or result.get("comparison_complete") != summary.get("comparison_complete"):
+-            raise ValueError("Callback differs from the terminal worker record")
++        body = result.get("callback", result)
++        if (not isinstance(body, dict) or result.get("plan_sha256") != plan["sha256"]
++                or result.get("status") != terminal_status or body.get("plan_sha256") != plan["sha256"]
++                or body.get("status") != terminal_status or body.get("comparison_complete") != summary.get("comparison_complete")):
++            raise ValueError("Outer and nested callbacks must match the terminal worker record")
++        capture(callback, output, "evidence/actual-controller-callback.json", records)
+         callback_receipt = {"available": True, "source_file": str(callback), "bytes": len(raw), "sha256": digest(raw), "body": result}
+     receipt = {"schema": 1, "status": "terminal_outputs_staged_PENDING_ROOT_REVIEW_NO_COMMIT",
+                "archived_at_utc": datetime.now(UTC).isoformat(), "run_name": RUN, "terminal_status": terminal_status,

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "purpose": "Verify the actual portable scoring command from clean base and submission checkouts after the primary paired final run.",
+  "selected_candidate": "ledgerpay-gemma-mixed-500",
+  "selection_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+  "selection_used_final_or_canary_results": false,
+  "recorded_before_primary_final_inference": true,
+  "base_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "submission_runtime_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+  "staged_archive_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+  "frozen_execution_protocol_sha256": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+  "execution": "One H200 node, base then trained, using the same immutable 72 cases at each of three seeds and the same 24-question canary at three seeds. Models and scoring source remain fixed.",
+  "maximum_actions_per_model": 720,
+  "maximum_actions_both_models": 1440,
+  "output_scope": "All additional scores, raw traces, timings, failures and server identities are retained as reproduction verification. They are not used to select a different checkpoint, tune training or replace the predefined primary three-pass result.",
+  "public_download_scope": "The private staged archive supplies the exact bytes for live scoring. Anonymous public download is checked only after participant-authorized publication; no public visibility change is authorized by this plan.",
+  "runtime_or_frozen_benchmark_changes": false,
+  "executed": false
+}

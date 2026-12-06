@@ -1,0 +1,1 @@
+bash /tmp/ledgerpay-modal-client.sh /local/ledgerpay-reproduction-verification-stage-r1/ledgerpay_reproduction_plan.py --submit --plan-file /local/ledgerpay-clean-reproduction-mixed500-r1-plan.json --expected-plan-sha 94266095106ace09e73e3cef45bfa76b2d17fcb1022e89f125f58ae7f708f3c3 --result-file /local/ledgerpay-clean-reproduction-mixed500-r1-result.json

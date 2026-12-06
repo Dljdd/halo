@@ -1,0 +1,16 @@
+{
+  "actual_primary_callback_ready": true,
+  "actual_source43_billing_and_six_sidecars_bound": true,
+  "api_calls": 0,
+  "controller_sha256": "bbb825339bfcc5a5682de1aacb5c39af8e245ba96d9af20e900a341d54b1fc28",
+  "model_calls": 0,
+  "modified_pricing_sidecar_rejected": true,
+  "network": "disabled",
+  "provider_jobs": 0,
+  "schema": 1,
+  "status": "passed",
+  "synthetic_pending_plan_gated_before_provider": true,
+  "unmatched_or_incomplete_callback_mutants_rejected": 14,
+  "valid_synthetic_callback_only_used_inside_unit_test": true,
+  "wrong_hash_and_pending_primary_rejected_before_provider": true
+}
