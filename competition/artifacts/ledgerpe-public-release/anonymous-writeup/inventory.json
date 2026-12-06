@@ -11,14 +11,14 @@
       "sha256": "69423a75977aff2e528dd5ea1eb0ccae492f1334ba1f4d17caec5d14f029fec9"
     },
     {
-      "path": "r1/files/.gitattributes",
-      "bytes": 1519,
-      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
-    },
-    {
       "path": "r1/files/README.md.gz",
       "bytes": 450,
       "sha256": "572008a8121a86b391524b95e03ba8c1b9727677bb64eec7a654736f42c5ad79"
+    },
+    {
+      "path": "r1/files/gitattributes.txt",
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
     },
     {
       "path": "r1/files/index.html.gz",
