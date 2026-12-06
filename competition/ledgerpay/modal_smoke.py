@@ -32,6 +32,8 @@ RESOURCE_PARAMETERS = (
     ("include_source", False),
     ("serialized", True),
 )
+
+
 BILLING_KEYS = frozenset(
     {
         "schema",
@@ -52,6 +54,89 @@ BILLING_KEYS = frozenset(
         "artifact_cleanup_planned_within_hours",
     }
 )
+
+
+def _failure_writer():
+    """Build a by-value diagnostics callback without capturing credential values."""
+
+    def persist_failure(run: Path, destination: Path, volume, exception: Exception) -> None:
+        """Persist only sanitized metadata and bounded log tails, then preserve the caller's failure."""
+        secrets = tuple(
+            value
+            for name in (
+                "HF_TOKEN",
+                "HUGGING_FACE_HUB_TOKEN",
+                "MODAL_TOKEN_ID",
+                "MODAL_TOKEN_SECRET",
+                "OPENROUTER_API_KEY",
+                "WHITECIRCLE_API_KEY",
+                "OPENAI_API_KEY",
+            )
+            if (value := os.environ.get(name))
+        )
+
+        def redact(text):
+            for secret in sorted(secrets, key=len, reverse=True):
+                text = text.replace(secret, "[REDACTED]")
+            text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+            text = re.sub(r"\x1b\][^\x07]*(?:\x07|\x1b\\)", "", text)
+            text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", text)
+            for secret in sorted(secrets, key=len, reverse=True):
+                text = text.replace(secret, "[REDACTED]")
+            text = re.sub(r"(?i)\bBearer\s+[^\s\"'<>]+", "Bearer [REDACTED]", text)
+            text = re.sub(r"(?i)(https?://[^\s\"'<>?]+)\?[^\s\"'<>]*", r"\1?[REDACTED]", text)
+            return re.sub(r"(?i)(https?://)[^/\s]+@", r"\1[REDACTED]@", text)
+
+        metadata = {"status": "failed", "training_verified": False, "worker_error_type": type(exception).__name__}
+        source = run / "metadata.json"
+        if source.is_file() and not source.is_symlink() and source.stat().st_size <= 65536:
+            try:
+                raw = json.loads(source.read_text())
+                if isinstance(raw, dict):
+                    metadata["runner"] = {
+                        key: redact(value[:256])
+                        for key, value in raw.items()
+                        if key in ("status", "error_type", "started_at", "finished_at") and isinstance(value, str)
+                    }
+                    metadata["preflight"] = (
+                        {
+                            key: {"passed": value.get("passed")}
+                            for key, value in raw.get("preflight", {}).items()
+                            if key in ("cuda", "capacity", "model_access", "dataset")
+                            and isinstance(value, dict)
+                            and type(value.get("passed")) is bool
+                        }
+                        if isinstance(raw.get("preflight"), dict)
+                        else {}
+                    )
+            except (OSError, ValueError):
+                metadata["runner_metadata_unreadable"] = True
+        files = {"metadata.json": redact(json.dumps(metadata, indent=2, sort_keys=True)) + "\n"}
+        for name in ("train.log", "resume.log"):
+            path = run / name
+            if not path.is_file() or path.is_symlink():
+                continue
+            with path.open("rb") as stream:
+                offset = max(0, path.stat().st_size - 384 * 1024)
+                stream.seek(offset)
+                data = stream.read(384 * 1024)
+            if offset:
+                data = data.split(b"\n", 1)[1] if b"\n" in data else b""
+            files[name] = (
+                redact(data.decode("utf-8", errors="replace"))
+                .encode()[-384 * 1024 :]
+                .decode("utf-8", errors="replace")
+            )
+            sys.stderr.write(f"Sanitized {name} tail:\n{files[name][-8192:]}\n")
+        failure = destination.with_name(destination.name + "-failure-artifacts")
+        failure.mkdir(parents=True)
+        for name, contents in files.items():
+            (failure / name).write_text(contents)
+        if sum(path.stat().st_size for path in failure.iterdir()) > 1024**2:
+            raise ValueError("Failure diagnostics exceed 1 MiB")
+        volume.commit()
+
+    return persist_failure
 
 
 def _utc_timestamp(value: str) -> datetime:
@@ -183,6 +268,8 @@ def modal_plan(
 
 
 def _make_worker(volume):
+    persist_failure = _failure_writer()
+
     # Serialize this closure by value; the full checkout is never a Modal source mount.
     def worker(plan: dict) -> dict:
         record = plan["billing_evidence"]
@@ -201,32 +288,44 @@ def _make_worker(volume):
         if shutil.disk_usage(scratch).free < plan["minimum_free_local_disk_gib"] * 1024**3:
             raise ValueError("Insufficient free ephemeral disk")
         destination = Path(plan["artifact_path"])
-        if destination.exists():
+        if destination.exists() or destination.with_name(destination.name + "-failure-artifacts").exists():
             raise ValueError("Artifact destination already exists; choose a fresh run name")
-        subprocess.run(
-            plan["command"],
-            cwd="/workspace",
-            env={**os.environ, **plan["environment"], "PYTHONDONTWRITEBYTECODE": "1"},
-            check=True,
-            timeout=1500,
-        )
-        release = scratch / plan["run_name"] / "complete-artifacts"
-        metadata = json.loads((release / "metadata.json").read_text())
-        if metadata.get("status") != "complete" or metadata.get("training_verified") is not True:
-            raise ValueError("Only verified completed artifacts may be persisted")
-        expected = {"checkpoint-2", "smoke.yaml", "train.log", "resume.log", "metadata.json"}
-        if {path.name for path in release.iterdir()} != expected:
-            raise ValueError("Completed artifact inventory differs from the runner contract")
-        if any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in release.rglob("*")):
-            raise ValueError("Completed artifacts must contain only regular files and directories")
-        plan_json = json.dumps(plan, indent=2, sort_keys=True) + "\n"
-        artifact_bytes = sum(path.stat().st_size for path in release.rglob("*") if path.is_file())
-        if artifact_bytes + len(plan_json.encode()) > plan["max_durable_artifact_bytes"]:
-            raise ValueError("Completed artifacts exceed the reviewed free-storage allowance; inspect job logs")
-        shutil.copytree(release, destination)
-        (destination / "modal-plan.json").write_text(plan_json)
-        volume.commit()
-        return {"training_verified": True, "volume": plan["volume"], "path": f"/{plan['run_name']}"}
+        created_destination = False
+        try:
+            subprocess.run(
+                plan["command"],
+                cwd="/workspace",
+                env={**os.environ, **plan["environment"], "PYTHONDONTWRITEBYTECODE": "1"},
+                check=True,
+                timeout=1500,
+            )
+            release = scratch / plan["run_name"] / "complete-artifacts"
+            metadata = json.loads((release / "metadata.json").read_text())
+            if metadata.get("status") != "complete" or metadata.get("training_verified") is not True:
+                raise ValueError("Only verified completed artifacts may be persisted")
+            expected = {"checkpoint-2", "smoke.yaml", "train.log", "resume.log", "metadata.json"}
+            if {path.name for path in release.iterdir()} != expected:
+                raise ValueError("Completed artifact inventory differs from the runner contract")
+            if any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in release.rglob("*")):
+                raise ValueError("Completed artifacts must contain only regular files and directories")
+            plan_json = json.dumps(plan, indent=2, sort_keys=True) + "\n"
+            artifact_bytes = sum(path.stat().st_size for path in release.rglob("*") if path.is_file())
+            if artifact_bytes + len(plan_json.encode()) > plan["max_durable_artifact_bytes"]:
+                raise ValueError("Completed artifacts exceed the reviewed free-storage allowance; inspect job logs")
+            destination.mkdir(parents=True)
+            created_destination = True
+            shutil.copytree(release, destination, dirs_exist_ok=True)
+            (destination / "modal-plan.json").write_text(plan_json)
+            volume.commit()
+            return {"training_verified": True, "volume": plan["volume"], "path": f"/{plan['run_name']}"}
+        except Exception as exc:
+            try:
+                if created_destination:
+                    shutil.rmtree(destination)
+                persist_failure(scratch / plan["run_name"], destination, volume, exc)
+            except Exception as diagnostic_error:
+                sys.stderr.write(f"Failure diagnostics unavailable: {type(diagnostic_error).__name__}\n")
+            raise RuntimeError("Smoke worker failed; inspect sanitized failure diagnostics") from None
 
     return worker
 

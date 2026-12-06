@@ -13,6 +13,7 @@ from unittest.mock import MagicMock, Mock, patch
 
 from competition.ledgerpay.modal_smoke import (
     RESOURCE_PARAMETERS,
+    _failure_writer,
     _make_worker,
     billing_evidence,
     main,
@@ -239,10 +240,13 @@ class ModalSmokeTests(unittest.TestCase):
             patch("competition.ledgerpay.modal_smoke.subprocess.run", side_effect=run) as child,
         ):
             if failure or extra or oversized:
-                with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                with self.assertRaises(RuntimeError):
                     _make_worker(volume)(plan)
-                volume.commit.assert_not_called()
+                volume.commit.assert_called_once_with()
                 self.assertFalse(destination.exists())
+                diagnostics = destination.with_name(destination.name + "-failure-artifacts")
+                self.assertEqual({"metadata.json"}, {path.name for path in diagnostics.iterdir()})
+                self.assertEqual("failed", json.loads((diagnostics / "metadata.json").read_text())["status"])
                 return
             result = _make_worker(volume)(plan)
         volume.commit.assert_called_once_with()
@@ -259,14 +263,103 @@ class ModalSmokeTests(unittest.TestCase):
     def test_worker_accepts_explicitly_unknown_credit_expiry(self):
         self._worker_run(unknown_expiry=True)
 
-    def test_failed_training_never_commits_artifacts(self):
+    def test_failed_training_commits_only_failure_diagnostics(self):
         self._worker_run(failure=True)
 
-    def test_unexpected_completed_inventory_never_commits_artifacts(self):
+    def test_unexpected_completed_inventory_commits_only_failure_diagnostics(self):
         self._worker_run(extra=True)
 
-    def test_oversized_artifacts_are_not_copied_or_committed(self):
+    def test_oversized_artifacts_are_not_copied_but_diagnostics_commit(self):
         self._worker_run(oversized=True)
+
+    def test_failure_diagnostics_redact_secrets_and_discard_unapproved_metadata(self):
+        run = self.root / "failed"
+        run.mkdir()
+        destination = self.root / "durable/run"
+        secrets = {
+            name: f"private-{name.lower()}-sentinel"
+            for name in (
+                "HF_TOKEN",
+                "MODAL_TOKEN_ID",
+                "MODAL_TOKEN_SECRET",
+                "OPENROUTER_API_KEY",
+                "WHITECIRCLE_API_KEY",
+            )
+        }
+        raw = {
+            "status": "failed",
+            "error_type": "CalledProcessError",
+            "started_at": "2026-12-06T00:00:00+00:00",
+            "environment": secrets,
+            "dataset": "forbidden-dataset-body",
+            "command": [secrets["HF_TOKEN"]],
+            "preflight": {"cuda": {"passed": False, "observed": secrets}},
+        }
+        (run / "metadata.json").write_text(json.dumps(raw))
+        text = "Traceback\nValueError: Unknown CLI override max_steps_bad\n" + "\n".join(secrets.values())
+        text += "\nAuthorization: Bearer unknown-header-value\nhttps://example.com/config?token=unknown-query-value\n"
+        text += "https://user:unknown-password@example.com/path\n"
+        colored = secrets["HF_TOKEN"][:8] + "\x1b[31m" + secrets["HF_TOKEN"][8:] + "\x1b[0m\n"
+        (run / "train.log").write_text(text + colored)
+        (run / "cache").mkdir()
+        (run / "cache/weights").write_text("forbidden-cache-body")
+        (run / "checkpoint-1").mkdir()
+        err = io.StringIO()
+        volume = Mock()
+        with patch.dict(os.environ, secrets), redirect_stderr(err):
+            _failure_writer()(run, destination, volume, subprocess.CalledProcessError(1, ["python"]))
+        failure = destination.with_name("run-failure-artifacts")
+        self.assertEqual({"metadata.json", "train.log"}, {path.name for path in failure.iterdir()})
+        persisted = "".join(path.read_text() for path in failure.iterdir())
+        for value in [
+            *secrets.values(),
+            "unknown-header-value",
+            "unknown-query-value",
+            "unknown-password",
+            "forbidden-dataset-body",
+            "forbidden-cache-body",
+        ]:
+            with self.subTest(value=value):
+                self.assertNotIn(value, persisted + err.getvalue())
+        self.assertIn("Unknown CLI override max_steps_bad", persisted)
+        self.assertNotIn("environment", persisted)
+        self.assertNotIn("command", persisted)
+        volume.commit.assert_called_once_with()
+
+    def test_failure_tails_are_bounded_skip_symlinks_and_handle_bad_metadata(self):
+        run = self.root / "failed"
+        run.mkdir()
+        (run / "metadata.json").write_text("not JSON")
+        (run / "train.log").write_text("earlier line\n" * 100000 + "RuntimeError: CUDA out of memory\n")
+        (run / "resume.log").write_bytes(b"line\n" * 100000)
+        destination = self.root / "durable/run"
+        with redirect_stderr(io.StringIO()):
+            _failure_writer()(run, destination, Mock(), TimeoutError())
+        failure = destination.with_name("run-failure-artifacts")
+        self.assertLessEqual(sum(path.stat().st_size for path in failure.iterdir()), 1024**2)
+        self.assertIn("CUDA out of memory", (failure / "train.log").read_text())
+        self.assertTrue(json.loads((failure / "metadata.json").read_text())["runner_metadata_unreadable"])
+        (run / "resume.log").unlink()
+        (run / "resume.log").symlink_to(run / "train.log")
+        with redirect_stderr(io.StringIO()):
+            _failure_writer()(run, self.root / "durable/other", Mock(), ValueError())
+        self.assertFalse((self.root / "durable/other-failure-artifacts/resume.log").exists())
+
+    def test_partial_success_copy_is_removed_before_committing_failure_diagnostics(self):
+        def partial_copy(source, destination, **kwargs):
+            (destination / "checkpoint-2").mkdir()
+            (destination / "checkpoint-2/partial").write_text("must not persist")
+            raise OSError("copy failed with private-provider-payload")
+
+        with (
+            patch("competition.ledgerpay.modal_smoke.shutil.copytree", side_effect=partial_copy),
+            self.assertRaises(RuntimeError) as error,
+        ):
+            self._worker_run()
+        self.assertFalse((self.root / "durable/offline-modal").exists())
+        self.assertTrue((self.root / "durable/offline-modal-failure-artifacts/metadata.json").is_file())
+        self.assertNotIn("private-provider-payload", str(error.exception))
+        self.assertTrue(error.exception.__suppress_context__)
 
     def test_worker_rechecks_billing_freshness_before_training(self):
         plan = self.plan(billing=True)

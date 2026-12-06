@@ -101,7 +101,8 @@ a plan to download and remove this run's stored artifacts within 24 hours.
 The worker rejects a completed artifact directory larger than 2 GiB, including
 its plan, before copying it to the Volume. This allowance is intended for the
 small two-step attention-LoRA checkpoint and optimizer state; a larger save
-fails the storage guard. Existing files are not deleted on a copy failure.
+fails the storage guard. Existing directories are protected; a partial copy created
+by the current attempt is removed before failure diagnostics are committed.
 Stopping compute alone does not remove stored files or stop storage charges.
 
 These checks validate a participant's manual record. They do not call provider
@@ -199,8 +200,18 @@ Training, downloads, temporary files and checkpoints stay on local ephemeral
 disk under `/tmp/ledgerpay-smoke`. After both training and resume pass, the worker
 copies only the runner's `complete-artifacts` directory into the Volume, adds
 the reviewed plan and explicitly commits before returning. A run name already
-on the Volume is rejected. Failed training has no durable artifact upload;
-inspect the Modal application logs for that failure.
+on the Volume, including a prior failure directory, is rejected.
+
+If the runner or artifact validation fails, the job still fails. The worker
+commits a separate `<run-name>-failure-artifacts` directory with allowlisted
+metadata and the last complete lines of `train.log` and `resume.log`, capped
+at 384 KiB each and 1 MiB total. It copies no failed checkpoints, caches,
+datasets or raw metadata. It redacts configured HF, Modal, OpenRouter, OpenAI
+and White Circle credential values, bearer credentials, URL queries and URL
+userinfo. It also prints a short sanitized tail in Modal logs. The original
+exception payload is suppressed so it cannot bypass redaction. If diagnostics
+cannot be committed, the job remains failed and the application logs report
+the diagnostic error type. This path never retries training automatically.
 
 Retrieve a completed run with the
 [Volume CLI](https://modal.com/docs/cli/latest/volume):
