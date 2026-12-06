@@ -1,0 +1,183 @@
+{
+  "actual_billing_usd": null,
+  "artifacts": {
+    "actual-result.accountless.json": {
+      "bytes": 38771,
+      "sha256": "d99692cc499237f7fe0f9a1ce539c30904017537dc251bd9e169c36d12fed059"
+    },
+    "controller.py.gz": {
+      "bytes": 7085,
+      "sha256": "cbd260daaf5039e1d3ed658034c93eb81dcea86b18b7b4c609ef361e393cd920"
+    },
+    "phase-0.log.gz": {
+      "bytes": 39,
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "phase-1.log.gz": {
+      "bytes": 47,
+      "sha256": "439ed6eb81841a277f5c105c09a6392e057c65eb0c593db86eb9c7cd138c6e9a"
+    },
+    "phase-2.log.gz": {
+      "bytes": 13951,
+      "sha256": "d5060960484ff5b10aaccdfaa60b27a79adb700198f0dfab00120ca6d2dcd07a"
+    },
+    "qa-unittest-runner.py": {
+      "bytes": 1183,
+      "sha256": "456793b352b6cab5a96bfcb61bd910213501611328d39a8e5e60e5a4de03da05"
+    },
+    "redaction-receipt.json": {
+      "bytes": 1138,
+      "sha256": "9138eec5bb11726b3f12ce05289addccd2d8c7969d10df7d4326dd1e508924b9"
+    },
+    "reviewed-plan.accountless.json": {
+      "bytes": 17116,
+      "sha256": "57bffdf5238bf1863ce4e07a864c4a944bb3c37883def4c1ce2c4cd4495c589f"
+    },
+    "source-inventory.json": {
+      "bytes": 12656,
+      "sha256": "6d7ba30d545bf72a09db46cba854b86647b415c500f0eeeeb06cf9d4649d5fb3"
+    },
+    "source-manifest.json": {
+      "bytes": 14754,
+      "sha256": "757c9c1f0f1eb1f23edd5dc3151b9bbec6ebf84ac24dcd420797c874cecd348a"
+    }
+  },
+  "audited_source_commit": "5cdbed8dd66acbf5db99d69426a7bbd3d94e2d0c",
+  "billing_evidence_sha256": "8ea974922a0ef09c9b5d70fd9f837cc2b5a86f4c73fa3995d2a8e91a831964c7",
+  "billing_scope": "fresh API identity, usage and storage-charge observations; limits and grant remain participant-confirmed, not API-verified",
+  "controller_uncompressed_sha256": "a7bb9fa2b863ab5676d26658359d7bae29309397f68e6b4c3c6bd1298f0db06d",
+  "earlier_broader_conventions_status": "failed; unchanged and not rerun or superseded by this scoped QA",
+  "earlier_broader_conventions_summary": "../ledgerpay-checkout-conventions-6b9819e6/summary.json",
+  "earlier_owned_package_passes": [
+    "../ledgerpay-owned-halo-qa-839a7690/summary.json",
+    "../ledgerpay-owned-halo-qa-a9785688/summary.json",
+    "../ledgerpay-owned-halo-qa-769457c7/summary.json"
+  ],
+  "estimate_is_not_actual_billing": true,
+  "estimated_compute_usd": 0.08,
+  "gpu_requested": false,
+  "halo_import_origin": "/workspace/halo/__init__.py",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "limitations": [
+    "This validates only the exact 5cdbed8d owned source inventory, not later code.",
+    "The separate broad conventions archive retains its failures; this run does not validate that suite.",
+    "No model inference, export arithmetic, forward equivalence, training, or task-quality result is established by this QA."
+  ],
+  "modal_app_id": "ap-7GkQDo2CSCqHpyFkIvNEBv",
+  "model_weight_inputs_requested": false,
+  "native_reader_regressions_passed": true,
+  "native_required_skips": [],
+  "network_blocked": true,
+  "owned_source_unchanged": true,
+  "phases": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      "elapsed_seconds": 0.136,
+      "file": "phase-0.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 19,
+      "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      "elapsed_seconds": 0.103,
+      "file": "phase-1.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 27,
+      "uncompressed_sha256": "60b1abe1dfdcd741df7a1fc710e64e44c702e4ab4e4529c9c4a0ff7a0063f067"
+    },
+    {
+      "command": [
+        "/usr/bin/python",
+        "/checks/qa-unittest-runner.py",
+        "/tmp/ledgerpay-owned-halo-qa/unittest-result.json"
+      ],
+      "elapsed_seconds": 67.314,
+      "file": "phase-2.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 107604,
+      "uncompressed_sha256": "1d9e17402805a47a162da14fe98c463432e155a458f113b43fbfd1998da2ac5d"
+    }
+  ],
+  "plan_sha256": "94eefd4d68b7d4eeaf833e4a7d19e2354dc62f2c4f53cecdf06a5edfb1a92495",
+  "preceding_failed_owned_package_qa": "../ledgerpay-owned-halo-qa-4d7cf68d/summary.json",
+  "purpose": "owned-package-only CPU QA in the pinned actual Halo image; not model quality or serving validation",
+  "resources": {
+    "block_network": true,
+    "buffer_containers": 0,
+    "cpu": [
+      4.0,
+      4.0
+    ],
+    "gpu": null,
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      16384,
+      16384
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 300,
+    "timeout": 600
+  },
+  "schema": 1,
+  "secrets_forwarded": false,
+  "source_frozen_at_utc": "2026-12-06T15:23:17.365206+00:00",
+  "source_manifest_sha256": "757c9c1f0f1eb1f23edd5dc3151b9bbec6ebf84ac24dcd420797c874cecd348a",
+  "status": "passed",
+  "stock_core_untouched": true,
+  "stock_source_after_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+  "stock_source_before_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+  "test_roster_filtered": false,
+  "unittest": {
+    "cuda_initialized": false,
+    "discovered_test_count": 404,
+    "errors": [],
+    "expected_failures": [],
+    "failures": [],
+    "loader_errors": [],
+    "skipped": [],
+    "successful": true,
+    "tests_run": 404,
+    "unexpected_successes": []
+  },
+  "versions": {
+    "datasets": "5.0.1",
+    "halo": "1.3.0",
+    "modal": "1.7.0",
+    "peft": "0.22.0",
+    "pytest": "9.0.3",
+    "ruff": "0.9.10",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "volumes_or_buckets_created": false,
+  "worker_elapsed_seconds": 68.75
+}
