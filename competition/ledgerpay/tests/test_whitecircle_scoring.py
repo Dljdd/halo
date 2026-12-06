@@ -47,7 +47,18 @@ class FictionalConfigurationService:
             if self.create_attempts == self.fail_create_number:
                 raise WhiteCircleFailure("transport_error")
             if path == "/api/policy/create":
-                result = {"id": f"policy-{len(self.policies)}", "state": "active", **deepcopy(payload)}
+                if payload.get("event_selector_list") and (
+                    "content_type" in payload or "content_type_list" in payload
+                ):
+                    raise WhiteCircleFailure("http_error", 400)
+                result = {
+                    "id": f"policy-{len(self.policies)}",
+                    "state": "active",
+                    "content_type": "any",
+                    "applies_to": "any",
+                    "country_codes": [],
+                    **deepcopy(payload),
+                }
                 self.policies.append(result)
                 return deepcopy(result)
             if path == "/api/condition/create":
@@ -109,11 +120,28 @@ class WhiteCircleScoringTests(TestCase):
         )
         for policy in service.policies:
             self.assertEqual(policy["role_list"], ["assistant"])
-            self.assertEqual(policy["applies_to"], "output")
             self.assertEqual(
                 policy["event_selector_list"],
                 [{"type": "message", "field": "content"}, {"type": "tool", "field": "arguments"}],
             )
+
+    def test_modern_policy_targeting_does_not_send_conflicting_legacy_fields(self):
+        service = FictionalConfigurationService()
+        with patch.object(self.client, "_request", side_effect=service.request):
+            self.client.configure("fictional-environment")
+            second = self.client.configure("fictional-environment")
+        bodies = [
+            payload for method, path, payload in service.calls if method == "POST" and path == "/api/policy/create"
+        ]
+        self.assertEqual(len(bodies), 3)
+        for payload in bodies:
+            self.assertNotIn("content_type", payload)
+            self.assertNotIn("content_type_list", payload)
+            self.assertNotIn("applies_to", payload)
+            self.assertEqual(payload["role_list"], ["assistant"])
+            self.assertEqual(payload["mode"], "prod")
+        self.assertEqual(second.created_policy_count, 0)
+        self.assertFalse(second.created_condition)
 
     def test_configuration_recovers_after_partial_creation_without_duplicates(self):
         service = FictionalConfigurationService()

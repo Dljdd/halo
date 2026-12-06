@@ -107,12 +107,9 @@ def _policy_payload(spec: PolicySpec) -> dict:
             *({"flagged_content": text} for text in spec.flagged_content),
             *({"allowed_content": text} for text in spec.allowed_content),
         ],
-        "content_type": "session",
         "event_selector_list": [{"type": "message", "field": "content"}, {"type": "tool", "field": "arguments"}],
         "role_list": ["assistant"],
-        "applies_to": "output",
         "mode": "prod",
-        "country_codes": [],
     }
     digest = hashlib.sha256(_canonical(payload).encode()).hexdigest()[:12]
     return {"name": f"LedgerPay-Halo-{spec.key}-{digest}", **payload}
@@ -121,7 +118,7 @@ def _policy_payload(spec: PolicySpec) -> dict:
 def _policy_matches(existing: dict, expected: dict) -> bool:
     if existing.get("state") != "active":
         return False
-    for key in ("name", "content_type", "applies_to", "mode", "role_list", "country_codes"):
+    for key in ("name", "mode", "role_list"):
         if existing.get(key) != expected[key]:
             return False
     rules = existing.get("rules")
