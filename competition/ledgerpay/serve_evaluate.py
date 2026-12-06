@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 import re
 import shutil
@@ -376,6 +377,274 @@ def build_aligned_training_validator():
     return validate
 
 
+def build_arithmetic_report_validator():
+    """Return a pure by-value validator for the explicitly required stock-fold arithmetic proof."""
+    source_files = {
+        "halo/checkpoint/tools/adapter_stream_merge.py": {
+            "bytes": 34145,
+            "sha256": "7aa610f17152d637cad846344ccb0d627eeb935cf7d136e40fa2ff49c9f3b6a7",
+        },
+        "halo/models/peft_adapters.py": {
+            "bytes": 12005,
+            "sha256": "d4e043ace77cbcec0d166365ae2bfb9a1a7525d6afbdba3d32379085ee13b3d8",
+        },
+        "peft/tuners/lora/layer.py": {
+            "bytes": 136909,
+            "sha256": "330c4c3ca13f25421097fb8f1d2f5cb73c1c92ca497a52c9399461f162e8ed1a",
+        },
+        "peft/utils/other.py": {
+            "bytes": 91381,
+            "sha256": "ef3a46f386961443cad22ebf9bf767e5574ff710bcdf0c8408a3141f13528762",
+        },
+    }
+    shared_layers = [5, 11, 17, 23, 29]
+    expected_targets = {
+        f"model.language_model.layers.{layer}.self_attn.{projection}_proj.weight"
+        for layer in range(30)
+        for projection in ("q", "k", "o", "v")
+        if projection != "v" or layer not in shared_layers
+    }
+
+    def validate(
+        report: dict,
+        *,
+        model: str,
+        revision: str,
+        checkpoint_step: int,
+        base_receipt_sha256: str,
+        structural_snapshot_sha256: str,
+    ) -> dict:
+        if not isinstance(report, dict):
+            raise ValueError("Arithmetic audit report must be a JSON object")
+
+        def digest(value):
+            return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+        if (
+            not digest(base_receipt_sha256)
+            or not digest(structural_snapshot_sha256)
+            or type(checkpoint_step) is not int
+            or checkpoint_step < 1
+            or type(report.get("schema")) is not int
+            or report["schema"] != 1
+            or report.get("purpose") != "merge_tensor_arithmetic_audit"
+            or report.get("status") != "tensor_arithmetic_verified"
+            or report.get("complete") is not True
+            or report.get("arithmetic_verified") is not True
+            or report.get("model") != model
+            or report.get("revision") != revision
+            or type(report.get("checkpoint_step")) is not int
+            or report["checkpoint_step"] != checkpoint_step
+            or report.get("base_integrity_receipt_sha256") != base_receipt_sha256
+            or report.get("merge_provenance_sha256") != structural_snapshot_sha256
+            or report.get("numerical_forward_equivalence_established") is not False
+            or type(report.get("stock_peft_reference_requested")) is not bool
+        ):
+            raise ValueError("Required arithmetic audit is incomplete or belongs to different reviewed inputs")
+        counts = {
+            "adapter_tensors_consumed": 230,
+            "adapted_projection_count": 115,
+            "unadapted_tensor_count": 898,
+            "tensor_count": 1013,
+        }
+        if any(type(report.get(key)) is not int or report[key] != value for key, value in counts.items()):
+            raise ValueError("Arithmetic audit tensor and adapter coverage changed")
+        identity = report.get("source_identity")
+        if (
+            not isinstance(identity, dict)
+            or set(identity) != {"verified", "versions", "files"}
+            or identity.get("verified") is not True
+            or identity.get("versions") != {"halo": "1.3.0", "peft": "0.22.0"}
+            or identity.get("files") != source_files
+        ):
+            raise ValueError("Arithmetic audit did not verify the pinned Halo and PEFT implementation sources")
+        alias = report.get("alias_scope")
+        if (
+            not isinstance(alias, dict)
+            or type(alias.get("num_kv_shared_layers")) is not int
+            or alias["num_kv_shared_layers"] != 0
+            or alias.get("attention_k_eq_v") is not True
+            or alias.get("full_attention_k_used_as_v_layers") != shared_layers
+            or any(type(value) is not int for value in alias["full_attention_k_used_as_v_layers"])
+            or alias.get("inference_alias_execution_verified") is not False
+        ):
+            raise ValueError(
+                "Arithmetic audit changed the pinned five-layer K-equals-V geometry or claimed inference proof"
+            )
+        rows = report.get("rows")
+        if not isinstance(rows, list) or len(rows) != 1013:
+            raise ValueError("Arithmetic audit must retain every tensor result")
+        keys, targets, adapters, unadapted = set(), set(), set(), 0
+        for row in rows:
+            if (
+                not isinstance(row, dict)
+                or not isinstance(row.get("key"), str)
+                or not row["key"]
+                or row["key"] in keys
+                or row.get("bitwise_equal") is not True
+                or not digest(row.get("base_sha256"))
+                or not digest(row.get("merged_sha256"))
+                or not isinstance(row.get("shape"), list)
+                or any(type(size) is not int or size < 0 for size in row["shape"])
+                or not isinstance(row.get("dtype"), str)
+                or row["dtype"]
+                not in {"BOOL", "U8", "I8", "I16", "U16", "F16", "BF16", "I32", "U32", "F32", "I64", "U64", "F64"}
+            ):
+                raise ValueError("Arithmetic audit contains a missing, duplicate or mismatched tensor result")
+            keys.add(row["key"])
+            elements = math.prod(row["shape"])
+            if row.get("kind") == "unadapted":
+                if (
+                    row["key"] in expected_targets
+                    or type(row.get("elements")) is not int
+                    or row["elements"] != elements
+                    or row["base_sha256"] != row["merged_sha256"]
+                ):
+                    raise ValueError("An unadapted tensor changed or hides an adapter target")
+                unadapted += 1
+                continue
+            expected_keys = {
+                half: "base_model.model." + row["key"].removesuffix(".weight") + f".lora_{half}.weight"
+                for half in ("A", "B")
+            }
+            if (
+                row.get("kind") != "adapted"
+                or row["key"] not in expected_targets
+                or row.get("adapter_keys") != expected_keys
+                or row.get("analytic_bitwise_equal") is not True
+                or row.get("finite") is not True
+                or row.get("dtype") != "BF16"
+                or len(row["shape"]) != 2
+                or not all(size > 0 for size in row["shape"])
+                or elements * 4 > 128 * 1024**2
+                or type(row.get("scaling")) not in (int, float)
+                or row["scaling"] != 2.0
+                or not digest(row.get("expected_sha256"))
+                or row["expected_sha256"] != row["merged_sha256"]
+                or type(row.get("max_abs_stored_dtype_error")) not in (int, float)
+                or row["max_abs_stored_dtype_error"] != 0
+                or row.get("stock_peft_bitwise_equal") is not None
+                and type(row["stock_peft_bitwise_equal"]) is not bool
+            ):
+                raise ValueError("An adapted tensor failed the exact analytic stock-fold criterion")
+            for field in ("stored_update_nonzero_elements", "float32_delta_nonzero_elements"):
+                if type(row.get(field)) is not int or not 0 <= row[field] <= elements:
+                    raise ValueError("Adapted update counts are invalid")
+            maximum = row.get("float32_delta_absmax")
+            if type(maximum) not in (int, float) or not math.isfinite(maximum) or maximum < 0:
+                raise ValueError("Adapted update magnitude is invalid")
+            targets.add(row["key"])
+            adapters.update(expected_keys.values())
+        if targets != expected_targets or len(adapters) != 230 or unadapted != 898:
+            raise ValueError("Arithmetic audit does not cover all 115 projections and 230 adapter tensors")
+        return report
+
+    return validate
+
+
+def verify_required_arithmetic(provenance: dict) -> dict | None:
+    """Validate the strong arithmetic flag and embedded report; no files or model tensors are loaded."""
+    plan = provenance.get("plan", {})
+    required = plan.get("arithmetic_audit")
+    if required is None:
+        return None
+    if not isinstance(required, dict) or type(required.get("required")) is not bool:
+        raise ValueError("Arithmetic requirement must be an explicit boolean")
+    if required["required"] is False:
+        return None
+    audit = provenance.get("arithmetic_audit")
+    if (
+        provenance.get("status") != "complete"
+        or provenance.get("arithmetic_verified") is not True
+        or not isinstance(audit, dict)
+        or audit.get("passed") is not True
+        or audit.get("report_file") != "arithmetic-audit.json"
+        or audit.get("structural_snapshot_file") != "pre-arithmetic-provenance.json"
+        or audit.get("source_preflight_file") != "arithmetic-source-preflight.json"
+    ):
+        raise ValueError("A required arithmetic audit cannot be replaced by a structural or pre-audit snapshot")
+    for field in ("report_sha256", "structural_snapshot_sha256", "source_preflight_sha256"):
+        if not isinstance(audit.get(field), str) or not re.fullmatch(r"[0-9a-f]{64}", audit[field]):
+            raise ValueError("Required arithmetic sidecars need complete raw-byte SHA256 receipts")
+    try:
+        receipt_sha = required["inputs"]["base_integrity_review"]["sha256"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Required arithmetic audit must bind the reviewed public-base receipt") from exc
+    return build_arithmetic_report_validator()(
+        audit.get("report"),
+        model=MODEL,
+        revision=REVISION,
+        checkpoint_step=100,
+        base_receipt_sha256=receipt_sha,
+        structural_snapshot_sha256=audit["structural_snapshot_sha256"],
+    )
+
+
+def verify_arithmetic_sidecars(
+    provenance_path: Path, provenance: dict, source: Path, trusted_mount: Path | None = None
+) -> None:
+    """Verify required audit sidecars and the tensor-key index before any weight file copy."""
+    report = verify_required_arithmetic(provenance)
+    if report is None:
+        return
+    audit = provenance["arithmetic_audit"]
+    documents = {}
+    for kind in ("report", "structural_snapshot", "source_preflight"):
+        path = provenance_path.parent / audit[kind + "_file"]
+        if trusted_mount is not None:
+            path = _volume_descendant(path, trusted_mount.resolve(strict=True))
+        if (
+            path.is_symlink()
+            or path.resolve() != path
+            or not path.is_file()
+            or not 0 < path.stat().st_size <= 10_000_000
+        ):
+            raise ValueError("Required arithmetic sidecar path or raw-byte hash differs from the reviewed export")
+        with path.open("rb") as stream:
+            raw = stream.read(10_000_001)
+        if not 0 < len(raw) <= 10_000_000 or hashlib.sha256(raw).hexdigest() != audit[kind + "_sha256"]:
+            raise ValueError("Required arithmetic sidecar raw-byte hash differs from the reviewed export")
+        documents[kind] = json.loads(raw)
+    snapshot, preflight = documents["structural_snapshot"], documents["source_preflight"]
+    if (
+        documents["report"] != report
+        or not isinstance(snapshot, dict)
+        or snapshot.get("status") != "structural_snapshot"
+        or snapshot.get("purpose") != "pre_arithmetic_structural_snapshot"
+        or snapshot.get("arithmetic_verified") is not False
+        or "arithmetic_audit" in snapshot
+        or any(snapshot.get(key) != provenance.get(key) for key in ("plan", "source_checkpoint", "merged"))
+    ):
+        raise ValueError("Arithmetic report or structural snapshot differs from the final reviewed export")
+    if (
+        not isinstance(preflight, dict)
+        or type(preflight.get("schema")) is not int
+        or preflight["schema"] != 1
+        or preflight.get("purpose") != "merge_arithmetic_source_preflight"
+        or preflight.get("status") != "source_identity_verified"
+        or preflight.get("arithmetic_verified") is not False
+        or preflight.get("numerical_forward_equivalence_established") is not False
+        or preflight.get("source_identity") != report["source_identity"]
+    ):
+        raise ValueError("Arithmetic source preflight differs from the actual full audit implementation identity")
+    index_path = source / "model.safetensors.index.json"
+    expected = provenance.get("merged", {}).get("files", {}).get("model.safetensors.index.json", {})
+    if (
+        index_path.is_symlink()
+        or not index_path.is_file()
+        or index_path.stat().st_size != expected.get("bytes")
+        or _sha(index_path) != expected.get("sha256")
+    ):
+        raise ValueError("Arithmetic tensor-key coverage must use the reviewed merged index")
+    index = json.loads(index_path.read_text())
+    if (
+        not isinstance(index, dict)
+        or not isinstance(index.get("weight_map"), dict)
+        or set(index["weight_map"]) != {row["key"] for row in report["rows"]}
+    ):
+        raise ValueError("Arithmetic audit tensor keys differ from the reviewed merged model index")
+
+
 def verify_aligned_candidate(provenance: dict) -> None:
     """Require the explicitly reviewed completed aligned SFT100 checkpoint and validator bytes."""
     if not isinstance(provenance, dict) or not isinstance(provenance.get("plan"), dict):
@@ -425,6 +694,8 @@ def verify_aligned_candidate(provenance: dict) -> None:
         ):
             raise ValueError("Aligned candidate checkpoint inventory has an invalid size or digest")
 
+    verify_required_arithmetic(provenance)
+
 
 def copy_verified_model(
     source: Path,
@@ -468,6 +739,8 @@ def copy_verified_model(
         or destination.exists()
     ):
         raise ValueError("A complete stock-merged pinned Gemma model and checkpoint provenance are required")
+    if checkpoint_mode == "sft-aligned":
+        verify_arithmetic_sidecars(provenance_path, provenance, source, trusted_mount)
     sidecar = files.get("original_adapter_config/adapter_config.json")
     if sidecar is not None and sidecar != plan["checkpoint_inventory"]["files"].get("adapter_config.json"):
         raise ValueError("Original adapter configuration differs from the reviewed checkpoint")
