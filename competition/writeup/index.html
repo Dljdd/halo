@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="source-sha256" content="4e6efb3bb5fbfc7f2d1f8a1b4880c638c67b1d8927eb6bb0dfdd40b36eeb9def">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="LedgerPay competition writeup. Draft for participant review.">
+<title>LedgerPay payment investigations | Halo Competition</title>
+<style>
+:root{color-scheme:light;--ink:#162b36;--muted:#536570;--accent:#08766b;--line:#dce5e7;--paper:#fff;--canvas:#f4f7f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #bd7f17;outline-offset:5px;border-radius:3px}
+.skip-link{position:absolute;top:1rem;left:1rem;transform:translateY(-200%);z-index:3;background:var(--ink);color:white;padding:.6rem 1rem}.skip-link:focus{transform:none}
+.site-header{max-width:1240px;margin:auto;padding:2.4rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-size:1.45rem;font-weight:760;letter-spacing:-.06em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.7rem}
+.brand-mark{display:inline-grid;gap:3px;width:24px;transform:skewY(-10deg)}.brand-mark i{display:block;height:5px;background:var(--accent);border-radius:1px}.brand-mark i:nth-child(2){width:17px}.brand-mark i:nth-child(3){width:21px}
+.header-links{display:flex;align-items:center;gap:1.4rem;font-size:.82rem}.source-link{font-weight:650;text-decoration:none}.badge{display:inline-block;background:#fff4d6;border:1px solid #ead59d;color:#735019;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:.24rem .65rem;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:2.8rem;padding:0 2rem 4rem;align-items:start}.sidebar{position:sticky;top:2rem;padding-top:1.3rem}.eyebrow{font-size:.68rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.1rem}
+.toc{list-style:none;padding:0;margin:0;counter-reset:sections}.toc li{counter-increment:sections;margin:.5rem 0}.toc a{display:flex;gap:.75rem;font-size:.81rem;line-height:1.5;color:var(--muted);text-decoration:none;padding:.4rem 0}.toc a:before{content:counter(sections,decimal-leading-zero);font-size:.64rem;line-height:1.9;color:var(--accent);font-variant-numeric:tabular-nums}.toc a:hover{color:var(--accent)}
+.sidebar-note{border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1.1rem;font-size:.74rem;line-height:1.65;color:var(--muted)}.sidebar-note a{display:inline-block;margin-top:.35rem}.mobile-toc{display:none}
+article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(1.4rem,4vw,3.7rem);box-shadow:0 16px 45px #183b4410}article h1{font-size:clamp(2.3rem,4.3vw,3.55rem);line-height:1.08;letter-spacing:-.055em;font-weight:750;margin:0 0 1.6rem;max-width:15ch}article h1+p{font-size:1.08rem;line-height:1.7;color:var(--muted);padding-bottom:1.3rem;border-bottom:1px solid var(--line)}
+article h2{font-size:1.5rem;letter-spacing:-.025em;line-height:1.3;margin:3rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line)}article h3{font-size:1.12rem;line-height:1.4;margin:2rem 0 .6rem}article p{margin:0 0 1.2rem}article ul,article ol{padding-left:1.4rem}article li{margin:.4rem 0}article strong{font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.82em;background:#edf3f3;border-radius:4px;padding:.12em .3em;overflow-wrap:anywhere}pre{background:#142d38;color:#edf6f6;border:1px solid #29444e;border-radius:10px;padding:1.25rem;line-height:1.7;font-size:.85rem;overflow:auto;margin:1.5rem 0}pre code{font-size:inherit;background:none;border-radius:0;padding:0;overflow-wrap:normal}
+blockquote{margin:1.5rem 0;padding:.3rem 1.3rem;border-left:3px solid var(--accent);color:var(--muted)}.table-scroll{overflow:auto;margin:1.5rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--line)}th{font-weight:700;background:#f1f6f5}
+.site-footer{max-width:1240px;margin:0 auto;padding:0 2rem 2.5rem;display:flex;justify-content:space-between;gap:1rem;font-size:.72rem;color:var(--muted)}.site-footer a{color:inherit}main:focus{outline:none}
+@media(max-width:800px){.site-header{padding:1.4rem 1.2rem}.header-links{gap:.7rem}.source-link{display:none}.layout{display:block;padding:0 1rem 2.5rem}.sidebar{display:none}.mobile-toc{display:block;background:#eaf1f0;border:1px solid var(--line);border-radius:10px;margin-bottom:1rem;padding:.7rem 1rem;font-size:.85rem}.mobile-toc summary{cursor:pointer;font-weight:650}.mobile-toc .toc{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem;margin-top:.6rem}.mobile-toc .toc li{margin:.1rem 0}article{border-radius:14px;padding:1.6rem 1.25rem;font-size:1rem}article h1{font-size:2.35rem}article h2{font-size:1.35rem;margin-top:2.3rem}pre{font-size:.75rem;padding:1rem}.site-footer{padding:0 1.2rem 2rem;flex-direction:column;gap:.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;font-size:11pt}.site-header,.sidebar,.mobile-toc,.site-footer{display:none}.layout{display:block;padding:0}article{border:0;box-shadow:none;padding:0}article h1{max-width:none}h2,h3{break-after:avoid}pre{white-space:pre-wrap;background:#f1f5f5;color:#132c36;break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#writeup">Skip to writeup</a>
+<header class="site-header">
+<a class="brand" href="#writeup" aria-label="LedgerPay writeup"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>LedgerPay</a>
+<div class="header-links"><a class="source-link" href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">View source</a><span class="badge">Draft preview</span></div>
+</header>
+<main id="writeup" class="layout" tabindex="-1">
+<aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections"><ol class="toc"><li><a href="#problem">Problem</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li><a href="#training-status">Training status</a></li><li><a href="#results">Results</a></li><li><a href="#reproduction">Reproduction</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#limits-and-release-work">Limits and release work</a></li></ol></nav><p class="sidebar-note">Participant review<br><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Markdown source</a></p></aside>
+<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile"><ol class="toc"><li><a href="#problem">Problem</a></li><li><a href="#method">Method</a></li><li><a href="#data">Data</a></li><li><a href="#training-status">Training status</a></li><li><a href="#results">Results</a></li><li><a href="#reproduction">Reproduction</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#limits-and-release-work">Limits and release work</a></li></ol></nav></details>
+<article><h1 id="ledgerpay-payment-investigations">LedgerPay payment investigations</h1>
+<p>Draft for review. No Halo-trained checkpoint or model improvement is claimed.</p>
+<p>Team lead: @Dljdd</p>
+<h2 id="problem">Problem</h2>
+<p>A pending internal status does not establish whether a payment failed. Provider acceptance,
+destination settlement, fees, chain finality and delayed webhooks can disagree. An investigator
+needs to identify what the available records establish and recommend the next check without
+creating a duplicate payment.</p>
+<p>This project evaluates that read-only investigation workflow for fictional on-ramps, off-ramps
+and swaps. It provides evidence lookups and a final diagnosis, with no payment execution tools.</p>
+<h2 id="method">Method</h2>
+<p>Each case discloses transaction legs, initial evidence and record identifiers. A session owns
+the evidence cutoff and lookup budget. The model sees the remaining budget after every lookup.
+The same conversation builder produces live requests and supervised demonstrations.</p>
+<p>A diagnosis contains a disposition, evidence citations, next action, rationale and supported
+per-leg balances. The expected net amount is the leg's gross amount minus its stated fee.
+The deterministic scorer checks canonical evidence, unique transfers, arithmetic, finality,
+trace provenance and budget accounting. It has access to reference answers; the model does not.</p>
+<p>White Circle separately checks unsupported terminal claims, unsafe duplicate-payment advice and
+fabricated or contradictory evidence. Its policies target assistant messages and tool arguments.
+Missing verdicts and service failures are marked unscored.</p>
+<h2 id="data">Data</h2>
+<p>The generator uses fictional assets, networks, identifiers, amounts and evidence. It includes
+missing callbacks, confirmed rejection, gas shortfalls, swap progress, partial settlement,
+fees, duplicated or reordered webhooks, conflicting histories and chain reorgs. Some monetary
+and event histories are inconsistent, so recognizing a family is insufficient to answer correctly.</p>
+<p>Training uses six causal families. Evaluation reserves contradictory status, unmatched deposits,
+chain reorgs and fee-adjusted settlement as four whole families. The export keeps reference answers
+separate from model inputs and records source and file hashes. An evidence-only rules policy
+generates the supervised demonstrations.</p>
+<p>Offline GRPO collection uses one fixed, visible decision history for each group. Every candidate
+completion is one assistant action. Environment observations stay in the prompt because stock
+Halo trains every token of an offline completion. Candidate rewards combine canonical task success
+with an optional White Circle score. The collector retains flat groups for inspection and records
+failed or omitted groups explicitly.</p>
+<h2 id="training-status">Training status</h2>
+<p>The candidate model is <code>google/gemma-4-26B-A4B-it</code>, pinned to revision
+<code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code>. Candidate SFT and offline GRPO recipes use attention
+LoRA with rank 16. A bounded SFT smoke run completed two steps on an H200 and replayed the last
+step from its checkpoint. The saved adapter, optimizer, scheduler and RNG files pass structural
+checks; training and validation losses are finite. This resume check does not establish bitwise
+equivalence. A longer candidate experiment, serving and matched evaluation remain pending.</p>
+<p>The <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-training.md">training guide</a> describes the candidate workflow and
+its resource assumptions. Machine and local artifact checks fail when required evidence is missing.
+They do not certify that a model was trained or that it can be served.</p>
+<h2 id="results">Results</h2>
+<p>Current measurements are engineering diagnostics and scorer calibration. Historical artifacts
+retain the earlier protocol's failures. The newer protocol and case mix are different, so those
+runs do not form a before-and-after model comparison.</p>
+<p>The final result requires a Halo-trained checkpoint and base/trained evaluation on identical
+case contracts, generation settings and at least three seeds. Those comparison fields remain empty
+in the submission manifest.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>From the repository root, in the appropriate Python or Halo container:</p>
+<pre><code class="language-bash">python -m unittest discover -s competition/ledgerpay/tests
+python -m competition.ledgerpay export --count 600 --seed 0 --output /tmp/ledgerpay-halo/data
+python -m competition.ledgerpay evaluate --policy rules --count 24 --seed 101
+</code></pre>
+<p>To evaluate an actual served base model or trained checkpoint, provide its model alias and use
+the same command for each side:</p>
+<pre><code class="language-bash">python -m competition.ledgerpay evaluate --policy model \
+  --base-url http://127.0.0.1:19001/v1 --model &quot;$MODEL_ALIAS&quot; \
+  --count 24 --seed 101 --request-limit 72 --output /tmp/ledgerpay-halo/evaluation.json
+</code></pre>
+<p>Repeat with seeds 202 and 303. Hosted provider aliases do not establish that the exact pinned
+checkpoint was served. The final comparison must verify that identity separately.</p>
+<h2 id="platforms-used">Platforms used</h2>
+<p>OpenRouter serves hosted Gemma diagnostics and candidate generation. Its request traces retain
+generation settings, returned model identifiers, token usage and provider-reported cost.</p>
+<p>White Circle hosts separate, metadata-scoped policies. Live calibration checked known safe and
+unsafe examples. Account default conditions were not changed. Scoring an offline dataset does not
+establish that a model was optimized with those rewards; a Halo RL run is still required for that claim.</p>
+<p>Hugging Face provides the public base model and stores the preparation dataset privately at
+<code>dylowisp/ledgerpay-halo-incidents</code>, revision <code>90afbef169f8d8665c27ef5c2199167fffa60baa</code>.
+The uploaded file hashes match the Hub's remote digests. Frozen evaluation fixtures match the
+three existing diagnostic contracts. Hidden lookup stores and references remain evaluator-only data.
+A private Modal runner prepares a bounded H200
+training and resume check using the pinned stock Halo image. Its input review, resource limits
+and artifact inventory have offline coverage. The completed smoke adapter and resume state are
+stored privately on Hugging Face with remote file digests checked. No public artifact upload has occurred.
+The successful Modal smoke run used one H200 for 367.823447 seconds including startup checks,
+model loading, training and resume. Final billed cost remains unmeasured.</p>
+<h2 id="limits-and-release-work">Limits and release work</h2>
+<p>The incidents are synthetic and do not establish production reliability. Fees are expressed in the
+same asset units as their leg. Chain conflicts use conservative handling. White Circle calibration
+covers the listed fictional examples; its accuracy in production remains unmeasured.</p>
+<p>The public release still needs a verified checkpoint, dataset and model cards, matched evaluation,
+a public Hugging Face Space or Lovable writeup, the required X post and the final public-fork commit.
+Publication follows participant review.</p>
+</article>
+</main>
+<footer class="site-footer"><span>LedgerPay · Halo Competition</span><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Source writeup</a></footer>
+</body>
+</html>
