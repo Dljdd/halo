@@ -434,6 +434,9 @@ class ModalBillingTests(unittest.TestCase):
         serving.build_aligned_training_validator = Mock(
             side_effect=AssertionError("Legacy plan cannot use aligned or final data")
         )
+        serving.build_arithmetic_report_validator = Mock(
+            side_effect=AssertionError("Legacy plan cannot use aligned arithmetic auditing")
+        )
         with patch.dict(sys.modules, {"competition.ledgerpay.serve_evaluate": serving}):
             spec.loader.exec_module(module)
         bundle = self.root / "synthetic-export-helpers"
@@ -473,6 +476,7 @@ class ModalBillingTests(unittest.TestCase):
             )
             self.assertFalse(plan["export_ready"])
         serving.build_aligned_training_validator.assert_not_called()
+        serving.build_arithmetic_report_validator.assert_not_called()
 
 
 @dataclass
