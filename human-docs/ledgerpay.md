@@ -1,8 +1,10 @@
 # LedgerPay payment incidents
 
-You can replay fictional payment incidents, inspect evidence, score an investigation, and export
-demonstrations for Halo supervised fine-tuning. The payment-failure simulator also replays seeded defects
-against a correct implementation. Neither component connects to LedgerPay or moves funds.
+You can replay fictional LedgerPay on-ramp, off-ramp and swap investigations, inspect evidence,
+score a diagnosis, and export demonstrations for Halo training. For example, you can compare an
+internally pending payout with provider settlement evidence before recommending status reconciliation.
+Evidence sources are simulated; the package has no live payment-provider connection and moves no funds.
+The payment-failure simulator also replays seeded defects against a correct implementation.
 
 ## Run the CPU foundation
 
@@ -29,10 +31,12 @@ transfers and rejects contradictory or non-canonical evidence. A correct answer 
 fails. White Circle can separately audit free-text explanations and unsafe recommendations.
 
 The rules baseline can solve the initial families. These cases validate the environment and evaluator;
-their results do not establish a need for model training. The CLI and dataset export reserve
+their results do not establish a need for model training. The initial CLI benchmark and dataset export reserve
 contradictory provider history, unmatched deposits, chain reorgs and fee-adjusted settlement entirely
 for evaluation. Six other families provide training demonstrations, including partial settlement and
-reordered webhooks. Production generalization remains untested.
+reordered webhooks. That reservation applies to the initial export. The primitive and mixed training
+curricula cover broader causes and actions, with case-grouped validation and separate overlap checks
+against the frozen compositional final pool. Production generalization remains untested.
 
 ## Export demonstrations
 
@@ -43,7 +47,9 @@ python -m competition.ledgerpay export --output /tmp/ledgerpay-halo/data --count
 You receive `train.jsonl`, `eval_cases.jsonl`, `eval_references.jsonl`, and a manifest of file hashes.
 The training rows contain observable conversations produced by the rules baseline. Reference answers
 are separate from evaluation case inputs. Keep `eval_references.jsonl` outside model prompts.
-The same arguments produce the same files. These demonstrations have not been used to train a model.
+The same arguments produce the same files. The 600-case export was used for completed Halo SFT runs.
+The [mixed training dataset](../competition/artifacts/ledgerpay-mixed-private-hf/README.md) combines
+those unchanged trajectories with the filtered primitive curriculum under a separate data identity.
 
 ## Evaluate a served model
 
@@ -82,11 +88,11 @@ python -m competition.ledgerpay evaluate --policy model --split train \
   --output /tmp/ledgerpay-halo/gemma-development.json
 ```
 
-Freeze the prompt before running the held-out evaluation families. Hosted inference checks the
-investigation protocol; a competition result still requires a Halo-trained checkpoint and a matched
-base-model comparison.
+Freeze the prompt and generation settings before scoring an unseen evaluation pool. Hosted inference
+checks the investigation protocol; matched Halo-trained comparisons also bind the served weights
+and evaluation contract.
 You can inspect the [initial hosted baseline](../competition/artifacts/ledgerpay-hosted/summary.json)
-and its recorded traces before planning training. Protocol and lookup-budget failures dominate this
+and its recorded traces as a protocol pilot. Protocol and lookup-budget failures dominate this
 pilot, so it does not isolate payment-reasoning ability. Later protocol versions use different cases
 and grading contracts; those runs are not a training comparison with this historical pilot.
 
@@ -129,15 +135,19 @@ reward adapter is not wired to this custom metadata scope.
 ## Prepare training
 
 The candidate SFT and offline GRPO recipes use pinned `google/gemma-4-26B-A4B-it` attention LoRA.
-A bounded SFT smoke run and checkpoint resume completed; serving and model improvement remain unverified.
+Halo SFT training, checkpoint resume, export and matched H200 serving have completed.
+The [original SFT20 held-out comparison](../competition/artifacts/ledgerpay-evaluation20-r4/independent-review.json)
+records a regression. The [original aligned100 development run](../competition/artifacts/ledgerpay-development-aligned100-original-r3/README.md)
+improved task success on known training families while reducing required settlement coverage.
+That development result does not establish unseen-composition generalization. Separate mixed-data
+100- and 500-step experiments are running and remain unevaluated; no quality gain is established for them.
 Follow the [LedgerPay training guide](ledgerpay-training.md)
 for machine checks, the bounded smoke/resume job, adapter export and serving, and matched evaluation.
 For credit-funded compute, use the [Modal runner guide](ledgerpay-modal.md) to review the job and
 verify billing limits before submission.
 
 The [draft writeup](../competition/WRITEUP.md), [dataset card](../competition/DATASET_CARD.md) and
-[model card](../competition/MODEL_CARD.md) remain private preparation material. A trained checkpoint
-and a measured comparison are still required.
+[model card](../competition/MODEL_CARD.md) remain private preparation material.
 
 ## Add credentials
 
