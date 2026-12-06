@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import chdir
 from pathlib import Path
 from unittest.mock import Mock, patch
 from urllib.request import Request
@@ -269,10 +270,11 @@ class PublicHarnessTests(unittest.TestCase):
                 )
         with self.assertRaises(ValueError):
             reproduce.execute(self.payload, digest(self.payload), self.root / "bad", check_only=True, deadline=True)
-        with self.assertRaises(ValueError):
-            reproduce.execute(
-                self.payload, digest(self.payload), Path(reproduce.__file__).parent / "scratch", check_only=True
-            )
+        checkout = self.root / "guard-checkout"
+        (checkout / ".git").mkdir(parents=True)
+        with chdir(checkout), self.assertRaises(ValueError):
+            reproduce.execute(self.payload, digest(self.payload), checkout / "scratch", check_only=True)
+        self.assertFalse((checkout / "scratch").exists())
         self.assertFalse((self.root / "bad").exists())
 
     def test_failed_child_retains_bounded_failure_type_without_error_text(self):
