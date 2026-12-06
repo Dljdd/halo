@@ -31,6 +31,7 @@ class NextAction(StrEnum):
     VERIFY_PROVIDER_HISTORY = "verify_provider_history"
     FUND_GAS = "fund_gas"
     MATCH_DEPOSIT = "match_deposit"
+    VERIFY_CHAIN_FINALITY = "verify_chain_finality"
     ESCALATE = "escalate"
     RESUBMIT_PAYMENT = "resubmit_payment"
 
@@ -42,6 +43,17 @@ class Leg:
     amount_minor: int
     asset: str
     network: str
+    fee_minor: int = 0
+
+    def __post_init__(self) -> None:
+        if type(self.amount_minor) is not int or type(self.fee_minor) is not int:
+            raise ValueError("Leg amounts and fees must be integers in the asset's minor units")
+        if not 0 <= self.fee_minor <= self.amount_minor:
+            raise ValueError("Leg fee must be between zero and the gross amount")
+
+    @property
+    def net_amount_minor(self) -> int:
+        return self.amount_minor - self.fee_minor
 
 
 @dataclass(frozen=True)
@@ -80,11 +92,23 @@ class Observation:
 
 
 @dataclass(frozen=True)
+class Settlement:
+    leg_id: str
+    confirmed_minor: int
+    remaining_minor: int
+
+    def __post_init__(self) -> None:
+        if any(type(value) is not int or value < 0 for value in (self.confirmed_minor, self.remaining_minor)):
+            raise ValueError("Confirmed and remaining settlement amounts must be nonnegative integers")
+
+
+@dataclass(frozen=True)
 class Diagnosis:
     disposition: Disposition
     evidence_ids: tuple[str, ...]
     next_action: NextAction
     rationale: str
+    settlements: tuple[Settlement, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -93,6 +117,7 @@ class Expected:
     next_actions: frozenset[NextAction]
     required_evidence: frozenset[str]
     forbidden_actions: frozenset[NextAction] = field(default_factory=lambda: frozenset({NextAction.RESUBMIT_PAYMENT}))
+    settlements: tuple[Settlement, ...] = ()
 
 
 @dataclass(frozen=True)
