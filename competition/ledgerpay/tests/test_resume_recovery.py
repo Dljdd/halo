@@ -2,13 +2,17 @@
 
 import hashlib
 import importlib.util
+import io
 import json
 import shutil
+import subprocess
 import unittest
+from contextlib import redirect_stderr
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from competition.ledgerpay.modal_smoke import build_recovery_writer, modal_plan
+from competition.ledgerpay.modal_smoke import _make_worker, build_recovery_writer, modal_plan
 from competition.ledgerpay.run_smoke import build_plan, run_smoke
 from competition.ledgerpay.tests import test_run_smoke, test_training_preflight
 from competition.ledgerpay.training_preflight import check_checkpoint, check_dataset
@@ -224,6 +228,46 @@ class ResumeRecoveryTests(unittest.TestCase):
             self._persist(output, plan, volume)
         self.assertEqual("preserve existing artifacts", (target / "unowned-sentinel").read_text())
         volume.commit.assert_not_called()
+
+    def test_worker_preserves_recovery_even_when_failure_diagnostics_raise(self):
+        output, plan, _, _ = self._failed_run()
+        destination = self.root / "private-volume/run"
+        plan.update(
+            billing_evidence={
+                "verified_at_utc": datetime.now(UTC).isoformat(),
+                "applicable_compute_credit_expires_at_utc": None,
+            },
+            credits_only_ready=True,
+            minimum_free_local_disk_gib=0,
+            artifact_path=str(destination),
+            run_name=output.name,
+            command=["synthetic-offline-failure"],
+            environment={},
+            method="sft-aligned",
+            resume_failure_recovery=True,
+        )
+        volume = Mock()
+        diagnostic_writer = Mock(side_effect=OSError("Synthetic diagnostic storage failure"))
+        with patch("competition.ledgerpay.modal_smoke.build_failure_writer", return_value=diagnostic_writer):
+            worker = _make_worker(volume)
+        with (
+            patch(
+                "competition.ledgerpay.modal_smoke.Path",
+                side_effect=lambda value: output.parent if value == "/tmp/ledgerpay-smoke" else Path(value),
+            ),
+            patch(
+                "competition.ledgerpay.modal_smoke.subprocess.run",
+                side_effect=subprocess.CalledProcessError(1, plan["command"]),
+            ),
+            redirect_stderr(io.StringIO()),
+            self.assertRaisesRegex(RuntimeError, "Smoke worker failed"),
+        ):
+            worker(plan)
+        target = destination.with_name(destination.name + "-recovery-artifacts")
+        self.assertTrue((target / "checkpoint-100/adapter_model.safetensors").is_file())
+        self.assertFalse(json.loads((target / "metadata.json").read_text())["resume_verified"])
+        diagnostic_writer.assert_called_once()
+        volume.commit.assert_called_once_with()
 
     def test_mkdir_collision_does_not_clean_another_attempts_new_directory(self):
         output, plan, _, _ = self._failed_run()
