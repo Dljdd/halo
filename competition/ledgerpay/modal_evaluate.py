@@ -358,9 +358,8 @@ def evaluation_plan(
     if purpose == DEVELOPMENT_PURPOSE:
         plan.update(purpose=purpose, not_valid_final_score=True)
     if billing and billing["schema"] == 2:
-        from competition.ledgerpay.modal_billing import (
-            SCOPE as MIXED_BILLING_SCOPE,  # noqa: PLC0415 -- optional client-side schema2 provenance
-        )
+        # This client-only dependency is needed only for schema2 evidence.
+        from competition.ledgerpay.modal_billing import SCOPE as MIXED_BILLING_SCOPE  # noqa: PLC0415
 
         plan["billing_verification_scope"] = MIXED_BILLING_SCOPE
         plan["billing_provenance_source_sha256"] = hashlib.sha256(
