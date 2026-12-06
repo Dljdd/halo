@@ -1,0 +1,130 @@
+# LedgerPay smoke run on Modal
+
+This adapter submits the existing two-step Gemma attention-LoRA smoke test and
+checkpoint-resume check to one H200. It uses the stock Halo 1.3.0 Hopper image,
+pinned by its Linux amd64 digest. It uploads only the reviewed input bundle;
+it does not upload the checkout or alter Halo's dependencies.
+
+The adapter has offline coverage. A successful remote training run is still
+required before reporting training or resume results.
+
+## Account and credits
+
+Install the optional Modal client on the submission machine, outside the Halo
+training image:
+
+```bash
+uv tool install modal
+modal setup
+```
+
+Modal's [getting-started guide](https://modal.com/docs/guide/getting-started)
+requires a browser authentication step. Alternatively,
+[`modal token new --expires-in 7d`](https://modal.com/docs/cli/latest/token)
+creates a token through an authenticated browser session. Store its token ID
+and secret as `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` through the Cloud
+environment's secret settings. Do not paste either into chat or command-line
+arguments. The adapter requires these two environment variables when submitting.
+
+`MODAL_CREDIT_CODE` is a billing promotion, not an API credential. This adapter
+does not read or redeem it. Check the account's
+[Usage & Billing settings](https://modal.com/settings/usage) for the credited
+balance, expiry and spending limits before launching. Public Modal documentation
+does not specify a credit-code redemption API or current redemption control;
+use the competition's redemption instructions and the authenticated billing UI.
+The [billing guide](https://modal.com/docs/guide/billing) currently requires a
+payment method on file. Verify that the competition credit actually appears
+before authorizing compute.
+
+The pinned model is public. No Hugging Face secret is required by default.
+If authenticated downloads are needed, create a workspace Modal Secret with
+`HF_TOKEN` using its secure UI, then pass its resource name with `--hf-secret`.
+No API keys are copied from the local environment into the job.
+
+## Review the exact job
+
+Prepare the bundle described in the smoke runner documentation. Its only code
+files are `competition/ledgerpay/__init__.py`, `run_smoke.py` and
+`training_preflight.py`, alongside the JSON-serialized `gemma-smoke.yaml`,
+`train.jsonl` and optional allowlisted manifests. Hidden files, caches, symlinks,
+Halo overrides and unexpected files are rejected.
+
+From the private checkout, generate a plan:
+
+```bash
+python -m competition.ledgerpay.modal_smoke \
+  --bundle /absolute/path/to/reviewed-bundle \
+  --run-name ledgerpay-gemma-smoke-01 \
+  --volume ledgerpay-private-smoke \
+  --dry-run > /tmp/ledgerpay-modal-plan.json
+```
+
+This path validates and hashes local inputs without importing Modal, creating
+an App or Volume, authenticating, uploading files or starting compute. Review
+the complete JSON, including `plan.sha256`. The hash covers the bundle bytes,
+backend source, resource limits, destination names and command. A changed plan
+requires a fresh review.
+
+The job requests one H200, 8 CPU cores, 128 GiB RAM and 256 GiB ephemeral disk.
+CPU and RAM requests are also set as hard limits. The function execution timeout
+is 1,800 seconds; startup has a separate 600-second timeout. There are no input
+retries, only one concurrent container, and no warm pool or deployed endpoint.
+The runner allows at most 1,200 seconds total for training and resume; its outer
+process is limited to 1,500 seconds. Scheduling, builds and startup are separate
+from that execution budget.
+
+The job checks for at least 180 GiB of free local disk. The existing runner
+also rejects FUSE and network scratch filesystems and checks for at least
+96 GiB available RAM, a suitable GPU, the pinned model and valid data.
+
+At the [Modal prices](https://modal.com/pricing) checked on 6 December 2026,
+30 minutes of the requested resources is approximately $3.195: H200 at
+$0.001386/second, CPU at $0.0000131/core/second and memory at
+$0.00000222/GiB/second. Build, startup, idle time, storage and network charges
+can add to this estimate. It is not an account spending cap. Use the account's
+[budget controls](https://modal.com/docs/guide/budgets) before execution.
+
+## Submit after review
+
+Install the Modal SDK in the interpreter that runs this module, or invoke it
+through an isolated tool environment. The adapter's offline SDK contract check
+used Modal 1.7.0; the training image needs no SDK or dependency upgrades. Use
+Modal Image Builder 2025.06 or newer, as required by
+[Halo's Modal guide](modal.md).
+
+Run the same command without `--dry-run`, adding the reviewed hash:
+
+```bash
+python -m competition.ledgerpay.modal_smoke \
+  --bundle /absolute/path/to/reviewed-bundle \
+  --run-name ledgerpay-gemma-smoke-01 \
+  --volume ledgerpay-private-smoke \
+  --expected-plan-sha256 REVIEWED_PLAN_SHA256
+```
+
+Submission creates a transient App and, if missing, a workspace Volume v2 with
+the given name. Modal Volumes are workspace resources: keep the workspace and
+its members appropriate for private work. The adapter shares or publishes no
+Volume, model, dataset or endpoint. No region is forced; H200 placement follows
+Modal's available capacity, independent of the participant's India timezone.
+
+Training, downloads, temporary files and checkpoints stay on local ephemeral
+disk under `/tmp/ledgerpay-smoke`. After both training and resume pass, the worker
+copies only the runner's `complete-artifacts` directory into the Volume, adds
+the reviewed plan and explicitly commits before returning. A run name already
+on the Volume is rejected. Failed training has no durable artifact upload;
+inspect the Modal application logs for that failure.
+
+Retrieve a completed run with the
+[Volume CLI](https://modal.com/docs/cli/latest/volume):
+
+```bash
+modal volume ls ledgerpay-private-smoke /
+modal volume get ledgerpay-private-smoke /ledgerpay-gemma-smoke-01 ./ledgerpay-gemma-smoke-01
+```
+
+The durable directory contains the completed attention-LoRA checkpoint and
+resume state, config, training and resume logs, metadata and the Modal plan.
+The model download cache and initial training scratch are never copied.
+Checkpoint merging, serving, held-out comparisons and publication remain
+separate steps after inspecting this evidence.
