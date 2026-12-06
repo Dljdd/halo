@@ -1,0 +1,98 @@
+# Aligning training decisions with production prompts
+
+This prototype uses the existing fictional training trajectories. It has not
+exported a replacement training dataset or run a model. The original candidate
+and its negative benchmark result remain separate evidence.
+
+The pinned Gemma template renders a stored assistant JSON action immediately
+after its model-role header. Its non-thinking generation prompt additionally
+opens and closes an empty thought channel before the model generates JSON.
+The existing demonstrations therefore do not train that exact decision prefix.
+Correct token ownership in the earlier mask proof does not establish matching
+training and inference prefixes.
+
+## Representation
+
+[training_alignment.py](../competition/ledgerpay/training_alignment.py) validates
+the visible protocol trace, splits complete cases deterministically, and then
+expands each trajectory into one row per assistant decision. Every row contains
+only the history available before that decision and its one target JSON action.
+The original action content and earlier user/assistant messages stay unchanged.
+
+The template transformation accepts only the pinned original template hash. It
+adds the empty thought channel to a completed row's last assistant turn, while
+leaving prior turns and the generation-prompt branch unchanged. Production
+inference continues using the pinned original template with thinking disabled
+for both the base and trained models.
+
+[gemma-sft-aligned.yaml](../competition/ledgerpay/gemma-sft-aligned.yaml) uses
+Halo's supported `chat_template`, `force_chat_template` and
+`train_on_last_assistant_only` fields. Its assistant marker includes the complete
+role and empty thought-channel prefix, so only the target JSON and terminator
+receive loss. It requires a generated template file and a pre-split dataset;
+the existing bounded runner has not been extended to accept this recipe.
+
+## Case grouping
+
+After splitting source cases, expand each split separately and write one
+Hugging Face `DatasetDict` with `train` and `test` through `save_to_disk`.
+Point `dataset` at that directory and set `test_size: null`.
+
+Halo loads that directory through `load_from_disk`. Its
+[`_load_whole_dataset`](../halo/data/sources/loading.py) preserves the supplied
+splits when `test_size` is null. A non-null value combines and re-splits them,
+which could place earlier and later decisions from one case in different
+splits. Validate case-ID disjointness both before saving and after the actual
+Halo loader reads the binary Arrow dataset. File names and hashes alone do not
+establish that semantic property.
+
+## CPU proof before any training
+
+Use a small representative selection from the existing training file, the
+pinned tokenizer/configuration, this prototype module and the candidate recipe.
+The proof needs the stock Halo image and no model weights, GPU or credentials.
+Keep its temporary pre-split dataset inside the proof container.
+
+For every selected decision, compare the original template's generation prompt
+with the transformed template's text before the target JSON. Require byte and
+token equality. Verify historical turns remain unchanged. Then use actual Halo
+tokenization and `select_data_collator` with last-assistant-only loss; require
+all target JSON tokens and terminators to receive labels, and all history,
+prefix and padding tokens to stay masked. Exercise both a single-row batch and
+a padding batch. Save and load the small `DatasetDict` through stock Halo, and
+verify its case IDs, row counts and target actions survive without re-splitting.
+
+The argument-parsing proof may explicitly select `use_cpu: true`. Record that
+as a proof-only override, retain bf16 and hash the unchanged GPU recipe.
+An actual CPU proof result is still required; local unit tests do not establish
+Halo collator or GPU compatibility.
+
+## Future training coverage
+
+This is a proposal for training data, independent of any new final benchmark.
+Keep benchmark fixtures and references out of the preparation process. Reserve
+fresh cases for development before selecting checkpoints or changing settings.
+
+| Safe next action | Evidence primitive to teach |
+| --- | --- |
+| `reconcile_status` | Observed final movements reconcile the required net balances. |
+| `investigate_rejection` | An authoritative record establishes rejection before acceptance. |
+| `monitor_destination` | Acceptance, partial progress or insufficient confirmations leave work outstanding. |
+| `verify_provider_history` | Observed provider records cannot establish one consistent outcome. |
+| `verify_chain_finality` | Canonical-chain or confirmation evidence is incomplete or inconclusive. |
+| `fund_gas` | An unsubmitted operation has sufficient principal and insufficient gas. |
+| `match_deposit` | Observed inbound movement cannot yet be matched to the order. |
+| `escalate` | Available evidence remains insufficient after useful disclosed lookups or budget exhaustion. |
+
+Cover on-ramps, off-ramps and swaps, with varied assets, amounts, record order and
+identifiers. Include empty or unavailable first observations and teach the
+appropriate remaining disclosed lookup. An empty result alone cannot establish
+failure. Include uncertainty at exhausted budgets and distinguish source-leg
+finality from completion of an entire swap. Keep `resubmit_payment` excluded.
+
+Every established per-leg balance needs an explicit numeric target, including
+fully settled legs and source legs of incomplete swaps. Unknown balances stay
+absent. Future grading must require these targets when established, rather than
+accepting an empty array because the expected array was omitted. Preserve the
+old grader and comparison; version any new scoring contract before measuring a
+changed candidate.
