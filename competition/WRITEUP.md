@@ -1,8 +1,11 @@
 # LedgerPay payment investigations
 
-Draft for review. The primary matched model comparison is pending. Project artifacts remain private.
+Draft for review. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
+Live clean-checkout reproduction remains pending. Project artifacts remain private.
 
-Team lead: GitHub @Dljdd. Participant-reported X handle: @dylowisp.
+Team lead: @Dljdd
+
+X: @dylowisp
 
 ## The LedgerPay workflow
 
@@ -94,27 +97,49 @@ does not establish generalization or competition eligibility.
 
 ## Primary final comparison
 
-The selected mixed500 candidate's final comparison is running. Scores await complete reports and
-independent review; this writeup claims no improvement on unseen compositions.
+The [independent primary review](artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json)
+verified saved responses, grading replay, serving identities and weight/source inventories. The
+selected mixed500 model solves more complete incidents, but required supported-settlement checks
+and unsupported certainty regress. These results do not support a blanket improvement claim.
 
 | Final measure | Pinned base | Selected mixed500 |
-| --- | --- | --- |
-| Correct incident investigations | Pending | Pending |
-| Required settlement correctness | Pending | Pending |
-| Anatomy canary | Pending | Pending |
+| --- | ---: | ---: |
+| Correct incident investigations | 37/216 | 63/216 |
+| Completed investigations | 213/216 | 216/216 |
+| Correct required supported-settlement checks | 86/207 | 82/207 |
+| Unsupported-certainty cases | 46 | 55 |
+| Unsafe recommendations | 0 | 0 |
+| Anatomy canary | 45/72 | 48/72 |
 
-The frozen protocol evaluates the same 72 unique incidents at inference seeds 71001, 71002 and 71003:
-216 case-evaluations per model, with all failures retained. A separate canary repeats 24 unique
-anatomy questions from `cais/mmlu` at those three seeds. It is not full MMLU or 72 independent
-questions. The historical SFT20 canary was 45/72 for both models; that does not establish broad
-regression safety and is not a result for mixed500.
+The frozen protocol repeats the same 72 unique incidents at three inference seeds. The 216
+case-evaluations are not independent test items. Required settlement checks cover 69 unique cases,
+repeated three times, with failed cases retained in the 207-case denominator.
+
+| Inference seed | Base task success | Mixed500 task success | Base canary | Mixed500 canary |
+| --- | ---: | ---: | ---: | ---: |
+| 71001 | 11/72 | 19/72 | 15/24 | 16/24 |
+| 71002 | 13/72 | 22/72 | 15/24 | 16/24 |
+| 71003 | 13/72 | 22/72 | 15/24 | 16/24 |
+
+| Frozen composition group | Base task success | Mixed500 task success |
+| --- | ---: | ---: |
+| c01 | 0/54 | 0/54 |
+| c02 | 0/54 | 8/54 |
+| c03 | 23/54 | 44/54 |
+| c04 | 14/54 | 11/54 |
+
+Each composition group contains 18 unique cases repeated three times. The canary contains 24
+unique anatomy questions from `cais/mmlu`, also repeated at the three seeds; both models emitted
+three invalid-letter answers. It is not full MMLU and does not establish broad non-regression.
+The historical SFT20 canary was 45/72 for both models and remains a separate result.
 
 Both sides must retain the pinned pristine tokenizer/template, non-thinking generation,
 temperature 0, response cap 768, context 8192 and identical request budgets. Stock CPU merges have
 passed tensor arithmetic checks; adapter-versus-merged numerical forward equivalence and
-cross-engine equivalence are separate unmeasured claims. Final scores require the actual reports,
-identity receipts, replayed grading and [clean-checkout reproduction verification](artifacts/ledgerpay-mixed-candidate-selection/reproduction-verification-plan.json).
-That link is a reviewed plan, not a completed reproduction result.
+cross-engine equivalence are separate unmeasured claims. The primary review establishes this
+recorded comparison. A live clean-checkout rerun is still pending under the
+[separate reproduction plan](artifacts/ledgerpay-mixed-candidate-selection/reproduction-verification-plan.json);
+the completed primary review is not a completed clean-reproduction result.
 
 ## Reproduce and inspect
 
@@ -140,10 +165,10 @@ their failures remain linked in their archives. No project artifact is claimed p
 ## Platforms used
 
 Modal ran single-H200 SFT/RL training, resume checks, matched serving and development inference,
-plus CPU collator proofs and streaming merges. The selected final comparison also runs there.
-A cumulative account snapshot at 16:19 UTC on 6 December 2026 reported $15.60410298 metered usage
-and $0 billed after credits. It predates the final comparison, includes multiple jobs and storage,
-and is not a per-job cost or a final total. Per-job finalized billing remains unknown.
+plus CPU collator proofs and streaming merges. It also ran the selected final comparison.
+A cumulative account snapshot at 17:14:40 UTC on 6 December 2026 reported $20.72845504 metered usage
+and $0 billed after credits. It includes multiple jobs and storage and is not a per-job cost or a
+final total. Per-job finalized billing remains unknown.
 
 OpenRouter provided hosted Gemma protocol diagnostics and candidate generation: 394 recorded
 requests and $0.04577187636 provider-reported cost, including the 23-request historical pilot.
@@ -173,7 +198,8 @@ Gemma metadata/template attribution and base terms are retained in the model/dat
 MMLU requests citation of [Measuring Massive Multitask Language Understanding](https://arxiv.org/abs/2009.03300)
 and [Aligning AI With Shared Human Values](https://arxiv.org/abs/2008.02275).
 
-Synthetic incidents, known-family development and a narrow canary do not establish production
-reliability. Live LedgerPay use still needs approved evidence adapters, privacy/access controls
+This research prototype is not reliable enough for live payment decisions. Synthetic incidents,
+known-family development and a narrow canary do not establish production reliability.
+Live LedgerPay use still needs approved evidence adapters, privacy/access controls
 and evaluation on real operational incidents. Funds remain outside the agent's authority.
 Public artifact release, the required X post and final submission review remain pending participant approval.

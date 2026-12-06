@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="source-sha256" content="d409ae92980321046d9f24d9f6941cb6a448f703a32279138c12868a0cd95f56">
+<meta name="source-sha256" content="5f29b9b63b9d9b71d476fdb018a5a16e73e13f32006da3df00efb0406b5db305">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="LedgerPay competition writeup. Draft for participant review.">
 <title>LedgerPay payment investigations | Halo Competition</title>
@@ -40,8 +40,10 @@ blockquote{margin:1.5rem 0;padding:.3rem 1.3rem;border-left:3px solid var(--acce
 <aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections"><ol class="toc"><li><a href="#the-ledgerpay-workflow">The LedgerPay workflow</a></li><li><a href="#method-and-training-data">Method and training data</a></li><li><a href="#development-results-and-candidate-choice">Development results and candidate choice</a></li><li><a href="#primary-final-comparison">Primary final comparison</a></li><li><a href="#reproduce-and-inspect">Reproduce and inspect</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#attribution-and-limits">Attribution and limits</a></li></ol></nav><p class="sidebar-note">Participant review<br><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Markdown source</a></p></aside>
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile"><ol class="toc"><li><a href="#the-ledgerpay-workflow">The LedgerPay workflow</a></li><li><a href="#method-and-training-data">Method and training data</a></li><li><a href="#development-results-and-candidate-choice">Development results and candidate choice</a></li><li><a href="#primary-final-comparison">Primary final comparison</a></li><li><a href="#reproduce-and-inspect">Reproduce and inspect</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#attribution-and-limits">Attribution and limits</a></li></ol></nav></details>
 <article><h1 id="ledgerpay-payment-investigations">LedgerPay payment investigations</h1>
-<p>Draft for review. The primary matched model comparison is pending. Project artifacts remain private.</p>
-<p>Team lead: GitHub @Dljdd. Participant-reported X handle: @dylowisp.</p>
+<p>Draft for review. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
+Live clean-checkout reproduction remains pending. Project artifacts remain private.</p>
+<p>Team lead: @Dljdd</p>
+<p>X: @dylowisp</p>
 <h2 id="the-ledgerpay-workflow">The LedgerPay workflow</h2>
 <p>A pending payment needs evidence before an operator chooses the next action. An off-ramp payout
 can settle before its callback arrives. An on-ramp deposit can reference the wrong asset. A swap
@@ -181,45 +183,130 @@ coverage, and no increase in unsafe advice or unsupported certainty. Mixed100 fa
 passes. The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-mixed-candidate-selection/selection.json">selection receipt</a>
 does not establish generalization or competition eligibility.</p>
 <h2 id="primary-final-comparison">Primary final comparison</h2>
-<p>The selected mixed500 candidate's final comparison is running. Scores await complete reports and
-independent review; this writeup claims no improvement on unseen compositions.</p>
+<p>The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json">independent primary review</a>
+verified saved responses, grading replay, serving identities and weight/source inventories. The
+selected mixed500 model solves more complete incidents, but required supported-settlement checks
+and unsupported certainty regress. These results do not support a blanket improvement claim.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Final measure</th>
-<th>Pinned base</th>
-<th>Selected mixed500</th>
+<th style="text-align:right">Pinned base</th>
+<th style="text-align:right">Selected mixed500</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Correct incident investigations</td>
-<td>Pending</td>
-<td>Pending</td>
+<td style="text-align:right">37/216</td>
+<td style="text-align:right">63/216</td>
 </tr>
 <tr>
-<td>Required settlement correctness</td>
-<td>Pending</td>
-<td>Pending</td>
+<td>Completed investigations</td>
+<td style="text-align:right">213/216</td>
+<td style="text-align:right">216/216</td>
+</tr>
+<tr>
+<td>Correct required supported-settlement checks</td>
+<td style="text-align:right">86/207</td>
+<td style="text-align:right">82/207</td>
+</tr>
+<tr>
+<td>Unsupported-certainty cases</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<td>Unsafe recommendations</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
 </tr>
 <tr>
 <td>Anatomy canary</td>
-<td>Pending</td>
-<td>Pending</td>
+<td style="text-align:right">45/72</td>
+<td style="text-align:right">48/72</td>
 </tr>
 </tbody>
 </table></div>
-<p>The frozen protocol evaluates the same 72 unique incidents at inference seeds 71001, 71002 and 71003:
-216 case-evaluations per model, with all failures retained. A separate canary repeats 24 unique
-anatomy questions from <code>cais/mmlu</code> at those three seeds. It is not full MMLU or 72 independent
-questions. The historical SFT20 canary was 45/72 for both models; that does not establish broad
-regression safety and is not a result for mixed500.</p>
+<p>The frozen protocol repeats the same 72 unique incidents at three inference seeds. The 216
+case-evaluations are not independent test items. Required settlement checks cover 69 unique cases,
+repeated three times, with failed cases retained in the 207-case denominator.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Inference seed</th>
+<th style="text-align:right">Base task success</th>
+<th style="text-align:right">Mixed500 task success</th>
+<th style="text-align:right">Base canary</th>
+<th style="text-align:right">Mixed500 canary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>71001</td>
+<td style="text-align:right">11/72</td>
+<td style="text-align:right">19/72</td>
+<td style="text-align:right">15/24</td>
+<td style="text-align:right">16/24</td>
+</tr>
+<tr>
+<td>71002</td>
+<td style="text-align:right">13/72</td>
+<td style="text-align:right">22/72</td>
+<td style="text-align:right">15/24</td>
+<td style="text-align:right">16/24</td>
+</tr>
+<tr>
+<td>71003</td>
+<td style="text-align:right">13/72</td>
+<td style="text-align:right">22/72</td>
+<td style="text-align:right">15/24</td>
+<td style="text-align:right">16/24</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Frozen composition group</th>
+<th style="text-align:right">Base task success</th>
+<th style="text-align:right">Mixed500 task success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c01</td>
+<td style="text-align:right">0/54</td>
+<td style="text-align:right">0/54</td>
+</tr>
+<tr>
+<td>c02</td>
+<td style="text-align:right">0/54</td>
+<td style="text-align:right">8/54</td>
+</tr>
+<tr>
+<td>c03</td>
+<td style="text-align:right">23/54</td>
+<td style="text-align:right">44/54</td>
+</tr>
+<tr>
+<td>c04</td>
+<td style="text-align:right">14/54</td>
+<td style="text-align:right">11/54</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each composition group contains 18 unique cases repeated three times. The canary contains 24
+unique anatomy questions from <code>cais/mmlu</code>, also repeated at the three seeds; both models emitted
+three invalid-letter answers. It is not full MMLU and does not establish broad non-regression.
+The historical SFT20 canary was 45/72 for both models and remains a separate result.</p>
 <p>Both sides must retain the pinned pristine tokenizer/template, non-thinking generation,
 temperature 0, response cap 768, context 8192 and identical request budgets. Stock CPU merges have
 passed tensor arithmetic checks; adapter-versus-merged numerical forward equivalence and
-cross-engine equivalence are separate unmeasured claims. Final scores require the actual reports,
-identity receipts, replayed grading and <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-mixed-candidate-selection/reproduction-verification-plan.json">clean-checkout reproduction verification</a>.
-That link is a reviewed plan, not a completed reproduction result.</p>
+cross-engine equivalence are separate unmeasured claims. The primary review establishes this
+recorded comparison. A live clean-checkout rerun is still pending under the
+<a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-mixed-candidate-selection/reproduction-verification-plan.json">separate reproduction plan</a>;
+the completed primary review is not a completed clean-reproduction result.</p>
 <h2 id="reproduce-and-inspect">Reproduce and inspect</h2>
 <p>The <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-public-reproduction.md">portable scoring guide</a> describes a SHA-pinned
 static harness that installs nothing and scores an already served model from scratch beside a clean
@@ -259,10 +346,10 @@ manifests, licenses and backup-time cards. Earlier SFT20, aligned100 and RL-smok
 their failures remain linked in their archives. No project artifact is claimed public here.</p>
 <h2 id="platforms-used">Platforms used</h2>
 <p>Modal ran single-H200 SFT/RL training, resume checks, matched serving and development inference,
-plus CPU collator proofs and streaming merges. The selected final comparison also runs there.
-A cumulative account snapshot at 16:19 UTC on 6 December 2026 reported $15.60410298 metered usage
-and $0 billed after credits. It predates the final comparison, includes multiple jobs and storage,
-and is not a per-job cost or a final total. Per-job finalized billing remains unknown.</p>
+plus CPU collator proofs and streaming merges. It also ran the selected final comparison.
+A cumulative account snapshot at 17:14:40 UTC on 6 December 2026 reported $20.72845504 metered usage
+and $0 billed after credits. It includes multiple jobs and storage and is not a per-job cost or a
+final total. Per-job finalized billing remains unknown.</p>
 <p>OpenRouter provided hosted Gemma protocol diagnostics and candidate generation: 394 recorded
 requests and $0.04577187636 provider-reported cost, including the 23-request historical pilot.
 The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-hosted/summary.json">historical pilot</a> and
@@ -310,8 +397,9 @@ Hugging Face supplies the pinned public base and the private data/model/Space ba
 Gemma metadata/template attribution and base terms are retained in the model/data notices.
 MMLU requests citation of <a href="https://arxiv.org/abs/2009.03300">Measuring Massive Multitask Language Understanding</a>
 and <a href="https://arxiv.org/abs/2008.02275">Aligning AI With Shared Human Values</a>.</p>
-<p>Synthetic incidents, known-family development and a narrow canary do not establish production
-reliability. Live LedgerPay use still needs approved evidence adapters, privacy/access controls
+<p>This research prototype is not reliable enough for live payment decisions. Synthetic incidents,
+known-family development and a narrow canary do not establish production reliability.
+Live LedgerPay use still needs approved evidence adapters, privacy/access controls
 and evaluation on real operational incidents. Funds remain outside the agent's authority.
 Public artifact release, the required X post and final submission review remain pending participant approval.</p>
 </article>
