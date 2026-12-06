@@ -102,6 +102,8 @@ def identity(alias=MODEL, root=MODEL):
                 "model_config": {
                     "model": root,
                     "revision": REVISION,
+                    "tokenizer": MODEL,
+                    "tokenizer_revision": REVISION,
                     "dtype": "torch.bfloat16",
                     "max_model_len": 8192,
                     "quantization": None,
@@ -174,11 +176,80 @@ class ServingRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "symlink"):
             copy_verified_model(source, path, self.root / "copy")
 
+    def test_only_explicit_trusted_volume_root_alias_is_accepted(self):
+        source, provenance = merged_fixture(self.root)
+        mount = self.root / "sdk-mount"
+        mount.symlink_to(source.parent, target_is_directory=True)
+        lexical_source, lexical_provenance = mount / source.name, mount / provenance.name
+        with self.assertRaisesRegex(ValueError, "regular local file"):
+            copy_verified_model(lexical_source, lexical_provenance, self.root / "untrusted-copy")
+        result = copy_verified_model(
+            lexical_source, lexical_provenance, self.root / "trusted-copy", trusted_mount=mount
+        )
+        self.assertEqual(str(source), result["source_model"])
+        self.assertEqual(str(provenance), result["source_provenance"])
+        self.assertEqual(str(mount), result["trusted_mount"])
+        self.assertTrue((self.root / "trusted-copy/model.safetensors").is_file())
+
+    def test_stock_original_adapter_config_sidecar_is_preserved_but_root_adapter_is_rejected(self):
+        source, provenance = merged_fixture(self.root)
+        sidecar = source / "original_adapter_config/adapter_config.json"
+        write(sidecar, {"base_model_name_or_path": MODEL, "revision": REVISION, "peft_type": "LORA"})
+        record = {"bytes": sidecar.stat().st_size, "sha256": hashlib.sha256(sidecar.read_bytes()).hexdigest()}
+        metadata = json.loads(provenance.read_text())
+        metadata["merged"]["files"]["original_adapter_config/adapter_config.json"] = record
+        metadata["plan"]["checkpoint_inventory"]["files"]["adapter_config.json"] = record
+        write(provenance, metadata)
+        copy_verified_model(source, provenance, self.root / "copy")
+        self.assertEqual(
+            sidecar.read_bytes(), (self.root / "copy/original_adapter_config/adapter_config.json").read_bytes()
+        )
+        metadata["plan"]["checkpoint_inventory"]["files"]["adapter_config.json"] = {**record, "sha256": "0" * 64}
+        write(provenance, metadata)
+        with self.assertRaisesRegex(ValueError, "reviewed checkpoint"):
+            copy_verified_model(source, provenance, self.root / "different-copy")
+        metadata["plan"]["checkpoint_inventory"]["files"]["adapter_config.json"] = record
+        (source / "adapter_config.json").write_bytes(sidecar.read_bytes())
+        metadata["merged"]["files"]["adapter_config.json"] = record
+        write(provenance, metadata)
+        with self.assertRaisesRegex(ValueError, "stock-merged"):
+            copy_verified_model(source, provenance, self.root / "root-adapter-copy")
+
+    def test_trusted_root_still_rejects_nested_aliases_provenance_links_and_escapes(self):
+        source, provenance = merged_fixture(self.root)
+        mount = self.root / "sdk-mount"
+        mount.symlink_to(source.parent, target_is_directory=True)
+        (source.parent / "nested").symlink_to(source, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "symlink below"):
+            copy_verified_model(mount / "nested", mount / provenance.name, self.root / "copy", trusted_mount=mount)
+        (source.parent / "provenance-link.json").symlink_to(provenance)
+        with self.assertRaisesRegex(ValueError, "symlink below"):
+            copy_verified_model(
+                mount / source.name, mount / "provenance-link.json", self.root / "copy", trusted_mount=mount
+            )
+        with self.assertRaisesRegex(ValueError, "lexical descendants"):
+            copy_verified_model(source, mount / provenance.name, self.root / "copy", trusted_mount=mount)
+        with self.assertRaisesRegex(ValueError, "lexical descendants"):
+            copy_verified_model(
+                mount / ".." / "export" / source.name, mount / provenance.name, self.root / "copy", trusted_mount=mount
+            )
+        (source.parent / "nested").unlink()
+        (source.parent / "provenance-link.json").unlink()
+        (source / "linked-weight").symlink_to(source / "model.safetensors")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            copy_verified_model(mount / source.name, mount / provenance.name, self.root / "copy", trusted_mount=mount)
+
     def test_server_identity_rejects_wrong_root_revision_dtype_lora_and_build(self):
         models, version, info = identity()
         verify_server_identity(models, version, info, MODEL, MODEL)
         variants = []
-        for key, value in (("model", "/foreign"), ("revision", "wrong"), ("dtype", "float16")):
+        for key, value in (
+            ("model", "/foreign"),
+            ("revision", "wrong"),
+            ("dtype", "float16"),
+            ("tokenizer", "/changed-template"),
+            ("tokenizer_revision", "wrong"),
+        ):
             changed = deepcopy(info)
             changed["vllm_config"]["model_config"][key] = value
             variants.append((models, version, changed))
@@ -201,6 +272,8 @@ class ServingRuntimeTests(unittest.TestCase):
         self.assertEqual(REVISION, base[base.index("--revision") + 1])
         self.assertNotIn("--enable-lora", trained)
         for flag in (
+            "--tokenizer",
+            "--tokenizer-revision",
             "--dtype",
             "--max-model-len",
             "--max-num-seqs",
@@ -348,6 +421,7 @@ class ServingRuntimeTests(unittest.TestCase):
                 phases.append("base-stopped")
 
         with (
+            patch("competition.ledgerpay.serve_evaluate.MERGED_MOUNT", source.parent),
             patch("competition.ledgerpay.serve_evaluate.running_server", side_effect=server),
             patch("competition.ledgerpay.serve_evaluate.server_environment", return_value={}),
             patch("competition.ledgerpay.serve_evaluate.base_inventory", return_value={}),
@@ -397,6 +471,7 @@ class ServingRuntimeTests(unittest.TestCase):
                 lifecycle.append("stop-" + phase)
 
         with (
+            patch("competition.ledgerpay.serve_evaluate.MERGED_MOUNT", source.parent),
             patch("competition.ledgerpay.serve_evaluate.running_server", side_effect=server),
             patch("competition.ledgerpay.serve_evaluate.server_environment", return_value={}),
             patch("competition.ledgerpay.serve_evaluate.base_inventory", return_value={}),

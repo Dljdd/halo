@@ -27,6 +27,7 @@ SEEDS = (101, 202, 303)
 TRAINED_ALIAS = "ledgerpay-trained"
 PORT = 19001
 URL = f"http://127.0.0.1:{PORT}"
+MERGED_MOUNT = Path("/merged")
 
 
 class RuntimeDeadline(RuntimeError):
@@ -81,8 +82,36 @@ def verify_frozen_evaluation(path: Path) -> dict:
     return manifest
 
 
-def copy_verified_model(source: Path, provenance_path: Path, destination: Path) -> dict:
+def _volume_descendant(path: Path, trusted_mount: Path) -> Path:
+    if (
+        not path.is_absolute()
+        or not trusted_mount.is_absolute()
+        or ".." in path.parts
+        or ".." in trusted_mount.parts
+        or not path.is_relative_to(trusted_mount)
+        or path == trusted_mount
+    ):
+        raise ValueError("Merged inputs must be lexical descendants of the trusted Volume mount")
+    current = trusted_mount
+    for component in path.relative_to(trusted_mount).parts:
+        current = current / component
+        if current.is_symlink():
+            raise ValueError("Merged input contains a symlink below the trusted Volume mount")
+    canonical_mount, canonical = trusted_mount.resolve(strict=True), path.resolve(strict=True)
+    if canonical == canonical_mount or not canonical.is_relative_to(canonical_mount):
+        raise ValueError("Merged input escapes the trusted Volume mount")
+    return canonical
+
+
+def copy_verified_model(
+    source: Path, provenance_path: Path, destination: Path, *, trusted_mount: Path | None = None
+) -> dict:
     """Copy only inventoried merged weights to local scratch and verify every copied byte."""
+    if trusted_mount is not None:
+        source = _volume_descendant(source, trusted_mount)
+        provenance_path = _volume_descendant(provenance_path, trusted_mount)
+    if provenance_path.is_symlink() or provenance_path.resolve() != provenance_path or not provenance_path.is_file():
+        raise ValueError("Merged provenance must be a regular local file")
     provenance = json.loads(provenance_path.read_text())
     plan, merged = provenance.get("plan", {}), provenance.get("merged", {})
     files = merged.get("files", {})
@@ -96,13 +125,19 @@ def copy_verified_model(source: Path, provenance_path: Path, destination: Path) 
         or not plan.get("checkpoint_inventory", {}).get("files")
         or not isinstance(files, dict)
         or not {"config.json", "model.safetensors.index.json", "tokenizer.json"} <= files.keys()
-        or any(Path(name).name.startswith("adapter_") for name in files)
+        or any(
+            Path(name).name.startswith("adapter_") and name != "original_adapter_config/adapter_config.json"
+            for name in files
+        )
         or source.is_symlink()
         or source.resolve() != source
         or not source.is_dir()
         or destination.exists()
     ):
         raise ValueError("A complete stock-merged pinned Gemma model and checkpoint provenance are required")
+    sidecar = files.get("original_adapter_config/adapter_config.json")
+    if sidecar is not None and sidecar != plan["checkpoint_inventory"]["files"].get("adapter_config.json"):
+        raise ValueError("Original adapter configuration differs from the reviewed checkpoint")
     actual = set()
     for item in source.rglob("*"):
         if item.is_symlink() or not (item.is_file() or item.is_dir()):
@@ -142,6 +177,9 @@ def copy_verified_model(source: Path, provenance_path: Path, destination: Path) 
     return {
         "provenance_sha256": _sha(provenance_path),
         "export_provenance": provenance,
+        "source_model": str(source),
+        "source_provenance": str(provenance_path),
+        "trusted_mount": str(trusted_mount) if trusted_mount is not None else None,
         "local_model": str(destination),
         "copied_files": files,
         "copied_bytes": total,
@@ -155,6 +193,10 @@ def server_command(model: str, alias: str) -> list[str]:
         "vllm.entrypoints.openai.api_server",
         "--model",
         model,
+        "--tokenizer",
+        MODEL,
+        "--tokenizer-revision",
+        REVISION,
         "--served-model-name",
         alias,
         "--host",
@@ -182,7 +224,7 @@ def server_command(model: str, alias: str) -> list[str]:
         "--disable-log-requests",
     ]
     if model == MODEL:
-        command.extend(["--revision", REVISION, "--tokenizer-revision", REVISION])
+        command.extend(["--revision", REVISION])
     return command
 
 
@@ -229,6 +271,8 @@ def verify_server_identity(models: dict, version: dict, info: dict, alias: str, 
         or data[0].get("root") != root
         or data[0].get("parent") is not None
         or model.get("model") != root
+        or model.get("tokenizer") != MODEL
+        or model.get("tokenizer_revision") != REVISION
         or (root == MODEL and model.get("revision") != REVISION)
         or model.get("dtype") not in ("bfloat16", "torch.bfloat16")
         or model.get("max_model_len") != 8192
@@ -451,7 +495,9 @@ def run(args) -> dict:
             regression = verify_regression(args.regression_jsonl) if args.regression_jsonl else None
             if regression:
                 status["regression_manifest"] = regression[1]
-            status["merged_model"] = copy_verified_model(args.merged_model, args.merge_provenance, scratch / "merged")
+            status["merged_model"] = copy_verified_model(
+                args.merged_model, args.merge_provenance, scratch / "merged", trusted_mount=MERGED_MOUNT
+            )
             os.environ["NO_PROXY"] = "127.0.0.1,localhost,::1"
             os.environ["no_proxy"] = os.environ["NO_PROXY"]
             environment = server_environment(scratch)
