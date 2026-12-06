@@ -1,0 +1,138 @@
+{
+  "file_count_excluding_inventory": 26,
+  "files": [
+    {
+      "bytes": 1698,
+      "path": "README.md",
+      "sha256": "0cb12a9a7cdbbb8b7790697e508e3e0b1d376f2fb3767dbc156b273d2d59005d"
+    },
+    {
+      "bytes": 11344,
+      "path": "evaluation-stage/APACHE-2.0.txt",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    {
+      "bytes": 5338,
+      "path": "evaluation-stage/LICENSE",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    {
+      "bytes": 1070,
+      "path": "evaluation-stage/MMLU-LICENSE.txt",
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    {
+      "bytes": 1919,
+      "path": "evaluation-stage/NOTICE.md",
+      "sha256": "bf54b1b19e93895af43041d3edbc02899ae9b13ac92bcf0776d06288c5401af7"
+    },
+    {
+      "bytes": 3563,
+      "path": "evaluation-stage/README.md.gz",
+      "sha256": "42ecba611482b031858accf1dbcfd907eacf91aac08449407eeff4d972482ea7"
+    },
+    {
+      "bytes": 10724,
+      "path": "evaluation-stage/evaluation-bindings.json",
+      "sha256": "26852950e47cdc66c9fd8912c6e8626e248561504c8361047187d8f41a1dca14"
+    },
+    {
+      "bytes": 118332,
+      "path": "evaluation-stage/evaluation-harness.zip",
+      "sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
+    },
+    {
+      "bytes": 16950,
+      "path": "evaluation-stage/reproduce.py",
+      "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+    },
+    {
+      "bytes": 9057,
+      "path": "evaluation-stage-manifest.json",
+      "sha256": "d064719e393bb1021b0088d038270e1015fd2458ea73ba47055405bb95e982a3"
+    },
+    {
+      "bytes": 4812,
+      "path": "evaluation-upload-receipt.json",
+      "sha256": "e62e78a6dc0774dd439ee9d89409b96fa9928147f30b0e9ebea324dca6de5aed"
+    },
+    {
+      "bytes": 1140,
+      "path": "execution-record.json",
+      "sha256": "915f6bcc66606492dea208f4622f7bfdfbe3f6271eea0b5b0ec2a3478b1c3ab6"
+    },
+    {
+      "bytes": 13676,
+      "path": "model-card-upload-receipt.json",
+      "sha256": "69d3e6d130266cdf61350434c237b2c457fb7239646acbc4a7489d33b67bfb69"
+    },
+    {
+      "bytes": 3427,
+      "path": "model-stage/README.md.gz",
+      "sha256": "a46fa82ef42a1575bd457525f0d4e7c96c85962469d0404f79959206f53cd9d1"
+    },
+    {
+      "bytes": 16767,
+      "path": "model-stage-manifest.json",
+      "sha256": "c11d146086a029ac2c584c3c581cc4edcd7db7f5af500e04814c104d63b497e9"
+    },
+    {
+      "bytes": 1315,
+      "path": "offline-readiness-guard-review.json",
+      "sha256": "0c82252408284427d4fb0e708423f3451c55c56576059cdb92e55546903a8d5f"
+    },
+    {
+      "bytes": 1654,
+      "path": "rl-recovery/extract_stored_offline_grpo.py",
+      "sha256": "9bc923e41ecb73998ef3be74be7ce59a618678ebeec52250ab67df1c6a5a07e4"
+    },
+    {
+      "bytes": 654,
+      "path": "rl-recovery/proof.json",
+      "sha256": "c753734289e1748bf7e9111cf6dad90aee3f83656d06d4a0779b05b4597d994f"
+    },
+    {
+      "bytes": 3594,
+      "path": "rl-recovery/release-dependency-coverage.json",
+      "sha256": "e67e3d51e98da04ec56b8c6e32a716e76a47920d1635e4c1c3c0004ea3c8139a"
+    },
+    {
+      "bytes": 1553,
+      "path": "source/actual-execution-argv.json",
+      "sha256": "79cb786776f4fee3e6b84731a9848d3f47b2f86992bb0c829c23f75d41ccb050"
+    },
+    {
+      "bytes": 709,
+      "path": "source/actual-secured-hf-client.sh",
+      "sha256": "06480f943d017bd23f72ce8fe8bc6696eae69c06714b414e3bdddcdd9855b75f"
+    },
+    {
+      "bytes": 1240,
+      "path": "source/prepared-evaluation-execute-command.txt",
+      "sha256": "84fa73723bfc0b66a656e0528d5d2ce08027a37fad3a3651faf024f2f0a2600e"
+    },
+    {
+      "bytes": 1236,
+      "path": "source/prepared-model-execute-command.txt",
+      "sha256": "248cc41c71113300fea8a9d42f44dcebffefa24cd442168e5e328887fceff350"
+    },
+    {
+      "bytes": 4138,
+      "path": "source/update_private_evaluation_r3.py.gz",
+      "sha256": "92f8b0bdbd6ee9587af50d179dd9d577323eb4693f22f97f2a8a229b5bf1dd4e"
+    },
+    {
+      "bytes": 4384,
+      "path": "source/update_private_selected500_card.py.gz",
+      "sha256": "aaf6e7f7187912c8204ec1d96325d50f6b93e0607f998aaed9435fafd56cd7da"
+    },
+    {
+      "bytes": 7090,
+      "path": "source-inventory.json",
+      "sha256": "62386cdf7dcfe3b9c3b2b11845470d2dc973c8b5ba589a71b0e6d199438e0fbe"
+    }
+  ],
+  "schema": 1,
+  "secret_scan_matches": 0,
+  "total_bytes_excluding_inventory": 247384
+}

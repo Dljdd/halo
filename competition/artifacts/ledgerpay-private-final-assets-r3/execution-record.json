@@ -1,0 +1,17 @@
+{
+  "actual_execution_command_evidence": "source/actual-execution-argv.json records exact root argument vectors copied from tool calls; prepared command files are retained separately as preparation evidence.",
+  "actual_wrapper": "source/actual-secured-hf-client.sh",
+  "archiver_performed_api_calls": 0,
+  "evaluation_commit": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794",
+  "execution_performed_by": "parent agent /root",
+  "live_review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "model_card_commit": "773e9bdb7b6a1dbd7e173ef294774086672a600f",
+  "original_selected_weights_revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+  "primary_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "protected_non_readme_model_files_unchanged": 23,
+  "public_visibility_changes": false,
+  "receipt_permission_note": "Parent changed mkstemp receipt mode from 0600 to 0644 after seven-value scan; bytes unchanged.",
+  "schema": 1,
+  "status": "private_updates_postverified",
+  "tls": "System CA file mounted at both SSL_CERT_FILE and SDK certifi bundle; verification enabled."
+}

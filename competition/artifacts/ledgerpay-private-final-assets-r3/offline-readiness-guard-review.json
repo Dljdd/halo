@@ -1,0 +1,33 @@
+{
+  "GH_TOKEN_scanned_supplementally": true,
+  "api_calls": 0,
+  "assets": {
+    "evaluation": {
+      "actual_api_calls": 0,
+      "actual_uploads": 0,
+      "durable_commit_receipt_precedes_postverify": true,
+      "manifest_sha256": "d064719e393bb1021b0088d038270e1015fd2458ea73ba47055405bb95e982a3",
+      "offline_rejection_guards": 5,
+      "same_path_hash_postchecks": "passed",
+      "status": "PRIMARY_AND_LIVE_VERIFIED",
+      "updater_sha256": "784ddc42f5e89e02065984e7bc1baf0794fc1080240c1743e41614788ddd89b6"
+    },
+    "model": {
+      "actual_api_calls": 0,
+      "actual_uploads": 0,
+      "durable_commit_receipt_precedes_postverify": true,
+      "manifest_sha256": "c11d146086a029ac2c584c3c581cc4edcd7db7f5af500e04814c104d63b497e9",
+      "offline_rejection_guards": 5,
+      "same_path_hash_postchecks": "passed",
+      "status": "PRIMARY_AND_LIVE_VERIFIED",
+      "updater_sha256": "68401e9740c2bb3cfe6e59daa0125266229a58abcdb28a58a8808845f0f526ff"
+    }
+  },
+  "explicit_core_secrets_scanned": 6,
+  "live_review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "primary_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "publication": false,
+  "schema": 1,
+  "status": "stage_and_guards_verified_not_executed",
+  "uploads": 0
+}

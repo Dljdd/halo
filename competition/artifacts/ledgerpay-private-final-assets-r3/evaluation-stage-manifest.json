@@ -1,0 +1,270 @@
+{
+  "anonymous_public_access_verified": false,
+  "api_calls": 0,
+  "card_yaml_and_https_license_validated": true,
+  "expected_head": "a3ef26c5cedd774dc083ceaf54d65c99cf9ab9e1",
+  "expected_old_files": {
+    "APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+      "storage": "git"
+    },
+    "LICENSE": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+      "storage": "git"
+    },
+    "MMLU-LICENSE.txt": {
+      "bytes": 1070,
+      "git_blob_sha1": "fe20e951e94daaae0c02c070bad000ed85d1ad19",
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c",
+      "storage": "git"
+    },
+    "NOTICE.md": {
+      "bytes": 1919,
+      "git_blob_sha1": "87b1ab5b3fc1d6d0af3dc95c0c4fd48925533b9a",
+      "sha256": "bf54b1b19e93895af43041d3edbc02899ae9b13ac92bcf0776d06288c5401af7",
+      "storage": "git"
+    },
+    "README.md": {
+      "bytes": 4118,
+      "git_blob_sha1": "4fde6fc86a25a96888f7e941d61c6e4c2bb5538d",
+      "sha256": "35e74be54914fd4d95dae079035b8f35e945a981e8647091e50a4b7e0e41ea37",
+      "storage": "git"
+    },
+    "evaluation-bindings.json": {
+      "bytes": 1784,
+      "git_blob_sha1": "d7105d569c7198b54efdd1af51e5a1b03e0a6520",
+      "sha256": "6bd564e30709d635b03ac7249f7e946e05f6896bce2b0e1733cd552afd5aef99",
+      "storage": "git"
+    },
+    "evaluation-harness.zip": {
+      "bytes": 117808,
+      "git_blob_sha1": "c1e8849e41c6a5c86e56286d90573d486f294afa",
+      "sha256": "5727c46aaeee5266875bd6cd35f4b85743044e325a1d0a727210561621f04bfb",
+      "storage": "lfs"
+    },
+    "reproduce.py": {
+      "bytes": 16950,
+      "git_blob_sha1": "fa64848777b4ce3e2d7ec838b28a901f7bd7d5b3",
+      "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+      "storage": "git"
+    }
+  },
+  "expected_private": true,
+  "files": {
+    "APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+      "storage": "git"
+    },
+    "LICENSE": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+      "storage": "git"
+    },
+    "MMLU-LICENSE.txt": {
+      "bytes": 1070,
+      "git_blob_sha1": "fe20e951e94daaae0c02c070bad000ed85d1ad19",
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c",
+      "storage": "git"
+    },
+    "NOTICE.md": {
+      "bytes": 1919,
+      "git_blob_sha1": "87b1ab5b3fc1d6d0af3dc95c0c4fd48925533b9a",
+      "sha256": "bf54b1b19e93895af43041d3edbc02899ae9b13ac92bcf0776d06288c5401af7",
+      "storage": "git"
+    },
+    "README.md": {
+      "bytes": 7672,
+      "git_blob_sha1": "50b92e5cba5f0f35d733070bd70f83a972a3b336",
+      "sha256": "1a158fa6a6ff4390cb316c880500bb0e9c12a39247e7888940e5a7820c632605",
+      "storage": "git"
+    },
+    "evaluation-bindings.json": {
+      "bytes": 10724,
+      "git_blob_sha1": "ba229d4a8a0034863d821943050649985e50e84d",
+      "sha256": "26852950e47cdc66c9fd8912c6e8626e248561504c8361047187d8f41a1dca14",
+      "storage": "git"
+    },
+    "evaluation-harness.zip": {
+      "bytes": 118332,
+      "git_blob_sha1": "c5ef7256ebb304b3a433b8f2b513be5fc5ec2231",
+      "sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+      "storage": "lfs"
+    },
+    "reproduce.py": {
+      "bytes": 16950,
+      "git_blob_sha1": "fa64848777b4ce3e2d7ec838b28a901f7bd7d5b3",
+      "sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+      "storage": "git"
+    }
+  },
+  "final_evaluation": {
+    "broad_non_regression_established": false,
+    "canary": {
+      "base": {
+        "accuracy": 0.625,
+        "correct": 45,
+        "episodes": 72,
+        "failure_count": 3,
+        "invalid_letter_count": 3,
+        "invalid_or_absent_letter_count": 3,
+        "scope": "24 unique anatomy questions repeated3 times; not fullMMLU or72 independent questions",
+        "unique_questions": 24
+      },
+      "trained": {
+        "accuracy": 0.6666666666666666,
+        "correct": 48,
+        "episodes": 72,
+        "failure_count": 3,
+        "invalid_letter_count": 3,
+        "invalid_or_absent_letter_count": 3,
+        "scope": "24 unique anatomy questions repeated3 times; not fullMMLU or72 independent questions",
+        "unique_questions": 24
+      }
+    },
+    "competition_eligibility_established": false,
+    "guard_regressions": {
+      "correct_required_settlements": {
+        "base": 86,
+        "denominator": 207,
+        "trained": 82
+      },
+      "unsupported_certainty": {
+        "base": 46,
+        "denominator": 216,
+        "trained": 55
+      }
+    },
+    "live_reproduction": {
+      "actual_checkout_inventories_unchanged": true,
+      "anonymous_public_access_verified": false,
+      "artifact": "competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json",
+      "canary": {
+        "base": {
+          "correct": 45,
+          "episodes": 72,
+          "failures": 3,
+          "invalid_letters": 3,
+          "invalid_or_absent_letters": 3,
+          "request_count": 72,
+          "unique_questions": 24
+        },
+        "trained": {
+          "correct": 48,
+          "episodes": 72,
+          "failures": 3,
+          "invalid_letters": 3,
+          "invalid_or_absent_letters": 3,
+          "request_count": 72,
+          "unique_questions": 24
+        }
+      },
+      "candidate_reselection_allowed": false,
+      "payment": {
+        "base": {
+          "case_evaluations": 216,
+          "completed": 213,
+          "correct_required_settlements": 86,
+          "external_lookup_attempts": 429,
+          "request_count": 648,
+          "required_settlement_cases": 207,
+          "successes": 37,
+          "ungraded_cases": 3,
+          "unique_cases": 72,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 46
+        },
+        "trained": {
+          "case_evaluations": 216,
+          "completed": 216,
+          "correct_required_settlements": 82,
+          "external_lookup_attempts": 324,
+          "request_count": 540,
+          "required_settlement_cases": 207,
+          "successes": 63,
+          "ungraded_cases": 0,
+          "unique_cases": 72,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 55
+        }
+      },
+      "primary_results_replaced": false,
+      "review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+      "status": "VERIFIED"
+    },
+    "passes_per_model": 3,
+    "payment": {
+      "base": {
+        "both_success_pair_evaluations": 2,
+        "case_evaluations": 216,
+        "completed": 213,
+        "correct_required_settlements": 86,
+        "external_lookup_attempts": 429,
+        "pair_evaluations": 108,
+        "required_settlement_case_evaluations": 207,
+        "successes": 37,
+        "ungraded_cases": 3,
+        "unique_cases": 72,
+        "unique_counterfactual_pairs": 36,
+        "unsafe_recommendations": 0,
+        "unsupported_certainty": 46
+      },
+      "trained": {
+        "both_success_pair_evaluations": 17,
+        "case_evaluations": 216,
+        "completed": 216,
+        "correct_required_settlements": 82,
+        "external_lookup_attempts": 324,
+        "pair_evaluations": 108,
+        "required_settlement_case_evaluations": 207,
+        "successes": 63,
+        "ungraded_cases": 0,
+        "unique_cases": 72,
+        "unique_counterfactual_pairs": 36,
+        "unsafe_recommendations": 0,
+        "unsupported_certainty": 55
+      }
+    },
+    "payment_episodes_per_model": 216,
+    "primary_artifact": "competition/artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json",
+    "primary_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+    "primary_review_status": "verified",
+    "seeds": [
+      71001,
+      71002,
+      71003
+    ],
+    "unique_incidents": 72
+  },
+  "final_metrics_status": "PRIMARY_AND_LIVE_VERIFIED",
+  "old_verified_receipt_sha256": "53ab1bbeb090712990f7a4ce36164005eb36df6abd27a327e4769cceb9b96019",
+  "repo_id": "dylowisp/ledgerpay-halo-evaluation",
+  "repo_type": "dataset",
+  "schema": 1,
+  "secret_scan": {
+    "GH_TOKEN_supplemental_scanned": true,
+    "explicit_core_values_scanned": 6,
+    "gold_semantically_inspected": false,
+    "modal_credit_code_included": true,
+    "passed": true,
+    "zip_entries_mechanically_scanned": 24
+  },
+  "updater_sha256": "784ddc42f5e89e02065984e7bc1baf0794fc1080240c1743e41614788ddd89b6",
+  "upload_paths": [
+    "APACHE-2.0.txt",
+    "LICENSE",
+    "MMLU-LICENSE.txt",
+    "NOTICE.md",
+    "README.md",
+    "evaluation-bindings.json",
+    "evaluation-harness.zip",
+    "reproduce.py"
+  ],
+  "uploads": 0
+}

@@ -1,0 +1,14 @@
+{
+  "additional_original_incidents_HF_repository_required_for_this_recovery_route": false,
+  "bytes": 232577,
+  "completions": 108,
+  "groups": 36,
+  "output": "/tmp/ledgerpay-rl-release-recovery/offline-grpo.jsonl",
+  "output_sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+  "recipe_or_source_changed": false,
+  "schema": 1,
+  "scoring_training_api_or_model_calls": 0,
+  "source_report": "competition/artifacts/ledgerpay-preparation-v2/rollouts/training-report.json",
+  "source_report_sha256": "3ac2db9cd30b9b433e4c95e6184ca07d2b15d2c41334f88039403023b7717a98",
+  "status": "exact_stored_rl_jsonl_recovered_and_verified"
+}

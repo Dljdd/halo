@@ -1,0 +1,180 @@
+{
+  "configured_core_values_present": 6,
+  "configured_supplemental_values_present": 1,
+  "explicit_core_secret_names_checked": [
+    "HF_TOKEN",
+    "MODAL_TOKEN_ID",
+    "MODAL_TOKEN_SECRET",
+    "MODAL_CREDIT_CODE",
+    "WHITECIRCLE_API_KEY",
+    "OPENROUTER_API_KEY"
+  ],
+  "files": [
+    {
+      "compression": "none",
+      "path": "evaluation-stage/APACHE-2.0.txt",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/APACHE-2.0.txt",
+      "source_bytes": 11344,
+      "source_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage/LICENSE",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/LICENSE",
+      "source_bytes": 5338,
+      "source_sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage/MMLU-LICENSE.txt",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/MMLU-LICENSE.txt",
+      "source_bytes": 1070,
+      "source_sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage/NOTICE.md",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/NOTICE.md",
+      "source_bytes": 1919,
+      "source_sha256": "bf54b1b19e93895af43041d3edbc02899ae9b13ac92bcf0776d06288c5401af7"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "evaluation-stage/README.md.gz",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/README.md",
+      "source_bytes": 7672,
+      "source_sha256": "1a158fa6a6ff4390cb316c880500bb0e9c12a39247e7888940e5a7820c632605"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage/evaluation-bindings.json",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/evaluation-bindings.json",
+      "source_bytes": 10724,
+      "source_sha256": "26852950e47cdc66c9fd8912c6e8626e248561504c8361047187d8f41a1dca14"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage/evaluation-harness.zip",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/evaluation-harness.zip",
+      "source_bytes": 118332,
+      "source_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage/reproduce.py",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3/reproduce.py",
+      "source_bytes": 16950,
+      "source_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "model-stage/README.md.gz",
+      "source": "/tmp/ledgerpay-selected500-model-card-r1/README.md",
+      "source_bytes": 7349,
+      "source_sha256": "06f462cd3d4adc73bd30fd5939361d00ed625b542e15781775ea4ff9ffeb5494"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-stage-manifest.json",
+      "source": "/tmp/ledgerpay-halo-evaluation-current-stage-r3-manifest.json",
+      "source_bytes": 9057,
+      "source_sha256": "d064719e393bb1021b0088d038270e1015fd2458ea73ba47055405bb95e982a3"
+    },
+    {
+      "compression": "none",
+      "path": "model-stage-manifest.json",
+      "source": "/tmp/ledgerpay-selected500-model-card-r1-manifest.json",
+      "source_bytes": 16767,
+      "source_sha256": "c11d146086a029ac2c584c3c581cc4edcd7db7f5af500e04814c104d63b497e9"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/update_private_evaluation_r3.py.gz",
+      "source": "/workspace/ledgerpay-private-hf-tools/update_private_evaluation_r3.py",
+      "source_bytes": 12833,
+      "source_sha256": "784ddc42f5e89e02065984e7bc1baf0794fc1080240c1743e41614788ddd89b6"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/update_private_selected500_card.py.gz",
+      "source": "/workspace/ledgerpay-private-hf-tools/update_private_selected500_card.py",
+      "source_bytes": 13825,
+      "source_sha256": "68401e9740c2bb3cfe6e59daa0125266229a58abcdb28a58a8808845f0f526ff"
+    },
+    {
+      "compression": "none",
+      "path": "offline-readiness-guard-review.json",
+      "source": "/tmp/ledgerpay-private-final-assets-r3-review.json",
+      "source_bytes": 1315,
+      "source_sha256": "0c82252408284427d4fb0e708423f3451c55c56576059cdb92e55546903a8d5f"
+    },
+    {
+      "compression": "none",
+      "path": "evaluation-upload-receipt.json",
+      "source": "/tmp/ledgerpay-halo-evaluation-private-update-r3-receipt.json",
+      "source_bytes": 4812,
+      "source_sha256": "e62e78a6dc0774dd439ee9d89409b96fa9928147f30b0e9ebea324dca6de5aed"
+    },
+    {
+      "compression": "none",
+      "path": "model-card-upload-receipt.json",
+      "source": "/tmp/ledgerpay-selected500-model-card-private-update-r1-receipt.json",
+      "source_bytes": 13676,
+      "source_sha256": "69d3e6d130266cdf61350434c237b2c457fb7239646acbc4a7489d33b67bfb69"
+    },
+    {
+      "compression": "none",
+      "path": "source/actual-secured-hf-client.sh",
+      "source": "/tmp/ledgerpay-final-hf-client.sh",
+      "source_bytes": 709,
+      "source_sha256": "06480f943d017bd23f72ce8fe8bc6696eae69c06714b414e3bdddcdd9855b75f"
+    },
+    {
+      "compression": "none",
+      "path": "source/prepared-evaluation-execute-command.txt",
+      "source": "/tmp/ledgerpay-private-final-evaluation-execute-command.txt",
+      "source_bytes": 1240,
+      "source_sha256": "84fa73723bfc0b66a656e0528d5d2ce08027a37fad3a3651faf024f2f0a2600e"
+    },
+    {
+      "compression": "none",
+      "path": "source/prepared-model-execute-command.txt",
+      "source": "/tmp/ledgerpay-private-final-model-execute-command.txt",
+      "source_bytes": 1236,
+      "source_sha256": "248cc41c71113300fea8a9d42f44dcebffefa24cd442168e5e328887fceff350"
+    },
+    {
+      "compression": "none",
+      "path": "rl-recovery/proof.json",
+      "source": "/tmp/ledgerpay-rl-release-recovery/proof.json",
+      "source_bytes": 654,
+      "source_sha256": "c753734289e1748bf7e9111cf6dad90aee3f83656d06d4a0779b05b4597d994f"
+    },
+    {
+      "compression": "none",
+      "path": "rl-recovery/extract_stored_offline_grpo.py",
+      "source": "/tmp/ledgerpay-stored-rl-release-extraction.py",
+      "source_bytes": 1654,
+      "source_sha256": "9bc923e41ecb73998ef3be74be7ce59a618678ebeec52250ab67df1c6a5a07e4"
+    },
+    {
+      "compression": "none",
+      "path": "rl-recovery/release-dependency-coverage.json",
+      "source": "/tmp/ledgerpay-rl-whitecircle-release-dependency-coverage.json",
+      "source_bytes": 3594,
+      "source_sha256": "e67e3d51e98da04ec56b8c6e32a716e76a47920d1635e4c1c3c0004ea3c8139a"
+    },
+    {
+      "compression": "none",
+      "path": "source/actual-execution-argv.json",
+      "source": "/tmp/ledgerpay-private-final-actual-argv.json",
+      "source_bytes": 1553,
+      "source_sha256": "79cb786776f4fee3e6b84731a9848d3f47b2f86992bb0c829c23f75d41ccb050"
+    }
+  ],
+  "matches": 0,
+  "schema": 1,
+  "supplemental_secret_names_checked": [
+    "GH_TOKEN"
+  ]
+}

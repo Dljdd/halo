@@ -1,0 +1,77 @@
+{
+  "API_or_model_or_public_actions": false,
+  "Git_methods_and_evidence": {
+    "competition/artifacts/ledgerpay-modal-rl-smoke-01/smoke.yaml": {
+      "Git_tracked": true,
+      "bytes": 1382,
+      "in_mixed_HF44_stage": false,
+      "sha256": "14926f70d7383166d5a0d6ec5600d327f8bcfa14083c0b0d9bb15bc54035b832"
+    },
+    "competition/artifacts/ledgerpay-preparation-v2/rollouts/training-report.json": {
+      "Git_tracked": true,
+      "bytes": 841660,
+      "in_mixed_HF44_stage": false,
+      "sha256": "3ac2db9cd30b9b433e4c95e6184ca07d2b15d2c41334f88039403023b7717a98"
+    },
+    "competition/artifacts/ledgerpay-preparation-v2/whitecircle/calibration.json": {
+      "Git_tracked": true,
+      "bytes": 2421,
+      "in_mixed_HF44_stage": false,
+      "sha256": "273aff16eee0ad0c2d7f2c5fde2288e601861cf49f6a24305b0523551c9d7714"
+    },
+    "competition/ledgerpay/gemma-offline-grpo.yaml": {
+      "Git_tracked": true,
+      "bytes": 1208,
+      "in_mixed_HF44_stage": false,
+      "sha256": "904070158e2076a1f7d2d4f78c701a8a7feefb745080ff2bb585599607302235"
+    },
+    "competition/ledgerpay/rollouts.py": {
+      "Git_tracked": true,
+      "bytes": 8314,
+      "in_mixed_HF44_stage": false,
+      "sha256": "cee47e8718385fa9df659500f4cc599a3530e878f7398a0c0a6c4a0811a2bf79"
+    },
+    "competition/ledgerpay/whitecircle-calibration.json": {
+      "Git_tracked": true,
+      "bytes": 4917,
+      "in_mixed_HF44_stage": false,
+      "sha256": "7e4254db73e6e839c0a34934853481ba55e2463e0a9430a1ba7bda729e6445b9"
+    },
+    "competition/ledgerpay/whitecircle-policies.json": {
+      "Git_tracked": true,
+      "bytes": 3000,
+      "in_mixed_HF44_stage": false,
+      "sha256": "a2357b7cb70e3ea3c355fdc101bb85d7b1f9b939fe26db23ce3596c5704a7758"
+    },
+    "competition/ledgerpay/whitecircle_scoring.py": {
+      "Git_tracked": true,
+      "bytes": 22672,
+      "in_mixed_HF44_stage": false,
+      "sha256": "2b27a1ca51590429a0d7fd9d494c916fcd758ff7d1088685648c653fac91ffdc"
+    }
+  },
+  "conclusion": "Mixed44 alone is insufficient for RL/WhiteCircle stored methods. An additional HF repository is not required for data availability if the public Git report/source remains included and exact JSONL extraction is documented; old90af is the direct machine-ready HF alternative. Existing historical URL commands require old90af public or an explicitly updated data-binding command.",
+  "missing_machine_ready_files": {
+    "collection_manifest.json": {
+      "bytes": 1744,
+      "sha256": "13a59b82fb8c1746f0f8068141b781bd8f11495b173bbf5588d56be262c8d791"
+    },
+    "offline-grpo.jsonl": {
+      "bytes": 232577,
+      "completions": 108,
+      "groups": 36,
+      "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0"
+    }
+  },
+  "mixed_contains_RL36_or_WC_methods": false,
+  "mixed_contains_legacy_train600": true,
+  "mixed_repository": "dylowisp/ledgerpay-halo-mixed-incidents",
+  "mixed_revision": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79",
+  "new_data_written": false,
+  "offline_rows_exactly_reconstructible_in_memory_from_tracked_report": true,
+  "original_repository": "dylowisp/ledgerpay-halo-incidents",
+  "original_revision": "90afbef169f8d8665c27ef5c2199167fffa60baa",
+  "reconstruction_contract": "Retained group order; prompt=request_traces[first request_index-1].messages; completions=single assistant messages from candidate.raw; rewards=candidate.reward; json.dumps(sort_keys=True)+newline. Exact bytes equal executed f84 source.",
+  "schema": 1,
+  "scope": "read-only local inventory/data-availability check; no publication or eligibility decision"
+}

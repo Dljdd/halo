@@ -1,0 +1,357 @@
+{
+  "checked_at_utc": "2026-12-06T18:19:14.797892+00:00",
+  "created_repository": false,
+  "delete_operations": false,
+  "file_count": 24,
+  "files": {
+    "NOTICE.txt": {
+      "bytes": 576,
+      "git_blob_sha1": "f9c4f317468f1a452055d0b694983819277ceac0",
+      "remote_verified": true,
+      "sha256": "bc6cf1c93933319967359cecd67e1748bbb2fd812e26548d4c89d409107b4114",
+      "storage": "git"
+    },
+    "README.md": {
+      "bytes": 7349,
+      "git_blob_sha1": "bd2b8fa2c432e2296c05eb793a8ba86165c0e3e7",
+      "remote_verified": true,
+      "sha256": "06f462cd3d4adc73bd30fd5939361d00ed625b542e15781775ea4ff9ffeb5494",
+      "storage": "git"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "git_blob_sha1": "823e1765f1ad016b2c22216ff5fa831b589a3d78",
+      "remote_verified": true,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9",
+      "storage": "git"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "git_blob_sha1": "bfbfb27d492bc508e886a95611bc6b98bacbf4b9",
+      "remote_verified": true,
+      "sha256": "18ae6c055a249f0749d187356bf05c7432503df9e830d0330643f839e1febe0c",
+      "storage": "lfs"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+      "remote_verified": true,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+      "storage": "git"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "remote_verified": true,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+      "storage": "git"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "remote_verified": true,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+      "storage": "git"
+    },
+    "optimizer.pt": {
+      "bytes": 46115851,
+      "git_blob_sha1": "4e9137fb6ee477e1d164eb923608e9273ba77abc",
+      "remote_verified": true,
+      "sha256": "deb3db92dacd8f161e81fd2e57e67bb206353f4c2de4f434373c7c7828611036",
+      "storage": "lfs"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "git_blob_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+      "remote_verified": true,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "storage": "git"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "git_blob_sha1": "62da0722f188e3477a29cc1a9f161ccaa1e8e49f",
+      "remote_verified": true,
+      "sha256": "9330d44d22f19e7b60d6c3e2832cbe7eef2f8f6c4151512bd629c48887a5a78e",
+      "storage": "lfs"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "git_blob_sha1": "fae41f26ca032db9fe7ac544a381eac6ff762615",
+      "remote_verified": true,
+      "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d",
+      "storage": "lfs"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "git_blob_sha1": "c7c5ee3d681ef0152087345da5165560cba9df1d",
+      "remote_verified": true,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "storage": "lfs"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "git_blob_sha1": "d695b4a42c710ceb095d2a0118290cb5c185afb1",
+      "remote_verified": true,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2",
+      "storage": "git"
+    },
+    "trainer_state.json": {
+      "bytes": 258067,
+      "git_blob_sha1": "a012b7e0c4c8200463bba3599bb0d016cce7b2c9",
+      "remote_verified": true,
+      "sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1",
+      "storage": "git"
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 169389,
+      "git_blob_sha1": "5511aa27b5bf42cbf1c7d917827c749589ac5854",
+      "remote_verified": true,
+      "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab",
+      "storage": "git"
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4598,
+      "git_blob_sha1": "53f838414fc4723d1a3d6058a8f6c8e5e5d71a0e",
+      "remote_verified": true,
+      "sha256": "f9763624f11259c3e50dabdbf7a36261cfbe061ef8c358af22f74b4790477a14",
+      "storage": "git"
+    },
+    "training-evidence/checkpoint-inventory.json": {
+      "bytes": 1630,
+      "git_blob_sha1": "ff0b8d140143b0ed9fcde5c34bc594c97254a4cb",
+      "remote_verified": true,
+      "sha256": "1bdd4dcdf6af2ccb9e3c979046562a4c4c29070fb578b27320e2df1ea0bac9e2",
+      "storage": "git"
+    },
+    "training-evidence/dataset-upload-manifest.json": {
+      "bytes": 7086,
+      "git_blob_sha1": "ff0d0eb0cadfc54a9f8a339f1d0e2e7718921394",
+      "remote_verified": true,
+      "sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f",
+      "storage": "git"
+    },
+    "training-evidence/dataset-upload-receipt.json": {
+      "bytes": 10682,
+      "git_blob_sha1": "349958ec54c4c63a7933ee827d474baaed1f23ba",
+      "remote_verified": true,
+      "sha256": "918a75bf736f39661c924ea22a065b86e5a643ea63ce4eca4f57f55747a041e9",
+      "storage": "git"
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 9816,
+      "git_blob_sha1": "2d19dd4767720e07605bbc94fd739ee86a948fc4",
+      "remote_verified": true,
+      "sha256": "f66154d3fbaeb2255c8b57b2ff0d54539ae53eb7fc75652f01edaf02ad8483f4",
+      "storage": "git"
+    },
+    "training-evidence/original-checkpoint-README.md": {
+      "bytes": 5223,
+      "git_blob_sha1": "f4d3f1dd74c261ed22f5f01dd4625a109d94863f",
+      "remote_verified": true,
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70",
+      "storage": "git"
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1440,
+      "git_blob_sha1": "8937a07f1d93784d93dd142ddbb4fe4c79b0b525",
+      "remote_verified": true,
+      "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a",
+      "storage": "git"
+    },
+    "training-evidence/training-provenance.json": {
+      "bytes": 3112,
+      "git_blob_sha1": "edc5357e1f1a0a99cecd3b085234e37f9bda762b",
+      "remote_verified": true,
+      "sha256": "32e55530db1e41426202b95eb4f1b157d077e8bd75516d6283c416f9a6376d2a",
+      "storage": "git"
+    },
+    "training-evidence/training-review.json": {
+      "bytes": 6389,
+      "git_blob_sha1": "8f82af7c2077fc9bb9081202bdbec2da644fdab6",
+      "remote_verified": true,
+      "sha256": "b02ee6487cb910a54be458043487e524ec23c1e29ece7b2339062f589c75376a",
+      "storage": "git"
+    }
+  },
+  "final_metrics_status": "PRIMARY_AND_LIVE_VERIFIED",
+  "previous_revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+  "private": true,
+  "publication_performed": false,
+  "repo_id": "dylowisp/ledgerpay-gemma4-halo-mixed-500",
+  "repo_type": "model",
+  "revision": "773e9bdb7b6a1dbd7e173ef294774086672a600f",
+  "schema": 1,
+  "source_manifest_sha256": "c11d146086a029ac2c584c3c581cc4edcd7db7f5af500e04814c104d63b497e9",
+  "status": "postverification_passed",
+  "verified_old_files": {
+    "NOTICE.txt": {
+      "bytes": 576,
+      "git_blob_sha1": "f9c4f317468f1a452055d0b694983819277ceac0",
+      "remote_verified": true,
+      "sha256": "bc6cf1c93933319967359cecd67e1748bbb2fd812e26548d4c89d409107b4114",
+      "storage": "git"
+    },
+    "README.md": {
+      "bytes": 4168,
+      "git_blob_sha1": "5718ecc8cfc3748a85fc6bad697dbc456a9463f6",
+      "remote_verified": true,
+      "sha256": "c645f512a0fcbf64eba18ab8cbd2f8cba2e8847e0cc1aea55ce9e9987762e295",
+      "storage": "git"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "git_blob_sha1": "823e1765f1ad016b2c22216ff5fa831b589a3d78",
+      "remote_verified": true,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9",
+      "storage": "git"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "git_blob_sha1": "bfbfb27d492bc508e886a95611bc6b98bacbf4b9",
+      "remote_verified": true,
+      "sha256": "18ae6c055a249f0749d187356bf05c7432503df9e830d0330643f839e1febe0c",
+      "storage": "lfs"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+      "remote_verified": true,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+      "storage": "git"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "remote_verified": true,
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+      "storage": "git"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "remote_verified": true,
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51",
+      "storage": "git"
+    },
+    "optimizer.pt": {
+      "bytes": 46115851,
+      "git_blob_sha1": "4e9137fb6ee477e1d164eb923608e9273ba77abc",
+      "remote_verified": true,
+      "sha256": "deb3db92dacd8f161e81fd2e57e67bb206353f4c2de4f434373c7c7828611036",
+      "storage": "lfs"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "git_blob_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+      "remote_verified": true,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "storage": "git"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "git_blob_sha1": "62da0722f188e3477a29cc1a9f161ccaa1e8e49f",
+      "remote_verified": true,
+      "sha256": "9330d44d22f19e7b60d6c3e2832cbe7eef2f8f6c4151512bd629c48887a5a78e",
+      "storage": "lfs"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "git_blob_sha1": "fae41f26ca032db9fe7ac544a381eac6ff762615",
+      "remote_verified": true,
+      "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d",
+      "storage": "lfs"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "git_blob_sha1": "c7c5ee3d681ef0152087345da5165560cba9df1d",
+      "remote_verified": true,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "storage": "lfs"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "git_blob_sha1": "d695b4a42c710ceb095d2a0118290cb5c185afb1",
+      "remote_verified": true,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2",
+      "storage": "git"
+    },
+    "trainer_state.json": {
+      "bytes": 258067,
+      "git_blob_sha1": "a012b7e0c4c8200463bba3599bb0d016cce7b2c9",
+      "remote_verified": true,
+      "sha256": "1c72d7bdb4f5f94b73b784802b5fae8a2ad4a701f4ca4c789c314e54306b2bc1",
+      "storage": "git"
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 169389,
+      "git_blob_sha1": "5511aa27b5bf42cbf1c7d917827c749589ac5854",
+      "remote_verified": true,
+      "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab",
+      "storage": "git"
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4598,
+      "git_blob_sha1": "53f838414fc4723d1a3d6058a8f6c8e5e5d71a0e",
+      "remote_verified": true,
+      "sha256": "f9763624f11259c3e50dabdbf7a36261cfbe061ef8c358af22f74b4790477a14",
+      "storage": "git"
+    },
+    "training-evidence/checkpoint-inventory.json": {
+      "bytes": 1630,
+      "git_blob_sha1": "ff0b8d140143b0ed9fcde5c34bc594c97254a4cb",
+      "remote_verified": true,
+      "sha256": "1bdd4dcdf6af2ccb9e3c979046562a4c4c29070fb578b27320e2df1ea0bac9e2",
+      "storage": "git"
+    },
+    "training-evidence/dataset-upload-manifest.json": {
+      "bytes": 7086,
+      "git_blob_sha1": "ff0d0eb0cadfc54a9f8a339f1d0e2e7718921394",
+      "remote_verified": true,
+      "sha256": "d927a8629ba39c6ca1e5df4cf1c7b952e0b7c9a9c2bb9beeca12beef174caf9f",
+      "storage": "git"
+    },
+    "training-evidence/dataset-upload-receipt.json": {
+      "bytes": 10682,
+      "git_blob_sha1": "349958ec54c4c63a7933ee827d474baaed1f23ba",
+      "remote_verified": true,
+      "sha256": "918a75bf736f39661c924ea22a065b86e5a643ea63ce4eca4f57f55747a041e9",
+      "storage": "git"
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 9816,
+      "git_blob_sha1": "2d19dd4767720e07605bbc94fd739ee86a948fc4",
+      "remote_verified": true,
+      "sha256": "f66154d3fbaeb2255c8b57b2ff0d54539ae53eb7fc75652f01edaf02ad8483f4",
+      "storage": "git"
+    },
+    "training-evidence/original-checkpoint-README.md": {
+      "bytes": 5223,
+      "git_blob_sha1": "f4d3f1dd74c261ed22f5f01dd4625a109d94863f",
+      "remote_verified": true,
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70",
+      "storage": "git"
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1440,
+      "git_blob_sha1": "8937a07f1d93784d93dd142ddbb4fe4c79b0b525",
+      "remote_verified": true,
+      "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a",
+      "storage": "git"
+    },
+    "training-evidence/training-provenance.json": {
+      "bytes": 3112,
+      "git_blob_sha1": "edc5357e1f1a0a99cecd3b085234e37f9bda762b",
+      "remote_verified": true,
+      "sha256": "32e55530db1e41426202b95eb4f1b157d077e8bd75516d6283c416f9a6376d2a",
+      "storage": "git"
+    },
+    "training-evidence/training-review.json": {
+      "bytes": 6389,
+      "git_blob_sha1": "8f82af7c2077fc9bb9081202bdbec2da644fdab6",
+      "remote_verified": true,
+      "sha256": "b02ee6487cb910a54be458043487e524ec23c1e29ece7b2339062f589c75376a",
+      "storage": "git"
+    }
+  },
+  "visibility_or_settings_changed": false
+}
