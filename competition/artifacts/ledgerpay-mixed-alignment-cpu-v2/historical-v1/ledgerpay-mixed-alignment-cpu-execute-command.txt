@@ -1,0 +1,1 @@
+python -B /local/ledgerpay-mixed-alignment-cpu-launch.py --billing-evidence /local/ledgerpay-mixed-next-iteration-approved/billing-evidence.json --submit --expected-plan-sha256 c05b6ecd43ed75551cb6bdfd0867f7580edc901015851f1ced5324ce95e6d7f5

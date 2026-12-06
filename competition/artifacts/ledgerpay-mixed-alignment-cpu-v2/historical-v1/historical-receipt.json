@@ -1,0 +1,50 @@
+{
+  "files": {
+    "configs/config-bindings.json": {
+      "bytes": 8136,
+      "sha256": "e93e5a13f24b048ecbebe177a2af9c9bb75b1e060afa8127202b6ad0278e2a17"
+    },
+    "configs/effective-config-100.json": {
+      "bytes": 1439,
+      "sha256": "67ef896351ed2d84d88161e44d7b43ea64b666a177f9a4e2b7d1792592b2971c"
+    },
+    "configs/effective-config-500.json": {
+      "bytes": 1439,
+      "sha256": "31a406417bd342946cadee3817c60f9d86a2cd5dcdead56921913fa16c070d36"
+    },
+    "ledgerpay-mixed-alignment-cpu-check.py": {
+      "bytes": 5051,
+      "sha256": "ca2201d35b57f4c5a5b6cd2814492eda467a09db4f953f9697caeef947279cd6"
+    },
+    "ledgerpay-mixed-alignment-cpu-execute-command.txt": {
+      "bytes": 242,
+      "sha256": "36fe277cdca1769d763919912a8a2fda9d402c8521219b9de9123e7c958831f9"
+    },
+    "ledgerpay-mixed-alignment-cpu-launch.py": {
+      "bytes": 15975,
+      "sha256": "40e8a1a66eb06e2ebffe7374c1dead22fb5a884456369bd6f1bf4e028754a0a5"
+    },
+    "ledgerpay-mixed-alignment-cpu-offline-verification.json": {
+      "bytes": 774,
+      "sha256": "b08099108c9c70b59590d683a391a2db243b2028626af88750e46dd21da064e8"
+    },
+    "ledgerpay-mixed-alignment-cpu-plan.json": {
+      "bytes": 9757,
+      "sha256": "1a1f377e68805bfc9e6e9ef6951600666aa808e05bdc755be87eebfa44677277"
+    },
+    "ledgerpay-mixed-alignment-cpu-source-inventory.json": {
+      "bytes": 6201,
+      "sha256": "6276089b4490059cc871d98746028beb5f62189a2c2ed615ef2b67ac39d97da8"
+    },
+    "ledgerpay-mixed-alignment-cpu-worker.pickle": {
+      "bytes": 8621,
+      "sha256": "736e30ad43b75516171e3de3278ccc4359f9fbb381d20af443411b4dbb7004ea"
+    }
+  },
+  "jobs": 0,
+  "native_proof_executed": false,
+  "original_plan_sha256": "c05b6ecd43ed75551cb6bdfd0867f7580edc901015851f1ced5324ce95e6d7f5",
+  "reason": "Prospective500-only evaluation cadence changed from10 to100 before CPUlaunch. Original files preserved unchanged.",
+  "schema": 1,
+  "status": "retired_without_execution"
+}

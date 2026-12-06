@@ -1,0 +1,74 @@
+{
+  "actual_per_run_job_config_and_runtime_mask_proof_still_required": true,
+  "controller_effective_config_checks": {
+    "100": {
+      "data_seed": 0,
+      "eval_steps": 10,
+      "learning_rate": 0.0001,
+      "lora_alpha": 32,
+      "lora_r": 16,
+      "max_length": 4096,
+      "max_steps": 100,
+      "save_steps": 1,
+      "save_total_limit": 2,
+      "seed": 0
+    },
+    "500": {
+      "data_seed": 0,
+      "eval_steps": 100,
+      "learning_rate": 0.0001,
+      "lora_alpha": 32,
+      "lora_r": 16,
+      "max_length": 4096,
+      "max_steps": 500,
+      "save_steps": 1,
+      "save_total_limit": 2,
+      "seed": 0
+    }
+  },
+  "file_count": 18,
+  "file_deltas": {
+    "competition/ledgerpay/run_smoke.py": {
+      "after": {
+        "bytes": 26631,
+        "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+      },
+      "before": {
+        "bytes": 26578,
+        "sha256": "d3aa975ae7a2299ab58c7d7aff54072d517e6505e85871ac67052c68cf73f60a"
+      }
+    }
+  },
+  "implementation_commit": "4bc1778f345ba70930185b63da21e2763160dcb6",
+  "jobs_accounts_APIs_or_publication": false,
+  "model_or_gpu_used": false,
+  "native_Halo_proof_performed": false,
+  "previous_stage_receipt_sha256": "3590f68c68d9149bf2ecff5d8a64948f6921119a269d3a978a9ab1c051412e98",
+  "purpose": "immutable v2 stage with only aligned500 evaluation cadence helper correction; no model quality claim",
+  "root_integrated_source_equality_verified": true,
+  "schema": 1,
+  "seven_helpers_match_committed_source": true,
+  "source_Arrow_template_and_recipe_bytes_identical": true,
+  "source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "split_counts": {
+    "test": {
+      "cases": 216,
+      "decision_rows": 507
+    },
+    "train": {
+      "cases": 863,
+      "decision_rows": 2011
+    }
+  },
+  "template_max_steps": 100,
+  "total_bytes": 13418047,
+  "unchanged_file_count": 17,
+  "v1_bundle": "/tmp/ledgerpay-mixed-training-1079-aligned-v1",
+  "v1_inventory_sha256": "1f57cb67b4d482d14962e0e49a5a6d59fc0d77fccb1a7129f43bcab62fd664dd",
+  "v1_unchanged_after_staging": true,
+  "v2_bundle": "/tmp/ledgerpay-mixed-training-1079-aligned-v2",
+  "v2_inventory_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "validation_scope": "case-disjoint known-family validation; accepted TRAIN/TRAIN structural reuse; no independent structural-generalization claim",
+  "verification": "actual pinned datasets5.0.1 semantic reconstruction and build_plan100/500; network-none CPU Docker"
+}

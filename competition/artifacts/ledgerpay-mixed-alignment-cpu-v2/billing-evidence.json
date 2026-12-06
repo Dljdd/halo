@@ -1,0 +1,20 @@
+{
+  "applicable_compute_credit_expires_at_utc": null,
+  "applicable_compute_credit_remaining_usd": 160,
+  "artifact_cleanup_planned_within_hours": 4,
+  "compute_credit_active": true,
+  "compute_credit_applicable": true,
+  "cycle_usage_usd": 10.33164599,
+  "free_volume_storage_headroom_gib": 700,
+  "net_spend_limit_explicitly_set": true,
+  "net_spend_limit_usd": 0,
+  "provenance_file": "provenance.json",
+  "provenance_sha256": "04d9ed9ee94c4e1a0468a9835cc3478f461d610e3a01bb50daddd6996eef572a",
+  "schema": 2,
+  "storage_overage_usd": 0,
+  "token_workspace_verified": true,
+  "usage_limit_usd": 200,
+  "verification_method": "participant_confirmed_limits_plus_modal_api_usage",
+  "verified_at_utc": "2026-12-06T15:18:24.186706+00:00",
+  "workspace": "dylanmoraes1502"
+}

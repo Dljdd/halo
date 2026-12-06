@@ -1,0 +1,127 @@
+{
+  "bundle/aligned-dataset/dataset_dict.json": {
+    "bytes": 29,
+    "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/dataset_dict.json"
+  },
+  "bundle/aligned-dataset/test/data-00000-of-00001.arrow": {
+    "bytes": 1696608,
+    "sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/test/data-00000-of-00001.arrow"
+  },
+  "bundle/aligned-dataset/test/dataset_info.json": {
+    "bytes": 341,
+    "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/test/dataset_info.json"
+  },
+  "bundle/aligned-dataset/test/state.json": {
+    "bytes": 247,
+    "sha256": "ce9f0028b0709783b3317b592cdbde5f3e00fd79f56cfd1b39107afd76ab8c71",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/test/state.json"
+  },
+  "bundle/aligned-dataset/train/data-00000-of-00001.arrow": {
+    "bytes": 6709416,
+    "sha256": "085f6c8eb382988a9c052610d06c814a88ed1978ab72044d1315507fbb5f7cf1",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/train/data-00000-of-00001.arrow"
+  },
+  "bundle/aligned-dataset/train/dataset_info.json": {
+    "bytes": 341,
+    "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/train/dataset_info.json"
+  },
+  "bundle/aligned-dataset/train/state.json": {
+    "bytes": 247,
+    "sha256": "c20c6307b83129742f59887c713c50d89d9d55fad5c11edda978eecbcd8117c9",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/aligned-dataset/train/state.json"
+  },
+  "bundle/alignment-manifest.json": {
+    "bytes": 169389,
+    "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/alignment-manifest.json"
+  },
+  "bundle/competition/ledgerpay/__init__.py": {
+    "bytes": 75,
+    "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/__init__.py"
+  },
+  "bundle/competition/ledgerpay/domain.py": {
+    "bytes": 3401,
+    "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/domain.py"
+  },
+  "bundle/competition/ledgerpay/model_reference.py": {
+    "bytes": 170,
+    "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/model_reference.py"
+  },
+  "bundle/competition/ledgerpay/protocol.py": {
+    "bytes": 6908,
+    "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/protocol.py"
+  },
+  "bundle/competition/ledgerpay/run_smoke.py": {
+    "bytes": 26631,
+    "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/run_smoke.py"
+  },
+  "bundle/competition/ledgerpay/training_alignment.py": {
+    "bytes": 33303,
+    "sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/training_alignment.py"
+  },
+  "bundle/competition/ledgerpay/training_preflight.py": {
+    "bytes": 22788,
+    "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/competition/ledgerpay/training_preflight.py"
+  },
+  "bundle/gemma-aligned.jinja": {
+    "bytes": 18808,
+    "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/gemma-aligned.jinja"
+  },
+  "bundle/gemma-smoke.yaml": {
+    "bytes": 1366,
+    "sha256": "32bb2f15e351be9c6e08f6d71cd7b8204fc614ba202f7f3cb018cc73bc7d0956",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/gemma-smoke.yaml"
+  },
+  "bundle/source-trajectories.jsonl": {
+    "bytes": 4727979,
+    "sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+    "source_path": "/local/ledgerpay-mixed-training-1079-aligned-v2/source-trajectories.jsonl"
+  },
+  "config.json": {
+    "bytes": 3815,
+    "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+    "source_path": "/local/ledgerpay-gemma-config.json"
+  },
+  "effective-config-100.json": {
+    "bytes": 1439,
+    "sha256": "67ef896351ed2d84d88161e44d7b43ea64b666a177f9a4e2b7d1792592b2971c",
+    "source_path": "/local/ledgerpay-mixed-alignment-cpu-v2-configs/effective-config-100.json"
+  },
+  "effective-config-500.json": {
+    "bytes": 1440,
+    "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a",
+    "source_path": "/local/ledgerpay-mixed-alignment-cpu-v2-configs/effective-config-500.json"
+  },
+  "ledgerpay-mixed-alignment-cpu-v2-check.py": {
+    "bytes": 5054,
+    "sha256": "c8791d390e2944f3774852add3194c94801dd79202a34ed62c0a829cf93ece8f",
+    "source_path": "/local/ledgerpay-mixed-alignment-cpu-v2-check.py"
+  },
+  "tokenizer/chat_template.jinja": {
+    "bytes": 18683,
+    "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "source_path": "/local/ledgerpay-original-tokenizer-assets/chat_template.jinja"
+  },
+  "tokenizer/tokenizer.json": {
+    "bytes": 32169626,
+    "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "source_path": "/local/ledgerpay-original-tokenizer-assets/tokenizer.json"
+  },
+  "tokenizer/tokenizer_config.json": {
+    "bytes": 3082,
+    "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+    "source_path": "/local/ledgerpay-original-tokenizer-assets/tokenizer_config.json"
+  }
+}

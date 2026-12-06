@@ -1,0 +1,24 @@
+{
+  "actual_sdk_image_mount_and_resource_binding": "passed",
+  "actual_sdk_version": "1.7.0",
+  "api_calls": 0,
+  "competition_modules_imported": false,
+  "eval_steps": {
+    "100": 10,
+    "500": 100
+  },
+  "exact_effective_config_hashes": {
+    "100": "84b79b3fc390cec5317bb2e586087fae64d7d8101dc4de4c59260c340477bafb",
+    "500": "48ad165feeb67874485714ac4d143cb376e2490b5a985b065332c0fcbf60916e"
+  },
+  "model_weights_downloaded": 0,
+  "native_proof_executed": false,
+  "plan_sha256": "a328a2b026a3870162005a7c176da25da3dce74bb6e182158449054abd2b2e68",
+  "remote_jobs": 0,
+  "schema": 1,
+  "source_free_deserialization": true,
+  "status": "plan_only_offline_verified",
+  "worker_executed": false,
+  "worker_pickle_bytes": 8630,
+  "worker_pickle_sha256": "8998329734a8c2e685c3fe57518299053df620355a9cfcf8bd4793520f864845"
+}

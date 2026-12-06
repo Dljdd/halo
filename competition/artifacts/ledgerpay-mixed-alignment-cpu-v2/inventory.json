@@ -1,0 +1,112 @@
+{
+  "file_count": 26,
+  "files": {
+    "actual-result.json": {
+      "bytes": 23968,
+      "sha256": "fc4f0ca45c1efc4f0af7af3b49842a190a9ade505aec0cee1d4fda91aea0e837"
+    },
+    "billing-evidence.json": {
+      "bytes": 773,
+      "sha256": "8ea974922a0ef09c9b5d70fd9f837cc2b5a86f4c73fa3995d2a8e91a831964c7"
+    },
+    "check.py": {
+      "bytes": 5054,
+      "sha256": "c8791d390e2944f3774852add3194c94801dd79202a34ed62c0a829cf93ece8f"
+    },
+    "config-bindings.json": {
+      "bytes": 8137,
+      "sha256": "a3f75fb3d20eaaaba14cd15d14c0b83a67e957fdf548b1685cfea058f9e041f4"
+    },
+    "controller.py": {
+      "bytes": 16008,
+      "sha256": "dc4240f596402a0145cd5f17b93152bca43db3176697eecd81f56f536a558283"
+    },
+    "effective-config-100.json": {
+      "bytes": 1439,
+      "sha256": "67ef896351ed2d84d88161e44d7b43ea64b666a177f9a4e2b7d1792592b2971c"
+    },
+    "effective-config-500.json": {
+      "bytes": 1440,
+      "sha256": "3e85ef7c3b5a1d1ac83b8893b06845d6b904edd819b333e5f4fad278b156ce3a"
+    },
+    "execute-command.txt": {
+      "bytes": 245,
+      "sha256": "e9d682ab6b65889ceda51eccf888eb1b30af942ee77ee831110cc872c01ee7d2"
+    },
+    "historical-v1/configs/config-bindings.json": {
+      "bytes": 8136,
+      "sha256": "e93e5a13f24b048ecbebe177a2af9c9bb75b1e060afa8127202b6ad0278e2a17"
+    },
+    "historical-v1/configs/effective-config-100.json": {
+      "bytes": 1439,
+      "sha256": "67ef896351ed2d84d88161e44d7b43ea64b666a177f9a4e2b7d1792592b2971c"
+    },
+    "historical-v1/configs/effective-config-500.json": {
+      "bytes": 1439,
+      "sha256": "31a406417bd342946cadee3817c60f9d86a2cd5dcdead56921913fa16c070d36"
+    },
+    "historical-v1/historical-receipt.json": {
+      "bytes": 1963,
+      "sha256": "901f7bd59e87068bc124e91fcf95bf151bd952790cbf68035a58b9693c3acbde"
+    },
+    "historical-v1/ledgerpay-mixed-alignment-cpu-check.py": {
+      "bytes": 5051,
+      "sha256": "ca2201d35b57f4c5a5b6cd2814492eda467a09db4f953f9697caeef947279cd6"
+    },
+    "historical-v1/ledgerpay-mixed-alignment-cpu-execute-command.txt": {
+      "bytes": 242,
+      "sha256": "36fe277cdca1769d763919912a8a2fda9d402c8521219b9de9123e7c958831f9"
+    },
+    "historical-v1/ledgerpay-mixed-alignment-cpu-launch.py": {
+      "bytes": 15975,
+      "sha256": "40e8a1a66eb06e2ebffe7374c1dead22fb5a884456369bd6f1bf4e028754a0a5"
+    },
+    "historical-v1/ledgerpay-mixed-alignment-cpu-offline-verification.json": {
+      "bytes": 774,
+      "sha256": "b08099108c9c70b59590d683a391a2db243b2028626af88750e46dd21da064e8"
+    },
+    "historical-v1/ledgerpay-mixed-alignment-cpu-plan.json": {
+      "bytes": 9757,
+      "sha256": "1a1f377e68805bfc9e6e9ef6951600666aa808e05bdc755be87eebfa44677277"
+    },
+    "historical-v1/ledgerpay-mixed-alignment-cpu-source-inventory.json": {
+      "bytes": 6201,
+      "sha256": "6276089b4490059cc871d98746028beb5f62189a2c2ed615ef2b67ac39d97da8"
+    },
+    "offline-verification.json": {
+      "bytes": 827,
+      "sha256": "a71939b0d61239ec89a47adc55b648fe553435d6cf23379d8fe83027273a91da"
+    },
+    "reviewed-plan.json": {
+      "bytes": 9761,
+      "sha256": "a79f1c997043b025f3774c6f937c8f080fff3a00a28f1257f66f05042bc1fe4b"
+    },
+    "source-inventory.json": {
+      "bytes": 6213,
+      "sha256": "6a9fc7dbe1edd11cef722d673662784262163449d00ea4c17466da7c727cedb5"
+    },
+    "summary.json": {
+      "bytes": 4599,
+      "sha256": "a5bea77d4bd333632bb18a9717b7facfefd33da7a204304eee335c13945d8e71"
+    },
+    "training-bundle-inventory.json": {
+      "bytes": 2890,
+      "sha256": "6ffd24dc10d93a49a29362ae36a8fe60db536c530d33f8bd935aa6ed82a557a0"
+    },
+    "training-root-stage-receipt.json": {
+      "bytes": 2609,
+      "sha256": "0bed6bd79be3e9ca7c607e7f7caa8f0fd2f6a98b20c5fb21af41ca081f1443f5"
+    },
+    "training-stage-receipt.json": {
+      "bytes": 2383,
+      "sha256": "3590f68c68d9149bf2ecff5d8a64948f6921119a269d3a978a9ab1c051412e98"
+    },
+    "verify.py": {
+      "bytes": 5162,
+      "sha256": "8799a63f4622fd605dc069f20dd46929296309f7146bbe185bd9e6bfb1d08d12"
+    }
+  },
+  "purpose": "metadata_only_native_mixed1079_mask_proof_archive",
+  "schema": 1,
+  "total_bytes": 142485
+}
