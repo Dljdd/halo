@@ -1,0 +1,41 @@
+{
+  "archived_at_utc": "2026-12-06T11:53:00.233727+00:00",
+  "files": [
+    {
+      "bytes": 6838,
+      "path": "base-hf-integrity.json",
+      "sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc"
+    },
+    {
+      "bytes": 6489,
+      "path": "base-hf-integrity.py",
+      "sha256": "88e66ce684ff783ad15d701264e1e2907a3d73c17aeb14feb5d3bfec5be5f583"
+    },
+    {
+      "bytes": 10679,
+      "path": "private-negative-cards-upload.json",
+      "sha256": "ade8fd7e688b9dec2f41bd1e06757b06eacd79c779abde135122f7e9d0c5f88f"
+    },
+    {
+      "bytes": 1955,
+      "path": "replay-verification.json",
+      "sha256": "c38e156ff1db4cd821d2c985a24975ab116331b36e373794da977cb9f90ec7b3"
+    },
+    {
+      "bytes": 8068,
+      "path": "replay-verification.py",
+      "sha256": "428e6ba037e8b67808be349b927752f6442993f4d347c90962d4540410f4649b"
+    }
+  ],
+  "numerical_adapter_merge_equivalence_established": false,
+  "original_independent_review_reference": "../independent-review.json",
+  "original_run_inventory_modified": false,
+  "primary_result": "base12/72 trained8/72; unchanged",
+  "purpose": "additional_independent_integrity_and_private_card_receipts_for_unchanged_negative_primary_result",
+  "schema": 1,
+  "secret_scan": {
+    "exact_environment_credentials_checked": 7,
+    "result": "no_matches"
+  },
+  "verification_sources": "Logic retained; Python formatting, stdout handling and UTC alias follow repository conventions."
+}

@@ -1,0 +1,101 @@
+{
+  "artifact_hash_count": 15,
+  "canary_question_sha256": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd",
+  "canary_unique_questions": 24,
+  "exactly_replayed_model_reports": [
+    {
+      "case_count": 24,
+      "phase": "base",
+      "request_count": 72,
+      "seed": 101,
+      "success_count": 3
+    },
+    {
+      "case_count": 24,
+      "phase": "trained",
+      "request_count": 60,
+      "seed": 101,
+      "success_count": 2
+    },
+    {
+      "case_count": 24,
+      "phase": "base",
+      "request_count": 72,
+      "seed": 202,
+      "success_count": 4
+    },
+    {
+      "case_count": 24,
+      "phase": "trained",
+      "request_count": 58,
+      "seed": 202,
+      "success_count": 2
+    },
+    {
+      "case_count": 24,
+      "phase": "base",
+      "request_count": 72,
+      "seed": 303,
+      "success_count": 5
+    },
+    {
+      "case_count": 24,
+      "phase": "trained",
+      "request_count": 59,
+      "seed": 303,
+      "success_count": 4
+    }
+  ],
+  "expert_cases": 72,
+  "expert_passed": 72,
+  "gpu_jobs": 0,
+  "input_bundle_hash_count": 17,
+  "model_calls": 0,
+  "network_requests": 0,
+  "numerical_adapter_merge_equivalence_established": false,
+  "regraded_canary": [
+    {
+      "cases": 24,
+      "correct": 15,
+      "failed": 1,
+      "phase": "base",
+      "seed": 101
+    },
+    {
+      "cases": 24,
+      "correct": 15,
+      "failed": 1,
+      "phase": "base",
+      "seed": 202
+    },
+    {
+      "cases": 24,
+      "correct": 15,
+      "failed": 1,
+      "phase": "base",
+      "seed": 303
+    },
+    {
+      "cases": 24,
+      "correct": 15,
+      "failed": 1,
+      "phase": "trained",
+      "seed": 101
+    },
+    {
+      "cases": 24,
+      "correct": 15,
+      "failed": 1,
+      "phase": "trained",
+      "seed": 202
+    },
+    {
+      "cases": 24,
+      "correct": 15,
+      "failed": 1,
+      "phase": "trained",
+      "seed": 303
+    }
+  ],
+  "teacher_traces_and_scores_passed": 600
+}

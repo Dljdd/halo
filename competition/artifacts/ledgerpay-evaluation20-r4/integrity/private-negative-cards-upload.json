@@ -1,0 +1,282 @@
+{
+  "checked_at_utc": "2026-12-06T11:41:35.165963+00:00",
+  "gpu_jobs": 0,
+  "hardware_requested": false,
+  "html_source_metadata_matches_current_canonical_writeup": true,
+  "owner_verified": "dylowisp",
+  "primary_result": {
+    "base_correct": 12,
+    "canary_correct_each": 45,
+    "canary_episodes_each": 72,
+    "canary_unique_questions": 24,
+    "case_count": 72,
+    "qualifying_improvement_established": false,
+    "trained_correct": 8
+  },
+  "public_publication": false,
+  "purpose": "private_card_updates_preserving_negative_prefrozen_result",
+  "repositories": {
+    "dataset": {
+      "local_files": {
+        "LICENSE": {
+          "bytes": 11344,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "source_path": "/workspace/halo-private/APACHE-2.0.txt",
+          "source_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+        },
+        "README.md": {
+          "bytes": 4108,
+          "sha256": "74c502044e273b45c9d87cfc25311802afab79e70fd35faa6886b38cdf0f1601",
+          "source_path": "/workspace/halo-private/competition/DATASET_CARD.md",
+          "source_sha256": "74c502044e273b45c9d87cfc25311802afab79e70fd35faa6886b38cdf0f1601"
+        }
+      },
+      "only_mutated_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "original_experiment_revision": "90afbef169f8d8665c27ef5c2199167fffa60baa",
+      "private_after": true,
+      "private_before": true,
+      "protected_file_count": 19,
+      "protected_file_metadata_before": {
+        ".gitattributes": {
+          "bytes": 2504,
+          "git_blob_id": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a"
+        },
+        "collection_manifest.json": {
+          "bytes": 1744,
+          "git_blob_id": "38d070d48e07c1b75a9fc12ee8e0d36abb883320"
+        },
+        "dataset_manifest.json": {
+          "bytes": 2570,
+          "git_blob_id": "e566e4b679e7c9c3af7bc292e44ad815444bcf63"
+        },
+        "eval_cases.jsonl": {
+          "bytes": 537279,
+          "git_blob_id": "79d9af6118270db0dffb3f8ff932153f6227e8ab"
+        },
+        "eval_references.jsonl": {
+          "bytes": 183752,
+          "git_blob_id": "276816f00f776d9ce2c02929e6ef2daf49c1d6e5"
+        },
+        "frozen_eval_cases.jsonl": {
+          "bytes": 65407,
+          "git_blob_id": "be6eb138a34dc17e01cd0e34a94e900328d8e5f2"
+        },
+        "frozen_eval_fixtures.jsonl": {
+          "bytes": 171853,
+          "git_blob_id": "7b3e7f5be794d04368ec2222f0c386d685ca5558"
+        },
+        "frozen_eval_manifest.json": {
+          "bytes": 2004,
+          "git_blob_id": "baea2353492b7b0f1928bb291864f029f5588d29"
+        },
+        "offline-grpo.jsonl": {
+          "bytes": 232577,
+          "git_blob_id": "a7a42e50e630519b80fa0e26236f0794613319da"
+        },
+        "regression/CANARY.md": {
+          "bytes": 1779,
+          "git_blob_id": "7ed58d4ab6e78617e97960ef7fc33d6a97eceda1"
+        },
+        "regression/LICENSE": {
+          "bytes": 1070,
+          "git_blob_id": "fe20e951e94daaae0c02c070bad000ed85d1ad19"
+        },
+        "regression/README.md": {
+          "bytes": 53221,
+          "git_blob_id": "08de94c560ad7420252bff6e4729f1d1683def4f"
+        },
+        "regression/archive_manifest.json": {
+          "bytes": 1735,
+          "git_blob_id": "8b32d5085378b73a3371b6543330e493eceabf2f"
+        },
+        "regression/license-metadata.json": {
+          "bytes": 447,
+          "git_blob_id": "e6ea0c0d8560cba192adadcb7f8b50282198cce8"
+        },
+        "regression/manifest.json": {
+          "bytes": 1021,
+          "git_blob_id": "1da027523f81e9a56932bd68bb1a0412472e2b04"
+        },
+        "regression/prepare.py": {
+          "bytes": 2816,
+          "git_blob_id": "95b425339dea137334ccbf3e0d4ab16207c496ec"
+        },
+        "regression/questions.jsonl": {
+          "bytes": 7778,
+          "git_blob_id": "9ee841b3b966088d189234cbcad8d0154bf47003"
+        },
+        "regression/source.parquet": {
+          "bytes": 20078,
+          "git_blob_id": "4368e4d4f790b9160e2849413fff9c7908d60f02",
+          "lfs": {
+            "bytes": 20078,
+            "sha256": "cb88f5920b67ab290dd23a825f8e3826d01d8f48d99ad4931a8b0003a952a211"
+          }
+        },
+        "train.jsonl": {
+          "bytes": 2709878,
+          "git_blob_id": "cc608078e0696fcc8fcc50b322f4826bf0916941"
+        }
+      },
+      "protected_metadata_unchanged": true,
+      "remote_hash_checks": {
+        "LICENSE": {
+          "local_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "remote_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+        },
+        "README.md": {
+          "local_sha256": "74c502044e273b45c9d87cfc25311802afab79e70fd35faa6886b38cdf0f1601",
+          "remote_sha256": "74c502044e273b45c9d87cfc25311802afab79e70fd35faa6886b38cdf0f1601"
+        }
+      },
+      "repo_type": "dataset",
+      "repository": "dylowisp/ledgerpay-halo-incidents",
+      "revision": "35b2dc5404f25e463c8ed401e6b6d749f09c9986",
+      "revision_before": "6fcdf41d89efe93fa98726d3efd9f96c4256dcc2",
+      "status": "verified"
+    },
+    "model": {
+      "local_files": {
+        "LICENSE": {
+          "bytes": 11344,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "source_path": "/workspace/halo-private/APACHE-2.0.txt",
+          "source_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+        },
+        "README.md": {
+          "bytes": 4298,
+          "sha256": "ec59eb2b19884611905171f4a737cf30dbb3f3c64438b8a0e327e9b4e511aba6",
+          "source_path": "/workspace/halo-private/competition/MODEL_CARD.md",
+          "source_sha256": "ec59eb2b19884611905171f4a737cf30dbb3f3c64438b8a0e327e9b4e511aba6"
+        }
+      },
+      "only_mutated_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "original_experiment_revision": "6f8f43ba85e9a566a2c102bb64b9492deaae1c80",
+      "private_after": true,
+      "private_before": true,
+      "protected_file_count": 8,
+      "protected_file_metadata_before": {
+        ".gitattributes": {
+          "bytes": 1570,
+          "git_blob_id": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+        },
+        "adapter_config.json": {
+          "bytes": 7742,
+          "git_blob_id": "823e1765f1ad016b2c22216ff5fa831b589a3d78"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 23013024,
+          "git_blob_id": "a0df749baffca122fc0c1314ad8689e0778e7a96",
+          "lfs": {
+            "bytes": 23013024,
+            "sha256": "6393c3b058ac126fc9c308a55f632e537913476608b3abaf43991f5f42ddfd68"
+          }
+        },
+        "chat_template.jinja": {
+          "bytes": 18683,
+          "git_blob_id": "4741bf6e4132ba23a5537f9d6e74e9a6d613d7cd"
+        },
+        "processor_config.json": {
+          "bytes": 1689,
+          "git_blob_id": "5465974d23e1eca2c46c2809b26c997946ce0d90"
+        },
+        "tokenizer.json": {
+          "bytes": 32169626,
+          "git_blob_id": "1ff9f3e3439a939b971f9919e821bf87e835a503",
+          "lfs": {
+            "bytes": 32169626,
+            "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+          }
+        },
+        "tokenizer_config.json": {
+          "bytes": 3730,
+          "git_blob_id": "d695b4a42c710ceb095d2a0118290cb5c185afb1"
+        },
+        "training_provenance.json": {
+          "bytes": 12911,
+          "git_blob_id": "5b844198c0557ac3661d1c5691dc72989cc35cec"
+        }
+      },
+      "protected_metadata_unchanged": true,
+      "remote_hash_checks": {
+        "LICENSE": {
+          "local_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+          "remote_sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+        },
+        "README.md": {
+          "local_sha256": "ec59eb2b19884611905171f4a737cf30dbb3f3c64438b8a0e327e9b4e511aba6",
+          "remote_sha256": "ec59eb2b19884611905171f4a737cf30dbb3f3c64438b8a0e327e9b4e511aba6"
+        }
+      },
+      "repo_type": "model",
+      "repository": "dylowisp/ledgerpay-gemma4-halo",
+      "revision": "2394707f75824aa04e3769d0358bb71828c8e13d",
+      "revision_before": "6f8f43ba85e9a566a2c102bb64b9492deaae1c80",
+      "status": "verified"
+    },
+    "space": {
+      "browser_rendering_verified": false,
+      "local_files": {
+        "README.md": {
+          "bytes": 1400,
+          "sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742",
+          "source_path": "/workspace/halo-private/competition/writeup/README.md",
+          "source_sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742"
+        },
+        "index.html": {
+          "bytes": 23389,
+          "sha256": "e30f4d8cd6aed2168b742a0135bcd5f27455625079024652fa7de70af7ccec2d",
+          "source_path": "/workspace/halo-private/competition/writeup/index.html",
+          "source_sha256": "e30f4d8cd6aed2168b742a0135bcd5f27455625079024652fa7de70af7ccec2d"
+        }
+      },
+      "only_mutated_paths": [
+        "README.md",
+        "index.html"
+      ],
+      "original_experiment_revision": null,
+      "private_after": true,
+      "private_before": true,
+      "protected_file_count": 2,
+      "protected_file_metadata_before": {
+        ".gitattributes": {
+          "bytes": 1519,
+          "git_blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+        },
+        "style.css": {
+          "bytes": 388,
+          "git_blob_id": "114adf441e9032febb46bc056b2a8bb651075f0d"
+        }
+      },
+      "protected_metadata_unchanged": true,
+      "remote_hash_checks": {
+        "README.md": {
+          "local_sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742",
+          "remote_sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742"
+        },
+        "index.html": {
+          "local_sha256": "e30f4d8cd6aed2168b742a0135bcd5f27455625079024652fa7de70af7ccec2d",
+          "remote_sha256": "e30f4d8cd6aed2168b742a0135bcd5f27455625079024652fa7de70af7ccec2d"
+        }
+      },
+      "repo_type": "space",
+      "repository": "dylowisp/ledgerpay-halo-writeup",
+      "revision": "dfd7127ffc94504a289c0c74cc568aadaf3eb604",
+      "revision_before": "3c26b83459bfd38d7de7be85eb8de971240ffc40",
+      "space_url": "https://huggingface.co/spaces/dylowisp/ledgerpay-halo-writeup",
+      "status": "verified"
+    }
+  },
+  "schema": 1,
+  "secret_scan": "no_matches",
+  "secrets_added": false,
+  "status": "verified_all_private_updates",
+  "visibility_changes": false,
+  "writeup_source_sha256": "b7514e9ecadf914b538c3d0d9dee711d89833c9ece3956aa3acb1e1439f8de04"
+}
