@@ -1,6 +1,7 @@
 """Offline boundaries for explicitly required arithmetic verification in CPU export."""
 
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -78,8 +79,11 @@ class ArithmeticExportTests(unittest.TestCase):
         for name, filename in (
             ("checker", "arithmetic-audit.py"),
             ("base_integrity_review", "base-integrity-review.json"),
+            ("validator", "competition/ledgerpay/merge_report.py"),
         ):
-            shutil.copyfile(plan["arithmetic_audit"]["inputs"][name]["path"], inputs / filename)
+            target = inputs / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(plan["arithmetic_audit"]["inputs"][name]["path"], target)
         run = self.root / "scratch/audited-export"
         destination = self.root / "durable/audited-export"
         if mode == "storage":
@@ -170,11 +174,11 @@ class ArithmeticExportTests(unittest.TestCase):
             patch("competition.ledgerpay.modal_export.time.monotonic", side_effect=clock),
         ):
             if mode == "passed":
-                result = make_export_worker(volume)(plan)
+                result = make_export_worker(volume, arithmetic=True)(plan)
                 self.assertTrue(result["arithmetic_verified"])
             else:
                 with self.assertRaises(RuntimeError):
-                    make_export_worker(volume)(plan)
+                    make_export_worker(volume, arithmetic=True)(plan)
         return plan, run, destination, calls, volume
 
     def test_audit_is_explicit_aligned_only_and_pins_both_small_inputs(self):
@@ -301,6 +305,79 @@ class ArithmeticExportTests(unittest.TestCase):
             )
         state = Path(f"/proc/{int(pid_file.read_text())}/stat")
         self.assertTrue(not state.exists() or state.read_text().split()[2] == "Z")
+
+    @unittest.skipUnless(importlib.util.find_spec("modal"), "Optional Modal SDK is not installed")
+    def test_actual_sdk_payload_fits_60kib_and_requires_only_the_hashed_staged_leaf(self):
+        import modal  # noqa: PLC0415 -- optional deployment SDK, unavailable in the stdlib-only test image.
+        from modal._serialization import serialize  # noqa: PLC0415 -- optional deployment SDK.
+        from modal_proto import api_pb2  # noqa: PLC0415 -- optional deployment SDK protocol metadata.
+
+        self.assertEqual("1.7.0", modal.__version__)
+        volume = modal.Volume.from_name("offline-export-payload", create_if_missing=False, version=2)
+        volume._hydrate("vo-offlineexportpayload", None, api_pb2.VolumeMetadata(name="offline-export-payload"))
+        payload = serialize(make_export_worker(volume, arithmetic=True))
+        legacy = serialize(make_export_worker(volume))
+        self.assertLessEqual(len(payload), 60 * 1024)
+        self.assertLessEqual(len(legacy), 60 * 1024)
+        (self.root / "worker.pickle").write_bytes(payload)
+        (self.root / "legacy.pickle").write_bytes(legacy)
+        report = test_arithmetic_serving.arithmetic_report()
+        (self.root / "report.json").write_text(json.dumps(report))
+        staged = self.root / "staged"
+        package = staged / "competition/ledgerpay"
+        package.mkdir(parents=True)
+        source = Path(__file__).resolve().parents[1]
+        for name in ("__init__.py", "merge_report.py"):
+            shutil.copyfile(source / name, package / name)
+        script = """
+import json,sys
+from pathlib import Path
+from modal._serialization import deserialize
+from modal.exception import DeserializationError
+root=Path(sys.argv[1]); staged=root/'staged'
+assert not any(name.startswith('competition') for name in sys.modules)
+deserialize((root/'legacy.pickle').read_bytes(), None)
+assert not any(name.startswith('competition') for name in sys.modules)
+try:
+    deserialize((root/'worker.pickle').read_bytes(), None)
+except DeserializationError as error:
+    assert isinstance(error.__cause__, ModuleNotFoundError)
+else:
+    raise AssertionError('Audited worker must require the deployed validation leaf')
+sys.path.insert(0,str(staged))
+worker=deserialize((root/'worker.pickle').read_bytes(),None)
+parts=dict(zip(worker.__code__.co_freevars,(cell.cell_contents for cell in worker.__closure__),strict=True))
+validate=parts['validate_arithmetic']
+module=sys.modules['competition.ledgerpay.merge_report']
+assert Path(module.__file__).resolve()==(staged/'competition/ledgerpay/merge_report.py').resolve()
+assert 'competition.ledgerpay.modal_export' not in sys.modules
+assert 'competition.ledgerpay.serve_evaluate' not in sys.modules
+report=json.loads((root/'report.json').read_text())
+arguments=dict(model=report['model'],revision=report['revision'],checkpoint_step=100,
+               base_receipt_sha256='1'*64,structural_snapshot_sha256='2'*64)
+validate(report,**arguments)
+report['rows'][0]['bitwise_equal']=False
+try:
+    validate(report,**arguments)
+except ValueError:
+    pass
+else:
+    raise AssertionError('Staged validator must retain its exact mismatch rejection')
+"""
+        result = subprocess.run(
+            [sys.executable, "-c", script, str(self.root)],
+            cwd=self.root,
+            env={
+                **os.environ,
+                "PYTHONPATH": str(Path(modal.__file__).resolve().parent.parent),
+                "PYTHONDONTWRITEBYTECODE": "1",
+            },
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
 
 
 if __name__ == "__main__":

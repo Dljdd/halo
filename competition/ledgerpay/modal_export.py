@@ -18,10 +18,11 @@ from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from competition.ledgerpay.merge_report import validate_arithmetic_report
 from competition.ledgerpay.modal_billing import SCOPE as MIXED_BILLING_SCOPE
 from competition.ledgerpay.modal_smoke import IMAGE, billing_evidence, build_failure_writer
 from competition.ledgerpay.run_smoke import bundle_inventory
-from competition.ledgerpay.serve_evaluate import build_aligned_training_validator, build_arithmetic_report_validator
+from competition.ledgerpay.serve_evaluate import build_aligned_training_validator
 from competition.ledgerpay.training_preflight import MODEL, REVISION
 
 RESOURCE_PARAMETERS = (
@@ -44,7 +45,11 @@ HELPERS = frozenset(
     for name in ("__init__.py", "run_smoke.py", "training_preflight.py", "model_reference.py")
 )
 SOURCE_CHECKPOINT = "/ledgerpay-gemma-sft-20/checkpoint-20"
-ARITHMETIC_FILES = (("checker", "arithmetic-audit.py"), ("base_integrity_review", "base-integrity-review.json"))
+ARITHMETIC_FILES = (
+    ("checker", "arithmetic-audit.py"),
+    ("base_integrity_review", "base-integrity-review.json"),
+    ("validator", "competition/ledgerpay/merge_report.py"),
+)
 
 
 def arithmetic_inputs(checker: Path, base_integrity_review: Path) -> dict:
@@ -55,6 +60,9 @@ def arithmetic_inputs(checker: Path, base_integrity_review: Path) -> dict:
             raise ValueError("Arithmetic inputs must be small, regular files without symlink parents")
         raw = path.read_bytes()
         records[name] = {"path": str(path), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    validator = Path(__file__).with_name("merge_report.py").resolve(strict=True)
+    raw = validator.read_bytes()
+    records["validator"] = {"path": str(validator), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
     ast.parse(checker.read_bytes())
     if (
         records["checker"]["sha256"]
@@ -472,16 +480,21 @@ def export_plan(
     return plan
 
 
-def make_export_worker(volume):
+def make_export_worker(volume, arithmetic: bool = False):
+    if type(arithmetic) is not bool:
+        raise ValueError("Worker arithmetic mode must be an explicit boolean")
+    arithmetic_mode = arithmetic
     inspect_checkpoint, inspect_merged = build_checkpoint_reader(), build_merged_reader()
     inspect_training = build_training_reader()
-    validate_arithmetic = build_arithmetic_report_validator()
+    validate_arithmetic = validate_arithmetic_report if arithmetic else None
     run_bounded = build_bounded_command_runner()
     persist_failure = build_failure_writer()
     persist_audit_failure = build_failure_writer(("train.log", "resume.log", "arithmetic-audit.log"))
     persist_audit_reports = build_arithmetic_failure_writer()
 
     def worker(plan: dict) -> dict:
+        if bool(plan.get("arithmetic_audit")) != arithmetic_mode:
+            raise ValueError("Worker arithmetic mode differs from the reviewed plan")
         record = plan["billing_evidence"]
         if not plan["export_ready"] or not record:
             raise ValueError("Export requires reviewed checkpoint and credits-only billing evidence")
@@ -826,7 +839,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             image=image,
             volumes={"/source": source.with_mount_options(read_only=True), "/artifacts": output},
             **dict(RESOURCE_PARAMETERS),
-        )(make_export_worker(output))
+        )(make_export_worker(output, arithmetic=bool(plan.get("arithmetic_audit"))))
         if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
             raise ValueError("Export billing record changed before submission")
         with app.run():

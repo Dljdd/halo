@@ -117,7 +117,7 @@ class ArithmeticServingTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        self.validate = serving.build_arithmetic_report_validator()
+        self.validate = serving.validate_arithmetic_report
 
     def check(self, report):
         return self.validate(
@@ -133,7 +133,8 @@ class ArithmeticServingTests(unittest.TestCase):
         report = arithmetic_report()
         self.assertIs(report, self.check(report))
         self.assertFalse(report["rows"][0]["stock_peft_bitwise_equal"])
-        self.assertIn("source_files", inspect.getclosurevars(self.validate).nonlocals)
+        self.assertEqual("competition.ledgerpay.merge_report", self.validate.__module__)
+        self.assertFalse(inspect.getclosurevars(self.validate).nonlocals)
 
     def test_mutants_cannot_replace_full_coverage_source_or_exact_fold(self):
         changes = (
@@ -213,6 +214,10 @@ class ArithmeticServingTests(unittest.TestCase):
             "inputs": {
                 "checker": {"path": "/review/arithmetic.py", "bytes": 1, "sha256": "6" * 64},
                 "base_integrity_review": {"path": "/review/base.json", "bytes": 1, "sha256": "1" * 64},
+                "validator": {
+                    "bytes": Path(serving.__file__).with_name("merge_report.py").stat().st_size,
+                    "sha256": sha(Path(serving.__file__).with_name("merge_report.py")),
+                },
             },
         }
         rehash(provenance)
@@ -267,6 +272,20 @@ class ArithmeticServingTests(unittest.TestCase):
             checkpoint_mode="sft-aligned",
         )
         self.assertEqual(1013, len(copied["export_provenance"]["arithmetic_audit"]["report"]["rows"]))
+
+    def test_validator_leaf_remains_bound_to_the_reviewed_export(self):
+        _, path = self.required_export()
+        original = json.loads(path.read_text())
+        for mutation in ("digest", "missing"):
+            provenance = deepcopy(original)
+            inputs = provenance["plan"]["arithmetic_audit"]["inputs"]
+            if mutation == "digest":
+                inputs["validator"]["sha256"] = "0" * 64
+            else:
+                inputs.pop("validator")
+            rehash(provenance)
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "validator source"):
+                serving.verify_aligned_candidate(provenance)
 
     def test_preaudit_snapshot_and_missing_or_changed_sidecars_are_never_servable(self):
         source, path = self.required_export()

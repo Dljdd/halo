@@ -160,7 +160,9 @@ the exporter releases any merged weights. Add both reviewed inputs:
 
 The checker must match the checkout's reviewed source bytes. The public-base
 receipt must identify the pinned model revision and complete successful file
-checks. The plan hashes both inputs. This option rejects the legacy SFT20 path;
+checks. The plan hashes both inputs and the automatically staged
+`competition/ledgerpay/merge_report.py` validation leaf. No extra helper argument
+is needed. This option rejects the legacy SFT20 path;
 omitting it preserves the existing export behavior.
 
 The worker first verifies the installed Halo and PEFT versions and four reviewed
