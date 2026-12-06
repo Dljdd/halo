@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "training_verified": false,
+  "worker_error_type": "ValueError"
+}

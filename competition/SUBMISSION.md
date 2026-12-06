@@ -18,15 +18,18 @@ callback, retry and restart defects.
 
 Hosted diagnostics preserve failed cases, request traces and usage. White Circle policies are
 calibrated before scoring offline candidate trajectories. Training preparation includes pinned
-recipes, hardware and checkpoint checks, a bounded stock-Halo smoke runner and a Modal adapter.
+recipes, hardware and checkpoint checks, actual completion-label verification and bounded Modal runs.
 
 ## Result
 
-No model improvement has been measured. A bounded SFT smoke run and checkpoint resume succeeded;
-serving and the final model comparison remain pending. The historical pilot remains in
+No model improvement has been measured. A private SFT candidate completed training and checkpoint
+resume on an H200. Actual Halo collator checks passed for every stored SFT row, including padding.
+A CPU export passed structural checks; serving and the matched model comparison remain pending.
+The historical pilot remains in
 `competition/artifacts/ledgerpay-hosted`. Current diagnostics, reward collection and preparation
-checks are in `competition/artifacts/ledgerpay-preparation-v2`. They do not compare a pinned base
-model with a Halo-trained checkpoint. The manifest's model-improvement fields remain empty.
+checks are in `competition/artifacts/ledgerpay-preparation-v2`. New training, label and export
+evidence is in `competition/artifacts/ledgerpay-sft20`,
+`competition/artifacts/ledgerpay-collator-proof` and `competition/artifacts/ledgerpay-export20`. The manifest's model-improvement fields remain empty.
 
 ## How to reproduce
 
@@ -43,8 +46,9 @@ training preparation and matched evaluation.
 OpenRouter served hosted diagnostics and candidate generation; its usage and cost reports are
 retained in the artifact summaries. White Circle scored fictional trajectories under separate,
 metadata-scoped policies. No Halo RL run has used those rewards yet.
-Modal handles bounded stock-Halo smoke attempts, with outcomes recorded in artifacts.
-Hugging Face provides the public base model and stores the preparation dataset privately.
+Modal ran stock-Halo training/resume, CPU collator verification and structural export, with
+failures and outcomes retained in artifacts. Hugging Face provides the public base model and
+stores the preparation dataset and SFT candidate privately at recorded revisions.
 No model, dataset or writeup has been publicly released.
 
 ## What it builds on
@@ -54,8 +58,9 @@ additional published work reused remains pending.
 
 ## Limits
 
-The incidents are synthetic. Production payment reliability, the final training candidate,
-serving and matched model improvement remain unverified.
+The incidents are synthetic. Production payment reliability, serving and matched model
+improvement remain unverified. The private candidate is not yet judge-accessible; public release,
+final candidate selection and final review remain pending.
 
 ## Acknowledgment
 

@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-12-06T10:13:22.995151+00:00",
+  "files": {
+    "README.md": {
+      "bytes": 2154,
+      "sha256": "d85282a04e59a9f720c6f8a3fa31388d5f668fe997e3ab2a94bf9b7497847ca5"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "6393c3b058ac126fc9c308a55f632e537913476608b3abaf43991f5f42ddfd68"
+    },
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "training_provenance.json": {
+      "bytes": 12911,
+      "sha256": "a674b8abd97de52aa6d805f1012dca3b6a2fe71c9e56b179d84e06f15e178595"
+    }
+  },
+  "private": true,
+  "public_upload": false,
+  "purpose": "private_SFT20_candidate_storage",
+  "remote_integrity_verified": true,
+  "repository": "dylowisp/ledgerpay-gemma4-halo",
+  "revision": "6f8f43ba85e9a566a2c102bb64b9492deaae1c80",
+  "uploaded": true
+}

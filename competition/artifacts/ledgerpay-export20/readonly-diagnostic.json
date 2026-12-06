@@ -1,0 +1,35 @@
+{
+  "app_id": "ap-HhldOAo3x1D7bSP5p3b3zT",
+  "diagnostic": {
+    "files": [],
+    "guard_stage": "source_directory",
+    "matches_review": null,
+    "paths": [
+      {
+        "exists": true,
+        "is_dir": true,
+        "is_symlink": true,
+        "path": "/source",
+        "resolved": "/__modal/volumes/vo-WoHuxDJ737Z6E7PGJg6WM9"
+      },
+      {
+        "exists": true,
+        "is_dir": true,
+        "is_symlink": false,
+        "path": "/source/ledgerpay-gemma-sft-20",
+        "resolved": "/__modal/volumes/vo-WoHuxDJ737Z6E7PGJg6WM9/ledgerpay-gemma-sft-20"
+      },
+      {
+        "exists": true,
+        "is_dir": true,
+        "is_symlink": false,
+        "path": "/source/ledgerpay-gemma-sft-20/checkpoint-20",
+        "resolved": "/__modal/volumes/vo-WoHuxDJ737Z6E7PGJg6WM9/ledgerpay-gemma-sft-20/checkpoint-20"
+      }
+    ],
+    "reason": "symlink_ancestor_or_checkpoint"
+  },
+  "gpu": false,
+  "read_only": true,
+  "workspace": "dylanmoraes1502"
+}

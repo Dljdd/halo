@@ -1,0 +1,27 @@
+{
+  "actual_cost_usd": null,
+  "initial_attempt": {
+    "artifact": "initial-failure.json",
+    "status": "failed",
+    "worker_error_type": "ValueError"
+  },
+  "log_availability_note": "Read-only volume listing contained provenance.json, checkpoint-metadata.json and merged/; no metadata.json or train.log was persisted for export-r2.",
+  "logs_available": false,
+  "merged_weights_in_git": false,
+  "purpose": "CPU_streaming_export_structure_only_not_serving",
+  "readonly_diagnostic": {
+    "artifact": "readonly-diagnostic.json",
+    "guard_stage": "source_directory",
+    "reason": "symlink_ancestor_or_checkpoint",
+    "status": "completed"
+  },
+  "retry_r2": {
+    "artifact": "retry-r2-provenance.json",
+    "merged_tensor_count": 1013,
+    "serving_verified": false,
+    "source_checkpoint_global_step": 20,
+    "status": "complete",
+    "structural_verified": true
+  },
+  "source_adapter_or_optimizer_in_git": false
+}

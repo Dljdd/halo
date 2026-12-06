@@ -1,0 +1,92 @@
+{
+  "commands": [
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpay-gemma-sft-20/smoke.yaml",
+      "-n",
+      "1"
+    ],
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpay-gemma-sft-20/smoke.yaml",
+      "-n",
+      "1",
+      "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpay-gemma-sft-20/checkpoints/checkpoint-19"
+    ]
+  ],
+  "filesystem": "overlay",
+  "finished_at": "2026-12-06T09:56:24.710705+00:00",
+  "preflight": {
+    "capacity": {
+      "available_ram_gib": 127.89,
+      "free_scratch_gib": 512.0,
+      "passed": true,
+      "planning_minimum_disk_gib": 180,
+      "planning_minimum_ram_gib": 96
+    },
+    "cuda": {
+      "observed": {
+        "cuda": true,
+        "free_bytes": 149572157440,
+        "halo_version": "1.3.0",
+        "name": "NVIDIA H200",
+        "total_bytes": 150123511808
+      },
+      "passed": true,
+      "planning_minimum_free_gib": 72
+    },
+    "dataset": {
+      "passed": true,
+      "row_count": 600,
+      "token_lengths_checked": false,
+      "usable_row_count": 600
+    },
+    "model_access": {
+      "passed": true,
+      "status": 200
+    }
+  },
+  "publication_performed": false,
+  "served_or_merged_verified": false,
+  "source": {
+    "files": {
+      "bundle_manifest.json": {
+        "bytes": 614,
+        "sha256": "93fe58d9fd1082ab0b9e882fd73741717587213215a8fa676503ec617b0ad0bf"
+      },
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/run_smoke.py": {
+        "bytes": 14985,
+        "sha256": "b5405397b5814dda31948ac7b007f08c1d6a20f1d65b61691cc2ab14879fbe93"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 18523,
+        "sha256": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a"
+      },
+      "dataset_manifest.json": {
+        "bytes": 2570,
+        "sha256": "faed97237b01e537647cebff5b9cbd69e486d63fdbe169574fb20acf6e23612c"
+      },
+      "gemma-smoke.yaml": {
+        "bytes": 1220,
+        "sha256": "c890652c7ec6e81906f2cf01df29d6d59918d62e174b9051727d61bde8584080"
+      },
+      "train.jsonl": {
+        "bytes": 2709878,
+        "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+      }
+    },
+    "sha256": "7662dbb085779f986bfebfa8adc83cdde5319c87a80dea211ff2ea8eeec04910"
+  },
+  "started_at": "2026-12-06T09:49:24.817355+00:00",
+  "status": "complete",
+  "steps": 20,
+  "training_verified": true
+}

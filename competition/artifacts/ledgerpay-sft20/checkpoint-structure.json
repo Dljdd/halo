@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "checkpoint": {
+      "global_step": 20,
+      "passed": true,
+      "tensor_count": 230,
+      "weights_loaded": false
+    }
+  },
+  "checks_passed": true,
+  "model": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "scope": "resume",
+  "submission_ready": false,
+  "training_or_serving_verified": false
+}

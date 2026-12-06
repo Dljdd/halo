@@ -1,0 +1,99 @@
+{
+  "account_snapshot_scope": "Workspace-wide read-only cumulative metered/billed amounts; not this job cost.",
+  "app_id": "ap-xRzSX5C9jjYYl8DsAOk6MD",
+  "base_trained_comparison": false,
+  "checkpoint_inventory_sha256": "65a8e5c336e486021c4d81d725ecdab956bdd7d4c966c4033358e14c55b8e3d2",
+  "dataset_row_count": 600,
+  "dataset_sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791",
+  "files": {
+    "account-snapshot.json": {
+      "bytes": 746,
+      "sha256": "aaf79593895df07680f4bf9ce36bb108fc5ea80014afd9cf78ffc27767cf1619"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "checkpoint-inventory.json": {
+      "bytes": 1629,
+      "sha256": "ec161d95e29194092ae215ba92503c34d36b0b6186996472ab8a373551d94229"
+    },
+    "checkpoint-structure.json": {
+      "bytes": 366,
+      "sha256": "6fb20787935c8db1fb1a4d1d9299f3b140f30aafb25f348838474b911fe7973e"
+    },
+    "inspection.json": {
+      "bytes": 260,
+      "sha256": "c6576301182a82ef7efd1ec7d7aa8427145b6c62595ffb5294fc17ec08c43e89"
+    },
+    "metadata.json": {
+      "bytes": 2577,
+      "sha256": "ccafa5cfc984473b89901a03a735cef32c99da9ed25ed8edc7177b7b7e4e3d9d"
+    },
+    "private-candidate-upload.json": {
+      "bytes": 1464,
+      "sha256": "d71e3b6d4b99d1f19014e93d73e8c71dec468103b7240ad057ba49eec601bfa4"
+    },
+    "resume.log.gz": {
+      "bytes": 15899,
+      "sha256": "21d5c528ed89a22d270627de0f42081bdb5c283ae04c7e2399f3fcfb20a98a3e"
+    },
+    "smoke.yaml": {
+      "bytes": 1280,
+      "sha256": "163f30294adbae3cf6b8c764999d8082cd7ec59864149cfd51cf044b0b1f1dfe"
+    },
+    "train.log.gz": {
+      "bytes": 18475,
+      "sha256": "1f0b317950c055c8f045199a57828c5c8fd68bdc25b8ddbef6a78f1c5477b4d1"
+    },
+    "trainer_state.json": {
+      "bytes": 12038,
+      "sha256": "d83fd50c13f5be1b17b33d6017bd79ab34e1eade0eeb490e56cbb246d38a4dda"
+    }
+  },
+  "final_cost_usd": null,
+  "final_review": false,
+  "finished_at_utc": "2026-12-06T09:56:24.710705+00:00",
+  "finite_training_and_validation_losses": true,
+  "global_step": 20,
+  "halo_version": "1.3.0",
+  "hardware": "H200",
+  "log_archives": {
+    "resume.log.gz": {
+      "compressed_sha256": "21d5c528ed89a22d270627de0f42081bdb5c283ae04c7e2399f3fcfb20a98a3e",
+      "deterministic_mtime": 0,
+      "uncompressed_bytes": 166548,
+      "uncompressed_sha256": "70bbc836635fdf29686e7269a36e92b86beaab258fd2587def36ab83f3a574dd"
+    },
+    "train.log.gz": {
+      "compressed_sha256": "1f0b317950c055c8f045199a57828c5c8fd68bdc25b8ddbef6a78f1c5477b4d1",
+      "deterministic_mtime": 0,
+      "uncompressed_bytes": 198542,
+      "uncompressed_sha256": "235bc950b238b597abce3052777f05b7ff2b47645f3631306576041404d6d462"
+    }
+  },
+  "loss_interpretation": "Training/validation diagnostics from a single run; not a matched base/trained task score.",
+  "losses": {
+    "first_train_loss": 1.7765114307403564,
+    "last_eval_loss": 0.4095572829246521,
+    "last_train_loss": 0.46749764680862427
+  },
+  "model": "google/gemma-4-26B-A4B-it",
+  "private_checkpoint": {
+    "public": false,
+    "remote_integrity_verified": true,
+    "repository": "dylowisp/ledgerpay-gemma4-halo",
+    "revision": "6f8f43ba85e9a566a2c102bb64b9492deaae1c80"
+  },
+  "purpose": "private_twenty_step_Halo_SFT_candidate_not_matched_model_improvement",
+  "resume": {
+    "bitwise_equivalence_checked": false,
+    "completed_step": 20,
+    "from_step": 19
+  },
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "serving_verified": false,
+  "started_at_utc": "2026-12-06T09:49:24.817355+00:00",
+  "training_verified": true,
+  "wall_seconds": 419.89335
+}
