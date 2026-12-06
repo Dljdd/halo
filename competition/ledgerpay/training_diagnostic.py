@@ -31,6 +31,7 @@ SOURCE_MODULES = (
     "datasets",
     "training_preflight",
     "model_reference",
+    "merge_report",
     "serve_evaluate",
     "training_diagnostic",
 )
