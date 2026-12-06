@@ -1,0 +1,140 @@
+{
+  "actual_billing_usd": null,
+  "alignment_proof": {
+    "decision_rows": 2518,
+    "gpu_config_sha256": "84b79b3fc390cec5317bb2e586087fae64d7d8101dc4de4c59260c340477bafb",
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 17626,
+      "batch_size": 4,
+      "decision_rows": 2518,
+      "history_tokens_masked": 2885960,
+      "json_tokens_supervised": 226847,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 1019555,
+      "passed": true,
+      "terminators_supervised": 2518
+    },
+    "passed": true,
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 17626,
+      "batch_size": 1,
+      "decision_rows": 2518,
+      "history_tokens_masked": 2885960,
+      "json_tokens_supervised": 226847,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 2518
+    },
+    "split_case_counts": {
+      "test": 216,
+      "train": 863
+    },
+    "split_row_counts": {
+      "test": 507,
+      "train": 2011
+    },
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "verifier_sha256": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+  },
+  "all_recorded_losses_finite": true,
+  "archived_at_utc": "2026-12-06T16:09:23.399823+00:00",
+  "artifacts": {
+    "alignment-manifest.json": {
+      "bytes": 169389,
+      "sha256": "a72af582e2daf16ae0c2bc951c137602dfd1ec29f3b3a468be6d1b5ac7d92cab"
+    },
+    "alignment-proof.json": {
+      "bytes": 4598,
+      "sha256": "624e842fcd48aeaff82763a72fe25392a7b04cfd1c025944b483eff5acc4d55b"
+    },
+    "check-mixed-training.py.gz": {
+      "bytes": 1813,
+      "sha256": "dabc6fd9a96b433e2a4c9fa778dc308d020a814c5c33327f7618be50e11208dc"
+    },
+    "checkpoint-100-adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "checkpoint-100-trainer_state.json": {
+      "bytes": 57622,
+      "sha256": "7684cec7822d5db7646731da62acd50f6d968983d2042179fe636c35f7d98272"
+    },
+    "checkpoint-inventory.json": {
+      "bytes": 1629,
+      "sha256": "246c9f78f073b6d3ee67199914c3281a5ddc0f7aaf49250f1d48ac7f1de7da3b"
+    },
+    "input-bindings.json": {
+      "bytes": 4995,
+      "sha256": "e83de25522e69682a36258d6d661181253bba9269d50d17618194e311fb7dac6"
+    },
+    "metadata.json": {
+      "bytes": 9815,
+      "sha256": "7e3156f1d1cce2aab13c57f85663a40bf5784460b44afeb85dd3a34c71859a71"
+    },
+    "provider-callback.json": {
+      "bytes": 119,
+      "sha256": "4c92c0002509312d99262bf59cf9e0b773846d218a10825edca56f4561ea6174"
+    },
+    "resume.log.gz": {
+      "bytes": 16662,
+      "sha256": "16e39068a6d6916c2c334e881aaae76c1d5fb4b3c8c8abb3b8b4812863cf0e7a"
+    },
+    "smoke.yaml": {
+      "bytes": 1439,
+      "sha256": "67ef896351ed2d84d88161e44d7b43ea64b666a177f9a4e2b7d1792592b2971c"
+    },
+    "train.log.gz": {
+      "bytes": 45203,
+      "sha256": "e4e5d563ae359da0761864c52500e6393461a007bd7336845bc6d99ab01c1ba1"
+    },
+    "training-review.json": {
+      "bytes": 6432,
+      "sha256": "1deff5d1813c923f315b9360baf921274b84359aa9c46049127880a8cdcde570"
+    }
+  },
+  "bitwise_resume_equivalence_verified": false,
+  "bundle_inventory_sha256": "a9e4d545c391fe2dc27b06562135d34258aa9a59e7426df209880f16176b56fa",
+  "checkpoint_inventory_sha256": "045686b491b74b0c091c4e890f66e3cc59ee39909a5a3c70e0ecf5002989ff9c",
+  "checkpoint_structural_checks": {
+    "global_step": 100,
+    "passed": true,
+    "tensor_count": 230,
+    "weights_loaded": false
+  },
+  "cross_run_validation_loss_comparison_established": false,
+  "effective_config_canonical_sha256": "84b79b3fc390cec5317bb2e586087fae64d7d8101dc4de4c59260c340477bafb",
+  "elapsed_seconds": 1110.806627,
+  "final_benchmark_scored": false,
+  "final_checkpoint_fresh_after_replay": true,
+  "finished_at_utc": "2026-12-06T16:05:40.598653+00:00",
+  "full_train_and_resume_log_bytes_retained": true,
+  "hardware": "H200",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "last_train_loss": 0.08579692989587784,
+  "last_validation_loss": 0.062425386160612106,
+  "loss_events": 100,
+  "loss_scope": "Known-family teacher-forced cross-entropy only; not payment task accuracy or generalization.",
+  "merge_tensor_arithmetic_verified": false,
+  "method": "sft-aligned",
+  "modal_app_id": "ap-1QFl7JiTFU9oPqpoz2J4bh",
+  "model_promoted": false,
+  "no_new_jobs_api_or_model_calls_during_archival": true,
+  "numerical_forward_equivalence_verified": false,
+  "payment_task_quality_verified": false,
+  "prior_launch_readiness": "../ledgerpay-mixed-launch-readiness-5ecb3c4b/summary.json",
+  "resumed_from_step": 99,
+  "reviewed_plan_sha256": "a5f27dcf698edd2ec857d21a77b92c9c60337fd656ba66a5fabb7f96c7f5e9f1",
+  "run_name": "ledgerpay-gemma-mixed-100",
+  "schema": 1,
+  "serving_verified": false,
+  "source_review": "training-review.json",
+  "started_at_utc": "2026-12-06T15:47:09.792026+00:00",
+  "status": "training_and_final_step_replay_complete",
+  "steps": 100,
+  "training_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "training_verified": true,
+  "validation_comparability_note": "This 216-case/507-decision validation split differs from the earlier 96-case validation split; its cross-entropy is not a matched comparison with that earlier run.",
+  "validation_loss_events": 10
+}
