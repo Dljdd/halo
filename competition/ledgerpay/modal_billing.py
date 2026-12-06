@@ -177,6 +177,10 @@ def validate_mixed_evidence(record, path, workspace):
     _require(isinstance(snapshot, dict), "API snapshot must be an object")
     collector = _adjacent(parent, receipt["collector"], 65536)
     _require(
+        hashlib.sha256(collector).hexdigest() == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "Collector must match the approved billing provenance source",
+    )
+    _require(
         snapshot.get("collector_sha256") == hashlib.sha256(collector).hexdigest(), "Snapshot collector hash mismatch"
     )
     _require(

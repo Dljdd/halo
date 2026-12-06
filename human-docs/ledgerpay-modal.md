@@ -157,7 +157,9 @@ python -m competition.ledgerpay.modal_billing collect \
 ```
 
 Archive the exact collector source beside the snapshot; its hash must match the
-snapshot's `collector_sha256`. The collector uses the already configured SDK
+snapshot's `collector_sha256` and the approved current `modal_billing.py` source.
+Changing that module requires a new read-only snapshot rather than relabeling an
+old observation. The collector uses the already configured SDK
 credentials. It does not redeem credits or change account settings.
 
 Build `storage-ledger.json` with `storage_ledger(snapshot, dict(RESERVATIONS))`.

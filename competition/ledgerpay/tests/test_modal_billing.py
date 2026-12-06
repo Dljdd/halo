@@ -15,6 +15,7 @@ from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock, patch
 
+from competition.ledgerpay import modal_billing
 from competition.ledgerpay.modal_billing import (
     FREE_ALLOWANCE_BYTES,
     GIB,
@@ -39,7 +40,7 @@ class ModalBillingTests(unittest.TestCase):
         self.now = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
         self.workspace = "synthetic-unit-test-workspace"
         self.path = self.root / "synthetic-billing.json"
-        self.collector = b"# SYNTHETIC UNIT TEST FIXTURE ONLY; no SDK or account calls.\n"
+        self.collector = Path(modal_billing.__file__).read_bytes()
         self.pricing = ("SYNTHETIC UNIT TEST DOCUMENT ONLY.\n" + PRICING_QUOTE + "\n").encode()
         self.record = {
             "schema": 2,
@@ -272,6 +273,7 @@ class ModalBillingTests(unittest.TestCase):
             "credit_lower_bound",
             "pending_reserve",
             "collector_hash",
+            "collector_program",
             "summary_period",
             "accounting_period",
         )
@@ -299,6 +301,9 @@ class ModalBillingTests(unittest.TestCase):
                     self.receipt["pending_usage_reserve_usd"] = 9
                 elif mutation == "collector_hash":
                     self.snapshot["collector_sha256"] = "f" * 64
+                elif mutation == "collector_program":
+                    self.collector += b"\n# Replaced collector program; all source receipts resealed.\n"
+                    self.snapshot["collector_sha256"] = hashlib.sha256(self.collector).hexdigest()
                 elif mutation == "accounting_period":
                     self.receipt["credit_accounting_period_start_utc"] = (self.now - timedelta(days=2)).isoformat()
                 else:
