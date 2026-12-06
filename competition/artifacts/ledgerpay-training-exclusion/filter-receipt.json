@@ -1,0 +1,79 @@
+{
+  "all_retained_line_bytes_preserved": true,
+  "excluded_rows": 1,
+  "excluded_training_case_ids": [
+    "0dfd56830ee8c0f7d529d26d701dcf05"
+  ],
+  "exclusion_receipt_sha256": "ff660149d18b20c0e273f6d7b4048992c0e857c2d28c7e0f0654af02060ae42d",
+  "files": {
+    "source-trajectories.jsonl": {
+      "bytes": 2018101,
+      "excluded_row_sha256": "2709f9e9282359f3e047b0e951410c7de5018712f5d392da7939780b3559ecf1",
+      "raw_ordered_row_hashes_sha256": "bffdf7a009096f758df58d5dc27715150b73b6bfa106eb2feec11b4d0f65fe36",
+      "remaining_ordered_row_hashes_sha256": "4e638953edc1f0b42eb7580c65860d983d6191e31d34218d70a94c4089b4d506",
+      "rows": 479,
+      "sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94"
+    },
+    "training-fixtures.jsonl": {
+      "bytes": 749670,
+      "excluded_row_sha256": "2d524356a3b358d9d0ea89c2360328da407f1b53cbcae972e218123c736e0b13",
+      "raw_ordered_row_hashes_sha256": "9d0b285fdd9146d4daeb682aa2ba6c7a307a17f045dae6409572735cd0aceac8",
+      "remaining_ordered_row_hashes_sha256": "44ce480d71bf75d1d85d04ec90023f373e4743a9b4066b6088d6f77ad3a9963c",
+      "rows": 479,
+      "sha256": "d84fbfbd82b7d6152c68643f19fb851b7ad7e782e77e5e525c8cad1a4abcf234"
+    }
+  },
+  "independent_overlap_audit_complete": false,
+  "normalizer_id": "recordwise-causal-nuisance-v1",
+  "normalizer_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "paired_case_ids_verified": true,
+  "purpose": "byte_preserving_TRAIN_only_custodian_exclusion_not_clearance",
+  "raw_inputs": {
+    "coverage-receipt.json": {
+      "bytes": 2175,
+      "sha256": "e37ff2a13586e344e60e8e9e366be4163323fee0ebe5d2a04dd529f46f93e3f3"
+    },
+    "source-trajectories.jsonl": {
+      "bytes": 2023047,
+      "sha256": "c7a6511900d8ccd64e69c8d49bb47ccf20a71c9cec09cb14f38e07f9dfae86a0"
+    },
+    "training-fixtures.jsonl": {
+      "bytes": 751685,
+      "sha256": "36f9bc0236943da1f7d3bf55ee7cc7f67f1c46536d7255fac0fbad346d2ab705"
+    }
+  },
+  "raw_inputs_modified": false,
+  "raw_ordered_case_ids_sha256": "599ff26036385ae862a1c7d393bebe543c8c7cd41e43f38319d13bea4b224351",
+  "raw_rows": 480,
+  "remaining_coverage": {
+    "dispositions": {
+      "confirmed_failed": 120,
+      "in_flight": 120,
+      "settled": 119,
+      "unresolved": 120
+    },
+    "flows": {
+      "offramp": 160,
+      "onramp": 160,
+      "swap": 159
+    },
+    "next_actions": {
+      "escalate": 30,
+      "fund_gas": 30,
+      "investigate_rejection": 120,
+      "match_deposit": 10,
+      "monitor_destination": 90,
+      "reconcile_status": 119,
+      "verify_chain_finality": 30,
+      "verify_provider_history": 50
+    },
+    "required_settlement_cases": 209
+  },
+  "remaining_ordered_case_ids_sha256": "622e776334c0db6f3ff03e472e24ac8bd396161251a2b324b8b5ef848d79ab60",
+  "remaining_rows": 479,
+  "replacement_rows_generated": false,
+  "schema": 1,
+  "script_sha256": "e75f2b992c348aeaeb132f699f5c817b4c3fd22e9bf17c412e5b58a02e2afe81",
+  "teacher_replay_audit_complete": false,
+  "training_cleared": false
+}

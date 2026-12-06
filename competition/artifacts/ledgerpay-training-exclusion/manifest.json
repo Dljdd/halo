@@ -1,0 +1,21 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 1153,
+      "sha256": "6c4c3f265a6096a68dbe765a2a48635f9e887f066926f60e82bf569fc8f22afc"
+    },
+    "exclusions.json": {
+      "bytes": 1169,
+      "sha256": "ff660149d18b20c0e273f6d7b4048992c0e857c2d28c7e0f0654af02060ae42d"
+    },
+    "filter-receipt.json": {
+      "bytes": 3040,
+      "sha256": "e55a6deb15ff5f1ad2a2760d552578eaf3ecb9f4d85182aeda8b4ca56219b896"
+    },
+    "filter.py": {
+      "bytes": 7592,
+      "sha256": "e75f2b992c348aeaeb132f699f5c817b4c3fd22e9bf17c412e5b58a02e2afe81"
+    }
+  },
+  "schema": 1
+}
