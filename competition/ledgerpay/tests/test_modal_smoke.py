@@ -6,6 +6,7 @@ import io
 import json
 import os
 import subprocess
+import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import UTC, datetime, timedelta
@@ -80,6 +81,78 @@ class ModalSmokeTests(unittest.TestCase):
             submit(changed, plan["sha256"])
         with self.assertRaises(ValueError):
             modal_plan(bundle, "bad-default", "ledgerpay-private", steps=100)
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_aligned500_plan_binds_extended_nested_budgets_and_credit_window(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        plan = modal_plan(bundle, "aligned-500", "ledgerpay-private", steps=500, method="sft-aligned")
+        self.assertEqual(["--steps", "500", "--method", "sft-aligned"], plan["command"][-4:])
+        self.assertEqual(4800, plan["training_timeout_seconds"])
+        self.assertEqual(5100, plan["subprocess_timeout_seconds"])
+        self.assertEqual(5400, plan["resources"]["timeout"])
+        self.assertEqual(600, plan["resources"]["startup_timeout"])
+        self.assertEqual(20, plan["smoke_credit_reserve_usd"])
+        self.assertTrue(plan["resume_failure_recovery"])
+        with self.assertRaises(ValueError):
+            submit({**plan, "resources": {**plan["resources"], "timeout": 1800}}, plan["sha256"])
+        for changes in (
+            {"applicable_compute_credit_remaining_usd": 19, "usage_limit_usd": 19},
+            {"applicable_compute_credit_expires_at_utc": (datetime.now(UTC) + timedelta(seconds=3000)).isoformat()},
+        ):
+            billing = self.billing_file(**changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                modal_plan(
+                    bundle,
+                    "credit-check",
+                    "ledgerpay-private",
+                    billing_file=billing,
+                    workspace="offline-workspace",
+                    steps=500,
+                    method="sft-aligned",
+                )
+
+    @unittest.skipUnless(importlib.util.find_spec("modal"), "Requires optional actual Modal SDK")
+    def test_actual_sdk_worker_stays_under60kib_and_unpickles_without_source_package(self):
+        import modal  # noqa: PLC0415 -- optional actual deployment SDK.
+        from modal._serialization import serialize  # noqa: PLC0415 -- optional actual deployment SDK.
+        from modal_proto import api_pb2  # noqa: PLC0415 -- optional actual deployment SDK.
+
+        self.assertEqual("1.7.0", modal.__version__)
+        volume = modal.Volume.from_name("offline-training-payload", create_if_missing=False, version=2)
+        volume._hydrate("vo-offlinetrainingpayload", None, api_pb2.VolumeMetadata(name="offline-training-payload"))
+        payload = serialize(_make_worker(volume))
+        self.assertLessEqual(len(payload), 60 * 1024)
+        path = self.root / "worker.pickle"
+        path.write_bytes(payload)
+        script = """
+import sys
+from datetime import UTC,datetime,timedelta
+from pathlib import Path
+from modal._serialization import deserialize
+assert not any(name.startswith('competition') for name in sys.modules)
+worker=deserialize(Path(sys.argv[1]).read_bytes(),None)
+try:
+    worker({'billing_evidence':{'verified_at_utc':(datetime.now(UTC)-timedelta(hours=2)).isoformat(),
+           'applicable_compute_credit_expires_at_utc':None},'credits_only_ready':True,'resources':{'timeout':5400}})
+except ValueError as error:
+    assert 'stale' in str(error)
+else:
+    raise AssertionError('Actual restored worker failed its no-side-effect stale-billing rejection')
+assert not any(name.startswith('competition') for name in sys.modules)
+"""
+        result = subprocess.run(
+            [sys.executable, "-c", script, str(path)],
+            cwd=self.root,
+            env={
+                "PATH": os.environ.get("PATH", ""),
+                "PYTHONPATH": str(Path(modal.__file__).resolve().parent.parent),
+                "PYTHONDONTWRITEBYTECODE": "1",
+            },
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
 
     def test_dry_run_never_imports_modal_or_starts_a_process(self):
         out = io.StringIO()
@@ -268,6 +341,9 @@ class ModalSmokeTests(unittest.TestCase):
             (release / f"checkpoint-{steps}/adapter_model.safetensors").write_bytes(b"offline fixture")
             for name in ("smoke.yaml", "train.log", "resume.log"):
                 (release / name).write_text("offline fixture")
+            if method == "sft-aligned":
+                for name in ("alignment-proof.json", "alignment-manifest.json"):
+                    (release / name).write_text("offline fixture")
             (release / "metadata.json").write_text(json.dumps({"status": "complete", "training_verified": True}))
             if extra:
                 (release / "cache").mkdir()
@@ -297,7 +373,7 @@ class ModalSmokeTests(unittest.TestCase):
         self.assertTrue(result["training_verified"])
         self.assertTrue((destination / f"checkpoint-{steps}/adapter_model.safetensors").is_file())
         self.assertFalse((destination / "cache").exists())
-        self.assertEqual(1500, child.call_args.kwargs["timeout"])
+        self.assertEqual(plan["subprocess_timeout_seconds"], child.call_args.kwargs["timeout"])
         self.assertEqual(plan["command"], child.call_args.args[0])
         self.assertEqual("/inputs:/workspace", child.call_args.kwargs["env"]["PYTHONPATH"])
 
@@ -306,6 +382,11 @@ class ModalSmokeTests(unittest.TestCase):
 
     def test_twenty_step_worker_persists_checkpoint_twenty(self):
         self._worker_run(steps=20)
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_aligned500_worker_uses5100_child_budget_and_persists_only_final500(self):
+        self.bundle = _aligned_bundle(self.root / "aligned-inputs")
+        self._worker_run(steps=500, method="sft-aligned")
 
     def test_offline_worker_persists_only_the_selected_final_checkpoint(self):
         test_run_smoke.SmokeRunnerTests.offline_bundle(self)

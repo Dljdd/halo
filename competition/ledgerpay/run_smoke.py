@@ -20,12 +20,15 @@ except ImportError:
     HfApi = None
 
 from competition.ledgerpay.training_preflight import (
+    ALIGNED_EXPORT_STEPS,
+    ALIGNED_TRAINING_STEPS,
     MODEL,
     REVISION,
     build_checkpoint_inventory_reader,
     check_checkpoint,
     check_dataset,
     machine_report,
+    training_timeouts,
     verify_aligned_runtime,
 )
 
@@ -104,8 +107,6 @@ ROOT_FILES = frozenset(
     }
 )
 PACKAGE_FILES = frozenset({"__init__.py", "run_smoke.py", "training_preflight.py", "model_reference.py"})
-TRAINING_STEPS = (2, 20)
-ALIGNED_TRAINING_STEPS = (2, 20, 100)
 TRAINING_METHODS = ("sft", "offline-grpo", "sft-aligned")
 ALIGNED_CONFIG_KEYS = CONFIG_KEYS | {"chat_template", "force_chat_template", "train_on_last_assistant_only"}
 ALIGNED_ROOT_FILES = frozenset(
@@ -172,10 +173,7 @@ def build_plan(
     steps: int = 2,
     method: str = "sft",
 ) -> dict:
-    if method not in TRAINING_METHODS:
-        raise ValueError("Training method must be sft or offline-grpo; aligned training uses sft-aligned")
-    if type(steps) is not int or steps not in (ALIGNED_TRAINING_STEPS if method == "sft-aligned" else TRAINING_STEPS):
-        raise ValueError("Training steps must be 2 or 20; only sft-aligned also permits 100")
+    training_timeouts(steps, method=method)
     inventory = bundle_inventory(bundle, method)
     data_name = {"sft": "train.jsonl", "offline-grpo": "offline-grpo.jsonl", "sft-aligned": "aligned-dataset"}[method]
     required_files = {
@@ -459,15 +457,13 @@ def _prepare_resume_recovery(plan: dict, metadata: dict, verified: dict[int, dic
         raise
 
 
-def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1200) -> dict:
-    if timeout_seconds < 1 or timeout_seconds > 1200:
-        raise ValueError("Smoke subprocess budget must be 1 to 1200 seconds total")
+def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int | None = None) -> dict:
     steps = plan["config"]["max_steps"]
     method = plan["method"]
-    if method not in TRAINING_METHODS:
-        raise ValueError("Training method must be sft or offline-grpo; aligned training uses sft-aligned")
-    if type(steps) is not int or steps not in (ALIGNED_TRAINING_STEPS if method == "sft-aligned" else TRAINING_STEPS):
-        raise ValueError("Training steps must be 2 or 20; only sft-aligned also permits 100")
+    maximum = training_timeouts(steps, method=method)["training_timeout_seconds"]
+    timeout_seconds = maximum if timeout_seconds is None else timeout_seconds
+    if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= maximum:
+        raise ValueError("Training subprocess budget must be a positive integer within the reviewed step policy")
     token = os.environ.get("HF_TOKEN", "")
     if token and (
         not token.isascii()
@@ -531,7 +527,7 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
             if name == "resume":
                 (output / f"checkpoints/checkpoint-{steps}").rename(output / f"initial-checkpoint-{steps}")
             _run_phase(command, root, environment, output / f"{name}.log", remaining)
-            recovery_phase = name == "train" and method == "sft-aligned" and steps == 100
+            recovery_phase = name == "train" and method == "sft-aligned" and steps in ALIGNED_EXPORT_STEPS
             for step in (steps, steps - 1) if recovery_phase else (steps - 1, steps):
                 if check_checkpoint(output / f"checkpoints/checkpoint-{step}", resume=True)["global_step"] != step:
                     raise ValueError("Completed checkpoint step differs from the requested smoke step")

@@ -168,6 +168,56 @@ class SmokeRunnerTests(unittest.TestCase):
         self.assertTrue((release / "alignment-manifest.json").is_file())
 
     @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
+    def test_aligned500_trains_then_replays499_within_one4800_second_budget(self):
+        bundle = _aligned_bundle(self.root / "aligned-inputs")
+        plan = build_plan(bundle, self.root, "aligned-500", self.halo, steps=500, method="sft-aligned")
+        output = Path(plan["output"])
+        dataset = check_dataset(bundle / "aligned-dataset", "sft-aligned")
+        proof = {
+            "passed": True,
+            "decision_rows": dataset["row_count"],
+            "split_row_counts": dataset["split_row_counts"],
+            "supervision_contract": "native_final_assistant_marker_json_terminator",
+        }
+        calls = []
+
+        def phase(command, root, environment, log, remaining):
+            calls.append(command)
+            self.assertGreater(remaining, 4700)
+            self.assertLessEqual(remaining, 4800)
+            log.write_text("Synthetic control-flow fixture; no model training")
+            (output / "checkpoints").mkdir(exist_ok=True)
+            if len(calls) == 2:
+                self.assertTrue(command[-1].endswith("checkpoint-499"))
+                self.assertFalse((output / "checkpoints/checkpoint-500").exists())
+                self.assertTrue((output / "initial-checkpoint-500").is_dir())
+            for step in (499, 500):
+                checkpoint = output / f"checkpoints/checkpoint-{step}"
+                if not checkpoint.exists():
+                    _checkpoint(checkpoint)
+                    (checkpoint / "trainer_state.json").write_text(json.dumps({"global_step": step}))
+                    for name in ("optimizer.pt", "scheduler.pt", "rng_state.pth"):
+                        (checkpoint / name).write_bytes(b"offline fixture")
+
+        with (
+            patch("competition.ledgerpay.run_smoke.machine_report", return_value={"dataset": dataset}),
+            patch("competition.ledgerpay.run_smoke.verify_aligned_runtime", return_value=proof) as verifier,
+            patch("competition.ledgerpay.run_smoke._run_phase", side_effect=phase),
+        ):
+            result = run_smoke(plan)
+        self.assertTrue(result["training_verified"])
+        self.assertEqual(2, len(calls))
+        verifier.assert_called_once()
+        release = output / "complete-artifacts"
+        self.assertEqual(500, json.loads((release / "checkpoint-500/trainer_state.json").read_text())["global_step"])
+        for name in ("alignment-proof.json", "alignment-manifest.json"):
+            self.assertTrue((release / name).is_file())
+        with self.assertRaises(ValueError):
+            run_smoke(plan, timeout_seconds=4801)
+        with self.assertRaises(ValueError):
+            run_smoke({**plan, "method": "sft"})
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned datasets SDK")
     def test_failed_or_incomplete_runtime_mask_proof_prevents_any_training(self):
         bundle = _aligned_bundle(self.root / "aligned-inputs")
         dataset = check_dataset(bundle / "aligned-dataset", "sft-aligned")

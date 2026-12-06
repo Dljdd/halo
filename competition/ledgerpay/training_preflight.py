@@ -26,7 +26,7 @@ ALIGNED_EXPORT_STEPS = (100, 500)
 def training_timeouts(steps: int, *, method: str = "sft") -> dict[str, int]:
     """Validate the bounded training choice and return its nested execution deadlines."""
     if method not in ("sft", "offline-grpo", "sft-aligned"):
-        raise ValueError("Training method must be sft, offline-grpo or sft-aligned")
+        raise ValueError("Training method must be sft or offline-grpo; aligned training uses sft-aligned")
     allowed = ALIGNED_TRAINING_STEPS if method == "sft-aligned" else TRAINING_STEPS
     if type(steps) is not int or steps not in allowed:
         raise ValueError("Training steps must be 2 or 20; only sft-aligned also permits 100 or 500")

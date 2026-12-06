@@ -76,7 +76,14 @@ class ResumeRecoveryTests(unittest.TestCase):
         ):
             run_smoke(plan)
         self.assertFalse((output / "complete-artifacts").exists())
-        writer_plan = {"bundle_inventory": plan["inventory"], "max_durable_artifact_bytes": 2 * 1024**3}
+        writer_plan = {
+            "bundle_inventory": plan["inventory"],
+            "max_durable_artifact_bytes": 2 * 1024**3,
+            "steps": steps,
+            "method": "sft-aligned",
+            "resources": {"timeout": 5400 if steps == 500 else 1800},
+            "subprocess_timeout_seconds": 5100 if steps == 500 else 1500,
+        }
         return output, writer_plan, initial_bytes, calls
 
     def _persist(self, output, plan, volume=None):
@@ -116,6 +123,22 @@ class ResumeRecoveryTests(unittest.TestCase):
         self.assertEqual(metadata, json.loads((target / "metadata.json").read_text()))
         self.assertFalse((self.root / "private-volume/run").exists())
         self.assertTrue((target / "modal-plan.json").is_file())
+
+    def test_failed_500_resume_preserves_verified500_and499_only_for_matching_plan(self):
+        output, plan, original, calls = self._failed_run(steps=500)
+        self.assertTrue(calls[1][-1].endswith("checkpoint-499"))
+        metadata = json.loads((output / "recovery-artifacts/metadata.json").read_text())
+        self.assertEqual([499, 500], metadata["recovery_checkpoint_steps"])
+        with self.assertRaises(ValueError):
+            self._persist(output, {**plan, "steps": 100})
+        target, volume = self._persist(output, plan)
+        for step in (499, 500):
+            self.assertEqual(
+                original[step], {p.name: p.read_bytes() for p in (target / f"checkpoint-{step}").iterdir()}
+            )
+        self.assertFalse(metadata["training_verified"])
+        self.assertFalse(metadata["resume_verified"])
+        volume.commit.assert_called_once()
 
     def test_initial_failure_missing_or_incomplete100_never_create_recovery(self):
         for index, failure in enumerate(("initial", "missing100", "incomplete100", "unknown100")):
@@ -319,6 +342,8 @@ class ResumeRecoveryTests(unittest.TestCase):
         enabled = modal_plan(bundle, "planned-100", "private-recovery", steps=100, method="sft-aligned")
         disabled = modal_plan(bundle, "planned-20", "private-recovery", steps=20, method="sft-aligned")
         ordinary = modal_plan(self.bundle, "ordinary-20", "private-recovery", steps=20, method="sft")
+        extended = modal_plan(bundle, "planned-500", "private-recovery", steps=500, method="sft-aligned")
+        self.assertTrue(extended["resume_failure_recovery"])
         self.assertTrue(enabled["resume_failure_recovery"])
         self.assertFalse(disabled["resume_failure_recovery"])
         self.assertFalse(ordinary["resume_failure_recovery"])

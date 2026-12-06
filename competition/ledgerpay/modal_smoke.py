@@ -15,7 +15,11 @@ from pathlib import Path
 
 from competition.ledgerpay.modal_billing import METHOD, PROVENANCE_KEYS, SCOPE, validate_mixed_evidence
 from competition.ledgerpay.run_smoke import ALIGNED_TRAINING_STEPS, TRAINING_METHODS, build_plan, bundle_inventory
-from competition.ledgerpay.training_preflight import build_checkpoint_inventory_reader
+from competition.ledgerpay.training_preflight import (
+    ALIGNED_EXPORT_STEPS,
+    build_checkpoint_inventory_reader,
+    training_timeouts,
+)
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 RESOURCE_PARAMETERS = (
@@ -23,8 +27,8 @@ RESOURCE_PARAMETERS = (
     ("cpu", (8.0, 8.0)),
     ("memory", (131072, 131072)),
     ("ephemeral_disk", 524288),
-    ("timeout", 1800),
-    ("startup_timeout", 600),
+    ("timeout", training_timeouts(2)["worker_timeout_seconds"]),
+    ("startup_timeout", training_timeouts(2)["startup_timeout_seconds"]),
     ("retries", 0),
     ("max_containers", 1),
     ("min_containers", 0),
@@ -254,6 +258,20 @@ def modal_plan(
     inventory = bundle_inventory(bundle, method)
     build_plan(bundle, Path(tempfile.gettempdir()), run_name, Path("/workspace"), steps=steps, method=method)
     record = billing_evidence(billing_file, workspace) if billing_file is not None else None
+    timeouts = training_timeouts(steps, method=method)
+    resources = dict(RESOURCE_PARAMETERS)
+    resources.update(timeout=timeouts["worker_timeout_seconds"], startup_timeout=timeouts["startup_timeout_seconds"])
+    reserve = 20 if steps == 500 else 10
+    if record is not None:
+        if (
+            record["applicable_compute_credit_remaining_usd"] < reserve
+            or record["usage_limit_usd"] - record["cycle_usage_usd"] < reserve
+        ):
+            raise ValueError("Applicable credits and usage allowance must cover the reviewed training reserve")
+        expiry = record["applicable_compute_credit_expires_at_utc"]
+        window = timeouts["worker_timeout_seconds"] + timeouts["startup_timeout_seconds"]
+        if expiry is not None and _utc_timestamp(expiry) <= datetime.now(UTC) + timedelta(seconds=window):
+            raise ValueError("Applicable credits must outlast the full reviewed startup and training window")
     command = [
         "python",
         "-m",
@@ -279,7 +297,7 @@ def modal_plan(
         "backend_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "image": IMAGE,
         "image_builder_version": "2025.06",
-        "resources": dict(RESOURCE_PARAMETERS),
+        "resources": resources,
         "workspace": workspace,
         "billing_evidence_file": str(billing_file.resolve(strict=True)) if billing_file is not None else None,
         "billing_evidence": record,
@@ -294,9 +312,9 @@ def modal_plan(
         "billing_verification_scope": SCOPE
         if record and record["schema"] == 2
         else "manual participant record; provider billing and identity not API-verified",
-        "smoke_credit_reserve_usd": 10,
+        "smoke_credit_reserve_usd": reserve,
         "max_durable_artifact_bytes": 2 * 1024**3,
-        "resume_failure_recovery": method == "sft-aligned" and steps == 100,
+        "resume_failure_recovery": method == "sft-aligned" and steps in ALIGNED_EXPORT_STEPS,
         "run_name": run_name,
         "steps": steps,
         "method": method,
@@ -306,7 +324,8 @@ def modal_plan(
         "hf_secret": hf_secret,
         "command": command,
         "environment": {"PYTHONPATH": "/inputs:/workspace", "HALO_IN_CONTAINER": "1"},
-        "training_timeout_seconds": 1200,
+        "training_timeout_seconds": timeouts["training_timeout_seconds"],
+        "subprocess_timeout_seconds": timeouts["subprocess_timeout_seconds"],
         "minimum_free_local_disk_gib": 180,
         "minimum_free_ram_gib": 96,
         "estimated_30_minute_compute_usd": 3.194928,
@@ -325,6 +344,7 @@ def modal_plan(
 def build_recovery_writer():
     """Return a by-value private recovery copier, independent of a source-package install."""
     checkpoint_reader = build_checkpoint_inventory_reader()
+    allowed_steps = ALIGNED_EXPORT_STEPS
 
     def persist(run: Path, destination: Path, volume, plan: dict) -> None:
         release = run / "recovery-artifacts"
@@ -356,13 +376,17 @@ def build_recovery_writer():
             for details in expected.values()
         ):
             raise ValueError("Recovery file receipts require exact byte counts and SHA256 hashes")
+        steps = plan["steps"]
+        if type(steps) is not int or steps not in allowed_steps or plan["method"] != "sft-aligned":
+            raise ValueError("Recovery requires a reviewed aligned export-step plan")
+        final_name, preceding_name = f"checkpoint-{steps}", f"checkpoint-{steps - 1}"
         roots = {path.name for path in release.iterdir()}
         if roots not in (
-            sidecars | {"recovery-inventory.json", "checkpoint-100"},
-            sidecars | {"recovery-inventory.json", "checkpoint-100", "checkpoint-99"},
+            sidecars | {"recovery-inventory.json", final_name},
+            sidecars | {"recovery-inventory.json", final_name, preceding_name},
         ):
             raise ValueError("Recovery directory differs from the curated inventory")
-        for name in sorted(roots & {"checkpoint-99", "checkpoint-100"}):
+        for name in sorted(roots & {preceding_name, final_name}):
             for filename, details in checkpoint_reader(release / name).items():
                 actual[f"{name}/{filename}"] = details
         for name in sidecars:
@@ -381,10 +405,10 @@ def build_recovery_writer():
             or metadata.get("initial_training_verified") is not True
             or metadata.get("method") != "sft-aligned"
             or type(metadata.get("steps")) is not int
-            or metadata["steps"] != 100
+            or metadata["steps"] != steps
             or metadata.get("source") != plan["bundle_inventory"]
         ):
-            raise ValueError("Recovery must identify incomplete resume of the reviewed aligned100 run")
+            raise ValueError("Recovery must identify incomplete resume of the reviewed aligned run")
         plan_json = json.dumps(plan, indent=2, sort_keys=True) + "\n"
         total = (
             sum(details["bytes"] for details in actual.values())
@@ -436,7 +460,7 @@ def _make_worker(volume):
         expiry_value = record["applicable_compute_credit_expires_at_utc"]
         expiry = datetime.fromisoformat(expiry_value) if expiry_value is not None else None
         if not timedelta(0) <= now - verified <= timedelta(hours=1) or (
-            expiry is not None and expiry <= now + timedelta(seconds=1800)
+            expiry is not None and expiry <= now + timedelta(seconds=plan["resources"]["timeout"])
         ):
             raise ValueError("Billing evidence became stale or credit expiry is too close during startup")
         scratch = Path("/tmp/ledgerpay-smoke")
@@ -456,7 +480,7 @@ def _make_worker(volume):
                 cwd="/workspace",
                 env={**os.environ, **plan["environment"], "PYTHONDONTWRITEBYTECODE": "1"},
                 check=True,
-                timeout=1500,
+                timeout=plan["subprocess_timeout_seconds"],
             )
             release = scratch / plan["run_name"] / "complete-artifacts"
             metadata = json.loads((release / "metadata.json").read_text())
@@ -544,7 +568,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             secrets=(
                 [modal.Secret.from_name(plan["hf_secret"], required_keys=["HF_TOKEN"])] if plan["hf_secret"] else []
             ),
-            **dict(RESOURCE_PARAMETERS),
+            **plan["resources"],
         )(_make_worker(volume))
         if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
             raise ValueError("Billing evidence changed before submission")

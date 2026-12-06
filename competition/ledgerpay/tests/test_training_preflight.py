@@ -33,21 +33,21 @@ class TrainingBudgetTests(unittest.TestCase):
         for method, steps in (("sft", 2), ("sft", 20), ("offline-grpo", 20), ("sft-aligned", 100)):
             with self.subTest(method=method, steps=steps):
                 self.assertEqual(
-                    dict(
-                        training_timeout_seconds=1200,
-                        subprocess_timeout_seconds=1500,
-                        worker_timeout_seconds=1800,
-                        startup_timeout_seconds=600,
-                    ),
+                    {
+                        "training_timeout_seconds": 1200,
+                        "subprocess_timeout_seconds": 1500,
+                        "worker_timeout_seconds": 1800,
+                        "startup_timeout_seconds": 600,
+                    },
                     training_timeouts(steps, method=method),
                 )
         self.assertEqual(
-            dict(
-                training_timeout_seconds=4800,
-                subprocess_timeout_seconds=5100,
-                worker_timeout_seconds=5400,
-                startup_timeout_seconds=600,
-            ),
+            {
+                "training_timeout_seconds": 4800,
+                "subprocess_timeout_seconds": 5100,
+                "worker_timeout_seconds": 5400,
+                "startup_timeout_seconds": 600,
+            },
             training_timeouts(500, method="sft-aligned"),
         )
 

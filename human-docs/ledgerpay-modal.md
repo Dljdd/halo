@@ -219,12 +219,21 @@ Arrow files; it never accepts a manifest as a substitute. The method, source cod
 every shard, recipe, and step count are hashed into the reviewed plan. A failed
 runtime prefix or label proof prevents training. Completed artifacts additionally
 contain `alignment-proof.json` and `alignment-manifest.json`. The same private
-2 GiB artifact cap, 20-minute inner budget, 30-minute function cap, single container,
-no retries, and credits-only billing checks apply.
+2 GiB artifact cap, single container, no retries, and credits-only billing checks apply.
+Aligned100 retains its 1,200-second inner budget, 1,500-second subprocess deadline,
+and 1,800-second function cap. The explicit `--method sft-aligned --steps 500`
+experiment instead shares 4,800 seconds across preflight, all-row proof, training,
+and replay; its subprocess deadline is 5,100 seconds and function cap is 5,400
+seconds, with a 600-second startup cap. Both choices use the existing pinned Halo
+image and H200 resources. The shared policy lives in `training_preflight.py`.
+Aligned500 requires a $20 credit and usage reserve and credits active beyond the
+full startup/execution window. These are prospective limits, not measured spending
+or a claim that the longer run has completed.
 
-If the initial aligned100 training phase succeeds but its required replay fails,
-the backend independently rehashes and commits the curated initial checkpoint to
-`<run-name>-recovery-artifacts`, with checkpoint99 when available. This directory
+If the initial aligned100 or aligned500 training phase succeeds but its required
+replay fails, the backend independently rehashes and commits the curated initial
+checkpoint to `<run-name>-recovery-artifacts`, with checkpoint99 or checkpoint499,
+respectively, when available. This directory
 has incomplete-resume metadata and cannot pass the completed-export gate. Diagnostic
 logs stay in `<run-name>-failure-artifacts`. Both directories together must fit the
 same reviewed 2 GiB storage allowance; no model cache is preserved. A failed copy

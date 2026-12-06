@@ -192,12 +192,19 @@ must establish exact production-prefix equality and native supervision of the fi
 assistant marker/prefill, JSON, and terminator, with all prior history and padding
 masked. A supplied receipt cannot replace execution. The proof and manifest are
 retained beside completed artifacts. The preflight, proof, training, and resume
-share the existing 1,200-second budget; the Modal function remains capped at 1,800
-seconds. This mode establishes no improvement until matched evaluation succeeds.
+share a 1,200-second budget for aligned2, aligned20, and aligned100, with a
+1,500-second subprocess deadline and a 1,800-second Modal function cap. The explicit
+`--method sft-aligned --steps 500` choice raises those three limits to 4,800,
+5,100, and 5,400 seconds, respectively; startup remains capped at 600 seconds.
+It saves steps 499 and 500, moves the initial checkpoint500 aside, and requires a
+fresh checkpoint500 from replay of checkpoint499. The shared strict step policy is
+in `training_preflight.py`; legacy SFT and offline GRPO remain limited to 2 or 20
+steps. No larger step count is accepted. These are supported execution paths,
+not a claim of completed 500-step training or quality improvement.
 
-For aligned100 only, a failed final-step replay retains the already verified initial
-checkpoint100 in separate `recovery-artifacts`, together with unchanged checkpoint99
-when it fits. Each checkpoint is checked and hashed before replay and again before
+For aligned100 and aligned500, a failed final-step replay retains the already
+verified initial final checkpoint in separate `recovery-artifacts`, together with
+its unchanged preceding checkpoint when it fits. Each checkpoint is checked and hashed before replay and again before
 recovery copying. Recovery has explicit `resume_failed`, `training_verified: false`,
 and `resume_verified: false` metadata; it is never a completed training release or an
 export-ready candidate. Invalid, changed, symlinked, or oversized saves are rejected.
