@@ -21,6 +21,17 @@ from competition.ledgerpay.datasets import benchmark_scenarios
 from competition.ledgerpay.hosted import evaluate_model
 from competition.ledgerpay.policy import ChatPolicy, RejectRedirects
 from competition.ledgerpay.protocol import PROTOCOL_VERSION
+from competition.ledgerpay.training_diagnostic import (
+    PURPOSE as DEVELOPMENT_PURPOSE,
+)
+from competition.ledgerpay.training_diagnostic import (
+    SEED as DEVELOPMENT_SEED,
+)
+from competition.ledgerpay.training_diagnostic import (
+    check_development_pair,
+    development_scenarios,
+    verify_frozen_development,
+)
 from competition.ledgerpay.training_preflight import MODEL, REVISION, check_comparison
 
 SEEDS = (101, 202, 303)
@@ -470,6 +481,12 @@ def base_inventory(scratch: Path) -> dict:
 
 
 def run(args) -> dict:
+    purpose = getattr(args, "purpose", "final_evaluation")
+    if purpose not in ("final_evaluation", DEVELOPMENT_PURPOSE):
+        raise ValueError("Select final evaluation or explicitly non-final training-family development")
+    development = purpose == DEVELOPMENT_PURPOSE
+    if development and args.regression_jsonl is not None:
+        raise ValueError("Training-family development cannot include a regression canary")
     output, scratch = args.output, args.scratch_root
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
@@ -484,6 +501,8 @@ def run(args) -> dict:
         "revision": REVISION,
         "trained_model": TRAINED_ALIAS,
     }
+    if development:
+        status.update(purpose=DEVELOPMENT_PURPOSE, not_valid_final_score=True)
     _write(output / "summary.json", status)
     try:
         with bounded_runtime(args.global_deadline_seconds):
@@ -493,7 +512,14 @@ def run(args) -> dict:
                 raise ValueError("Use a fresh local scratch directory")
             scratch.mkdir(parents=True)
             status["frozen_manifest_sha256"] = _sha(args.frozen_eval_manifest)
-            status["frozen_evaluation"] = verify_frozen_evaluation(args.frozen_eval_manifest)
+            if development:
+                status["frozen_evaluation"] = verify_frozen_development(args.frozen_eval_manifest)
+                batches = ((DEVELOPMENT_SEED, development_scenarios()),)
+                contracts = {str(seed): evaluation_contract(cases) for seed, cases in batches}
+            else:
+                status["frozen_evaluation"] = verify_frozen_evaluation(args.frozen_eval_manifest)
+                batches = tuple((seed, benchmark_scenarios("eval", seed, 24)) for seed in SEEDS)
+                contracts = status["frozen_evaluation"]["contracts"]
             regression = verify_regression(args.regression_jsonl) if args.regression_jsonl else None
             if regression:
                 status["regression_manifest"] = regression[1]
@@ -510,26 +536,30 @@ def run(args) -> dict:
                 with running_server(model, alias, output, environment, args.image_id):
                     if phase == "base":
                         _write(output / "base-model-inventory.json", base_inventory(scratch))
-                    for seed in SEEDS:
-                        policy = ChatPolicy(URL + "/v1", alias, seed=seed, request_limit=72, max_output_tokens=768)
+                    for seed, cases in batches:
+                        policy = ChatPolicy(
+                            URL + "/v1", alias, seed=seed, request_limit=3 * len(cases), max_output_tokens=768
+                        )
                         try:
-                            report = evaluate_model(benchmark_scenarios("eval", seed, 24), policy)
+                            report = evaluate_model(cases, policy)
                         except BaseException:
                             _write(
                                 output / f"{phase}-seed{seed}-interrupted.json",
                                 {
                                     "status": "interrupted",
-                                    "planned_case_count": 24,
+                                    "planned_case_count": len(cases),
                                     "request_traces": list(policy.request_traces),
                                     "usage": policy.usage,
                                 },
                             )
                             raise
-                        report.update(seed=seed, split="eval")
+                        report.update(seed=seed, split="train" if development else "eval")
+                        if development:
+                            report.update(purpose=DEVELOPMENT_PURPOSE, not_valid_final_score=True)
                         path = output / f"{phase}-seed{seed}.json"
                         _write(path, report)
                         _verify_trace_models(report["request_traces"], alias)
-                        if report["evaluation_contract"] != status["frozen_evaluation"]["contracts"][str(seed)]:
+                        if report["evaluation_contract"] != contracts[str(seed)]:
                             raise ValueError("Evaluation report no longer matches the frozen contract")
                         paths[phase].append(path)
                         status["reports"].append(path.name)
@@ -551,7 +581,14 @@ def run(args) -> dict:
                                     "failure_count": sum(row["failure_count"] for row in canaries),
                                 },
                             )
-            comparison = check_comparison(paths["base"], paths["trained"], MODEL, TRAINED_ALIAS)
+            if development:
+                comparison = check_development_pair(
+                    json.loads(paths["base"][0].read_text()),
+                    json.loads(paths["trained"][0].read_text()),
+                    TRAINED_ALIAS,
+                )
+            else:
+                comparison = check_comparison(paths["base"], paths["trained"], MODEL, TRAINED_ALIAS)
             _write(output / "comparison.json", comparison)
             status.update(status="complete", comparison_complete=True, comparison=comparison)
     except BaseException as exc:
@@ -567,6 +604,7 @@ def main() -> None:
     for name in ("merged-model", "merge-provenance", "frozen-eval-manifest", "output", "scratch-root"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--regression-jsonl", type=Path)
+    parser.add_argument("--purpose", choices=("final_evaluation", DEVELOPMENT_PURPOSE), default="final_evaluation")
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--global-deadline-seconds", type=int, default=3300)
     run(parser.parse_args())

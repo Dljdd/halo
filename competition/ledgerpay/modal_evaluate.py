@@ -14,6 +14,15 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path, PurePosixPath
 
 from competition.ledgerpay.modal_smoke import billing_evidence, build_failure_writer
+from competition.ledgerpay.training_diagnostic import (
+    FILES as DEVELOPMENT_FILES,
+)
+from competition.ledgerpay.training_diagnostic import (
+    PURPOSE as DEVELOPMENT_PURPOSE,
+)
+from competition.ledgerpay.training_diagnostic import (
+    verify_frozen_development,
+)
 from competition.ledgerpay.training_preflight import MODEL, REVISION
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
@@ -48,15 +57,22 @@ PACKAGE_FILES = frozenset(
         "datasets",
         "training_preflight",
         "serve_evaluate",
+        "training_diagnostic",
     )
 )
 FROZEN_FILES = frozenset({"frozen_eval_manifest.json", "frozen_eval_cases.jsonl", "frozen_eval_fixtures.jsonl"})
 REGRESSION_FILES = frozenset({"regression/questions.jsonl", "regression/manifest.json"})
 
 
-def build_input_reader():
+def build_input_reader(purpose: str = "final_evaluation"):
     """Return a by-value allowlist reader; no SDK, credentials or model files enter the bundle."""
-    required, optional = PACKAGE_FILES | FROZEN_FILES, REGRESSION_FILES
+    if purpose not in ("final_evaluation", DEVELOPMENT_PURPOSE):
+        raise ValueError("Select final evaluation or training-family development")
+    development = purpose == DEVELOPMENT_PURPOSE
+    required = PACKAGE_FILES | (DEVELOPMENT_FILES if development else FROZEN_FILES)
+    optional = frozenset() if development else REGRESSION_FILES
+    manifest_name = "development_manifest.json" if development else "frozen_eval_manifest.json"
+    data_files = (DEVELOPMENT_FILES if development else FROZEN_FILES) - {manifest_name}
 
     def inspect(root: Path) -> dict:
         if root.is_symlink() or not root.is_dir():
@@ -92,11 +108,17 @@ def build_input_reader():
             raise ValueError("Evaluation bundle is missing required runtime, frozen inputs or paired canary files")
         if sum(item["bytes"] for item in files.values()) > 16 * 1024**2:
             raise ValueError("Evaluation bundle exceeds 16 MiB")
-        frozen = json.loads((root / "frozen_eval_manifest.json").read_text())
-        for name in ("frozen_eval_cases.jsonl", "frozen_eval_fixtures.jsonl"):
+        frozen = json.loads((root / manifest_name).read_text())
+        if development and (frozen.get("purpose") != purpose or frozen.get("not_valid_final_score") is not True):
+            raise ValueError("Development inputs must declare a non-final training-family purpose")
+        if development and frozen.get("source_sha256") != {
+            Path(name).name: files[name]["sha256"] for name in PACKAGE_FILES
+        }:
+            raise ValueError("Development runtime source bytes differ from the frozen manifest")
+        for name in data_files:
             if frozen.get("files", {}).get(name) != files[name]["sha256"]:
                 raise ValueError("Frozen evaluation files differ from their manifest")
-        if optional <= files.keys():
+        if optional and optional <= files.keys():
             regression = json.loads((root / "regression/manifest.json").read_text())
             if regression.get("questions_sha256") != files["regression/questions.jsonl"]["sha256"]:
                 raise ValueError("Regression questions differ from their frozen manifest")
@@ -117,6 +139,8 @@ def evaluation_plan(
     billing_file: Path | None = None,
     workspace: str | None = None,
     export_review: Path | None = None,
+    *,
+    purpose: str = "final_evaluation",
 ) -> dict:
     for name in (run_name, model_run):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", name):
@@ -125,7 +149,9 @@ def evaluation_plan(
         not re.fullmatch(r"[\w.-]{1,64}", name, re.ASCII) for name in (model_volume, output_volume)
     ):
         raise ValueError("Use distinct named private model and reports Volumes")
-    inventory = build_input_reader()(bundle)
+    inventory = build_input_reader(purpose)(bundle)
+    if purpose == DEVELOPMENT_PURPOSE:
+        verify_frozen_development(bundle / "development_manifest.json")
     billing = billing_evidence(billing_file, workspace) if billing_file is not None else None
     if billing is not None:
         if (
@@ -197,7 +223,7 @@ def evaluation_plan(
         "--merge-provenance",
         f"/merged/{model_run}/provenance.json",
         "--frozen-eval-manifest",
-        "/inputs/frozen_eval_manifest.json",
+        "/inputs/development_manifest.json" if purpose == DEVELOPMENT_PURPOSE else "/inputs/frozen_eval_manifest.json",
         "--output",
         f"{run}/reports",
         "--scratch-root",
@@ -209,6 +235,8 @@ def evaluation_plan(
     ]
     if inventory["files"].keys() >= REGRESSION_FILES:
         command += ["--regression-jsonl", "/inputs/regression/questions.jsonl"]
+    if purpose == DEVELOPMENT_PURPOSE:
+        command += ["--purpose", purpose]
     plan = {
         "bundle": str(bundle.resolve(strict=True)),
         "bundle_inventory": inventory,
@@ -247,6 +275,8 @@ def evaluation_plan(
         "revision": REVISION,
         "billing_verification_scope": "manual evidence; provider billing not API-verified",
     }
+    if purpose == DEVELOPMENT_PURPOSE:
+        plan.update(purpose=purpose, not_valid_final_score=True)
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 
@@ -283,8 +313,8 @@ def build_provenance_verifier():
     return verify
 
 
-def make_evaluation_worker(volume):
-    inspect_inputs = build_input_reader()
+def make_evaluation_worker(volume, purpose: str = "final_evaluation"):
+    inspect_inputs = build_input_reader(purpose)
     persist_failure = build_failure_writer(
         (
             "train.log",
@@ -298,6 +328,8 @@ def make_evaluation_worker(volume):
     verify_provenance = build_provenance_verifier()
 
     def worker(plan: dict) -> dict:
+        if plan.get("purpose", "final_evaluation") != purpose:
+            raise ValueError("Worker purpose differs from the reviewed plan")
         billing = plan["billing_evidence"]
         now = datetime.now(UTC)
         if (
@@ -363,6 +395,10 @@ def make_evaluation_worker(volume):
             summary = json.loads(summary_path.read_text())
             if summary.get("status") != "complete" or summary.get("comparison_complete") is not True:
                 raise ValueError("Runtime did not complete the base-versus-trained comparison")
+            if purpose == DEVELOPMENT_PURPOSE and (
+                summary.get("purpose") != purpose or summary.get("not_valid_final_score") is not True
+            ):
+                raise ValueError("Development runtime summary must explicitly exclude final scoring")
             files = {}
             for item in sorted(reports.rglob("*")):
                 if item.is_symlink() or not (item.is_file() or item.is_dir()):
@@ -424,6 +460,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         Path(plan["billing_evidence_file"]) if plan["billing_evidence_file"] else None,
         plan["workspace"],
         Path(plan["export_review_file"]) if plan["export_review_file"] else None,
+        purpose=plan.get("purpose", "final_evaluation"),
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256 or not actual["evaluation_ready"]:
         raise ValueError("Evaluation requires the complete unchanged reviewed plan")
@@ -441,7 +478,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             target = staged / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(Path(plan["bundle"]) / relative, target)
-        if build_input_reader()(staged) != plan["bundle_inventory"]:
+        if build_input_reader(plan.get("purpose", "final_evaluation"))(staged) != plan["bundle_inventory"]:
             raise ValueError("Evaluation inputs changed during staging")
         app = modal.App(f"ledgerpay-evaluation-{plan['run_name']}")
         image = (
@@ -457,7 +494,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             image=image,
             volumes={"/merged": source.with_mount_options(read_only=True), "/reports": output},
             **dict(RESOURCE_PARAMETERS),
-        )(make_evaluation_worker(output))
+        )(make_evaluation_worker(output, plan.get("purpose", "final_evaluation")))
         if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
             raise ValueError("Evaluation billing evidence changed before submission")
         with app.run():
@@ -473,6 +510,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workspace")
     parser.add_argument("--expected-plan-sha256")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--purpose", choices=("final_evaluation", DEVELOPMENT_PURPOSE), default="final_evaluation")
     args = parser.parse_args(argv)
     try:
         plan = evaluation_plan(
@@ -484,6 +522,7 @@ def main(argv: list[str] | None = None) -> int:
             args.billing_evidence,
             args.workspace,
             args.export_review,
+            purpose=args.purpose,
         )
         if not args.dry_run and not args.expected_plan_sha256:
             raise ValueError("Execution requires the reviewed plan hash")
