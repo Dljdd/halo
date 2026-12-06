@@ -1,7 +1,7 @@
 # LedgerPay payment investigations
 
 Draft for review. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
-Live clean-checkout reproduction remains pending. Project artifacts remain private.
+Live clean-checkout verification reproduces these counts. Project artifacts remain private.
 
 Team lead: @Dljdd
 
@@ -137,9 +137,32 @@ Both sides must retain the pinned pristine tokenizer/template, non-thinking gene
 temperature 0, response cap 768, context 8192 and identical request budgets. Stock CPU merges have
 passed tensor arithmetic checks; adapter-versus-merged numerical forward equivalence and
 cross-engine equivalence are separate unmeasured claims. The primary review establishes this
-recorded comparison. A live clean-checkout rerun is still pending under the
-[separate reproduction plan](artifacts/ledgerpay-mixed-candidate-selection/reproduction-verification-plan.json);
-the completed primary review is not a completed clean-reproduction result.
+recorded primary comparison. The additional clean-checkout verification below is a separate run.
+
+## Clean-checkout verification
+
+The [independent reproduction review](artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json)
+passed a live staged-bootstrap run from clean base `f08583f65e4b` and submission `5ecb3c4b2284`
+checkouts. Both checkout inventories remained unchanged. These are additional verification points;
+they do not replace the primary result or permit checkpoint reselection.
+
+| Additional clean-run measure | Pinned base | Selected mixed500 |
+| --- | ---: | ---: |
+| Correct incident investigations | 37/216 | 63/216 |
+| Completed investigations | 213/216 | 216/216 |
+| Correct required supported-settlement checks | 86/207 | 82/207 |
+| Unsupported-certainty cases | 46 | 55 |
+| Unsafe recommendations | 0 | 0 |
+| Anatomy canary | 45/72 | 48/72 |
+
+All recorded seed and composition counts match the primary counts. Each model again had three
+invalid-letter canary answers. The same 72 incidents and 24 anatomy questions were reused, so
+these points verify reproduction rather than add independent test items. Matching counts do not
+establish bitwise output or numerical forward equivalence.
+
+The outer run receipts verify model/file bindings. The portable one-model scorer deliberately
+does not independently attest serving weight identity. The staged bootstrap and archive were
+exercised live; anonymous availability of the eventual public assets remains unverified.
 
 ## Reproduce and inspect
 
@@ -147,7 +170,8 @@ The [portable scoring guide](../human-docs/ledgerpay-public-reproduction.md) des
 static harness that installs nothing and scores an already served model from scratch beside a clean
 base or submission checkout. The [training guide](../human-docs/ledgerpay-training.md) and
 [serving guide](../human-docs/ledgerpay-evaluation.md) preserve the demonstrated recipes.
-Final anonymous/public bindings and full matched clean-checkout scoring remain pending.
+The live staged clean-checkout scoring proof is complete. Anonymous public downloads remain
+pending authorized publication and a separate verification against the final public pins.
 
 The actual private backups are immutable and remotely hash-verified:
 
@@ -155,20 +179,24 @@ The actual private backups are immutable and remotely hash-verified:
 | --- | --- | --- |
 | Mixed data | `dylowisp/ledgerpay-halo-mixed-incidents` | `5623d3f14915b07bd37808e5ea6fe9fefa0bce79` |
 | Mixed100 adapter and resume state | `dylowisp/ledgerpay-gemma4-halo-mixed-100` | `1985a87aa1294861c041b42dce37aef2d99967f6` |
-| Mixed500 adapter and resume state | `dylowisp/ledgerpay-gemma4-halo-mixed-500` | `87f70b1d7b8b278d377b18db93fc224a63fdb2b5` |
+| Mixed500 evaluated adapter and resume state | `dylowisp/ledgerpay-gemma4-halo-mixed-500` | `87f70b1d7b8b278d377b18db93fc224a63fdb2b5` |
+| Evaluation bootstrap and harness | `dylowisp/ledgerpay-halo-evaluation` | `6030d6cef9bc9d54c7a520f5b4c578b7d94c2794` |
 
 The [dataset receipt](artifacts/ledgerpay-mixed-private-hf/README.md) and
 [model receipts](artifacts/ledgerpay-mixed-models-private-hf/README.md) preserve the exact upload
-manifests, licenses and backup-time cards. Earlier SFT20, aligned100 and RL-smoke adapters and
+manifests, licenses and backup-time cards. The selected mixed500 card was later updated at
+`773e9bdb7b6a1dbd7e173ef294774086672a600f` without changing weights; the evaluated weight pin remains
+`87f70b1d7b8b278d377b18db93fc224a63fdb2b5`. Earlier SFT20, aligned100 and RL-smoke adapters and
 their failures remain linked in their archives. No project artifact is claimed public here.
 
 ## Platforms used
 
 Modal ran single-H200 SFT/RL training, resume checks, matched serving and development inference,
 plus CPU collator proofs and streaming merges. It also ran the selected final comparison.
-A cumulative account snapshot at 17:14:40 UTC on 6 December 2026 reported $20.72845504 metered usage
-and $0 billed after credits. It includes multiple jobs and storage and is not a per-job cost or a
-final total. Per-job finalized billing remains unknown.
+A cumulative account snapshot at 18:04:43 UTC on 6 December 2026 reported $24.99277120 metered usage,
+$0 billed after credits and $0 Volume charges. All eight listed Modal apps were inactive with zero
+tasks at 18:04:39 UTC. This is timestamped cumulative usage across jobs, not a per-job cost or
+final invoice. Per-job finalized billing remains unknown.
 
 OpenRouter provided hosted Gemma protocol diagnostics and candidate generation: 394 recorded
 requests and $0.04577187636 provider-reported cost, including the 23-request historical pilot.

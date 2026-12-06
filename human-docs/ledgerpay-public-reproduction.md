@@ -4,8 +4,9 @@ The same SHA-pinned evaluation harness can run from scratch beside a clean base
 checkout or a clean submission checkout. It uses the existing
 `competition.ledgerpay.serve_evaluate score` interface: three passes over the same
 72 frozen cases and three passes over the 24-question anatomy canary. It installs
-nothing and changes neither checkout. Model, dataset and publication bindings are
-pending; this page does not establish a completed judge reproduction.
+nothing and changes neither checkout. A live staged run from both clean checkouts
+has passed independent review. The private assets below have immutable bindings;
+anonymous judge access remains unverified pending authorized publication.
 
 The score command expects an already served model on an unauthenticated loopback
 `/v1` endpoint. It does not start a server, verify its weights or complete a paired
@@ -68,17 +69,18 @@ identical ordered pools of 72 unique cases and the 24-question canary. Its recei
 prints counts and hashes only. It makes no model request and establishes no model
 quality, endpoint identity or public availability. Check both worktrees remain unchanged.
 
-## Proposed anonymous one-command bootstrap
+## Pinned anonymous bootstrap for an approved release
 
-The following template fetches the standalone script, verifies its bytes before
-execution, then asks it to fetch and verify the archive. Replace every
-`TO_BE_FILLED` value with the reviewed immutable public binding before putting the
-command in the manifest. The script and archive live at the same dataset revision.
-No public assets have been created by this template.
+The following command fetches the standalone script, verifies its bytes before
+execution, then asks it to fetch and verify the archive. The immutable pins name
+the remotely verified private evaluation package; the script and archive share
+that revision. This anonymous command remains unverified until publication is
+authorized and the assets are accessible without credentials.
 
 Set `MODEL_ALIAS` to the explicit model served in this phase and use fresh scratch
 and result directories for each phase. The Python command below is the proposed
-single command; its two environment assignments identify that phase.
+single command; its two environment assignments identify that phase. Replace the
+two phase-specific values before running; keep the reviewed artifact pins.
 
 ```bash
 MODEL_ALIAS=TO_BE_FILLED
@@ -93,10 +95,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-dataset = "TO_BE_FILLED_NAMESPACE/TO_BE_FILLED_DATASET"
-revision = "TO_BE_FILLED_40_LOWERCASE_HEX"
-script_sha256 = "TO_BE_FILLED_64_LOWERCASE_HEX"
-archive_sha256 = "TO_BE_FILLED_64_LOWERCASE_HEX"
+dataset = "dylowisp/ledgerpay-halo-evaluation"
+revision = "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794"
+script_sha256 = "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
+archive_sha256 = "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
 if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*", dataset)
     or not re.fullmatch(r"[0-9a-f]{40}", revision)
     or any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in (script_sha256, archive_sha256))
@@ -169,6 +171,13 @@ nonthinking production template, temperature0, output cap768 and the frozen
 request limits. Stop the base server before starting the trained one on the same
 H200. Direct vLLM LoRA and a different generation backend would change the recipe.
 
+The selected adapter is `dylowisp/ledgerpay-gemma4-halo-mixed-500` at evaluated
+weight revision `87f70b1d7b8b278d377b18db93fc224a63fdb2b5`. The later
+`773e9bdb7b6a1dbd7e173ef294774086672a600f` revision updates its README only;
+it does not replace the evaluated weight pin. Training data is
+`dylowisp/ledgerpay-halo-mixed-incidents@5623d3f14915b07bd37808e5ea6fe9fefa0bce79`.
+These repositories remain private; no anonymous availability is claimed.
+
 The CPU merge and server startup are explicit preparation steps. The portable
 scorer uses no Modal SDK, account, private Volume or private merge receipt. Keep
 large weights on the execution node's local scratch disk. Preparation of this
@@ -191,8 +200,19 @@ excepts retraining and evaluating models. Official docs recommend the
 [separate release vLLM image for scoring](https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/human-docs/modal.md#L309)
 and demonstrate an [evaluation command against an already served model](https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/agent-docs/training-methods/async-grpo/evaluation.md#L24).
 
-Before calling the packet complete, verify the actual staged runtime on both
-clean checkouts, then run matched GPU scoring with serving identities and measured
-durations. After publication is authorized, verify anonymous downloads against
-all final pins. Offline synthetic tests, private staging and this guide establish
-none of those real hardware or public-access results.
+The [recorded live clean-checkout run](../competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json)
+exercised the staged bootstrap and archive against actual served base and mixed500 models.
+The base checkout was `f08583f65e4bb927f0f3d61d6d16daaa01ef7824`; the submission checkout was
+`5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67`. Both complete checkout inventories remained unchanged.
+Bootstrap SHA256 is `048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c`;
+archive SHA256 is `3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639`.
+
+The additional verification counts match the separately retained primary result, including its
+financial and certainty regressions. They neither replace the primary points nor authorize candidate
+reselection. Outer wrapper identity/file receipts support the serving bindings; the public one-model
+score interface itself keeps its identity flag false. Matching aggregate counts are not a numerical
+forward-equivalence proof.
+
+Anonymous public availability remains unverified. After publication is authorized, verify anonymous
+downloads against all reviewed public pins. The live staged proof establishes execution from the two
+clean checkouts; it does not establish that private assets are judge-accessible.

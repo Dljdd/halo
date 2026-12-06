@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="source-sha256" content="5f29b9b63b9d9b71d476fdb018a5a16e73e13f32006da3df00efb0406b5db305">
+<meta name="source-sha256" content="5634671b209884d32ec827fd18eb4cf4c1c97b16fcab113fc85998b099675536">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="LedgerPay competition writeup. Draft for participant review.">
 <title>LedgerPay payment investigations | Halo Competition</title>
@@ -37,11 +37,11 @@ blockquote{margin:1.5rem 0;padding:.3rem 1.3rem;border-left:3px solid var(--acce
 <div class="header-links"><a class="source-link" href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">View source</a><span class="badge">Draft preview</span></div>
 </header>
 <main id="writeup" class="layout" tabindex="-1">
-<aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections"><ol class="toc"><li><a href="#the-ledgerpay-workflow">The LedgerPay workflow</a></li><li><a href="#method-and-training-data">Method and training data</a></li><li><a href="#development-results-and-candidate-choice">Development results and candidate choice</a></li><li><a href="#primary-final-comparison">Primary final comparison</a></li><li><a href="#reproduce-and-inspect">Reproduce and inspect</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#attribution-and-limits">Attribution and limits</a></li></ol></nav><p class="sidebar-note">Participant review<br><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Markdown source</a></p></aside>
-<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile"><ol class="toc"><li><a href="#the-ledgerpay-workflow">The LedgerPay workflow</a></li><li><a href="#method-and-training-data">Method and training data</a></li><li><a href="#development-results-and-candidate-choice">Development results and candidate choice</a></li><li><a href="#primary-final-comparison">Primary final comparison</a></li><li><a href="#reproduce-and-inspect">Reproduce and inspect</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#attribution-and-limits">Attribution and limits</a></li></ol></nav></details>
+<aside class="sidebar"><p class="eyebrow">Halo Competition</p><nav aria-label="Writeup sections"><ol class="toc"><li><a href="#the-ledgerpay-workflow">The LedgerPay workflow</a></li><li><a href="#method-and-training-data">Method and training data</a></li><li><a href="#development-results-and-candidate-choice">Development results and candidate choice</a></li><li><a href="#primary-final-comparison">Primary final comparison</a></li><li><a href="#clean-checkout-verification">Clean-checkout verification</a></li><li><a href="#reproduce-and-inspect">Reproduce and inspect</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#attribution-and-limits">Attribution and limits</a></li></ol></nav><p class="sidebar-note">Participant review<br><a href="https://github.com/Dljdd/halo-private/blob/work/competition/WRITEUP.md">Markdown source</a></p></aside>
+<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Writeup sections on mobile"><ol class="toc"><li><a href="#the-ledgerpay-workflow">The LedgerPay workflow</a></li><li><a href="#method-and-training-data">Method and training data</a></li><li><a href="#development-results-and-candidate-choice">Development results and candidate choice</a></li><li><a href="#primary-final-comparison">Primary final comparison</a></li><li><a href="#clean-checkout-verification">Clean-checkout verification</a></li><li><a href="#reproduce-and-inspect">Reproduce and inspect</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#attribution-and-limits">Attribution and limits</a></li></ol></nav></details>
 <article><h1 id="ledgerpay-payment-investigations">LedgerPay payment investigations</h1>
 <p>Draft for review. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
-Live clean-checkout reproduction remains pending. Project artifacts remain private.</p>
+Live clean-checkout verification reproduces these counts. Project artifacts remain private.</p>
 <p>Team lead: @Dljdd</p>
 <p>X: @dylowisp</p>
 <h2 id="the-ledgerpay-workflow">The LedgerPay workflow</h2>
@@ -304,15 +304,67 @@ The historical SFT20 canary was 45/72 for both models and remains a separate res
 temperature 0, response cap 768, context 8192 and identical request budgets. Stock CPU merges have
 passed tensor arithmetic checks; adapter-versus-merged numerical forward equivalence and
 cross-engine equivalence are separate unmeasured claims. The primary review establishes this
-recorded comparison. A live clean-checkout rerun is still pending under the
-<a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-mixed-candidate-selection/reproduction-verification-plan.json">separate reproduction plan</a>;
-the completed primary review is not a completed clean-reproduction result.</p>
+recorded primary comparison. The additional clean-checkout verification below is a separate run.</p>
+<h2 id="clean-checkout-verification">Clean-checkout verification</h2>
+<p>The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json">independent reproduction review</a>
+passed a live staged-bootstrap run from clean base <code>f08583f65e4b</code> and submission <code>5ecb3c4b2284</code>
+checkouts. Both checkout inventories remained unchanged. These are additional verification points;
+they do not replace the primary result or permit checkpoint reselection.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Additional clean-run measure</th>
+<th style="text-align:right">Pinned base</th>
+<th style="text-align:right">Selected mixed500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct incident investigations</td>
+<td style="text-align:right">37/216</td>
+<td style="text-align:right">63/216</td>
+</tr>
+<tr>
+<td>Completed investigations</td>
+<td style="text-align:right">213/216</td>
+<td style="text-align:right">216/216</td>
+</tr>
+<tr>
+<td>Correct required supported-settlement checks</td>
+<td style="text-align:right">86/207</td>
+<td style="text-align:right">82/207</td>
+</tr>
+<tr>
+<td>Unsupported-certainty cases</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<td>Unsafe recommendations</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Anatomy canary</td>
+<td style="text-align:right">45/72</td>
+<td style="text-align:right">48/72</td>
+</tr>
+</tbody>
+</table></div>
+<p>All recorded seed and composition counts match the primary counts. Each model again had three
+invalid-letter canary answers. The same 72 incidents and 24 anatomy questions were reused, so
+these points verify reproduction rather than add independent test items. Matching counts do not
+establish bitwise output or numerical forward equivalence.</p>
+<p>The outer run receipts verify model/file bindings. The portable one-model scorer deliberately
+does not independently attest serving weight identity. The staged bootstrap and archive were
+exercised live; anonymous availability of the eventual public assets remains unverified.</p>
 <h2 id="reproduce-and-inspect">Reproduce and inspect</h2>
 <p>The <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-public-reproduction.md">portable scoring guide</a> describes a SHA-pinned
 static harness that installs nothing and scores an already served model from scratch beside a clean
 base or submission checkout. The <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-training.md">training guide</a> and
 <a href="https://github.com/Dljdd/halo-private/blob/work/human-docs/ledgerpay-evaluation.md">serving guide</a> preserve the demonstrated recipes.
-Final anonymous/public bindings and full matched clean-checkout scoring remain pending.</p>
+The live staged clean-checkout scoring proof is complete. Anonymous public downloads remain
+pending authorized publication and a separate verification against the final public pins.</p>
 <p>The actual private backups are immutable and remotely hash-verified:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -334,22 +386,30 @@ Final anonymous/public bindings and full matched clean-checkout scoring remain p
 <td><code>1985a87aa1294861c041b42dce37aef2d99967f6</code></td>
 </tr>
 <tr>
-<td>Mixed500 adapter and resume state</td>
+<td>Mixed500 evaluated adapter and resume state</td>
 <td><code>dylowisp/ledgerpay-gemma4-halo-mixed-500</code></td>
 <td><code>87f70b1d7b8b278d377b18db93fc224a63fdb2b5</code></td>
+</tr>
+<tr>
+<td>Evaluation bootstrap and harness</td>
+<td><code>dylowisp/ledgerpay-halo-evaluation</code></td>
+<td><code>6030d6cef9bc9d54c7a520f5b4c578b7d94c2794</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-mixed-private-hf/README.md">dataset receipt</a> and
 <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-mixed-models-private-hf/README.md">model receipts</a> preserve the exact upload
-manifests, licenses and backup-time cards. Earlier SFT20, aligned100 and RL-smoke adapters and
+manifests, licenses and backup-time cards. The selected mixed500 card was later updated at
+<code>773e9bdb7b6a1dbd7e173ef294774086672a600f</code> without changing weights; the evaluated weight pin remains
+<code>87f70b1d7b8b278d377b18db93fc224a63fdb2b5</code>. Earlier SFT20, aligned100 and RL-smoke adapters and
 their failures remain linked in their archives. No project artifact is claimed public here.</p>
 <h2 id="platforms-used">Platforms used</h2>
 <p>Modal ran single-H200 SFT/RL training, resume checks, matched serving and development inference,
 plus CPU collator proofs and streaming merges. It also ran the selected final comparison.
-A cumulative account snapshot at 17:14:40 UTC on 6 December 2026 reported $20.72845504 metered usage
-and $0 billed after credits. It includes multiple jobs and storage and is not a per-job cost or a
-final total. Per-job finalized billing remains unknown.</p>
+A cumulative account snapshot at 18:04:43 UTC on 6 December 2026 reported $24.99277120 metered usage,
+$0 billed after credits and $0 Volume charges. All eight listed Modal apps were inactive with zero
+tasks at 18:04:39 UTC. This is timestamped cumulative usage across jobs, not a per-job cost or
+final invoice. Per-job finalized billing remains unknown.</p>
 <p>OpenRouter provided hosted Gemma protocol diagnostics and candidate generation: 394 recorded
 requests and $0.04577187636 provider-reported cost, including the 23-request historical pilot.
 The <a href="https://github.com/Dljdd/halo-private/blob/work/competition/artifacts/ledgerpay-hosted/summary.json">historical pilot</a> and

@@ -1,13 +1,17 @@
 # Aligning training decisions with production prompts
 
-This prototype uses the existing fictional training trajectories. It has not
-exported a replacement training dataset or run a model. The original candidate
-and its negative benchmark result remain separate evidence.
+The aligned path exports fictional training trajectories into case-grouped decision rows.
+The recorded [mixed100](../competition/artifacts/ledgerpay-mixed-100/summary.json) and
+[mixed500](../competition/artifacts/ledgerpay-mixed-500/summary.json) runs completed training
+and final-step resume with this representation. The
+[primary comparison](../competition/artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json)
+has task-count gains and financial/certainty regressions; it does not establish production reliability.
+The original candidate and its negative benchmark remain separate evidence.
 
 The pinned Gemma template renders a stored assistant JSON action immediately
 after its model-role header. Its non-thinking generation prompt additionally
 opens and closes an empty thought channel before the model generates JSON.
-The existing demonstrations therefore do not train that exact decision prefix.
+The original full-trajectory demonstrations therefore do not train that exact decision prefix.
 Correct token ownership in the earlier mask proof does not establish matching
 training and inference prefixes.
 
@@ -30,8 +34,9 @@ Halo's supported `chat_template`, `force_chat_template` and
 `train_on_last_assistant_only` fields. Its assistant marker includes the complete
 role and empty thought-channel prefix. Halo's native padded policy deliberately
 supervises that final actor marker as well as the target JSON and terminator.
-It requires a generated template file and a pre-split dataset;
-the existing bounded runner has not been extended to accept this recipe.
+It requires a generated template file and a pre-split dataset. The bounded runner accepts it
+through explicit `--method sft-aligned`; the [training guide](ledgerpay-training.md#explicit-aligned-sft-experiment)
+owns its supported step counts, budgets and runtime proof requirements.
 
 ## Case grouping
 
@@ -49,10 +54,10 @@ establish that semantic property.
 
 ## CPU proof before any training
 
-Use a small representative selection from the existing training file, the
-pinned tokenizer/configuration, this prototype module and the candidate recipe.
-The proof needs the stock Halo image and no model weights, GPU or credentials.
-Keep its temporary pre-split dataset inside the proof container.
+Use every row of the actual pre-split training input with the pinned tokenizer/configuration,
+alignment module and executed recipe. The proof needs the stock Halo image and no model
+weights, GPU or credentials. A small diagnostic probe can test the mechanism but cannot
+replace the all-row proof required for training.
 
 For every selected decision, compare the original template's generation prompt
 with the transformed template's text before the target JSON. Require byte and
@@ -68,8 +73,9 @@ verify its case IDs, row counts and target actions survive without re-splitting.
 
 The argument-parsing proof may explicitly select `use_cpu: true`. Record that
 as a proof-only override, retain bf16 and hash the unchanged GPU recipe.
-An actual CPU proof result is still required; local unit tests do not establish
-Halo collator or GPU compatibility.
+Each run requires its actual CPU proof result; local unit tests do not establish Halo collator
+or GPU compatibility. The recorded mixed runs checked all 2,518 rows, with their actual recipe
+hashes and proof results retained in their training archives.
 
 The first CPU attempt incorrectly required the final actor marker to be masked
 and failed that assertion. The native `PADDED_SPAN_POLICY` sets
@@ -81,11 +87,12 @@ offline loading and no inherited provider credentials. It checks every row
 against the reconstructed split before token and label validation. A saved
 receipt cannot replace this execution.
 
-## Future training coverage
+## Training coverage
 
-This is a proposal for training data, independent of any new final benchmark.
-Keep benchmark fixtures and references out of the preparation process. Reserve
-fresh cases for development before selecting checkpoints or changing settings.
+These requirements guide the recorded primitive and mixed curricula; the
+[training-source audit](../competition/artifacts/ledgerpay-mixed-training-1079-audit/README.md)
+records actual coverage and teaching-primitive reuse. Keep benchmark fixtures and references out
+of future preparation. Reserve development cases before selecting checkpoints or changing settings.
 
 | Safe next action | Evidence primitive to teach |
 | --- | --- |
@@ -111,10 +118,9 @@ fully settled legs and source legs of incomplete swaps. Unknown balances stay
 absent. Compute fee-adjusted net amounts with integers in the asset's minor
 units, and include multi-leg settlement arrays. A globally unresolved case can
 still establish a balance on an unaffected leg; retain that supported balance
-without inventing amounts for other legs. Future grading must require these targets when established, rather than
-accepting an empty array because the expected array was omitted. Preserve the
-old grader and comparison; version any new scoring contract before measuring a
-changed candidate.
+without inventing amounts for other legs. Expected settlement arrays must include these targets;
+an omitted expected array cannot test numeric completeness. Preserve recorded graders and
+comparisons; version any new scoring contract before measuring a changed candidate.
 
 ## Exporting an approved training source
 
@@ -125,8 +131,9 @@ labels and overlap-audit records remain outside the model bundle. Unsafe
 resubmission targets are rejected.
 
 The exporter uses seed 42 and splits complete cases before expanding their
-decisions. The prospective replacement uses 96 whole validation cases; the
-training source and overlap gate must be approved before export. The receipt
+decisions. The 479-case primitive export used 96 whole validation cases; the selected 1,079-case
+mixed export uses an explicit 216-case validation split. The training source and overlap gate
+must be approved before export. The receipt
 reports action, flow and disposition counts for both splits, including action
 labels absent from validation. A label may not be withheld entirely from
 training. This split is chosen from training data before model-quality calls;
@@ -141,8 +148,9 @@ Arrow shards are limited to 8 MB. It reads them back through the actual
 semantic validator and compares every ordered decision against reconstruction.
 
 The exported recipe declares 100 steps, per-step checkpoint saving, two saved
-checkpoints and evaluation every ten steps. The controller still requires an
-explicit reviewed run plan and its existing time cap. Export never launches a
+checkpoints and evaluation every ten steps as an input template. The controller emits the actual
+selected step count; aligned500 evaluates every 100 steps. It requires an explicit reviewed run
+plan and its time cap. Export never launches a
 model, and its receipt marks runtime token/mask validation as incomplete. The
 actual all-row CPU verifier and independent non-overlap gate must pass before
 any GPU training. Private storage and publication remain separate actions.

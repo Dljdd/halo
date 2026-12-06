@@ -4,9 +4,10 @@ You can score either served model with the existing LedgerPay CLI. It needs no
 Modal account, White Circle key or private export provenance. The commands below
 use the recorded SFT checkpoint 20 candidate; they do not select a final model.
 They reproduce three distinct 24-case batches, not three repeats of the same fixed dataset.
-The candidate and dataset remain private until publication is approved. Anonymous
-downloads and a fresh GPU reproduction must pass before this becomes a completed
-submission recipe.
+For the selected mixed500 model, use the [portable harness guide](ledgerpay-public-reproduction.md),
+which records the actual live clean-checkout verification and preserves it separately from the primary
+comparison. The commands on this page remain the historical SFT20 recipe. Its candidate and dataset
+remain private until publication is approved; anonymous access to those historical URLs is unverified.
 
 ## Download and merge
 

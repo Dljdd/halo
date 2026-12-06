@@ -1,9 +1,12 @@
 # LedgerPay training preparation
 
-The Gemma recipes are experiments. A bounded SFT smoke run and checkpoint resume completed on an
-H200; serving identity and final model evaluation remain unverified. A separate two-step offline
-GRPO/resume smoke also completed on an H200 with positive finite gradients.
-You need completed training and a matched base/trained comparison before claiming model improvement.
+The Gemma recipes remain research experiments. Recorded SFT runs completed training, resume,
+merged H200 serving and matched scoring. The
+[primary mixed500 comparison](../competition/artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json)
+has task-count gains with financial and certainty regressions, reproduced by the separate
+[live clean-checkout verification](../competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json).
+A two-step offline GRPO/resume smoke also completed on an H200 with positive finite gradients.
+Training completion alone does not establish model quality or reliable payment decisions.
 The [LedgerPay guide](ledgerpay.md) owns the simulator and data
 export commands.
 For Modal compute, follow the [bounded Modal runner](ledgerpay-modal.md). It adds input review and
@@ -201,8 +204,10 @@ steps, or every step for a two-step smoke run.
 It saves steps 499 and 500, moves the initial checkpoint500 aside, and requires a
 fresh checkpoint500 from replay of checkpoint499. The shared strict step policy is
 in `training_preflight.py`; legacy SFT and offline GRPO remain limited to 2 or 20
-steps. No larger step count is accepted. These are supported execution paths,
-not a claim of completed 500-step training or quality improvement.
+steps. No larger step count is accepted. The recorded
+[mixed100](../competition/artifacts/ledgerpay-mixed-100/summary.json) and
+[mixed500](../competition/artifacts/ledgerpay-mixed-500/summary.json) runs completed these execution
+and replay paths. Their training receipts are separate from the measured task-quality results.
 
 For aligned100 and aligned500, a failed final-step replay retains the already
 verified initial final checkpoint in separate `recovery-artifacts`, together with

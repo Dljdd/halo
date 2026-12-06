@@ -139,8 +139,14 @@ Halo SFT training, checkpoint resume, export and matched H200 serving have compl
 The [original SFT20 held-out comparison](../competition/artifacts/ledgerpay-evaluation20-r4/independent-review.json)
 records a regression. The [original aligned100 development run](../competition/artifacts/ledgerpay-development-aligned100-original-r3/README.md)
 improved task success on known training families while reducing required settlement coverage.
-That development result does not establish unseen-composition generalization. Separate mixed-data
-100- and 500-step experiments are running and remain unevaluated; no quality gain is established for them.
+That development result does not establish unseen-composition generalization.
+
+The selected mixed500
+[primary comparison](../competition/artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json)
+increases task success but regresses on required supported-settlement checks and unsupported certainty.
+The [live clean-checkout verification](../competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json)
+reproduces those counts as separate additional points, with both checkout inventories unchanged.
+The model remains a research prototype unsuitable for live payment decisions.
 Follow the [LedgerPay training guide](ledgerpay-training.md)
 for machine checks, the bounded smoke/resume job, adapter export and serving, and matched evaluation.
 For credit-funded compute, use the [Modal runner guide](ledgerpay-modal.md) to review the job and
