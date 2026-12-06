@@ -1,13 +1,18 @@
 """Verify the archived rule sources and distinguish fixed-data repeats from case batches."""
 
+import gzip
 import hashlib
 import json
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 UPSTREAM = "70cd62be9e925056afac9b8fa005bb72573079f8"
 BASE = "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
+RAW_MARKDOWN_SHA256 = {
+    "terms.md.gz": "09e37c89362a03c1f3d6d1ea4b4c1a3e6cfb314f527ba16799ade3792f56f50e",
+    "upstream-AGENTS.md.gz": "7f3d79ef6c10d39685c1ad41138472e5de6906bdf69f12dca30d5c84d5e90cee",
+    "upstream-README.md.gz": "c20954a4ded9c13f154d51dd620db23873f84d372357299b8c4ccb0221fd56ab",
+}
 
 
 def digest(raw):
@@ -19,8 +24,17 @@ def file_record(path):
     return {"bytes": len(raw), "sha256": digest(raw)}
 
 
+def source_bytes(path):
+    stored = path.read_bytes()
+    raw = gzip.decompress(stored) if path.suffix == ".gz" else stored
+    if path.name in RAW_MARKDOWN_SHA256:
+        assert digest(raw) == RAW_MARKDOWN_SHA256[path.name]
+        assert stored == gzip.compress(raw, mtime=0)
+    return raw
+
+
 def excerpt(path, needle):
-    lines = path.read_text().splitlines()
+    lines = source_bytes(path).decode().splitlines()
     matches = [(index + 1, line) for index, line in enumerate(lines) if needle in line]
     assert len(matches) == 1, (path.name, needle)
     line_number, text = matches[0]
@@ -30,22 +44,23 @@ def excerpt(path, needle):
 def main(root):
     archive = root / "competition/artifacts/ledgerpay-evaluation-repeat-review"
     sources = archive / "sources"
+    prior_receipt = json.loads((archive / "receipt.json").read_text())
     rules = {
-        "terms_track_rules": excerpt(sources / "terms.md", "2.4 Each Track"),
-        "terms_workload": excerpt(sources / "terms.md", "5.1 A result is valid"),
-        "terms_judging": excerpt(sources / "terms.md", "7.1 In optimization Tracks"),
-        "all_track_manifest_sections": excerpt(sources / "upstream-AGENTS.md", "Fill sections 1 to 3 and 7"),
-        "generic_measurement": excerpt(sources / "upstream-AGENTS.md", "at least three times each"),
+        "terms_track_rules": excerpt(sources / "terms.md.gz", "2.4 Each Track"),
+        "terms_workload": excerpt(sources / "terms.md.gz", "5.1 A result is valid"),
+        "terms_judging": excerpt(sources / "terms.md.gz", "7.1 In optimization Tracks"),
+        "all_track_manifest_sections": excerpt(sources / "upstream-AGENTS.md.gz", "Fill sections 1 to 3 and 7"),
+        "generic_measurement": excerpt(sources / "upstream-AGENTS.md.gz", "at least three times each"),
         "current_manifest_repeats": excerpt(
             sources / "upstream-submission.yaml", "how many times you measured each side"
         ),
         "base_manifest_repeats": excerpt(sources / "base-submission.yaml", "how many times you measured each side"),
         "current_finetune_seeds": excerpt(sources / "upstream-submission.yaml", "ONE command that scores a model"),
         "base_finetune_seeds": excerpt(sources / "base-submission.yaml", "ONE command that scores a model"),
-        "readme_finetune": excerpt(sources / "upstream-README.md", "**Post-training (`ft-*`):**"),
-        "readme_optimization_repeats": excerpt(sources / "upstream-README.md", "Rows whose launches run long may"),
+        "readme_finetune": excerpt(sources / "upstream-README.md.gz", "**Post-training (`ft-*`):**"),
+        "readme_optimization_repeats": excerpt(sources / "upstream-README.md.gz", "Rows whose launches run long may"),
     }
-    assert "**Last updated: November 26, 2026**" in (sources / "terms.md").read_text()
+    assert "**Last updated: November 26, 2026**" in source_bytes(sources / "terms.md.gz").decode()
     reports = root / "competition/artifacts/ledgerpay-evaluation20-r4/reports"
     contracts = archive / "old-report-contracts"
     contracts.mkdir(exist_ok=True)
@@ -109,18 +124,27 @@ def main(root):
     assert len({item["scenarios_sha256"] for item in frozen["contracts"].values()}) == 3
     receipt = {
         "schema": 1,
-        "reviewed_at_utc": datetime.now(UTC).isoformat(),
+        "reviewed_at_utc": prior_receipt["reviewed_at_utc"],
         "scope": "Read-only rule and existing-report review; no model, account or scoring calls; archived evidence only.",
         "upstream_revision": UPSTREAM,
         "upstream_revision_timestamp": "2026-12-06T02:58:32Z",
         "base_revision": BASE,
         "upstream_tip_check": {"command": "git ls-remote halo refs/heads/competition", "observed_tip": UPSTREAM},
         "source_urls": {
-            "sources/terms.md": "https://whitecircle.com/halo/competition/terms.md",
-            "sources/upstream-AGENTS.md": f"https://github.com/whitecircle/halo/blob/{UPSTREAM}/AGENTS.md",
-            "sources/upstream-README.md": f"https://github.com/whitecircle/halo/blob/{UPSTREAM}/README.md",
+            "sources/terms.md.gz": "https://whitecircle.com/halo/competition/terms.md",
+            "sources/upstream-AGENTS.md.gz": f"https://github.com/whitecircle/halo/blob/{UPSTREAM}/AGENTS.md",
+            "sources/upstream-README.md.gz": f"https://github.com/whitecircle/halo/blob/{UPSTREAM}/README.md",
             "sources/upstream-submission.yaml": f"https://github.com/whitecircle/halo/blob/{UPSTREAM}/competition/submission.yaml",
             "sources/base-submission.yaml": f"https://github.com/whitecircle/halo/blob/{BASE}/competition/submission.yaml",
+        },
+        "source_archives": {
+            f"sources/{path.name}": {
+                "stored": file_record(path),
+                "uncompressed": {"bytes": len(source_bytes(path)), "sha256": digest(source_bytes(path))},
+                "compression": "gzip; mtime=0; no filename header" if path.suffix == ".gz" else "none",
+                "excerpt_line_basis": "decompressed UTF-8 text splitlines",
+            }
+            for path in sorted(sources.iterdir())
         },
         "terms_last_updated": "2026-11-26",
         "rule_excerpts": rules,

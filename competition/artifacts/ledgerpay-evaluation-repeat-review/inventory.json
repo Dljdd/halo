@@ -25,28 +25,28 @@
       "sha256": "5ea57ad10d74453f1a4ac9f9111cfff44f7ecfb75bd6d7a4d406a591e06b978a"
     },
     "receipt.json": {
-      "bytes": 23148,
-      "sha256": "e976b35132e8cdfc291785ea1aca285b63ee3417470c23eb6debdd1b150ee96c"
+      "bytes": 25373,
+      "sha256": "1bf44d46f9a8faead664328613a77cf649e97df29808b9bf4853b4a86f9f3c22"
     },
     "review.py": {
-      "bytes": 10627,
-      "sha256": "0087fa959b7e11228a7e9a473920039a6ab9481553f72b6e400e3437ebae8336"
+      "bytes": 11808,
+      "sha256": "7238ef40133b35bb1906612a1506eaf34633fe3389c8c22791e935c7396dcc35"
     },
     "sources/base-submission.yaml": {
       "bytes": 12198,
       "sha256": "6358d576aeedb607302692115165a0fcdeb23469b1e5cb8fecfe9020dac1b05b"
     },
-    "sources/terms.md": {
-      "bytes": 16814,
-      "sha256": "09e37c89362a03c1f3d6d1ea4b4c1a3e6cfb314f527ba16799ade3792f56f50e"
+    "sources/terms.md.gz": {
+      "bytes": 6315,
+      "sha256": "87b015e571b341ebfc251a3b9aea48512c7a19cd604a7cd3b1f84b45099bdc54"
     },
-    "sources/upstream-AGENTS.md": {
-      "bytes": 28840,
-      "sha256": "7f3d79ef6c10d39685c1ad41138472e5de6906bdf69f12dca30d5c84d5e90cee"
+    "sources/upstream-AGENTS.md.gz": {
+      "bytes": 10661,
+      "sha256": "d81390084485ac584d02aad28aad0a28d003f0fe4f3bb55e2e18273cde40a863"
     },
-    "sources/upstream-README.md": {
-      "bytes": 45401,
-      "sha256": "c20954a4ded9c13f154d51dd620db23873f84d372357299b8c4ccb0221fd56ab"
+    "sources/upstream-README.md.gz": {
+      "bytes": 15851,
+      "sha256": "41e37f2bd1945db0dc6b729cfab97647eccdbc68c65d7ecdd83c8c939a45e7f5"
     },
     "sources/upstream-submission.yaml": {
       "bytes": 12198,

@@ -385,7 +385,7 @@
   "rule_excerpts": {
     "all_track_manifest_sections": {
       "line": 77,
-      "source": "sources/upstream-AGENTS.md",
+      "source": "sources/upstream-AGENTS.md.gz",
       "text": "- Fill sections 1 to 3 and 7 for every track, then section 4 for an optimization track or section 5 for a post-training track, and section 6 if `partner_tracks` is not empty."
     },
     "base_finetune_seeds": {
@@ -410,42 +410,104 @@
     },
     "generic_measurement": {
       "line": 78,
-      "source": "sources/upstream-AGENTS.md",
+      "source": "sources/upstream-AGENTS.md.gz",
       "text": "- Every number in `result` comes from a run you can point to. Measure the base commit and the change in the same job, with the same seed and data, at least three times each. On a row that `competition/relaxed_repeats.py` lists, twice each is enough when you measure through that script as [Measuring an optimization](README.md#measuring-an-optimization) shows, and `repeats: 2` in the manifest is then right; the script is the organizers' own, changes no kit file and switches no check off. A `preview` through the same script, at 1 or 2 repeats a side on any row, is for trying a change only: no number in `result` comes from one, and `compare.py report` prints no result block for it. Report every point you measured, slowdowns included, and every point the category requires: a submission that leaves one out is not judged. Put the logs under a path listed in `artifacts`. `.gitignore` ignores `*.log`, so `git add <folder>` leaves them out without a message: add each one with `git add -f <path>`, and check with `git diff --cached --name-only` that it is staged."
     },
     "readme_finetune": {
       "line": 117,
-      "source": "sources/upstream-README.md",
+      "source": "sources/upstream-README.md.gz",
       "text": "- **Post-training (`ft-*`):** post-train a model with Halo so it gets measurably better at something useful. Your code, data and model have to be public by the final submission. Your training data must not overlap your eval: the judges check for duplicates and test on fresh items."
     },
     "readme_optimization_repeats": {
       "line": 187,
-      "source": "sources/upstream-README.md",
+      "source": "sources/upstream-README.md.gz",
       "text": "Rows whose launches run long may be measured at 2 repeats per side instead of 3: `muse-spark-open-sft-lora-ep8`, `muse-spark-open-offline-grpo-ep8`, `muse-glimmer-30b-offline-grpo-fsdp2` and `muse-glimmer-30b-weight-sync-fsdp2`. Every other row keeps the minimum of 3. `competition/relaxed_repeats.py` runs your checkout's own kit with its minimum set to 2, in its own process, and refuses any other row or command outside `preview`. Run it in the image from the root of the checkout. If your checkout does not hold it, do not merge the branch's tip to get it. Save the branch's copy outside the checkout, in a directory `<scratch>` that the container mounts at the same path, such as the absolute path you give `whitehalo shell --scratch`. A copy you add inside the checkout, staged or not, changes the head state the kit records, so launches that an earlier run finished would run again."
     },
     "terms_judging": {
       "line": 89,
-      "source": "sources/terms.md",
+      "source": "sources/terms.md.gz",
       "text": "7.1 In optimization Tracks, White Circle executes Submissions on its own infrastructure in accordance with the Track Rules, and only White Circle's measurements are taken into account. In other Tracks, White Circle and the relevant Partner assess Submissions against the criteria stated on the Track page, and White Circle reruns leading recipes to verify that they are reproducible."
     },
     "terms_track_rules": {
       "line": 29,
-      "source": "sources/terms.md",
+      "source": "sources/terms.md.gz",
       "text": "2.4 Each Track is subject to the technical rules published on its page, including the base model, hardware, metric, limits, submission format and validity criteria (the \u201cTrack Rules\u201d). The Track Rules form part of these Terms. In the event of any conflict between the Track Rules and these Terms, these Terms prevail."
     },
     "terms_workload": {
       "line": 49,
-      "source": "sources/terms.md",
+      "source": "sources/terms.md.gz",
       "text": "5.1 A result is valid only if it is achieved on the actual workload. You must not:"
     }
   },
   "schema": 1,
   "scope": "Read-only rule and existing-report review; no model, account or scoring calls; archived evidence only.",
+  "source_archives": {
+    "sources/base-submission.yaml": {
+      "compression": "none",
+      "excerpt_line_basis": "decompressed UTF-8 text splitlines",
+      "stored": {
+        "bytes": 12198,
+        "sha256": "6358d576aeedb607302692115165a0fcdeb23469b1e5cb8fecfe9020dac1b05b"
+      },
+      "uncompressed": {
+        "bytes": 12198,
+        "sha256": "6358d576aeedb607302692115165a0fcdeb23469b1e5cb8fecfe9020dac1b05b"
+      }
+    },
+    "sources/terms.md.gz": {
+      "compression": "gzip; mtime=0; no filename header",
+      "excerpt_line_basis": "decompressed UTF-8 text splitlines",
+      "stored": {
+        "bytes": 6315,
+        "sha256": "87b015e571b341ebfc251a3b9aea48512c7a19cd604a7cd3b1f84b45099bdc54"
+      },
+      "uncompressed": {
+        "bytes": 16814,
+        "sha256": "09e37c89362a03c1f3d6d1ea4b4c1a3e6cfb314f527ba16799ade3792f56f50e"
+      }
+    },
+    "sources/upstream-AGENTS.md.gz": {
+      "compression": "gzip; mtime=0; no filename header",
+      "excerpt_line_basis": "decompressed UTF-8 text splitlines",
+      "stored": {
+        "bytes": 10661,
+        "sha256": "d81390084485ac584d02aad28aad0a28d003f0fe4f3bb55e2e18273cde40a863"
+      },
+      "uncompressed": {
+        "bytes": 28840,
+        "sha256": "7f3d79ef6c10d39685c1ad41138472e5de6906bdf69f12dca30d5c84d5e90cee"
+      }
+    },
+    "sources/upstream-README.md.gz": {
+      "compression": "gzip; mtime=0; no filename header",
+      "excerpt_line_basis": "decompressed UTF-8 text splitlines",
+      "stored": {
+        "bytes": 15851,
+        "sha256": "41e37f2bd1945db0dc6b729cfab97647eccdbc68c65d7ecdd83c8c939a45e7f5"
+      },
+      "uncompressed": {
+        "bytes": 45401,
+        "sha256": "c20954a4ded9c13f154d51dd620db23873f84d372357299b8c4ccb0221fd56ab"
+      }
+    },
+    "sources/upstream-submission.yaml": {
+      "compression": "none",
+      "excerpt_line_basis": "decompressed UTF-8 text splitlines",
+      "stored": {
+        "bytes": 12198,
+        "sha256": "6358d576aeedb607302692115165a0fcdeb23469b1e5cb8fecfe9020dac1b05b"
+      },
+      "uncompressed": {
+        "bytes": 12198,
+        "sha256": "6358d576aeedb607302692115165a0fcdeb23469b1e5cb8fecfe9020dac1b05b"
+      }
+    }
+  },
   "source_urls": {
     "sources/base-submission.yaml": "https://github.com/whitecircle/halo/blob/f08583f65e4bb927f0f3d61d6d16daaa01ef7824/competition/submission.yaml",
-    "sources/terms.md": "https://whitecircle.com/halo/competition/terms.md",
-    "sources/upstream-AGENTS.md": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/AGENTS.md",
-    "sources/upstream-README.md": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/README.md",
+    "sources/terms.md.gz": "https://whitecircle.com/halo/competition/terms.md",
+    "sources/upstream-AGENTS.md.gz": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/AGENTS.md",
+    "sources/upstream-README.md.gz": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/README.md",
     "sources/upstream-submission.yaml": "https://github.com/whitecircle/halo/blob/70cd62be9e925056afac9b8fa005bb72573079f8/competition/submission.yaml"
   },
   "terms_last_updated": "2026-11-26",
