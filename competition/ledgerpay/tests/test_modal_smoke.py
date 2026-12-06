@@ -13,9 +13,9 @@ from unittest.mock import MagicMock, Mock, patch
 
 from competition.ledgerpay.modal_smoke import (
     RESOURCE_PARAMETERS,
-    _failure_writer,
     _make_worker,
     billing_evidence,
+    build_failure_writer,
     main,
     modal_plan,
     submit,
@@ -323,7 +323,7 @@ class ModalSmokeTests(unittest.TestCase):
         err = io.StringIO()
         volume = Mock()
         with patch.dict(os.environ, secrets), redirect_stderr(err):
-            _failure_writer()(run, destination, volume, subprocess.CalledProcessError(1, ["python"]))
+            build_failure_writer()(run, destination, volume, subprocess.CalledProcessError(1, ["python"]))
         failure = destination.with_name("run-failure-artifacts")
         self.assertEqual({"metadata.json", "train.log"}, {path.name for path in failure.iterdir()})
         persisted = "".join(path.read_text() for path in failure.iterdir())
@@ -350,7 +350,7 @@ class ModalSmokeTests(unittest.TestCase):
         (run / "resume.log").write_bytes(b"line\n" * 100000)
         destination = self.root / "durable/run"
         with redirect_stderr(io.StringIO()):
-            _failure_writer()(run, destination, Mock(), TimeoutError())
+            build_failure_writer()(run, destination, Mock(), TimeoutError())
         failure = destination.with_name("run-failure-artifacts")
         self.assertLessEqual(sum(path.stat().st_size for path in failure.iterdir()), 1024**2)
         self.assertIn("CUDA out of memory", (failure / "train.log").read_text())
@@ -358,7 +358,7 @@ class ModalSmokeTests(unittest.TestCase):
         (run / "resume.log").unlink()
         (run / "resume.log").symlink_to(run / "train.log")
         with redirect_stderr(io.StringIO()):
-            _failure_writer()(run, self.root / "durable/other", Mock(), ValueError())
+            build_failure_writer()(run, self.root / "durable/other", Mock(), ValueError())
         self.assertFalse((self.root / "durable/other-failure-artifacts/resume.log").exists())
 
     def test_partial_success_copy_is_removed_before_committing_failure_diagnostics(self):

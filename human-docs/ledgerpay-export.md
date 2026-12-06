@@ -1,0 +1,113 @@
+# Private CPU export of LedgerPay checkpoint 20
+
+This adapter runs Halo's stock streaming PEFT merger on CPU. It reads the
+completed attention-LoRA checkpoint from a private Modal Volume and writes a
+standalone Gemma checkpoint to a separate private Volume. It starts no GPU,
+endpoint, Hub upload or publication.
+
+The pinned vLLM release supports Gemma 4 LoRA, but its ordinary adapter loader
+does not reproduce the base loader's K-to-V weight duplication on this model's
+full-attention layers. Merging the trained K projection into the base first
+lets the serving loader use that updated projection for both K and V. The
+original adapter stays unchanged. Actual serving and quality evaluation are
+separate checks after this export.
+
+## Inputs and review
+
+The source Volume must contain the completed run at
+`/ledgerpay-gemma-sft-20/checkpoint-20`. The adapter is checked against
+`google/gemma-4-26B-A4B-it` at revision
+`4d7ae4984b7db7de8f8457170b3f1a419ee76d52`, LoRA rank 16 and training step 20.
+No pickle training state is loaded by this adapter.
+
+Prepare a small helper bundle containing exactly these three files from the
+reviewed private checkout:
+
+- `competition/ledgerpay/__init__.py`
+- `competition/ledgerpay/run_smoke.py`
+- `competition/ledgerpay/training_preflight.py`
+
+Download only the adapter checkpoint to inspect it locally. Do not download
+the merged model or the base weights into the Cloud workspace. Create its
+review inventory with the provided read-only helper:
+
+```python
+import json
+from pathlib import Path
+from competition.ledgerpay.modal_export import build_checkpoint_reader
+
+inventory = build_checkpoint_reader()(Path("/absolute/path/to/checkpoint-20"))
+Path("/tmp/ledgerpay-checkpoint-20-review.json").write_text(
+    json.dumps(inventory, indent=2, sort_keys=True) + "\n"
+)
+```
+
+This hashes the checkpoint's regular files, rejects symlinks and unexpected
+files, and establishes the exact input expected on the source Volume. Inspect
+the checkpoint metadata before accepting this inventory.
+
+Use the [credits-only billing record](ledgerpay-modal.md#record-the-credits-only-checks)
+with at least **64 GiB of remaining free Volume storage headroom**. All other
+billing checks still apply, including the explicit $0 net spend limit. Unknown
+credit expiry stays `null`; no expiry is inferred.
+
+Generate the plan without importing Modal or making account calls:
+
+```bash
+python -m competition.ledgerpay.modal_export \
+  --bundle /absolute/path/to/export-helper-bundle \
+  --run-name ledgerpay-gemma-export-20 \
+  --source-volume ledgerpay-private-smoke \
+  --output-volume ledgerpay-private-exports \
+  --workspace dylanmoraes1502 \
+  --billing-evidence /absolute/private/path/modal-billing-evidence.json \
+  --checkpoint-review /tmp/ledgerpay-checkpoint-20-review.json \
+  --dry-run > /tmp/ledgerpay-export-plan.json
+```
+
+Missing billing evidence or checkpoint review is allowed while preparing a
+dry run, which reports `export_ready: false`. Execution requires both. Review
+the complete plan and its SHA256, then run the same command without `--dry-run`,
+adding `--expected-plan-sha256 REVIEWED_PLAN_SHA256`. The full plan covers the
+backend and common diagnostics source, helper bundle, checkpoint inventory,
+billing record, resources and Volume names. Submission rechecks these inputs.
+Authentication remains in secure environment settings as described in the
+[Modal smoke guide](ledgerpay-modal.md#account-and-credits).
+
+## What runs and persists
+
+The CPU function uses the pinned stock Halo Hopper image with 8 CPU cores,
+128 GiB RAM and 512 GiB ephemeral disk. Its execution timeout is 30 minutes,
+startup timeout 10 minutes, retries zero and maximum container count one.
+The preflight rejects network or FUSE scratch and requires at least 180 GiB
+free local disk and 96 GiB available RAM. Merge itself is limited to 22 minutes.
+
+At the [Modal rates](https://modal.com/pricing) checked on 6 December 2026,
+30 minutes of the requested CPU and memory is approximately $0.700128.
+Startup, builds, storage and network charges are separate. This estimate is
+not a provider spending cap; the verified $0 net spend limit remains required.
+
+The worker runs `halo run merge-peft-adapters --streaming` against the pinned
+base revision with remote code disabled. Its Hugging Face download cache and
+temporary files stay on local ephemeral disk. After merging, it checks the
+model architecture, every shard's byte coverage and the full tensor-name set
+against the pinned base's index, then hashes the output files.
+
+Only the verified merged directory, original trainer-state JSON and export
+provenance are copied to `/<run-name>` on the output Volume. The provenance
+is written last and declares structural verification; it explicitly leaves
+serving verification false. Combined durable output is capped at 64 GiB.
+Existing run names and symlinks are rejected, and the worker explicitly commits
+the output before returning. Base download caches and optimizer files are not
+copied to the output Volume.
+
+A caught failure removes only this attempt's partial output and writes bounded,
+redacted diagnostics to `/<run-name>-failure-artifacts`, using the shared
+diagnostics writer. Its merge-log tail uses the common filename `train.log`.
+A provider hard kill can interrupt cleanup; inspect and remove an incomplete
+attempt before another run. A directory without complete provenance is not a
+verified export.
+
+Keep merged weights on Modal for local serving. Download only small reports
+and the original adapter, then remove temporary merged weights after evaluation
+within the reviewed retention period. Stopping compute does not delete storage.

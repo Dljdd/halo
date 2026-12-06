@@ -56,7 +56,7 @@ BILLING_KEYS = frozenset(
 )
 
 
-def _failure_writer():
+def build_failure_writer():
     """Build a by-value diagnostics callback without capturing credential values."""
 
     def persist_failure(run: Path, destination: Path, volume, exception: Exception) -> None:
@@ -273,7 +273,7 @@ def modal_plan(
 
 
 def _make_worker(volume):
-    persist_failure = _failure_writer()
+    persist_failure = build_failure_writer()
 
     # Serialize this closure by value; the full checkout is never a Modal source mount.
     def worker(plan: dict) -> dict:
