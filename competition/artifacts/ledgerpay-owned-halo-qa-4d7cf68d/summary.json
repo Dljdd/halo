@@ -1,0 +1,200 @@
+{
+  "actual_billing_usd": null,
+  "artifacts": {
+    "actual-result.accountless.json": {
+      "bytes": 39350,
+      "sha256": "d675cb93fc944ff1162941163f9a76018f4870e6a0ceb9705f6ba532af75698e"
+    },
+    "controller.py.gz": {
+      "bytes": 7062,
+      "sha256": "5b03376826b888ff243d66855f0475bdf352fc0060a1d10f3a2116da3dce7ed0"
+    },
+    "phase-0.log.gz": {
+      "bytes": 39,
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "phase-1.log.gz": {
+      "bytes": 47,
+      "sha256": "d483c5c97897bb12a26c8edac0acfd10fdec21872469c8dfc8c502c0528809df"
+    },
+    "phase-2.log.gz": {
+      "bytes": 13581,
+      "sha256": "41dd371819ec0c0655dd3ed9642c3bd6d0b23a3d30870415b4f3eb65fa99ab9c"
+    },
+    "qa-unittest-runner.py": {
+      "bytes": 1183,
+      "sha256": "456793b352b6cab5a96bfcb61bd910213501611328d39a8e5e60e5a4de03da05"
+    },
+    "redaction-receipt.json": {
+      "bytes": 1138,
+      "sha256": "f95f0b2301f7a77c0cc1dbedd638e5ded7922075826b56dba59319036afee6ce"
+    },
+    "reviewed-plan.accountless.json": {
+      "bytes": 16741,
+      "sha256": "c8844eb43a0595b138220a184f1901cfcbfbc30570a79304d24173af05f792c4"
+    },
+    "source-inventory.json": {
+      "bytes": 12313,
+      "sha256": "83d9938cdf18b8e3e438d088444c07eaaffaa2e4f6affc81d95fe4db44a41722"
+    },
+    "source-manifest.json": {
+      "bytes": 14346,
+      "sha256": "8488a669096f4e1e9c4d68cda11f019313e1d1b2f3effe8158f212974cea8547"
+    }
+  },
+  "audited_source_commit": "4d7cf68d8c8e8aba8fa188f8cab4bab08aba2680",
+  "billing_evidence_sha256": "95b0674834aee0a0f031be83d25c767396b6bfbfba72ba80545be3c56acc738e",
+  "billing_scope": "fresh API identity, usage and storage-charge observations; limits and grant remain participant-confirmed, not API-verified",
+  "controller_uncompressed_sha256": "86155f00917060d6d2078866937972938322aaf9aa5f241bda26d04b984ab568",
+  "earlier_broader_conventions_status": "failed; unchanged and not rerun or superseded by this scoped QA",
+  "earlier_broader_conventions_summary": "../ledgerpay-checkout-conventions-6b9819e6/summary.json",
+  "earlier_owned_package_passes": [
+    "../ledgerpay-owned-halo-qa-839a7690/summary.json",
+    "../ledgerpay-owned-halo-qa-a9785688/summary.json"
+  ],
+  "estimate_is_not_actual_billing": true,
+  "estimated_compute_usd": 0.08,
+  "failure_counts": {
+    "errors": 1,
+    "failures": 1,
+    "skips": 0
+  },
+  "failure_summary": [
+    "Required human-docs/ledgerpay-public-reproduction.md was absent from the input bundle.",
+    "The endpoint validation harness test assumed Git metadata and wrote context/scratch; owned-source unchanged gate failed."
+  ],
+  "gpu_requested": false,
+  "halo_import_origin": "/workspace/halo/__init__.py",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "limitations": [
+    "This validates only the exact 4d7cf68d owned source inventory, not later code.",
+    "The separate broad conventions archive retains its failures; this run does not validate that suite.",
+    "No model inference, export arithmetic, forward equivalence, training, or task-quality result is established by this QA."
+  ],
+  "modal_app_id": "ap-1aDzO7rmoiAEil8qPXnGCq",
+  "model_weight_inputs_requested": false,
+  "native_reader_regressions_passed": true,
+  "network_blocked": true,
+  "owned_source_unchanged": false,
+  "phases": [
+    {
+      "command": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      "elapsed_seconds": 0.06,
+      "file": "phase-0.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 19,
+      "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "--config",
+        "pyproject.toml",
+        "competition/ledgerpay"
+      ],
+      "elapsed_seconds": 0.053,
+      "file": "phase-1.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 0,
+      "status": "complete",
+      "uncompressed_bytes": 27,
+      "uncompressed_sha256": "253ee69cbcd5ea357340793e3de69d89df4b98d4298d8b3ab4056dcfbcf0cbdb"
+    },
+    {
+      "command": [
+        "/usr/bin/python",
+        "/checks/qa-unittest-runner.py",
+        "/tmp/ledgerpay-owned-halo-qa/unittest-result.json"
+      ],
+      "elapsed_seconds": 52.31,
+      "file": "phase-2.log.gz",
+      "full_raw_bytes_retained": true,
+      "returncode": 1,
+      "status": "complete",
+      "uncompressed_bytes": 101910,
+      "uncompressed_sha256": "adc9f430a5d2c5d9779864ec6012823a5e6f784f84174011758f1434883e4fdb"
+    }
+  ],
+  "plan_sha256": "d32d02c4a3d82b1cb24b90b2be7db1d3c2393e0c179dc0e5650bd79916fd2106",
+  "purpose": "owned-package-only CPU QA in the pinned actual Halo image; not model quality or serving validation",
+  "resources": {
+    "block_network": true,
+    "buffer_containers": 0,
+    "cpu": [
+      4.0,
+      4.0
+    ],
+    "gpu": null,
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      16384,
+      16384
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 300,
+    "timeout": 600
+  },
+  "schema": 1,
+  "secrets_forwarded": false,
+  "source_frozen_at_utc": "2026-12-06T14:14:03.434174+00:00",
+  "source_manifest_sha256": "8488a669096f4e1e9c4d68cda11f019313e1d1b2f3effe8158f212974cea8547",
+  "status": "failed",
+  "stock_core_untouched": true,
+  "stock_source_after_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+  "stock_source_before_sha256": "ab81a4951735549e5ee58f0788744bd7f93e65b11e15e97e8273bee80d58f946",
+  "test_roster_filtered": false,
+  "this_failed_point_must_not_be_reported_as_a_pass": true,
+  "unittest": {
+    "cuda_initialized": false,
+    "discovered_test_count": 384,
+    "errors": [
+      {
+        "test": "competition.ledgerpay.tests.test_reproduce.PublicHarnessTests.test_documented_bootstrap_verifies_script_before_executing_it",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/ledgerpay-owned-halo-qa/context/competition/ledgerpay/tests/test_reproduce.py\", line 334, in test_documented_bootstrap_verifies_script_before_executing_it\n    guide.read_text()\n  File \"/usr/lib/python3.12/pathlib.py\", line 1029, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/ledgerpay-owned-halo-qa/context/human-docs/ledgerpay-public-reproduction.md'\n"
+      }
+    ],
+    "expected_failures": [],
+    "failures": [
+      {
+        "test": "competition.ledgerpay.tests.test_reproduce.PublicHarnessTests.test_invalid_endpoint_output_and_deadline_cannot_execute",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/ledgerpay-owned-halo-qa/context/competition/ledgerpay/tests/test_reproduce.py\", line 272, in test_invalid_endpoint_output_and_deadline_cannot_execute\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n"
+      }
+    ],
+    "loader_errors": [],
+    "skipped": [],
+    "successful": false,
+    "tests_run": 384,
+    "unexpected_successes": []
+  },
+  "versions": {
+    "datasets": "5.0.1",
+    "halo": "1.3.0",
+    "modal": "1.7.0",
+    "peft": "0.22.0",
+    "pytest": "9.0.3",
+    "ruff": "0.9.10",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "volumes_or_buckets_created": false,
+  "worker_elapsed_seconds": 53.701
+}
