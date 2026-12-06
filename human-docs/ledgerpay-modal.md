@@ -156,6 +156,15 @@ contain `alignment-proof.json` and `alignment-manifest.json`. The same private
 2 GiB artifact cap, 20-minute inner budget, 30-minute function cap, single container,
 no retries, and credits-only billing checks apply.
 
+If the initial aligned100 training phase succeeds but its required replay fails,
+the backend independently rehashes and commits the curated initial checkpoint to
+`<run-name>-recovery-artifacts`, with checkpoint99 when available. This directory
+has incomplete-resume metadata and cannot pass the completed-export gate. Diagnostic
+logs stay in `<run-name>-failure-artifacts`. Both directories together must fit the
+same reviewed 2 GiB storage allowance; no model cache is preserved. A failed copy
+removes only its own partial output. A fully copied recovery directory is retained
+if the subsequent commit reports an error, so evidence is not discarded.
+
 The default method is `sft`. Select `--method offline-grpo` during both plan generation and
 submission for the separate RL experiment. The method is hashed with its input data and recipe,
 and the controller uses stock Halo's offline entrypoint without generating or scoring new

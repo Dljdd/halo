@@ -22,6 +22,7 @@ except ImportError:
 from competition.ledgerpay.training_preflight import (
     MODEL,
     REVISION,
+    build_checkpoint_inventory_reader,
     check_checkpoint,
     check_dataset,
     machine_report,
@@ -390,6 +391,73 @@ def _alignment_failure(exception: ValueError) -> dict | None:
     return diagnostics if len(json.dumps(diagnostics).encode()) <= 8192 else None
 
 
+def _prepare_resume_recovery(plan: dict, metadata: dict, verified: dict[int, dict]) -> None:
+    """Keep an unchanged initial save after failed replay, separately from completed artifacts."""
+    output, steps = Path(plan["output"]), plan["config"]["max_steps"]
+    initial = output / f"initial-checkpoint-{steps}"
+    if not initial.exists():
+        initial = output / f"checkpoints/checkpoint-{steps}"
+    reader = build_checkpoint_inventory_reader()
+    if reader(initial) != verified[steps] or check_checkpoint(initial, resume=True)["global_step"] != steps:
+        raise ValueError("Initial checkpoint changed before recovery")
+    checkpoints = {f"checkpoint-{steps}": initial}
+    preceding = output / f"checkpoints/checkpoint-{steps - 1}"
+    try:
+        if (
+            reader(preceding) == verified[steps - 1]
+            and check_checkpoint(preceding, resume=True)["global_step"] == steps - 1
+        ):
+            checkpoints[f"checkpoint-{steps - 1}"] = preceding
+    except (OSError, ValueError):
+        pass
+    allowance = 2 * 1024**3 - 32 * 1024**2
+    if sum(details["bytes"] for details in verified[steps].values()) > allowance:
+        raise ValueError("Initial recovery checkpoint exceeds the reviewed storage allowance")
+    if (
+        sum(details["bytes"] for name in checkpoints for details in verified[int(name.split("-")[-1])].values())
+        > allowance
+    ):
+        checkpoints.pop(f"checkpoint-{steps - 1}", None)
+    release = output / "recovery-artifacts"
+    release.mkdir()
+    try:
+        inventory = {}
+        for name, source in checkpoints.items():
+            shutil.copytree(source, release / name)
+            copied = reader(release / name)
+            if copied != verified[int(name.split("-")[-1])]:
+                raise ValueError("Recovery checkpoint copy differs from its verified initial save")
+            for filename, details in copied.items():
+                inventory[f"{name}/{filename}"] = details
+        for name, source in {
+            "smoke.yaml": output / "smoke.yaml",
+            "alignment-proof.json": output / "alignment-proof.json",
+            "alignment-manifest.json": Path(plan["bundle"]) / "alignment-manifest.json",
+        }.items():
+            if source.is_symlink() or not source.is_file() or source.stat().st_size > 4 * 1024**2:
+                raise ValueError("Recovery evidence must be a bounded regular file")
+            shutil.copy2(source, release / name)
+        recovery = {
+            **metadata,
+            "status": "resume_failed",
+            "training_verified": False,
+            "initial_training_verified": True,
+            "resume_verified": False,
+            "recovery_checkpoint_steps": sorted(int(name.split("-")[-1]) for name in checkpoints),
+        }
+        _save_json(release / "metadata.json", recovery)
+        for name in ("metadata.json", "smoke.yaml", "alignment-proof.json", "alignment-manifest.json"):
+            path = release / name
+            inventory[name] = {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        _save_json(release / "recovery-inventory.json", {"schema": 1, "files": inventory})
+        if sum(path.stat().st_size for path in release.rglob("*") if path.is_file()) > 2 * 1024**3 - 1024**2:
+            raise ValueError("Recovery artifacts exceed the reviewed storage allowance")
+        metadata["recovery_prepared"] = True
+    except Exception:
+        shutil.rmtree(release)
+        raise
+
+
 def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1200) -> dict:
     if timeout_seconds < 1 or timeout_seconds > 1200:
         raise ValueError("Smoke subprocess budget must be 1 to 1200 seconds total")
@@ -429,6 +497,7 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
     _save_json(output / "metadata.json", metadata)
     _save_json(output / "smoke.yaml", plan["config"])
     began = time.monotonic()
+    verified = {}
     try:
         metadata["preflight"] = machine_report(Path(plan["config"]["dataset"][0]), Path(plan["scratch"]), method, True)
         if not all(check["passed"] for check in metadata["preflight"].values()):
@@ -464,6 +533,9 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
             for step in (steps - 1, steps):
                 if check_checkpoint(output / f"checkpoints/checkpoint-{step}", resume=True)["global_step"] != step:
                     raise ValueError("Completed checkpoint step differs from the requested smoke step")
+            if name == "train" and method == "sft-aligned" and steps == 100:
+                reader = build_checkpoint_inventory_reader()
+                verified = {step: reader(output / f"checkpoints/checkpoint-{step}") for step in (steps - 1, steps)}
         metadata.update(status="complete", training_verified=True, finished_at=datetime.now(UTC).isoformat())
         release = output / "complete-artifacts"
         release.mkdir()
@@ -481,6 +553,12 @@ def run_smoke(plan: dict, *, bucket: str | None = None, timeout_seconds: int = 1
             metadata["private_bucket_sync_completed"] = True
     except Exception as exc:
         metadata.update(status="failed", error_type=type(exc).__name__)
+        if verified and metadata.get("training_verified") is False:
+            metadata.update(status="resume_failed", initial_training_verified=True, resume_verified=False)
+            try:
+                _prepare_resume_recovery(plan, metadata, verified)
+            except Exception as recovery_error:
+                metadata["recovery_error_type"] = type(recovery_error).__name__
         _save_json(output / "metadata.json", metadata)
         raise
     _save_json(output / "metadata.json", metadata)

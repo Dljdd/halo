@@ -14,6 +14,7 @@ from math import isfinite
 from pathlib import Path
 
 from competition.ledgerpay.run_smoke import ALIGNED_TRAINING_STEPS, TRAINING_METHODS, build_plan, bundle_inventory
+from competition.ledgerpay.training_preflight import build_checkpoint_inventory_reader
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 RESOURCE_PARAMETERS = (
@@ -280,6 +281,7 @@ def modal_plan(
         "billing_verification_scope": "manual participant record; provider billing and identity not API-verified",
         "smoke_credit_reserve_usd": 10,
         "max_durable_artifact_bytes": 2 * 1024**3,
+        "resume_failure_recovery": method == "sft-aligned" and steps == 100,
         "run_name": run_name,
         "steps": steps,
         "method": method,
@@ -301,9 +303,108 @@ def modal_plan(
     return plan
 
 
+def build_recovery_writer():
+    """Return a by-value private recovery copier, independent of a source-package install."""
+    checkpoint_reader = build_checkpoint_inventory_reader()
+
+    def persist(run: Path, destination: Path, volume, plan: dict) -> None:
+        release = run / "recovery-artifacts"
+        if not release.exists():
+            return
+        if run.is_symlink() or release.is_symlink() or release.resolve() != release or not release.is_dir():
+            raise ValueError("Recovery artifacts must be a regular canonical directory")
+        sidecars = {"metadata.json", "smoke.yaml", "alignment-proof.json", "alignment-manifest.json"}
+        inventory_path = release / "recovery-inventory.json"
+        if inventory_path.is_symlink() or not inventory_path.is_file() or inventory_path.stat().st_size > 4 * 1024**2:
+            raise ValueError("Recovery inventory must be a bounded regular file")
+        inventory = json.loads(inventory_path.read_text())
+        if (
+            not isinstance(inventory, dict)
+            or set(inventory) != {"schema", "files"}
+            or type(inventory["schema"]) is not int
+            or inventory["schema"] != 1
+            or not isinstance(inventory["files"], dict)
+        ):
+            raise ValueError("Invalid recovery inventory")
+        expected, actual = inventory["files"], {}
+        if any(
+            not isinstance(details, dict)
+            or set(details) != {"bytes", "sha256"}
+            or type(details["bytes"]) is not int
+            or details["bytes"] < 0
+            or not isinstance(details["sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", details["sha256"])
+            for details in expected.values()
+        ):
+            raise ValueError("Recovery file receipts require exact byte counts and SHA256 hashes")
+        roots = {path.name for path in release.iterdir()}
+        if roots not in (
+            sidecars | {"recovery-inventory.json", "checkpoint-100"},
+            sidecars | {"recovery-inventory.json", "checkpoint-100", "checkpoint-99"},
+        ):
+            raise ValueError("Recovery directory differs from the curated inventory")
+        for name in sorted(roots & {"checkpoint-99", "checkpoint-100"}):
+            for filename, details in checkpoint_reader(release / name).items():
+                actual[f"{name}/{filename}"] = details
+        for name in sidecars:
+            path = release / name
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 4 * 1024**2:
+                raise ValueError("Recovery evidence must be a bounded regular file")
+            actual[name] = {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        if actual != expected:
+            raise ValueError("Recovery artifact bytes differ from the verified runner inventory")
+        metadata = json.loads((release / "metadata.json").read_text())
+        if (
+            not isinstance(metadata, dict)
+            or metadata.get("status") != "resume_failed"
+            or metadata.get("training_verified") is not False
+            or metadata.get("resume_verified") is not False
+            or metadata.get("initial_training_verified") is not True
+            or metadata.get("method") != "sft-aligned"
+            or type(metadata.get("steps")) is not int
+            or metadata["steps"] != 100
+            or metadata.get("source") != plan["bundle_inventory"]
+        ):
+            raise ValueError("Recovery must identify incomplete resume of the reviewed aligned100 run")
+        plan_json = json.dumps(plan, indent=2, sort_keys=True) + "\n"
+        total = (
+            sum(details["bytes"] for details in actual.values())
+            + inventory_path.stat().st_size
+            + len(plan_json.encode())
+        )
+        if total > plan["max_durable_artifact_bytes"] - 1024**2:
+            raise ValueError("Recovery plus diagnostics exceeds the reviewed free-storage allowance")
+        target = destination.with_name(destination.name + "-recovery-artifacts")
+        if target.exists():
+            raise ValueError("Recovery destination exists")
+        copied = False
+        try:
+            target.mkdir(parents=True)
+            shutil.copytree(release, target, dirs_exist_ok=True)
+            (target / "modal-plan.json").write_text(plan_json)
+            for relative, details in actual.items():
+                path = target / relative
+                digest = hashlib.sha256()
+                with path.open("rb") as stream:
+                    for chunk in iter(lambda: stream.read(1024**2), b""):
+                        digest.update(chunk)
+                if path.stat().st_size != details["bytes"] or digest.hexdigest() != details["sha256"]:
+                    raise ValueError("Durable recovery copy differs from verified local artifacts")
+            copied = True
+            volume.commit()
+        except Exception:
+            if not copied and target.is_dir() and not target.is_symlink():
+                shutil.rmtree(target)
+                volume.commit()
+            raise
+
+    return persist
+
+
 def _make_worker(volume):
     persist_failure = build_failure_writer()
     persist_aligned_failure = build_failure_writer(("train.log", "resume.log", "alignment-proof.json"))
+    persist_recovery = build_recovery_writer()
 
     # Serialize this closure by value; the full checkout is never a Modal source mount.
     def worker(plan: dict) -> dict:
@@ -323,7 +424,10 @@ def _make_worker(volume):
         if shutil.disk_usage(scratch).free < plan["minimum_free_local_disk_gib"] * 1024**3:
             raise ValueError("Insufficient free ephemeral disk")
         destination = Path(plan["artifact_path"])
-        if destination.exists() or destination.with_name(destination.name + "-failure-artifacts").exists():
+        if any(
+            destination.with_name(destination.name + suffix).exists()
+            for suffix in ("", "-failure-artifacts", "-recovery-artifacts")
+        ):
             raise ValueError("Artifact destination already exists; choose a fresh run name")
         created_destination = False
         try:
@@ -363,6 +467,11 @@ def _make_worker(volume):
                 writer(scratch / plan["run_name"], destination, volume, exc)
             except Exception as diagnostic_error:
                 sys.stderr.write(f"Failure diagnostics unavailable: {type(diagnostic_error).__name__}\n")
+            try:
+                if plan["resume_failure_recovery"]:
+                    persist_recovery(scratch / plan["run_name"], destination, volume, plan)
+            except Exception as recovery_error:
+                sys.stderr.write(f"Recovery artifacts unavailable: {type(recovery_error).__name__}\n")
             raise RuntimeError("Smoke worker failed; inspect sanitized failure diagnostics") from None
 
     return worker

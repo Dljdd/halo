@@ -195,6 +195,14 @@ retained beside completed artifacts. The preflight, proof, training, and resume
 share the existing 1,200-second budget; the Modal function remains capped at 1,800
 seconds. This mode establishes no improvement until matched evaluation succeeds.
 
+For aligned100 only, a failed final-step replay retains the already verified initial
+checkpoint100 in separate `recovery-artifacts`, together with unchanged checkpoint99
+when it fits. Each checkpoint is checked and hashed before replay and again before
+recovery copying. Recovery has explicit `resume_failed`, `training_verified: false`,
+and `resume_verified: false` metadata; it is never a completed training release or an
+export-ready candidate. Invalid, changed, symlinked, or oversized saves are rejected.
+This preserves reusable private state for a separately reviewed recovery attempt.
+
 ## Merge and evaluate
 
 Use the base's `merge-peft-adapters` tool to produce a standalone model. Its streaming mode avoids

@@ -1,6 +1,7 @@
 """Read-only hardware and local artifact checks for the candidate Gemma training workflow."""
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -177,6 +178,61 @@ def _safetensors(path: Path) -> int:
     if not offsets or any(pair != {"A", "B"} for pair in pairs.values()) or end != path.stat().st_size - 8 - length:
         raise ValueError("Adapter tensor data is missing or truncated")
     return len(offsets)
+
+
+def build_checkpoint_inventory_reader():
+    """Return a serializable reader for regular, bounded stock PEFT checkpoint files."""
+
+    def inspect(path: Path) -> dict:
+        allowed = {
+            "adapter_config.json",
+            "adapter_model.safetensors",
+            "trainer_state.json",
+            "optimizer.pt",
+            "scheduler.pt",
+            "rng_state.pth",
+            "README.md",
+            "processor_config.json",
+            "tokenizer_config.json",
+            "tokenizer.json",
+            "chat_template.jinja",
+            "special_tokens_map.json",
+            "tokenizer.model",
+            "training_args.bin",
+        }
+        if path.is_symlink() or path.resolve() != path or not path.is_dir():
+            raise ValueError("Recovery checkpoint must be a regular canonical directory")
+        files = {}
+        for item in sorted(path.iterdir()):
+            if (
+                item.is_symlink()
+                or not item.is_file()
+                or item.name not in allowed
+                or item.stat().st_size > 2 * 1024**3
+            ):
+                raise ValueError("Recovery checkpoint contains an unsupported file")
+            digest = hashlib.sha256()
+            with item.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024**2), b""):
+                    digest.update(chunk)
+            files[item.name] = {"bytes": item.stat().st_size, "sha256": digest.hexdigest()}
+        if (
+            not {
+                "adapter_config.json",
+                "adapter_model.safetensors",
+                "trainer_state.json",
+                "optimizer.pt",
+                "scheduler.pt",
+                "rng_state.pth",
+            }
+            <= files.keys()
+        ):
+            raise ValueError("Recovery checkpoint lacks exact-resume state")
+        if sum(value["bytes"] for value in files.values()) > 2 * 1024**3:
+            raise ValueError("Recovery checkpoint exceeds the durable allowance")
+        return files
+
+    return inspect
 
 
 def check_checkpoint(path: Path, resume: bool = False) -> dict:
