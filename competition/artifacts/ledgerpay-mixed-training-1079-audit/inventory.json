@@ -1,0 +1,44 @@
+{
+  "file_count": 9,
+  "files": {
+    "README.md": {
+      "bytes": 2981,
+      "sha256": "9b9c8e710faad80f18aba549f34ccd7220ff7e1d68b462a7cc8fa83f84c6c84e"
+    },
+    "audit-receipt.json": {
+      "bytes": 15591,
+      "sha256": "f3f5f11d46f0bfdac547312c62e5d9542761ec174802c2f31d9f6d583a74358e"
+    },
+    "audit_train_union.py": {
+      "bytes": 14113,
+      "sha256": "eedd7f26e44bf5ea5e6abd66154aea6e399c2f8ce2d767d05b3e0d0856f5def9"
+    },
+    "case-split-manifest.json": {
+      "bytes": 168911,
+      "sha256": "d1690d6cf9e4b4c725e582b081088274afe6a760b45668cd44257a9afe6b2620"
+    },
+    "component-final-clearance.json": {
+      "bytes": 5630,
+      "sha256": "ed7bec35e7741ae7d820d1c6471258f057325f47dcc00428d7d6403ccd7b7931"
+    },
+    "component-source-bindings.json": {
+      "bytes": 1469,
+      "sha256": "d47e7ddd559e7b41d2bbb187b12661aabd53722dd9861fa6c361c6a7bf245a63"
+    },
+    "legacy600-teacher-integrity.json": {
+      "bytes": 5711,
+      "sha256": "83fd556b2975fa4a09add8bfc8cff7381abdc5bdc4348ee652b4c502d9880419"
+    },
+    "normalizer-freeze.json": {
+      "bytes": 1000,
+      "sha256": "ab0f3cb5e91bca38088c965819c18870e600f82cc482c8556669083630da795a"
+    },
+    "producer-composition-receipt.json": {
+      "bytes": 54634,
+      "sha256": "4294a0d912d33a0a17872db979d12b10756a7415e7944d972e5696b30b13a8a5"
+    }
+  },
+  "files_sha256": "223ceb4bf93b3b62885738ad1906e1a62388e5fb2e3dba03461f596a22ed5cc2",
+  "schema": 1,
+  "total_bytes": 270040
+}

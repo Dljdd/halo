@@ -1,0 +1,15 @@
+{
+  "application": "Apply the identical function to complete visible TRAIN and final fixtures and all supplied prior data. No family or Expected fields enter the signature.",
+  "changes": [
+    "Remove only internal order_status=pending notices with no factual fields beyond order_status/reason.",
+    "Remove only kind=movement markers; retain history-significant kinds.",
+    "Normalize timestamps within each leg/source/record group; preserve within-group event and arrival orders."
+  ],
+  "frozen_at_utc": "2026-12-06T12:21:54.065575+00:00",
+  "normalizer_id": "recordwise-causal-nuisance-v1",
+  "original_frozen_signature_or_receipt_modified": false,
+  "schema": 1,
+  "scope": "Conservative supplemental structural-near-overlap gate, not universal semantic equivalence or a changed scorer.",
+  "source_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "underlying_frozen_signature_source_sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+}

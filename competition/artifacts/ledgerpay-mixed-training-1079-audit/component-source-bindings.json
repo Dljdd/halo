@@ -1,0 +1,43 @@
+{
+  "clearance_scope": "Training-data integrity and nonoverlap only; no model or job authorization.",
+  "exclude_training_case_ids": [],
+  "exclusion_count": 0,
+  "input_files": {
+    "coverage": {
+      "bytes": 2175,
+      "sha256": "e37ff2a13586e344e60e8e9e366be4163323fee0ebe5d2a04dd529f46f93e3f3"
+    },
+    "fixtures": {
+      "bytes": 749670,
+      "sha256": "d84fbfbd82b7d6152c68643f19fb851b7ad7e782e77e5e525c8cad1a4abcf234"
+    },
+    "source": {
+      "bytes": 2018101,
+      "sha256": "a3d90d4ab7d2246a42877f05da0ae494f65dea12c17f4ba2589332349b7f7c94"
+    }
+  },
+  "normalizer_sha256": "aa7e39f38d4906166f65e246b45bbaecb36b8adb00dff8037052c31ab7e5afd6",
+  "prior_input_files": {
+    "old_eval_cases": {
+      "bytes": 537279,
+      "sha256": "e4c1ff4546f8b9a7e5976a4a07429e57a7c8b18429aeda9530d8ab8fe3df1eff"
+    },
+    "old_frozen": {
+      "bytes": 171853,
+      "sha256": "188d79ed9f8557cd0f6b75b09a1a99dc41848df39030dd8aa3a0506cc36649c0"
+    },
+    "old_reward": {
+      "bytes": 232577,
+      "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0"
+    },
+    "old_train": {
+      "bytes": 2709878,
+      "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791"
+    }
+  },
+  "purpose": "TRAIN_only_exclusions; no final IDs or answers",
+  "raw_inputs_modified": false,
+  "replacement_or_gold_tuning": false,
+  "required_training_start": "Fresh pinned base, never the previously trained adapter.",
+  "schema": 1
+}

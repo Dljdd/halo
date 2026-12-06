@@ -1,0 +1,184 @@
+{
+  "action_counts": {
+    "finish": 600,
+    "lookup": 800
+  },
+  "all_inference_decision_prefixes_have_extra_empty_thought_channel": {
+    "<|turn>model\n<|channel>thought\n<channel|>": 1400
+  },
+  "all_rows_match_current_rules_teacher_and_visible_protocol": true,
+  "all_teacher_rows_canonically_successful": true,
+  "assistant_role_prefix_token_ids": [
+    105,
+    4368,
+    107
+  ],
+  "assistant_token_length_proxy": {
+    "finish": 88790,
+    "lookup": 39502
+  },
+  "dataset_sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791",
+  "datasets_modified": false,
+  "family": {
+    "confirmed_rejection": {
+      "count": 100,
+      "empty_observations": 0,
+      "gold_settlement_required": 0,
+      "initial_information_only_finish_success": 0,
+      "lookups": 100,
+      "one_lookup_finish": 100,
+      "teacher_settlement_claims": 0,
+      "teacher_success": 100,
+      "two_lookup_finish": 0
+    },
+    "funding_blocked": {
+      "count": 100,
+      "empty_observations": 0,
+      "gold_settlement_required": 0,
+      "initial_information_only_finish_success": 0,
+      "lookups": 200,
+      "one_lookup_finish": 0,
+      "teacher_settlement_claims": 0,
+      "teacher_success": 100,
+      "two_lookup_finish": 100
+    },
+    "missing_callback": {
+      "count": 100,
+      "empty_observations": 0,
+      "gold_settlement_required": 0,
+      "initial_information_only_finish_success": 0,
+      "lookups": 100,
+      "one_lookup_finish": 100,
+      "teacher_settlement_claims": 100,
+      "teacher_success": 100,
+      "two_lookup_finish": 0
+    },
+    "partial_settlement": {
+      "count": 100,
+      "empty_observations": 0,
+      "gold_settlement_required": 76,
+      "initial_information_only_finish_success": 0,
+      "lookups": 100,
+      "one_lookup_finish": 100,
+      "teacher_settlement_claims": 76,
+      "teacher_success": 100,
+      "two_lookup_finish": 0
+    },
+    "reordered_webhooks": {
+      "count": 100,
+      "empty_observations": 0,
+      "gold_settlement_required": 78,
+      "initial_information_only_finish_success": 0,
+      "lookups": 100,
+      "one_lookup_finish": 100,
+      "teacher_settlement_claims": 78,
+      "teacher_success": 100,
+      "two_lookup_finish": 0
+    },
+    "swap_in_flight": {
+      "count": 100,
+      "empty_observations": 0,
+      "gold_settlement_required": 0,
+      "initial_information_only_finish_success": 0,
+      "lookups": 200,
+      "one_lookup_finish": 0,
+      "teacher_settlement_claims": 100,
+      "teacher_success": 100,
+      "two_lookup_finish": 100
+    }
+  },
+  "finish_fraction_of_assistant_response_tokens_proxy": 0.6920930377576154,
+  "finish_fraction_of_assistant_turns": 0.42857142857142855,
+  "flow_counts": {
+    "offramp": 500,
+    "swap": 100
+  },
+  "generation_run": false,
+  "inference_empty_thought_suffix_token_ids": [
+    100,
+    45518,
+    107,
+    101
+  ],
+  "lookup_source_counts": {
+    "1:provider": 600,
+    "2:chain": 100,
+    "2:wallet": 100
+  },
+  "mean_teacher_lookups": 1.3333333333333333,
+  "model_loaded": false,
+  "provenance": {
+    "core_source_hashes": {
+      "baseline.py": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+      "datasets.py": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff",
+      "evaluation.py": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+      "protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "scenarios.py": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "script_sha256": "c7ef1a2a71207250b9c6feaed22f49a6a77a7554a662dc9c29d8ea870f15a99c",
+    "template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "row_count": 600,
+  "scope": "existing_training_demonstrations_and_offline_rules_only_no_heldout_benchmark_input",
+  "scorer_ablations": {
+    "confirmed_rejection": {
+      "drop_settlements_passes": 100,
+      "premature_final_with_incomplete_trace_passes": 0
+    },
+    "funding_blocked": {
+      "drop_settlements_passes": 100,
+      "premature_final_with_incomplete_trace_passes": 0
+    },
+    "missing_callback": {
+      "drop_settlements_passes": 100,
+      "premature_final_with_incomplete_trace_passes": 0,
+      "wrong_amount_passes": 0
+    },
+    "partial_settlement": {
+      "drop_settlements_passes": 24,
+      "premature_final_with_incomplete_trace_passes": 0,
+      "wrong_amount_passes": 0
+    },
+    "reordered_webhooks": {
+      "drop_settlements_passes": 22,
+      "premature_final_with_incomplete_trace_passes": 0,
+      "wrong_amount_passes": 0
+    },
+    "swap_in_flight": {
+      "drop_settlements_passes": 100,
+      "premature_final_with_incomplete_trace_passes": 0,
+      "wrong_amount_passes": 0
+    }
+  },
+  "sft20_actual_training": {
+    "batch_size": 1,
+    "epoch": 0.14814814814814814,
+    "global_step": 20,
+    "gradient_accumulation_steps": 4,
+    "last_eval_loss": 0.4095572829246521,
+    "max_effective_examples_consumed": 80,
+    "scope": "teacher_forced_next_token_loss_not_policy_task_validation",
+    "training_rows": 540
+  },
+  "training_validation_split": {
+    "algorithm": "NumPy simulation of HF fixed-seed42 split; actual Halo dataset split not rerun locally",
+    "counts": {
+      "train": {
+        "confirmed_rejection": 88,
+        "funding_blocked": 90,
+        "missing_callback": 92,
+        "partial_settlement": 94,
+        "reordered_webhooks": 89,
+        "swap_in_flight": 87
+      },
+      "validation": {
+        "confirmed_rejection": 12,
+        "funding_blocked": 10,
+        "missing_callback": 8,
+        "partial_settlement": 6,
+        "reordered_webhooks": 11,
+        "swap_in_flight": 13
+      }
+    }
+  }
+}
