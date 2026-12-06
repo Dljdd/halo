@@ -1,0 +1,528 @@
+"""Bounded, sequential loopback evaluation of a pinned base and stock-merged checkpoint."""
+
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import os
+import re
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+from contextlib import contextmanager, suppress
+from dataclasses import asdict
+from pathlib import Path
+from urllib.request import ProxyHandler, Request, build_opener
+
+from competition.ledgerpay.datasets import benchmark_scenarios
+from competition.ledgerpay.hosted import evaluate_model
+from competition.ledgerpay.policy import ChatPolicy, RejectRedirects
+from competition.ledgerpay.protocol import PROTOCOL_VERSION
+from competition.ledgerpay.training_preflight import MODEL, REVISION, check_comparison
+
+SEEDS = (101, 202, 303)
+TRAINED_ALIAS = "ledgerpay-trained"
+PORT = 19001
+URL = f"http://127.0.0.1:{PORT}"
+
+
+class RuntimeDeadline(RuntimeError):
+    pass
+
+
+def _write(path: Path, value: dict) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    temporary.replace(path)
+
+
+def _sha(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(4 * 1024**2), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def evaluation_contract(scenarios) -> dict:
+    """Identify the complete generated fixtures and the canonical scorer/protocol sources."""
+    serialized = json.dumps([asdict(row) for row in scenarios], sort_keys=True, default=sorted)
+    return {
+        "protocol_version": PROTOCOL_VERSION,
+        "scenarios_sha256": hashlib.sha256(serialized.encode()).hexdigest(),
+        **{
+            f"{name}_sha256": _sha(Path(__file__).with_name(f"{name}.py"))
+            for name in ("evaluation", "protocol", "domain", "investigation")
+        },
+    }
+
+
+def verify_frozen_evaluation(path: Path) -> dict:
+    """Reject changes in either generated scenarios, scoring sources, or frozen uploaded files."""
+    manifest = json.loads(path.read_text())
+    if (
+        manifest.get("seeds") != list(SEEDS)
+        or manifest.get("case_count") != 72
+        or manifest.get("cases_per_seed") != 24
+        or manifest.get("protocol_version") != PROTOCOL_VERSION
+        or set(manifest.get("contracts", {})) != {str(seed) for seed in SEEDS}
+        or set(manifest.get("files", {})) != {"frozen_eval_cases.jsonl", "frozen_eval_fixtures.jsonl"}
+    ):
+        raise ValueError("Frozen evaluation must identify all 72 cases across the three fixed seeds")
+    for name, digest in manifest["files"].items():
+        if _sha(path.parent / name) != digest:
+            raise ValueError("Frozen evaluation file hash mismatch")
+    for seed in SEEDS:
+        if evaluation_contract(benchmark_scenarios("eval", seed, 24)) != manifest["contracts"][str(seed)]:
+            raise ValueError("Generated fixtures or scorer sources differ from the frozen evaluation")
+    return manifest
+
+
+def copy_verified_model(source: Path, provenance_path: Path, destination: Path) -> dict:
+    """Copy only inventoried merged weights to local scratch and verify every copied byte."""
+    provenance = json.loads(provenance_path.read_text())
+    plan, merged = provenance.get("plan", {}), provenance.get("merged", {})
+    files = merged.get("files", {})
+    if (
+        provenance.get("status") != "complete"
+        or plan.get("model") != MODEL
+        or plan.get("revision") != REVISION
+        or merged.get("structural_verified") is not True
+        or provenance.get("source_checkpoint", {}).get("passed") is not True
+        or provenance.get("source_checkpoint", {}).get("global_step") != 20
+        or not plan.get("checkpoint_inventory", {}).get("files")
+        or not isinstance(files, dict)
+        or not {"config.json", "model.safetensors.index.json", "tokenizer.json"} <= files.keys()
+        or any(Path(name).name.startswith("adapter_") for name in files)
+        or source.is_symlink()
+        or source.resolve() != source
+        or not source.is_dir()
+        or destination.exists()
+    ):
+        raise ValueError("A complete stock-merged pinned Gemma model and checkpoint provenance are required")
+    actual = set()
+    for item in source.rglob("*"):
+        if item.is_symlink() or not (item.is_file() or item.is_dir()):
+            raise ValueError("Merged model contains a symlink or special file")
+        if item.is_file():
+            actual.add(str(item.relative_to(source)))
+    if actual != set(files):
+        raise ValueError("Merged file tree differs from the export inventory")
+    config = json.loads((source / "config.json").read_text())
+    if config.get("model_type") != "gemma4" or config.get("architectures") != ["Gemma4ForConditionalGeneration"]:
+        raise ValueError("Merged architecture differs from the pinned Gemma model")
+    total = 0
+    for name, record in files.items():
+        relative = Path(name)
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or not isinstance(record, dict)
+            or type(record.get("bytes")) is not int
+            or record["bytes"] <= 0
+            or not re.fullmatch(r"[0-9a-f]{64}", str(record.get("sha256", "")))
+        ):
+            raise ValueError("Invalid merged file inventory entry")
+        total += record["bytes"]
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(destination.parent).free < 2 * total + 10 * 1024**3:
+        raise ValueError("Local scratch needs space for merged weights, the pinned base, and runtime outputs")
+    destination.mkdir()
+    for name, record in files.items():
+        item, target = source / name, destination / name
+        if item.stat().st_size != record["bytes"]:
+            raise ValueError("Merged source size differs from export provenance")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(item, target)
+        if target.stat().st_size != record["bytes"] or _sha(target) != record["sha256"]:
+            raise ValueError("Copied merged weights differ from export provenance")
+    return {
+        "provenance_sha256": _sha(provenance_path),
+        "export_provenance": provenance,
+        "local_model": str(destination),
+        "copied_files": files,
+        "copied_bytes": total,
+    }
+
+
+def server_command(model: str, alias: str) -> list[str]:
+    command = [
+        sys.executable,
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--model",
+        model,
+        "--served-model-name",
+        alias,
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(PORT),
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "8192",
+        "--max-num-seqs",
+        "1",
+        "--max-num-batched-tokens",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--moe-backend",
+        "triton",
+        "--seed",
+        "0",
+        "--generation-config",
+        "vllm",
+        "--default-chat-template-kwargs",
+        '{"enable_thinking":false}',
+        "--disable-log-requests",
+    ]
+    if model == MODEL:
+        command.extend(["--revision", REVISION, "--tokenizer-revision", REVISION])
+    return command
+
+
+def server_environment(scratch: Path) -> dict:
+    environment = {
+        key: value for key, value in os.environ.items() if not re.search(r"(?:TOKEN|SECRET|API_KEY|CREDIT_CODE)", key)
+    }
+    paths = environment.get("PYTHONPATH", "").split(":")
+    if paths[:2] != ["/opt/vllm_patches", "/opt/nccl_compat"]:
+        raise ValueError("Preserve the pinned image PYTHONPATH patches and NCCL compatibility shim")
+    if "/inputs" not in paths:
+        paths.append("/inputs")
+    environment.update(
+        PYTHONPATH=":".join(paths),
+        HF_HOME=str(scratch / "cache"),
+        HF_HUB_CACHE=str(scratch / "cache/hub"),
+        PYTHONDONTWRITEBYTECODE="1",
+    )
+    return environment
+
+
+def _get(path: str) -> dict:
+    with build_opener(ProxyHandler({}), RejectRedirects()).open(Request(URL + path), timeout=5) as response:
+        value = json.load(response)
+    if not isinstance(value, dict):
+        raise ValueError("Serving identity response must be a JSON object")
+    return value
+
+
+def verify_server_identity(models: dict, version: dict, info: dict, alias: str, root: str) -> None:
+    """Check the stock API model root and documented image identity before any evaluation request."""
+    data = models.get("data")
+    identity = info.get("vllm_env", {}).get("VLLM_HALO_PATCHES", "")
+    config = info.get("vllm_config", {})
+    model = config.get("model_config", {})
+    if (
+        version.get("version") != "0.32.0"
+        or not isinstance(identity, str)
+        or not identity.startswith("0.32.0|")
+        or len(identity) <= len("0.32.0|")
+        or not isinstance(data, list)
+        or len(data) != 1
+        or data[0].get("id") != alias
+        or data[0].get("root") != root
+        or data[0].get("parent") is not None
+        or model.get("model") != root
+        or (root == MODEL and model.get("revision") != REVISION)
+        or model.get("dtype") not in ("bfloat16", "torch.bfloat16")
+        or model.get("max_model_len") != 8192
+        or model.get("quantization") is not None
+        or config.get("lora_config")
+        or config.get("kernel_config", {}).get("moe_backend") != "triton"
+    ):
+        raise ValueError("Serving version, image patches, model alias, or model root differs from the launched model")
+
+
+def _port_open() -> bool:
+    with socket.socket() as connection:
+        connection.settimeout(0.2)
+        return connection.connect_ex(("127.0.0.1", PORT)) == 0
+
+
+def stop_process_group(process: subprocess.Popen, grace_seconds: float = 10) -> None:
+    """Terminate the whole owned process group, including workers after the leader exits."""
+    try:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            return
+        deadline = time.monotonic() + grace_seconds
+        while time.monotonic() < deadline:
+            process.poll()
+            try:
+                os.killpg(process.pid, 0)
+            except ProcessLookupError:
+                break
+            time.sleep(0.05)
+    finally:
+        with suppress(ProcessLookupError):
+            os.killpg(process.pid, signal.SIGKILL)
+        process.wait(timeout=max(1, grace_seconds))
+
+
+@contextmanager
+def running_server(model: str, alias: str, output: Path, environment: dict, image_id: str):
+    if _port_open():
+        raise ValueError("Loopback serving port is already occupied")
+    command = server_command(model, alias)
+    identity = {
+        "alias": alias,
+        "model_root": model,
+        "image_id": image_id,
+        "command": command,
+        "vllm_version": importlib.metadata.version("vllm"),
+        "ready": False,
+        "stopped": False,
+    }
+    if identity["vllm_version"] != "0.32.0":
+        raise ValueError("This runtime requires the pinned vLLM 0.32.0 image")
+    phase = "trained" if alias == TRAINED_ALIAS else "base"
+    identity_path = output / f"serving-identity-{phase}.json"
+    process = None
+    with (output / f"server-{phase}.log").open("wb") as log:
+        try:
+            process = subprocess.Popen(
+                command, env=environment, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
+            )
+            identity["pid"] = process.pid
+            _write(identity_path, identity)
+            deadline = time.monotonic() + 600
+            while True:
+                if process.poll() is not None:
+                    raise RuntimeError("Serving process exited before readiness")
+                if time.monotonic() >= deadline:
+                    raise RuntimeDeadline("Serving readiness exceeded 600 seconds")
+                try:
+                    models = _get("/v1/models")
+                except OSError:
+                    time.sleep(1)
+                    continue
+                version, info = _get("/version"), _get("/server_info?config_format=json")
+                identity.update(models=models, server_version=version, server_info=info)
+                verify_server_identity(models, version, info, alias, model)
+                identity["ready"] = True
+                _write(identity_path, identity)
+                break
+            yield identity
+        finally:
+            if process is not None:
+                stop_process_group(process)
+                identity.update(stopped=True, returncode=process.returncode)
+            _write(identity_path, identity)
+            if _port_open():
+                raise RuntimeError("Serving workers retained the loopback port after process-group cleanup")
+
+
+@contextmanager
+def bounded_runtime(seconds: int):
+    if type(seconds) is not int or not 1 <= seconds <= 3300:
+        raise ValueError("Runtime deadline must be between one and 3300 seconds")
+
+    def expired(signum, frame):
+        raise RuntimeDeadline("Global serving evaluation deadline reached")
+
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def verify_regression(path: Path) -> tuple[list[dict], dict]:
+    manifest = json.loads(path.with_name("manifest.json").read_text())
+    if manifest.get("questions_sha256") != _sha(path):
+        raise ValueError("Regression canary differs from its frozen manifest")
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    if len(rows) != 24 or len({row.get("id") for row in rows}) != 24:
+        raise ValueError("Regression canary must contain exactly 24 distinct frozen questions")
+    for row in rows:
+        if (
+            not isinstance(row.get("id"), str)
+            or not row["id"]
+            or not isinstance(row.get("question"), str)
+            or not row["question"]
+            or not isinstance(row.get("choices"), list)
+            or len(row["choices"]) != 4
+            or not all(isinstance(choice, str) and choice for choice in row["choices"])
+            or type(row.get("answer")) is not int
+            or not 0 <= row["answer"] <= 3
+        ):
+            raise ValueError("Malformed regression canary question")
+    return rows, manifest
+
+
+def _verify_trace_models(traces, alias: str) -> None:
+    if any(trace["returned_model"] != alias for trace in traces if trace["error_type"] is None):
+        raise ValueError("A completed model response identified a different serving alias")
+
+
+def evaluate_regression(rows: list[dict], alias: str, seed: int) -> dict:
+    policy = ChatPolicy(URL + "/v1", alias, seed=seed, request_limit=24, max_output_tokens=8)
+    outcomes = []
+    for row in rows:
+        options = "\n".join(f"{letter}. {choice}" for letter, choice in zip("ABCD", row["choices"], strict=True))
+        messages = [
+            {"role": "user", "content": f"{row['question']}\n{options}\nReply with exactly one letter: A, B, C, or D."}
+        ]
+        response, error = None, None
+        try:
+            response = policy.complete(messages, case_id=row["id"])
+        except (ValueError, OSError) as exc:
+            error = type(exc).__name__
+        answer = response.strip() if response is not None else None
+        valid = answer in ("A", "B", "C", "D")
+        outcomes.append(
+            {
+                "id": row["id"],
+                "expected_answer_index": row["answer"],
+                "expected_letter": "ABCD"[row["answer"]],
+                "response": response,
+                "valid_letter": valid,
+                "correct": valid and answer == "ABCD"[row["answer"]],
+                "failure": error if error else (None if valid else "invalid_letter"),
+            }
+        )
+    _verify_trace_models(policy.request_traces, alias)
+    return {
+        "scope": "24_question_MMLU_anatomy_canary_not_full_MMLU",
+        "model": alias,
+        "seed": seed,
+        "case_count": len(rows),
+        "correct_count": sum(row["correct"] for row in outcomes),
+        "accuracy": sum(row["correct"] for row in outcomes) / len(rows),
+        "failure_count": sum(row["failure"] is not None for row in outcomes),
+        "grading": "exact_single_ABCD_letter_after_whitespace_strip; all_failures_in_denominator",
+        "cases": outcomes,
+        "request_traces": list(policy.request_traces),
+        "usage": policy.usage,
+    }
+
+
+def base_inventory(scratch: Path) -> dict:
+    root = scratch / "cache/hub/models--google--gemma-4-26B-A4B-it/snapshots" / REVISION
+    index = json.loads((root / "model.safetensors.index.json").read_text())
+    names = set(index["weight_map"].values()) | {"model.safetensors.index.json", "config.json", "tokenizer.json"}
+    names.update(name for name in ("tokenizer_config.json", "chat_template.jinja") if (root / name).is_file())
+    if any(Path(name).name != name for name in names):
+        raise ValueError("Pinned base index has an unsafe shard name")
+    return {
+        "model": MODEL,
+        "revision": REVISION,
+        "snapshot": str(root),
+        "files": {
+            name: {"bytes": (root / name).stat().st_size, "sha256": _sha(root / name)} for name in sorted(names)
+        },
+    }
+
+
+def run(args) -> dict:
+    output, scratch = args.output, args.scratch_root
+    output.mkdir(parents=True, exist_ok=True)
+    if any(output.iterdir()):
+        raise ValueError("Use a new output directory so partial reports cannot be mistaken for a complete run")
+    status = {
+        "status": "running",
+        "comparison_complete": False,
+        "reports": [],
+        "image_id": args.image_id,
+        "global_deadline_seconds": args.global_deadline_seconds,
+        "base_model": MODEL,
+        "revision": REVISION,
+        "trained_model": TRAINED_ALIAS,
+    }
+    _write(output / "summary.json", status)
+    try:
+        with bounded_runtime(args.global_deadline_seconds):
+            if not re.search(r"@sha256:[0-9a-f]{64}$", args.image_id):
+                raise ValueError("Record the exact digest-pinned serving image")
+            if scratch.exists():
+                raise ValueError("Use a fresh local scratch directory")
+            scratch.mkdir(parents=True)
+            status["frozen_manifest_sha256"] = _sha(args.frozen_eval_manifest)
+            status["frozen_evaluation"] = verify_frozen_evaluation(args.frozen_eval_manifest)
+            regression = verify_regression(args.regression_jsonl) if args.regression_jsonl else None
+            if regression:
+                status["regression_manifest"] = regression[1]
+            status["merged_model"] = copy_verified_model(args.merged_model, args.merge_provenance, scratch / "merged")
+            os.environ["NO_PROXY"] = "127.0.0.1,localhost,::1"
+            os.environ["no_proxy"] = os.environ["NO_PROXY"]
+            environment = server_environment(scratch)
+            paths = {"base": [], "trained": []}
+            for phase, model, alias in (("base", MODEL, MODEL), ("trained", str(scratch / "merged"), TRAINED_ALIAS)):
+                status["phase"] = phase
+                _write(output / "summary.json", status)
+                with running_server(model, alias, output, environment, args.image_id):
+                    if phase == "base":
+                        _write(output / "base-model-inventory.json", base_inventory(scratch))
+                    for seed in SEEDS:
+                        policy = ChatPolicy(URL + "/v1", alias, seed=seed, request_limit=72, max_output_tokens=768)
+                        try:
+                            report = evaluate_model(benchmark_scenarios("eval", seed, 24), policy)
+                        except BaseException:
+                            _write(
+                                output / f"{phase}-seed{seed}-interrupted.json",
+                                {
+                                    "status": "interrupted",
+                                    "planned_case_count": 24,
+                                    "request_traces": list(policy.request_traces),
+                                    "usage": policy.usage,
+                                },
+                            )
+                            raise
+                        report.update(seed=seed, split="eval")
+                        path = output / f"{phase}-seed{seed}.json"
+                        _write(path, report)
+                        _verify_trace_models(report["request_traces"], alias)
+                        if report["evaluation_contract"] != status["frozen_evaluation"]["contracts"][str(seed)]:
+                            raise ValueError("Evaluation report no longer matches the frozen contract")
+                        paths[phase].append(path)
+                        status["reports"].append(path.name)
+                        _write(output / "summary.json", status)
+                    if regression:
+                        canaries = []
+                        for seed in SEEDS:
+                            canaries.append(evaluate_regression(regression[0], alias, seed))
+                            _write(
+                                output / f"{phase}-regression.json",
+                                {
+                                    "scope": "24_unique_question_canary_repeated_at_three_seeds_not_full_MMLU",
+                                    "unique_question_count": 24,
+                                    "planned_episode_count": 72,
+                                    "complete": len(canaries) == 3,
+                                    "seeds": canaries,
+                                    "episode_count": sum(row["case_count"] for row in canaries),
+                                    "correct_count": sum(row["correct_count"] for row in canaries),
+                                    "failure_count": sum(row["failure_count"] for row in canaries),
+                                },
+                            )
+            comparison = check_comparison(paths["base"], paths["trained"], MODEL, TRAINED_ALIAS)
+            _write(output / "comparison.json", comparison)
+            status.update(status="complete", comparison_complete=True, comparison=comparison)
+    except BaseException as exc:
+        status.update(status="failed", failure={"type": type(exc).__name__, "message": str(exc)[:1000]})
+        _write(output / "summary.json", status)
+        raise
+    _write(output / "summary.json", status)
+    return status
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("merged-model", "merge-provenance", "frozen-eval-manifest", "output", "scratch-root"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--regression-jsonl", type=Path)
+    parser.add_argument("--image-id", required=True)
+    parser.add_argument("--global-deadline-seconds", type=int, default=3300)
+    run(parser.parse_args())
+
+
+if __name__ == "__main__":
+    main()
