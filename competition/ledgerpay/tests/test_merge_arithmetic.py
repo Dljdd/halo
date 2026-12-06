@@ -1,6 +1,9 @@
-"""Offline structural audit tests; real torch arithmetic is not exercised here."""
+"""Structural guards and real bounded safetensors hashing; no model weights or forwards."""
 
+import hashlib
 import json
+import math
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -188,6 +191,76 @@ class StructuralTests(unittest.TestCase):
             (root / "model.safetensors").touch()
             with self.assertRaisesRegex(ValueError, "Shard files differ"):
                 audit.index(root)
+
+
+@unittest.skipIf(audit.torch is None or audit.safe_open is None, "Requires real torch and safetensors")
+class ChunkedTensorTests(unittest.TestCase):
+    def check_payload(self, value, budget):
+        from safetensors.torch import save_file  # noqa: PLC0415 - optional real CPU dependency.
+
+        class TrackedSlice:
+            def __init__(self, view):
+                self.view = view
+
+            def get_shape(self):
+                return self.view.get_shape()
+
+            def get_dtype(self):
+                return self.view.get_dtype()
+
+            def __getitem__(self, selection):
+                chunk = self.view[selection]
+                chunks.append(chunk.numel() * chunk.element_size())
+                return chunk
+
+        class TrackedReader:
+            def get_slice(self, key):
+                return TrackedSlice(reader.get_slice(key))
+
+            def get_tensor(self, key):
+                if value.ndim:
+                    raise AssertionError("A nonscalar tensor must never be loaded whole")
+                return reader.get_tensor(key)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic.safetensors"
+            save_file({"x": value}, path)
+            expected = hashlib.sha256()
+            with path.open("rb") as stream:
+                header_size = struct.unpack("<Q", stream.read(8))[0]
+                stream.seek(8 + header_size)
+                for raw in iter(lambda: stream.read(1024**2), b""):
+                    expected.update(raw)
+            chunks = []
+            with audit.safe_open(str(path), framework="pt", device="cpu") as reader:
+                actual, elements = audit.raw_digest(TrackedReader(), "x", budget)
+            self.assertEqual(actual, expected.hexdigest())
+            self.assertEqual(elements, value.numel())
+            self.assertTrue(all(0 < size <= budget for size in chunks))
+            if value.ndim:
+                self.assertEqual(sum(chunks), value.numel() * value.element_size())
+            return actual, chunks
+
+    def test_large_3d_row_is_split_within_16mib_and_preserves_every_byte(self):
+        torch = audit.torch
+        shape = (2, 8193, 1152)
+        value = torch.arange(math.prod(shape), dtype=torch.float32).remainder_(251).to(torch.bfloat16).reshape(shape)
+        budget = 16 * 1024**2
+        self.assertGreater(value[0].numel() * value.element_size(), budget)
+        digest, chunks = self.check_payload(value, budget)
+        self.assertGreater(len(chunks), shape[0])
+        value.view(torch.int16)[1, -1, -1].bitwise_xor_(1)
+        changed, _ = self.check_payload(value, budget)
+        self.assertNotEqual(changed, digest)
+
+    def test_deeper_axis_partial_blocks_scalar_empty_and_nonfinite_bits(self):
+        torch = audit.torch
+        for shape in ((2, 3, 4101), (3, 17), (19,), (), (2, 0, 3)):
+            value = torch.arange(math.prod(shape), dtype=torch.float32).reshape(shape)
+            with self.subTest(shape=shape):
+                self.check_payload(value, 64)
+        special = torch.tensor([float("nan"), -0.0, 0.0, float("inf")], dtype=torch.float32)
+        self.check_payload(special, 4)
 
 
 if __name__ == "__main__":

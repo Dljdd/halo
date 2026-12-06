@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata
 import importlib.util
 import inspect
+import itertools
 import json
 import math
 import re
@@ -229,24 +230,37 @@ def verify_alias_scope(config, weights, pairs):
 
 
 def raw_digest(reader, key, chunk_bytes):
+    """Hash bounded contiguous blocks in stored row-major order, splitting wide rows as needed."""
     view = reader.get_slice(key)
     shape = tuple(view.get_shape())
     digest = hashlib.sha256()
+    if view.get_dtype() not in DTYPE_BYTES:
+        raise ValueError("Unsupported stored dtype in bounded byte audit: " + key)
+    item_bytes = DTYPE_BYTES[view.get_dtype()]
+    if type(chunk_bytes) is not int or chunk_bytes < item_bytes:
+        raise ValueError("Chunk budget must fit at least one stored element")
     if not shape:
         value = reader.get_tensor(key)
         digest.update(memoryview(value.reshape(1).view(torch.uint8).numpy()))
         return digest.hexdigest(), 1
-    if view.get_dtype() not in DTYPE_BYTES:
-        raise ValueError("Unsupported stored dtype in bounded byte audit: " + key)
-    row_bytes = math.prod(shape[1:]) * DTYPE_BYTES[view.get_dtype()]
-    if row_bytes > chunk_bytes:
-        raise ValueError("One row exceeds the explicit chunk budget: " + key)
-    rows = max(1, chunk_bytes // row_bytes)
-    for start in range(0, shape[0], rows):
-        value = view[start : min(start + rows, shape[0])]
-        digest.update(memoryview(value.contiguous().view(torch.uint8).numpy()))
-        del value
-    return digest.hexdigest(), math.prod(shape)
+    elements = math.prod(shape)
+    if elements == 0:
+        return digest.hexdigest(), 0
+    axis = 0
+    suffix_bytes = math.prod(shape[1:]) * item_bytes
+    while suffix_bytes > chunk_bytes:
+        axis += 1
+        suffix_bytes //= shape[axis]
+    block_rows = chunk_bytes // suffix_bytes
+    trailing = (slice(None),) * (len(shape) - axis - 1)
+    for prefix in itertools.product(*(range(size) for size in shape[:axis])):
+        leading = tuple(slice(index, index + 1) for index in prefix)
+        for start in range(0, shape[axis], block_rows):
+            selection = leading + (slice(start, min(start + block_rows, shape[axis])),) + trailing
+            value = view[selection]
+            digest.update(memoryview(value.contiguous().view(torch.uint8).numpy()))
+            del value
+    return digest.hexdigest(), elements
 
 
 def available_ram():
