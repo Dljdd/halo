@@ -378,7 +378,7 @@ def build_aligned_training_validator():
 
 
 def verify_required_arithmetic(provenance: dict) -> dict | None:
-    """Validate the strong arithmetic flag and embedded report; no files or model tensors are loaded."""
+    """Validate the source pin and required report without loading model tensors."""
     plan = provenance.get("plan", {})
     required = plan.get("arithmetic_audit")
     if required is None:
