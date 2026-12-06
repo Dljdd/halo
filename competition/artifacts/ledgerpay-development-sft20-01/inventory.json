@@ -1,0 +1,68 @@
+{
+  "files": {
+    "account-snapshot.json": {
+      "bytes": 746,
+      "sha256": "07dbdd52881822719b318c66ef1c961ef04a5c4861a4f0cb07d1e53514bb2470"
+    },
+    "base-model-inventory.json": {
+      "bytes": 1320,
+      "sha256": "980f7d5ebd579b12e4784beee44e6149ed33d2edf1e7f2b7775eccdfee39e7ce"
+    },
+    "base-seed61001.json": {
+      "bytes": 644974,
+      "sha256": "435eb639f3cb625eef83a52f37a10dcdfc857d838dad99a1eb5546262605d645"
+    },
+    "client-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "client-stdout.txt": {
+      "bytes": 18242,
+      "sha256": "902b0f699e32884ae7770bba57ba11b945613c36abeeb75fd871ea67d647d991"
+    },
+    "comparison.json": {
+      "bytes": 300,
+      "sha256": "af4846fdc221c084aef8f21fa1293108cb75f46b9403e9c820db66081cea48cf"
+    },
+    "frozen-inputs.tar.gz": {
+      "bytes": 51802,
+      "sha256": "660afb8714379cf9662f52a038c07a9de0947ae4f0cc033a4207c1f54f9a9bc2"
+    },
+    "modal-provenance.json": {
+      "bytes": 11717,
+      "sha256": "27cddb0e158bfc3d82d54972d50f26bf833ca87a7e740ff9b48552debb60d0ed"
+    },
+    "review.json": {
+      "bytes": 4948,
+      "sha256": "43f436d79859dad33bce1cec668e5c95db2c003eea724907d1046cf878f83c3a"
+    },
+    "reviewed-plan.json": {
+      "bytes": 10406,
+      "sha256": "49f3148b1b472dc22101c305c091f65e288f028ce866967cd24c79f7006d5ed3"
+    },
+    "server-base.log.gz": {
+      "bytes": 8274,
+      "sha256": "0a9bba15a5eb2b8683b8b5f1a846c3d1b606d9ce5f1456559b4dbfb39d26ed67"
+    },
+    "server-trained.log.gz": {
+      "bytes": 8045,
+      "sha256": "ff7dd18e6b97ef79097e1c1711fc8258bb5979eaf97af9b82bb5a68468200389"
+    },
+    "serving-identity-base.json": {
+      "bytes": 38959,
+      "sha256": "e6a4a4c64f052f2089f5b715cce183159ce5e4b2d5c54d0f462a49c3dd4bc878"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 39009,
+      "sha256": "80689be705c85ae7aa52dc9a365721f13574b9613bfc614283e74ecb1bd01ee3"
+    },
+    "summary.json": {
+      "bytes": 17274,
+      "sha256": "645f88cfe5c50a9d2709a7c3b3e193a714d231e60a67de1a76f5fffe8f89808f"
+    },
+    "trained-seed61001.json": {
+      "bytes": 486005,
+      "sha256": "14b85c3d4caaaadacdbc0518527a0ae324754c8839fdfe358663cf0bf07509d5"
+    }
+  }
+}

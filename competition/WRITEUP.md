@@ -139,6 +139,14 @@ test frozen before training. A training-data audit found narrow action/flow cove
 difference between teacher and production generation prefixes. These motivate new experiments;
 they do not establish the cause of the regression. The original negative result remains recorded.
 
+A separate training-family diagnostic at seed 61001 scored 11/36 for the base and 20/36
+for the same trained checkpoint. Both raw reports replay exactly through the unchanged scorer.
+This single development pair is not a final result and does not establish generalization.
+Its [reports and review](artifacts/ledgerpay-development-sft20-01/review.json) remain separate.
+An untouched 72-case compositional benchmark was frozen before revised training; its
+[freeze and independent review](artifacts/ledgerpay-compositional-v1/freeze-manifest.json)
+contain no model scores.
+
 ## Reproduction
 
 From the repository root, in the appropriate Python or Halo container:

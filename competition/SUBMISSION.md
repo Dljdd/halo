@@ -35,6 +35,8 @@ evidence is in `competition/artifacts/ledgerpay-sft20`,
 A separate fresh-base two-step offline GRPO/resume smoke used the stored canonical-plus-White-Circle
 rewards, with positive finite gradients. Its evidence is in `competition/artifacts/ledgerpay-modal-rl-smoke-01`;
 it is not the primary SFT candidate or a measured quality gain. The manifest records the SFT regression.
+A separate training-family diagnostic improved from 11/36 to 20/36; it is not a final score.
+The replacement compositional test was frozen before revised training and remains unscored.
 
 ## How to reproduce
 
