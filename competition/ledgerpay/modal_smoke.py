@@ -377,9 +377,10 @@ def build_recovery_writer():
         target = destination.with_name(destination.name + "-recovery-artifacts")
         if target.exists():
             raise ValueError("Recovery destination exists")
-        copied = False
+        copied = created_target = False
         try:
             target.mkdir(parents=True)
+            created_target = True
             shutil.copytree(release, target, dirs_exist_ok=True)
             (target / "modal-plan.json").write_text(plan_json)
             for relative, details in actual.items():
@@ -393,7 +394,7 @@ def build_recovery_writer():
             copied = True
             volume.commit()
         except Exception:
-            if not copied and target.is_dir() and not target.is_symlink():
+            if created_target and not copied and target.is_dir() and not target.is_symlink():
                 shutil.rmtree(target)
                 volume.commit()
             raise
