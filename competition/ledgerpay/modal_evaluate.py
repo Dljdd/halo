@@ -357,6 +357,15 @@ def evaluation_plan(
         plan.update(benchmark=benchmark)
     if purpose == DEVELOPMENT_PURPOSE:
         plan.update(purpose=purpose, not_valid_final_score=True)
+    if billing and billing["schema"] == 2:
+        from competition.ledgerpay.modal_billing import (
+            SCOPE as MIXED_BILLING_SCOPE,  # noqa: PLC0415 -- optional client-side schema2 provenance
+        )
+
+        plan["billing_verification_scope"] = MIXED_BILLING_SCOPE
+        plan["billing_provenance_source_sha256"] = hashlib.sha256(
+            Path(__file__).with_name("modal_billing.py").read_bytes()
+        ).hexdigest()
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 
@@ -393,16 +402,33 @@ def build_provenance_verifier():
     return verify
 
 
-def build_failed_report_writer():
+def build_failed_report_writer(
+    purpose: str = "final_evaluation", candidate_method: str = "sft-aligned", benchmark: str = COMPOSITIONAL_BENCHMARK
+):
     """Preserve complete bounded final JSON artifacts without applying log-tail truncation."""
+    development = purpose == DEVELOPMENT_PURPOSE and benchmark == LEGACY_BENCHMARK
+    final = purpose == "final_evaluation" and benchmark == COMPOSITIONAL_BENCHMARK
+    if candidate_method != "sft-aligned" or not (development or final):
+        raise ValueError(
+            "Full raw retention requires explicit aligned TRAIN development or compositional final purpose"
+        )
+    seeds = (61001,) if development else (71001, 71002, 71003)
     names = frozenset(
         [
             f"{phase}-seed{seed}{suffix}.json"
             for phase in ("base", "trained")
-            for seed in (71001, 71002, 71003)
+            for seed in seeds
             for suffix in ("", "-interrupted")
         ]
-        + [f"{phase}-{name}.json" for phase in ("base", "trained") for name in ("regression",)]
+        + (
+            [
+                f"{phase}-{name}.json"
+                for phase in ("base", "trained")
+                for name in ("regression", "regression-interrupted")
+            ]
+            if final
+            else []
+        )
         + [
             "serving-identity-base.json",
             "serving-identity-trained.json",
@@ -430,6 +456,10 @@ def build_failed_report_writer():
                 used += item.stat().st_size
         inventory = {
             "status": "incomplete",
+            "purpose": purpose,
+            "candidate_method": candidate_method,
+            "benchmark": benchmark,
+            "not_valid_final_score": development,
             "comparison_complete": False,
             "automatic_retry": False,
             "file_cap_bytes": 10_000_000,
@@ -491,7 +521,11 @@ def make_evaluation_worker(
         )
     )
     verify_provenance = build_provenance_verifier()
-    persist_reports = build_failed_report_writer()
+    raw_retention = candidate_method == "sft-aligned" and (
+        (purpose == DEVELOPMENT_PURPOSE and benchmark == LEGACY_BENCHMARK)
+        or (purpose == "final_evaluation" and benchmark == COMPOSITIONAL_BENCHMARK)
+    )
+    persist_reports = build_failed_report_writer(purpose, candidate_method, benchmark) if raw_retention else None
 
     def worker(plan: dict) -> dict:
         if plan.get("candidate_method", "sft") != candidate_method:
@@ -626,7 +660,7 @@ def make_evaluation_worker(
                 if created:
                     shutil.rmtree(destination)
                 persist_failure(run, destination, volume, exc)
-                if benchmark == COMPOSITIONAL_BENCHMARK and (run / "reports").is_dir():
+                if persist_reports is not None and (run / "reports").is_dir():
                     persist_reports(run, destination, volume, plan["max_durable_artifact_bytes"])
             except Exception as diagnostic_error:
                 sys.stderr.write(f"Evaluation diagnostics unavailable: {type(diagnostic_error).__name__}\n")

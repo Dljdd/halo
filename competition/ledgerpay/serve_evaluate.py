@@ -12,6 +12,7 @@ import socket
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from contextlib import contextmanager, suppress
 from dataclasses import asdict
 from pathlib import Path
@@ -750,49 +751,102 @@ def evaluate_regression(
     base_url: str | None = None,
     api_key_env: str = "",
     verify_alias: bool = True,
+    on_interrupted: Callable[[dict], None] | None = None,
 ) -> dict:
     policy = ChatPolicy(
         base_url or URL + "/v1", alias, api_key_env=api_key_env, seed=seed, request_limit=24, max_output_tokens=8
     )
     outcomes = []
-    for row in rows:
-        options = "\n".join(f"{letter}. {choice}" for letter, choice in zip("ABCD", row["choices"], strict=True))
-        messages = [
-            {"role": "user", "content": f"{row['question']}\n{options}\nReply with exactly one letter: A, B, C, or D."}
-        ]
-        response, error = None, None
-        try:
-            response = policy.complete(messages, case_id=row["id"])
-        except (ValueError, OSError) as exc:
-            error = type(exc).__name__
-        answer = response.strip() if response is not None else None
-        valid = answer in ("A", "B", "C", "D")
-        outcomes.append(
+
+    def snapshot() -> dict:
+        return {
+            "scope": "24_question_MMLU_anatomy_canary_not_full_MMLU",
+            "model": alias,
+            "seed": seed,
+            "case_count": len(rows),
+            "correct_count": sum(row["correct"] for row in outcomes),
+            "accuracy": sum(row["correct"] for row in outcomes) / len(rows),
+            "failure_count": sum(row["failure"] is not None for row in outcomes),
+            "grading": "exact_single_ABCD_letter_after_whitespace_strip; all_failures_in_denominator",
+            "cases": outcomes,
+            "request_traces": list(policy.request_traces),
+            "usage": policy.usage,
+        }
+
+    try:
+        for row in rows:
+            options = "\n".join(f"{letter}. {choice}" for letter, choice in zip("ABCD", row["choices"], strict=True))
+            messages = [
+                {
+                    "role": "user",
+                    "content": f"{row['question']}\n{options}\nReply with exactly one letter: A, B, C, or D.",
+                }
+            ]
+            response, error = None, None
+            try:
+                response = policy.complete(messages, case_id=row["id"])
+            except (ValueError, OSError) as exc:
+                error = type(exc).__name__
+            answer = response.strip() if response is not None else None
+            valid = answer in ("A", "B", "C", "D")
+            outcomes.append(
+                {
+                    "id": row["id"],
+                    "expected_answer_index": row["answer"],
+                    "expected_letter": "ABCD"[row["answer"]],
+                    "response": response,
+                    "valid_letter": valid,
+                    "correct": valid and answer == "ABCD"[row["answer"]],
+                    "failure": error if error else (None if valid else "invalid_letter"),
+                }
+            )
+        if verify_alias:
+            _verify_trace_models(policy.request_traces, alias)
+        return snapshot()
+    except BaseException as exc:
+        if on_interrupted is not None:
+            partial = snapshot()
+            partial.update(
+                status="interrupted",
+                complete=False,
+                planned_case_count=len(rows),
+                case_count=len(outcomes),
+                completed_case_count=len(outcomes),
+                unscored_case_count=len(rows) - len(outcomes),
+                accuracy=None,
+                interruption={"type": type(exc).__name__},
+            )
+            on_interrupted(partial)
+        raise
+
+
+def interrupted_canary_writer(path: Path, completed_seeds: list[dict]) -> Callable[[dict], None]:
+    """Keep prior completed seeds and exact current outcomes/traces without claiming a final score."""
+
+    def write(partial: dict) -> None:
+        seeds = [*completed_seeds, partial]
+        planned = partial["planned_case_count"] * 3
+        measured = sum(row["case_count"] for row in seeds)
+        _write(
+            path,
             {
-                "id": row["id"],
-                "expected_answer_index": row["answer"],
-                "expected_letter": "ABCD"[row["answer"]],
-                "response": response,
-                "valid_letter": valid,
-                "correct": valid and answer == "ABCD"[row["answer"]],
-                "failure": error if error else (None if valid else "invalid_letter"),
-            }
+                "scope": "24_unique_question_canary_repeated_at_three_seeds_not_full_MMLU",
+                "status": "interrupted",
+                "complete": False,
+                "unique_question_count": partial["planned_case_count"],
+                "planned_episode_count": planned,
+                "completed_seed_count": len(completed_seeds),
+                "interrupted_seed": partial["seed"],
+                "seeds": seeds,
+                "episode_count": measured,
+                "unscored_episode_count": planned - measured,
+                "correct_count": sum(row["correct_count"] for row in seeds),
+                "failure_count": sum(row["failure_count"] for row in seeds),
+                "accuracy": None,
+            },
         )
-    if verify_alias:
-        _verify_trace_models(policy.request_traces, alias)
-    return {
-        "scope": "24_question_MMLU_anatomy_canary_not_full_MMLU",
-        "model": alias,
-        "seed": seed,
-        "case_count": len(rows),
-        "correct_count": sum(row["correct"] for row in outcomes),
-        "accuracy": sum(row["correct"] for row in outcomes) / len(rows),
-        "failure_count": sum(row["failure"] is not None for row in outcomes),
-        "grading": "exact_single_ABCD_letter_after_whitespace_strip; all_failures_in_denominator",
-        "cases": outcomes,
-        "request_traces": list(policy.request_traces),
-        "usage": policy.usage,
-    }
+
+    return write
 
 
 def base_inventory(scratch: Path) -> dict:
@@ -930,7 +984,19 @@ def run(args) -> dict:
                         for seed in COMPOSITIONAL_SEEDS if compositional else SEEDS:
                             canaries.append(
                                 evaluate_regression(
-                                    regression[0], alias, seed, **({"verify_alias": False} if compositional else {})
+                                    regression[0],
+                                    alias,
+                                    seed,
+                                    **(
+                                        {
+                                            "verify_alias": False,
+                                            "on_interrupted": interrupted_canary_writer(
+                                                output / f"{phase}-regression-interrupted.json", canaries
+                                            ),
+                                        }
+                                        if compositional
+                                        else {}
+                                    ),
                                 )
                             )
                             _write(
@@ -1074,6 +1140,9 @@ def score_single(args) -> dict:
                         base_url=args.base_url,
                         api_key_env=args.api_key_env,
                         verify_alias=False,
+                        on_interrupted=interrupted_canary_writer(
+                            args.output / "model-regression-interrupted.json", canaries
+                        ),
                     )
                 )
                 _write(
