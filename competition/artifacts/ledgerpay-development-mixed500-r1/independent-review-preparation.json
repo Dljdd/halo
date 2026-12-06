@@ -1,0 +1,15 @@
+{
+  "arithmetic_tensor_count": 1013,
+  "bundle_inventory_sha256": "3fe92c58a8426542d7d2f9d0e8d1fe7873d1feb0227a29d9ecf9de4d7905a0ea",
+  "final_or_canary_data_read": false,
+  "model_calls": 0,
+  "network_requests": 0,
+  "new_dev_reports_read": false,
+  "plan_sha256": "54a4e463b1ece9feacd9511cebab1514857ef59f51d5798b8e7fada0ac5ec2d7",
+  "review_script_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee",
+  "rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "schema": 1,
+  "status": "review_script_preparation_passed_no_reports_read",
+  "step": 500,
+  "training_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f"
+}

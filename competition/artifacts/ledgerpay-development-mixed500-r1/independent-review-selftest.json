@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "base": {
+      "case_count": 36,
+      "eight_keys_exact": true,
+      "request_count": 108,
+      "request_limit": 108
+    },
+    "trained": {
+      "case_count": 36,
+      "eight_keys_exact": true,
+      "request_count": 108,
+      "request_limit": 108
+    }
+  },
+  "final_or_canary_data_read": false,
+  "model_calls": 0,
+  "network_requests": 0,
+  "new_mixed_dev_reports_read": false,
+  "review_script_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee",
+  "schema": 1,
+  "status": "historical_raw_replay_passed"
+}

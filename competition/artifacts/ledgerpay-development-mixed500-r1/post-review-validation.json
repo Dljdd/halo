@@ -1,0 +1,44 @@
+{
+  "all_raw_reports_and_submetrics_retained": true,
+  "bundle_inventory_sha256": "3fe92c58a8426542d7d2f9d0e8d1fe7873d1feb0227a29d9ecf9de4d7905a0ea",
+  "canonical_grades_changed": false,
+  "competition_eligibility_established": false,
+  "data_or_models_changed": false,
+  "final_or_canary_data_read": false,
+  "final_score_executed_by_this_review": false,
+  "generalization_established": false,
+  "limitations": [
+    "Known TRAIN-family DEV36 only; blind final remains unrun by this review.",
+    "Base unsupported-certainty count differs10 versus9 across the two measured jobs; each candidate uses its own same-job base."
+  ],
+  "model_and_source_checks": "Passed for each actual paired job;100failsfinancialqualification8<9,500passesallprospectiveguards.",
+  "network_calls": 0,
+  "new_model_calls": 0,
+  "raw_replay_keys_exact_per_pair": 8,
+  "review_source_sha256": "f373bc2a644b2629d4ec2c9facff8629ae477305e45c61953190a454a5154dee",
+  "reviews": {
+    "100": {
+      "file": "/tmp/ledgerpay-mixed-dev-independent-review/mixed100-independent-review.json",
+      "sha256": "275d3719c721a3bb85ad379580741799b1310d5b5f3a2a24c2fe99081bda9685"
+    },
+    "500": {
+      "file": "/tmp/ledgerpay-mixed-dev-independent-review/mixed500-independent-review.json",
+      "sha256": "adabaa12474855110a1cb555f74c9d77371484d704c2139f46d37f8caa1aa61c"
+    }
+  },
+  "rule_sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a",
+  "schema": 1,
+  "secret_scan": {
+    "available_values": 6,
+    "files": 32,
+    "matches": 0
+  },
+  "selection": {
+    "file": "/tmp/ledgerpay-mixed-dev-independent-review/selection.json",
+    "selected_candidate": "ledgerpay-gemma-mixed-500",
+    "sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+  },
+  "selector_source_sha256": "8c0c6f952115a384866b7257cdf1485355c35f14096fef64fa955bf930094b41",
+  "status": "both_actual_dev_pairs_independently_verified_and_frozen_selector_applied_once",
+  "training_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f"
+}
