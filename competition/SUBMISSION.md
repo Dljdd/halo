@@ -38,6 +38,7 @@ rewards, with positive finite gradients. Its evidence is in `competition/artifac
 it is not the primary SFT candidate or a measured quality gain. The manifest records the SFT regression.
 A separate training-family diagnostic improved from 11/36 to 20/36; it is not a final score.
 The replacement compositional test was frozen before revised training and remains unscored.
+The replacement candidate has completed training and resume; task scoring remains pending.
 
 ## How to reproduce
 
