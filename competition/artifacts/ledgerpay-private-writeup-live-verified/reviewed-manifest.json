@@ -1,0 +1,63 @@
+{
+  "anonymous_download_verified": false,
+  "archive_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+  "authoritative_primary_review_repository_path": "competition/artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json",
+  "awaiting_root_review": false,
+  "billed_usd": "0",
+  "billing_snapshot_utc": "2026-12-06T18:04:43.817969+00:00",
+  "billing_validation_sha256": "26be51e81faa062829b96b2bd7ca7447f18ecbcdd3421c373b8bfe1b3efac2d4",
+  "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+  "clean_reproduction_artifact_directory": "competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1",
+  "clean_reproduction_receipt_path": "/tmp/ledgerpay-clean-reproduction-independent-review/independent-review.json",
+  "clean_reproduction_receipt_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "code_repository_url": "https://github.com/Dljdd/halo-private/blob/work",
+  "create_repository_allowed": false,
+  "evaluation_private_update_receipt_sha256": "e62e78a6dc0774dd439ee9d89409b96fa9928147f30b0e9ebea324dca6de5aed",
+  "evaluation_repository": "dylowisp/ledgerpay-halo-evaluation",
+  "evaluation_revision": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794",
+  "files": {
+    "README.md": {
+      "bytes": 752,
+      "sha256": "94c6cc6c12564854213809abe074ced8e23b7471484b672f5b044e62ff6cb48d"
+    },
+    "index.html": {
+      "bytes": 29899,
+      "sha256": "d0c7ed4ae126432678dfb2cee545a635b98bbce4b6ef60c1d406f1d1fbc7c8e9"
+    }
+  },
+  "final_review_receipt_path": "/tmp/ledgerpay-final-independent-review/independent-review.json",
+  "final_review_receipt_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "hardware_requests_allowed": false,
+  "live_clean_reproduction_status": "reviewed_complete",
+  "metered_cumulative_account_usage_usd": "24.99277120",
+  "model_scorer_or_gold_changed": false,
+  "per_job_finalized_cost_known": false,
+  "preparation_script_sha256": "a761807fb101b3a8048205c65a821fa59e652f580e8fa7609f64c42a8f6d617b",
+  "primary_status": "reviewed_final_result",
+  "prior_preparation_manifest_sha256": "7369216796e8b9fff94336499a52c42a088f46e662dacb8444117f8e9b86bde7",
+  "prior_revision_reconciliation": {
+    "actual_preexisting_revision": "dfd7127ffc94504a289c0c74cc568aadaf3eb604",
+    "explanation": "A recorded earlier private negative-result writeup update advanced the Space; read-only verification checked all four current files and free static configuration. The stale guard stopped before a write.",
+    "old_revision": "3c26b83459bfd38d7de7be85eb8de971240ffc40",
+    "read_only_verification_receipt_sha256": "b6de12a91f66488d18ed72e247fdb7f1d59cbba36533f1874bae8eafe90ea2d0",
+    "stage_source_and_html_changed": false
+  },
+  "prior_space_revision": "dfd7127ffc94504a289c0c74cc568aadaf3eb604",
+  "prior_upload_receipt_sha256": "b6de12a91f66488d18ed72e247fdb7f1d59cbba36533f1874bae8eafe90ea2d0",
+  "public_action_or_api_calls_performed": false,
+  "purpose": "root_reviewed_update_of_existing_private_static_space_only",
+  "renderer_sha256": "98c3f9eef5d15902950d4513c067ca785b92303b8c2f8250b2ee0ac0635df86a",
+  "repository": "dylowisp/ledgerpay-halo-writeup",
+  "required_private": true,
+  "schema": 1,
+  "sdk": "static",
+  "selected_evaluated_weights_revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+  "selected_model_card_only_revision": "773e9bdb7b6a1dbd7e173ef294774086672a600f",
+  "selected_model_card_private_update_receipt_sha256": "69d3e6d130266cdf61350434c237b2c457fb7239646acbc4a7489d33b67bfb69",
+  "source_path": "/workspace/halo-private/competition/WRITEUP.md",
+  "source_sha256": "5634671b209884d32ec827fd18eb4cf4c1c97b16fcab113fc85998b099675536",
+  "updater_path": "/tmp/ledgerpay-update-existing-private-writeup-final.py",
+  "updater_sha256": "92cfa569c2c4a0657d950292eececdaf91d667bbc526307df532cea0a06ed373",
+  "upload_ready": true,
+  "volume_charge_usd": "0"
+}

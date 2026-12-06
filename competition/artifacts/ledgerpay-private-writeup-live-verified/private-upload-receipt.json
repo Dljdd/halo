@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-12-06T18:31:39.461641+00:00",
+  "clean_reproduction_receipt_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "created_repository": false,
+  "final_review_receipt_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "hardware_requested": false,
+  "manifest_sha256": "e58b66254afa2321081cc2a301d0d414c1ecfb817747f65451a3deba317d0e54",
+  "private": true,
+  "public_publication": false,
+  "purpose": "existing_private_static_writeup_update_not_publication",
+  "remote_file_sha256": {
+    ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "README.md": "94c6cc6c12564854213809abe074ced8e23b7471484b672f5b044e62ff6cb48d",
+    "index.html": "d0c7ed4ae126432678dfb2cee545a635b98bbce4b6ef60c1d406f1d1fbc7c8e9",
+    "style.css": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+  },
+  "repo_type": "space",
+  "repository": "dylowisp/ledgerpay-halo-writeup",
+  "revision": "4905256283bebdbfc130d97690fd5dafd9584e0e",
+  "revision_before": "dfd7127ffc94504a289c0c74cc568aadaf3eb604",
+  "schema": 1,
+  "sdk": "static",
+  "secrets_added": false,
+  "source_sha256": "5634671b209884d32ec827fd18eb4cf4c1c97b16fcab113fc85998b099675536"
+}

@@ -1,0 +1,11 @@
+{
+  "actual_prior_revision": "dfd7127ffc94504a289c0c74cc568aadaf3eb604",
+  "attempted_prior_revision": "3c26b83459bfd38d7de7be85eb8de971240ffc40",
+  "exception_type": "ValueError",
+  "prior_upload_evidence": "competition/artifacts/ledgerpay-evaluation20-r4/integrity/private-negative-cards-upload.json",
+  "public_actions": false,
+  "schema": 1,
+  "source_stage_changed": false,
+  "status": "stopped_before_remote_write_by_expected_revision_guard",
+  "upload_receipt_created": false
+}

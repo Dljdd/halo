@@ -1,0 +1,15 @@
+{
+  "all_primary_composition_sums_independently_rechecked": true,
+  "api_calls": 0,
+  "canonical_clean_review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "canonical_primary_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "docs_commit": "f04b9e8a0dc57ce691cbaa856a23c79389c364f0",
+  "manifest_sha256": "7369216796e8b9fff94336499a52c42a088f46e662dacb8444117f8e9b86bde7",
+  "only_untracked_local_files": "two exact authoritative review copies for link checking; not committed",
+  "public_action": false,
+  "schema": 1,
+  "scope": "seven documentation/HTML files only; no runtime/model/scorer/gold changes",
+  "static_space_yaml": "passed;exact title/sdk/app_file only",
+  "updater_executed": false,
+  "validation_sha256": "abf3fd1b3870688cdf793005cde5412b9e160f18d8c7c3da41b9cd54f72163bb"
+}

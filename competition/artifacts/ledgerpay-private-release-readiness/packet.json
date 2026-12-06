@@ -1,0 +1,84 @@
+{
+  "X_post_exists": false,
+  "anonymous_HF_access_verified": false,
+  "files": {
+    "competition/SUBMISSION.md": {
+      "bytes": 3698,
+      "sha256": "8f3f4dcbf3f5ee42bdca7959e8328963f58a27a180a51cd72045856ee3787c42"
+    },
+    "competition/WRITEUP.md": {
+      "bytes": 15751,
+      "sha256": "5634671b209884d32ec827fd18eb4cf4c1c97b16fcab113fc85998b099675536"
+    },
+    "competition/X_POST_DRAFT.txt": {
+      "bytes": 263,
+      "sha256": "c8761f10777908495e4a815fcc2d5dbdb6992739c0963b957441066be7af59b7"
+    },
+    "competition/submission.yaml": {
+      "bytes": 46531,
+      "sha256": "d80c5218b1b12db757041d784882bea606861643d79b68b5b3ebea8fc4f4748d"
+    },
+    "competition/writeup/index.html": {
+      "bytes": 29899,
+      "sha256": "d0c7ed4ae126432678dfb2cee545a635b98bbce4b6ef60c1d406f1d1fbc7c8e9"
+    }
+  },
+  "final_review": false,
+  "keys_needed": [],
+  "limits": {
+    "primary_task_success": "37/216 to 63/216",
+    "production_reliability_established": false,
+    "repeats": 3,
+    "required_settlements": "86/207 to 82/207; regression",
+    "unique_anatomy_questions": 24,
+    "unique_payment_cases": 72,
+    "unsupported_certainty": "46 to 55; regression"
+  },
+  "primary_review_sha256": "0e15360961c4566486f535c86c30705380d8b11203bf36da1fee0155e64edd0a",
+  "private_HF_assets_for_proposed_release": [
+    {
+      "documentation_only_revision": "773e9bdb7b6a1dbd7e173ef294774086672a600f",
+      "evaluated_revision": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+      "repo_id": "dylowisp/ledgerpay-gemma4-halo-mixed-500",
+      "repo_type": "model"
+    },
+    {
+      "repo_id": "dylowisp/ledgerpay-halo-mixed-incidents",
+      "repo_type": "dataset",
+      "revision": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79"
+    },
+    {
+      "repo_id": "dylowisp/ledgerpay-halo-evaluation",
+      "repo_type": "dataset",
+      "revision": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794"
+    },
+    {
+      "private_preview_revision": "4905256283bebdbfc130d97690fd5dafd9584e0e",
+      "public_render_will_use_public_Git_links": true,
+      "repo_id": "dylowisp/ledgerpay-halo-writeup",
+      "repo_type": "space"
+    }
+  ],
+  "proposed_X_account": "@dylowisp",
+  "proposed_public_code_branch": "https://github.com/Dljdd/halo/tree/work",
+  "public_fork_work_pushed": false,
+  "public_release_authorized": false,
+  "remaining_release_actions": [
+    "Participant authorization for public assets, public Git branch, the exact X draft and final_review:true",
+    "Regenerate writeup links for public Dljdd/halo branch and publish approved assets",
+    "Verify anonymous immutable model/data/evaluator downloads and clean-checkout archive validation",
+    "Publish X draft and put its actual URL in finetune.post",
+    "Recheck exact manifest schema, artifacts, secrets, size and matching public/private final commits before cutoff"
+  ],
+  "runtime_source_commit": "5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67",
+  "schema": 1,
+  "separate_clean_review_sha256": "45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196",
+  "software_validation": {
+    "broader_Halo_conventions_gate": "failed; all failures retained, including unresolved GPT-OSS bf16 cosine assertion",
+    "broader_gate_evidence": "competition/artifacts/ledgerpay-checkout-conventions-6b9819e6",
+    "owned_ruff_passed": true,
+    "runtime_unchanged_since_tests": true,
+    "targeted_native_tests_passed": 404
+  },
+  "status": "private_packet_ready_for_participant_review"
+}

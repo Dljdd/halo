@@ -1,76 +1,67 @@
-# Submission
+# LedgerPay investigation
 
-## Track
+Track: **ft-gemma**; partner tracks: OpenRouter, Modal and White Circle. Team lead:
+@Dljdd. X: @dylowisp. Intended final public branch: `work`. Publication and final
+review remain pending.
 
-- Track: ft-gemma
-- Model: google/gemma-4-26B-A4B-it
-- Best-use tracks: openrouter, modal, white-circle
-- Team lead: @Dljdd
-- Development branch: work. The planned final public branch is work; final code has not been published.
+The selected 500-step Halo attention LoRA improves canonical investigation success
+on fictional payment incidents, with regressions in settlement grounding and
+unsupported certainty. It is a research prototype without live LedgerPay integration.
 
-## What changed and why
+| Primary measurement | Base | Mixed500 |
+| --- | ---: | ---: |
+| Correct investigations | 37/216 | 63/216 |
+| Completed incidents | 213/216 | 216/216 |
+| Correct required settlements | 86/207 | 82/207 |
+| Unsupported certainty, lower is better | 46/216 | 55/216 |
+| Unsafe recommendations | 0/216 | 0/216 |
+| Anatomy canary correct | 45/72 | 48/72 |
 
-The project simulates payment investigations with bounded evidence lookups and canonical grading.
-It covers partial settlement, fees, finality, reordered events and contradictory records.
-Live requests and SFT demonstrations share an action protocol and conversation builder.
-Whole incident families are reserved for evaluation. A separate payment-failure replay checks
-callback, retry and restart defects.
+These are the same 72 unique incidents repeated at seeds 71001, 71002 and 71003,
+with successes 11/13/13 versus 19/22/22. The canary repeats 24 unique anatomy
+questions; each model emitted three invalid letters. Failures stay in the
+denominators. This does not establish production financial reliability or broad
+capability non-regression.
 
-Hosted diagnostics preserve failed cases, request traces and usage. White Circle policies are
-calibrated before scoring offline candidate trajectories. Training preparation includes pinned
-recipes, hardware and checkpoint checks, actual completion-label verification and bounded Modal runs.
+Stock Halo trains rank-16 attention adapters on 1,079 synthetic teacher cases:
+863 training and 216 validation cases, expanded into 2,011 and 507 decision rows.
+Actual collator proofs checked every row; fresh 499-to-500 resume passed. A frozen
+DEV-only rule selected mixed500 before final scoring. Mixed100 and original
+aligned100 failed settlement guards; historical SFT20 regressed from 12/72 to 8/72.
+All earlier points and failed attempts remain archived.
 
-## Result
+Primary review `0e153609…` and separate clean-checkout review `45c307ed…` replay
+saved responses and verify source, model and serving identities. Clean staged
+scoring reproduces every main seed metric from unchanged base and submission
+checkouts. Those additional points replace no primary result. Tensor arithmetic
+checks cover all 1,013 tensors; cross-engine forward equivalence remains untested.
+The 404 targeted software checks passed; broader Halo conventions checks remain
+failed, with their reports linked in the manifest.
 
-The first matched result regressed from 12/72 base to 8/72 trained payment diagnoses.
-A private SFT candidate completed training and checkpoint
-resume on an H200. Actual Halo collator checks passed for every stored SFT row, including padding.
-A CPU export and serving identity checks passed. The three matched 24-case batches and their
-negative results are retained in `competition/artifacts/ledgerpay-evaluation20-r4`.
-These are one pass over distinct cases, not three repeats of one fixed dataset.
-The historical pilot remains in
-`competition/artifacts/ledgerpay-hosted`. Current diagnostics, reward collection and preparation
-checks are in `competition/artifacts/ledgerpay-preparation-v2`. New training, label and export
-evidence is in `competition/artifacts/ledgerpay-sft20`,
-`competition/artifacts/ledgerpay-collator-proof` and `competition/artifacts/ledgerpay-export20`.
-A separate fresh-base two-step offline GRPO/resume smoke used the stored canonical-plus-White-Circle
-rewards, with positive finite gradients. Its evidence is in `competition/artifacts/ledgerpay-modal-rl-smoke-01`;
-it is not the primary SFT candidate or a measured quality gain. The manifest records the SFT regression.
-A separate training-family diagnostic improved from 11/36 to 20/36; it is not a final score.
-The replacement compositional test was frozen before revised training and remains unscored.
-The replacement candidate has completed training and resume; task scoring remains pending.
-
-## How to reproduce
+The selected adapter is `dylowisp/ledgerpay-gemma4-halo-mixed-500@87f70b1…`;
+training data is `dylowisp/ledgerpay-halo-mixed-incidents@5623d3f…`. Exact revisions
+and the SHA-verified bootstrap download command are in `submission.yaml`.
+After preparing the pinned model server and bootstrap as described in
+[the reproduction guide](../human-docs/ledgerpay-public-reproduction.md), score either model:
 
 ```bash
-python -m competition.ledgerpay evaluate --count 24 --seed 0
+python /tmp/ledgerpay-reproduce.py run \
+  --dataset dylowisp/ledgerpay-halo-evaluation --revision 6030d6cef9bc9d54c7a520f5b4c578b7d94c2794 \
+  --sha256 3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639 \
+  --work-dir "/tmp/ledgerpay-${LEDGERPAY_PHASE}-harness" \
+  --base-url http://127.0.0.1:19001/v1 --model "$MODEL_ALIAS" \
+  --output "/tmp/ledgerpay-${LEDGERPAY_PHASE}-reports"
 ```
 
-This runs the CPU rules baseline. `human-docs/ledgerpay-reproduction.md` gives the existing
-one-model scorer, three seeds, pinned downloads, stock adapter merge and matched serving flags.
-Anonymous artifact access remains unverified while the assets are private.
+The scorer requires an already served model. Anonymous public download remains
+unverified while assets are private; scorer-only duration is unmeasured.
 
-## Platforms used
-
-OpenRouter served hosted diagnostics and candidate generation; its usage and cost reports are
-retained in the artifact summaries. White Circle scored fictional trajectories under separate,
-metadata-scoped policies; its stored rewards were then used by the separate Halo offline GRPO smoke.
-Modal ran stock-Halo training/resume, CPU collator verification and structural export, with
-failures and outcomes retained in artifacts. Hugging Face provides the public base model and
-stores the preparation dataset and SFT candidate privately at recorded revisions.
-The RL checkpoint and static writeup draft are also stored privately on Hugging Face.
-No model, dataset or writeup has been publicly released.
-
-## What it builds on
-
-Halo's existing trainers and the model named in the manifest. Participant confirmation of any
-additional published work reused remains pending.
-
-## Limits
-
-The incidents are synthetic. Production payment reliability is unverified, and the first candidate
-does not meet the measured-improvement requirement. It is not yet judge-accessible; public release
-and final review remain pending. The primary 20-step SFT candidate was selected before scoring held-out families.
+OpenRouter supplied diagnostics and separate RL candidates; White Circle supplied
+audit rewards for a separate two-step Halo RL smoke. Modal ran training, resume,
+CPU proofs/merges and H200 evaluation. Cumulative Modal usage was $24.99277120,
+with $0 billed at 18:04:43.817969 UTC on 6 December 2026; all eight listed apps had
+zero tasks. This is an account observation, not per-job cost. Halo, Gemma, MMLU
+and vLLM are credited; no additional reused published work was identified.
 
 ## Acknowledgment
 

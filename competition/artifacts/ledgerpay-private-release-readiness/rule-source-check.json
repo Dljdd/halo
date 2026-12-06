@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-12-06T18:16:02.350375+00:00",
+  "current_public_work_branch_exists": false,
+  "final_review": false,
+  "github_private_repository_visibility_verified": "PRIVATE",
+  "github_public_fork_parent_verified": "whitecircle/halo",
+  "github_public_fork_visibility_verified": "PUBLIC",
+  "internal_target": "2026-12-10",
+  "latest_halo_competition_commit": "70cd62be9e925056afac9b8fa005bb72573079f8",
+  "new_preview_rule_applied": "Optimization previews cannot supply manifest results; no preview result is used.",
+  "participant_acknowledgment_already_recorded": "@Dljdd, 2026-12-04",
+  "private_repository_collaborators": [
+    "Dljdd"
+  ],
+  "public_release_authorized": false,
+  "public_release_required_for_ft": true,
+  "remote_private_branch_count": 3,
+  "schema": 1,
+  "source_files": {
+    "ledgerpay-competition-page-final-check.html": {
+      "bytes": 436480,
+      "sha256": "f8c78daf0e4698d3f38e0c20a183dd35c47a3f98a6cc024fca67bcb34ddd350f",
+      "url": "https://whitecircle.com/halo/competition"
+    },
+    "ledgerpay-competition-terms-final-check.md": {
+      "bytes": 16814,
+      "sha256": "09e37c89362a03c1f3d6d1ea4b4c1a3e6cfb314f527ba16799ade3792f56f50e",
+      "url": "https://whitecircle.com/halo/competition/terms.md"
+    }
+  },
+  "submission_per_track": "One judged submission per track; last public commit on the named branch at cutoff.",
+  "terms_last_updated": "2026-11-26",
+  "website_displayed_competition_dates": "Dec 1\u201313",
+  "website_exact_submission_cutoff_time_verified": false
+}

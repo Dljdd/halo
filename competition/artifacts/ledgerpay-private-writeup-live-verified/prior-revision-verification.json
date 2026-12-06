@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-12-06T18:30:45.736903+00:00",
+  "credential_value_matches": 0,
+  "exact_credential_values_scanned": 7,
+  "files": {
+    ".gitattributes": {
+      "bytes": 1519,
+      "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    "README.md": {
+      "bytes": 1400,
+      "git_blob_sha1": "38a20d9f8548d51c536cf2c41e5ad8b8a6a863ec",
+      "sha256": "1dbeffcc48d84246b52b618f04c75a0dda8525d21caf1ad52609e84947a0f742"
+    },
+    "index.html": {
+      "bytes": 23389,
+      "git_blob_sha1": "545489e73bd261043d6cead6813cd54ae0a0eded",
+      "sha256": "e30f4d8cd6aed2168b742a0135bcd5f27455625079024652fa7de70af7ccec2d"
+    },
+    "style.css": {
+      "bytes": 388,
+      "git_blob_sha1": "114adf441e9032febb46bc056b2a8bb651075f0d",
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    }
+  },
+  "hardware": null,
+  "initial_upload_receipt_sha256": "c74420f708a52bc74e742acc2a6695956e0b4fb2479f6da5c32ee6b8a33dd99c",
+  "prior_negative_upload_receipt_sha256": "ade8fd7e688b9dec2f41bd1e06757b06eacd79c779abde135122f7e9d0c5f88f",
+  "private_after_upload": true,
+  "private_after_upload_source": "Verified prior negative-result upload; no upload performed by this verification.",
+  "purpose": "read_only_verification_of_actual_preexisting_private_upload",
+  "remote_mutations": false,
+  "repository": "dylowisp/ledgerpay-halo-writeup",
+  "requested_hardware": null,
+  "required_private": true,
+  "revision": "dfd7127ffc94504a289c0c74cc568aadaf3eb604",
+  "schema": 1,
+  "sdk": "static",
+  "unchanged_provider_template_files": {
+    ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "style.css": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+  }
+}

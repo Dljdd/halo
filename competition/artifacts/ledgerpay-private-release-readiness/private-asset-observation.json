@@ -1,0 +1,35 @@
+{
+  "assets": [
+    {
+      "observed_at_utc": "2026-12-06T18:35:29.740909+00:00",
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-gemma4-halo-mixed-500",
+      "repo_type": "model",
+      "revision": "773e9bdb7b6a1dbd7e173ef294774086672a600f"
+    },
+    {
+      "observed_at_utc": "2026-12-06T18:35:29.925888+00:00",
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-halo-mixed-incidents",
+      "repo_type": "dataset",
+      "revision": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79"
+    },
+    {
+      "observed_at_utc": "2026-12-06T18:35:30.067458+00:00",
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-halo-evaluation",
+      "repo_type": "dataset",
+      "revision": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794"
+    },
+    {
+      "observed_at_utc": "2026-12-06T18:35:30.249510+00:00",
+      "private": true,
+      "repo_id": "dylowisp/ledgerpay-halo-writeup",
+      "repo_type": "space",
+      "revision": "4905256283bebdbfc130d97690fd5dafd9584e0e"
+    }
+  ],
+  "remote_mutations": false,
+  "schema": 1,
+  "status": "all_four_existing_assets_verified_private_at_expected_heads"
+}

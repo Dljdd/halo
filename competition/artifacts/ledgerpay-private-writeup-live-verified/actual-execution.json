@@ -1,0 +1,27 @@
+{
+  "actual_successful_argv": [
+    "bash",
+    "/tmp/ledgerpay-final-hf-client.sh",
+    "python",
+    "-B",
+    "/local/ledgerpay-update-existing-private-writeup-final.py",
+    "--stage",
+    "/local/ledgerpay-private-writeup-live-verified-stage",
+    "--manifest",
+    "/local/ledgerpay-private-writeup-live-verified-r2-manifest.json",
+    "--source",
+    "/workspace/competition/WRITEUP.md",
+    "--prior-upload-receipt",
+    "/local/ledgerpay-private-space-dfd-current-review/verified-existing-upload-receipt.json",
+    "--final-review-receipt",
+    "/local/ledgerpay-final-independent-review/independent-review.json",
+    "--clean-reproduction-receipt",
+    "/local/ledgerpay-clean-reproduction-independent-review/independent-review.json",
+    "--receipt",
+    "/local/ledgerpay-private-writeup-live-verified-r2-upload-receipt.json"
+  ],
+  "public_actions": false,
+  "result": "existing_private_static_update_and_remote_hash_verification_passed",
+  "schema": 1,
+  "source": "Root execution tool call in this conversation"
+}

@@ -1,0 +1,52 @@
+{
+  "actual_live_clean_totals_seeds_checked": true,
+  "actual_primary_totals_seeds_and_composition_counts_checked": true,
+  "anonymous_public_availability_verified": false,
+  "billing_snapshot_is_cumulative_not_per_job": true,
+  "both_authoritative_receipt_sha256_verified": true,
+  "build_freshness": "passed",
+  "credential_scan": "passed; values not printed",
+  "credential_values_checked_count": 6,
+  "exact_team_lead_line_verified": true,
+  "historical_negative_and_development_points_retained": true,
+  "latest_private_evaluation_pins_match_remote_verification_receipt": true,
+  "manifest_sha256": "7369216796e8b9fff94336499a52c42a088f46e662dacb8444117f8e9b86bde7",
+  "raw_final_reports_or_gold_in_static_files": false,
+  "regressions_and_research_prototype_limit_visible": true,
+  "responsive_headless_check": {
+    "checks": [
+      {
+        "documentWidth": 1440,
+        "externalRequestCount": 0,
+        "firstFocus": "#writeup",
+        "images": 0,
+        "missingTargets": 0,
+        "name": "desktop",
+        "scripts": 0,
+        "sectionCount": 8,
+        "titleCount": 1,
+        "width": 1440
+      },
+      {
+        "documentWidth": 390,
+        "externalRequestCount": 0,
+        "firstFocus": "#writeup",
+        "images": 0,
+        "missingTargets": 0,
+        "name": "mobile",
+        "scripts": 0,
+        "sectionCount": 8,
+        "titleCount": 1,
+        "width": 390
+      }
+    ],
+    "passed": true
+  },
+  "schema": 1,
+  "scope": "local final-primary-and-live-clean private review copy",
+  "selected_weights_and_card_only_head_distinguished": true,
+  "separate_primary_and_clean_points_retained": true,
+  "updater_not_executed": true,
+  "visual_review_desktop_mobile": "passed",
+  "voice_and_full_doc_links": "passed"
+}

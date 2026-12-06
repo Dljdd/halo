@@ -1,0 +1,1 @@
+Payment investigation with Halo + Gemma: correct diagnoses rose 37→63/216 evaluations (72 synthetic cases ×3 seeds), but settlement grounding regressed. Method, results and limits: https://huggingface.co/spaces/dylowisp/ledgerpay-halo-writeup #HaloCompetition
