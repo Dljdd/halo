@@ -1,0 +1,79 @@
+{
+  "billing_evidence_verified_at_utc": "2026-12-06T11:41:59.020876+00:00",
+  "elapsed_seconds": 65.988,
+  "finished_at_utc": "2026-12-06T11:54:49.385672+00:00",
+  "gpu_used": false,
+  "modal_app_id": "ap-XUWfJGfUBqqXXk7SYt9aM8",
+  "plan": {
+    "attempt": 1,
+    "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-development.json",
+    "billing_evidence_sha256": "ba946eda4cd6450968bc00805b52583686b24c8304ccfe46ee62ae15ac3c50e7",
+    "builder_version": "2025.06",
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "creates_volumes_or_buckets": false,
+    "estimate_is_not_actual_billing": true,
+    "estimated_compute_usd": 0.02,
+    "expected_case_split": [
+      9,
+      3
+    ],
+    "expected_decision_rows": 28,
+    "expected_original_cases": 12,
+    "gpu_used": false,
+    "heldout_benchmark_input": false,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "input_bytes": 32280163,
+    "input_file_count": 11,
+    "input_inventory": {
+      "competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+      "competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "competition/ledgerpay/training_alignment.py": "f565251b6be2f0b58e031a2bb5f1424af2caddd8b34efc201998abe595e9dd4d",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "gemma-sft-aligned.yaml": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668",
+      "ledgerpay-alignment-cpu-check.py": "5a00aba83425220950c446d917bc76f96e2a502c31e418ecc0ff86f291749a19",
+      "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer/tokenizer_config.json": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2",
+      "training-cases.jsonl": "e308e392077f6760442896cbad8ed5c460178c6d10b02464df1a2dd51daaaaf6"
+    },
+    "launcher_sha256": "f5b6ff2b19c66f1e6204d1e64173e0da5f56dec8974e3ccac9a95d892f496d22",
+    "original_training_recipe_modified": false,
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        2.0,
+        2.0
+      ],
+      "gpu": null,
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        8192,
+        8192
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 300
+    },
+    "scope": "stock_halo_cpu_sft_alignment_and_presplit_mask_proof",
+    "secrets": [],
+    "serialized_by_value": true,
+    "sha256": "040acfe52f368d982e4ac51301e8fc3a626c9ac42e63a7271208f2dbebc969b6",
+    "worker_pickle_bytes": 3551,
+    "worker_pickle_sha256": "5580f0f5f74f39cead6468ca0a9f6888655252a377cf9ac0e62c171b7c41896b",
+    "workspace": "dylanmoraes1502"
+  },
+  "proof": null,
+  "returncode": 1,
+  "started_at_utc": "2026-12-06T11:53:24.477809+00:00",
+  "status": "failed",
+  "stderr_tail": "/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n[INFO|training_args.py:1845] 2026-12-06 11:54:39,467 >> PyTorch: setting up devices\n/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.\n  obj = dtype(**inputs)\n[INFO|configuration_utils.py:1109] 2026-12-06 11:54:39,469 >> Model config PreTrainedConfig {\n  \"transformers_version\": \"5.24.1\"\n}\n\n[INFO|configuration_utils.py:1109] 2026-12-06 11:54:41,818 >> Model config PreTrainedConfig {\n  \"transformers_version\": \"5.24.1\"\n}\n\n\nSaving the dataset (0/1 shards):   0%|          | 0/19 [00:00<?, ? examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 6405.58 examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 5988.71 examples/s]\n\nSaving the dataset (0/1 shards):   0%|          | 0/9 [00:00<?, ? examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 3556.17 examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 3337.64 examples/s]\n\nfiltering empty prompt (train):   0%|          | 0/19 [00:00<?, ? examples/s]\nfiltering empty prompt (train): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 4884.87 examples/s]\n\nfiltering empty prompt (test):   0%|          | 0/9 [00:00<?, ? examples/s]\nfiltering empty prompt (test): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 3832.75 examples/s]\n[INFO|configuration_utils.py:1154] 2026-12-06 11:54:44,435 >> Generate config GenerationConfig {\n  \"eos_token_id\": [\n    1,\n    106\n  ],\n  \"output_attentions\": false,\n  \"output_hidden_states\": false\n}\n\nTraceback (most recent call last):\n  File \"/proof/ledgerpay-alignment-cpu-check.py\", line 307, in <module>\n    main()\n  File \"/proof/ledgerpay-alignment-cpu-check.py\", line 279, in main\n    \"production_batch\": inspect_batches(\n                        ^^^^^^^^^^^^^^^^\n  File \"/proof/ledgerpay-alignment-cpu-check.py\", line 62, in inspect_batches\n    assert all(\n           ^^^^\nAssertionError\n",
+  "stdout_tail": "12/06/2026 11:54:44 - INFO - halo.data.sources.loading - Loading dataset from local path: /inputs/aligned-dataset\n12/06/2026 11:54:44 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...\n12/06/2026 11:54:44 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets\n12/06/2026 11:54:44 - INFO - halo.data.sources.corpus - Concatenating 1 test datasets\n12/06/2026 11:54:44 - INFO - halo.data.sources.loading - Training data after schema normalization: 19\n12/06/2026 11:54:44 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt']\n12/06/2026 11:54:44 - INFO - halo.data.sources.loading - Test data after schema normalization: 9\n12/06/2026 11:54:44 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt']\n"
+}

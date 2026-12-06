@@ -1,0 +1,67 @@
+{
+  "scope": "stock_halo_cpu_sft_alignment_and_presplit_mask_proof",
+  "attempt": 2,
+  "cpu_proof_only_override": {
+    "use_cpu": true
+  },
+  "original_training_recipe_modified": false,
+  "workspace": "dylanmoraes1502",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "builder_version": "2025.06",
+  "resources": {
+    "cpu": [
+      2.0,
+      2.0
+    ],
+    "memory": [
+      8192,
+      8192
+    ],
+    "gpu": null,
+    "timeout": 300,
+    "startup_timeout": 300,
+    "retries": 0,
+    "max_containers": 1,
+    "min_containers": 0,
+    "buffer_containers": 0,
+    "scaledown_window": 2,
+    "single_use_containers": true,
+    "include_source": false,
+    "serialized": true
+  },
+  "serialized_by_value": true,
+  "worker_pickle_bytes": 3581,
+  "worker_pickle_sha256": "05720f7592f6b4de2113b3236df43563e52e16af57e955c0b430f9924f2a2214",
+  "input_inventory": {
+    "ledgerpay-alignment-cpu-check-attempt02.py": "0aa3eac95851fb9583185cb22affba1fbb8911ed700afb86d9d802954071e1d9",
+    "training-cases.jsonl": "e308e392077f6760442896cbad8ed5c460178c6d10b02464df1a2dd51daaaaf6",
+    "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+    "gemma-sft-aligned.yaml": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668",
+    "competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+    "competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "competition/ledgerpay/training_alignment.py": "5d22f0579ce8c448b33434ab02b363ca5ef0b3abe0a89a5e9bbce5507083aa21",
+    "competition/ledgerpay/training_preflight.py": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a",
+    "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer/tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+    "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "input_file_count": 12,
+  "input_bytes": 32309494,
+  "launcher_sha256": "6a8f8fa98267419971d83291b83369e2194ff96925cd9aa5bb14ff620db3498b",
+  "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-development.json",
+  "billing_evidence_sha256": "ba946eda4cd6450968bc00805b52583686b24c8304ccfe46ee62ae15ac3c50e7",
+  "secrets": [],
+  "gpu_used": false,
+  "estimated_compute_usd": 0.02,
+  "estimate_is_not_actual_billing": true,
+  "creates_volumes_or_buckets": false,
+  "heldout_benchmark_input": false,
+  "expected_original_cases": 12,
+  "expected_decision_rows": 28,
+  "expected_case_split": [
+    9,
+    3
+  ],
+  "sha256": "e3b264ea8aaa2a0e9f4e667195b16e3f879033f2b15c86cafe1d29d3489d5f90"
+}

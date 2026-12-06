@@ -1,0 +1,61 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2526,
+      "sha256": "266514283440df03e70ccd55de4293884aacfcb184c6b657c546267a141a2acb"
+    },
+    "attempt01/check.py": {
+      "bytes": 12206,
+      "sha256": "5a00aba83425220950c446d917bc76f96e2a502c31e418ecc0ff86f291749a19"
+    },
+    "attempt01/launch.py": {
+      "bytes": 10656,
+      "sha256": "f5b6ff2b19c66f1e6204d1e64173e0da5f56dec8974e3ccac9a95d892f496d22"
+    },
+    "attempt01/plan.json": {
+      "bytes": 2788,
+      "sha256": "6d98da095ebcd24bf12d15554f81d52da414e20620afdce26ac6349f996a564a"
+    },
+    "attempt01/recipe.yaml": {
+      "bytes": 1366,
+      "sha256": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668"
+    },
+    "attempt01/result.json": {
+      "bytes": 6835,
+      "sha256": "48f1c76382d07201fb393c8794f3e4aacc69bbaca6e228475194ea326c08e751"
+    },
+    "attempt01/training_alignment.py": {
+      "bytes": 6259,
+      "sha256": "f565251b6be2f0b58e031a2bb5f1424af2caddd8b34efc201998abe595e9dd4d"
+    },
+    "attempt02/check.py": {
+      "bytes": 3588,
+      "sha256": "0aa3eac95851fb9583185cb22affba1fbb8911ed700afb86d9d802954071e1d9"
+    },
+    "attempt02/launch.py": {
+      "bytes": 10693,
+      "sha256": "6a8f8fa98267419971d83291b83369e2194ff96925cd9aa5bb14ff620db3498b"
+    },
+    "attempt02/plan.json": {
+      "bytes": 2917,
+      "sha256": "f8211ab3a3e7adc567ac56486a3ffe7f50e0a9dd459b5323c7bc78bacf79fb9a"
+    },
+    "attempt02/recipe.yaml": {
+      "bytes": 1366,
+      "sha256": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668"
+    },
+    "attempt02/result.json": {
+      "bytes": 9855,
+      "sha256": "d5c9c366b67ed47d0140b890b773ec79449412d6f0e563080bdb25267840b360"
+    },
+    "attempt02/training_alignment.py": {
+      "bytes": 26333,
+      "sha256": "5d22f0579ce8c448b33434ab02b363ca5ef0b3abe0a89a5e9bbce5507083aa21"
+    },
+    "tokenizer-provenance.json": {
+      "bytes": 707,
+      "sha256": "35ac65ab294e9d7d1232be05f380be16916e3bd38a9389de9ce705538dafe40a"
+    }
+  },
+  "schema": 1
+}

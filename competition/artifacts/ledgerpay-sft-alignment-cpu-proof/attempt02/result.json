@@ -1,0 +1,321 @@
+{
+  "billing_evidence_verified_at_utc": "2026-12-06T11:41:59.020876+00:00",
+  "elapsed_seconds": 31.746,
+  "finished_at_utc": "2026-12-06T12:13:02.659182+00:00",
+  "gpu_used": false,
+  "modal_app_id": "ap-T43nso7MpO7Vy5ExIjW9B7",
+  "plan": {
+    "attempt": 2,
+    "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-development.json",
+    "billing_evidence_sha256": "ba946eda4cd6450968bc00805b52583686b24c8304ccfe46ee62ae15ac3c50e7",
+    "builder_version": "2025.06",
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "creates_volumes_or_buckets": false,
+    "estimate_is_not_actual_billing": true,
+    "estimated_compute_usd": 0.02,
+    "expected_case_split": [
+      9,
+      3
+    ],
+    "expected_decision_rows": 28,
+    "expected_original_cases": 12,
+    "gpu_used": false,
+    "heldout_benchmark_input": false,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "input_bytes": 32309494,
+    "input_file_count": 12,
+    "input_inventory": {
+      "competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+      "competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "competition/ledgerpay/training_alignment.py": "5d22f0579ce8c448b33434ab02b363ca5ef0b3abe0a89a5e9bbce5507083aa21",
+      "competition/ledgerpay/training_preflight.py": "90c5f2be1b4af9dccc314aa7a5d00e3ab0bb2181485ae9d149b26818cdc4089a",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "gemma-sft-aligned.yaml": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668",
+      "ledgerpay-alignment-cpu-check-attempt02.py": "0aa3eac95851fb9583185cb22affba1fbb8911ed700afb86d9d802954071e1d9",
+      "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer/tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+      "training-cases.jsonl": "e308e392077f6760442896cbad8ed5c460178c6d10b02464df1a2dd51daaaaf6"
+    },
+    "launcher_sha256": "6a8f8fa98267419971d83291b83369e2194ff96925cd9aa5bb14ff620db3498b",
+    "original_training_recipe_modified": false,
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        2.0,
+        2.0
+      ],
+      "gpu": null,
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        8192,
+        8192
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 300
+    },
+    "scope": "stock_halo_cpu_sft_alignment_and_presplit_mask_proof",
+    "secrets": [],
+    "serialized_by_value": true,
+    "sha256": "e3b264ea8aaa2a0e9f4e667195b16e3f879033f2b15c86cafe1d29d3489d5f90",
+    "worker_pickle_bytes": 3581,
+    "worker_pickle_sha256": "05720f7592f6b4de2113b3236df43563e52e16af57e955c0b430f9924f2a2214",
+    "workspace": "dylanmoraes1502"
+  },
+  "proof": {
+    "actor_marker_examples": [
+      {
+        "decision_index": 0,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          919,
+          920,
+          921,
+          922,
+          923,
+          924,
+          925
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 1,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1702,
+          1703,
+          1704,
+          1705,
+          1706,
+          1707,
+          1708
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 2,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          920,
+          921,
+          922,
+          923,
+          924,
+          925,
+          926
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 3,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1228,
+          1229,
+          1230,
+          1231,
+          1232,
+          1233,
+          1234
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      }
+    ],
+    "actor_marker_token_count": 7,
+    "actor_marker_token_ids": [
+      105,
+      4368,
+      107,
+      100,
+      45518,
+      107,
+      101
+    ],
+    "attempt": 2,
+    "case_disjoint": true,
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "decision_rows": 28,
+    "full_replacement_training_dataset_exported": false,
+    "generation_or_scoring_api_calls": false,
+    "gpu_config_sha256": "22e5cb2507bfe727ebd56b8314beccc189b3186fb04fab216f31677d8aef4002",
+    "gpu_used": false,
+    "heldout_benchmark_input": false,
+    "historical_turns_unchanged": true,
+    "maximum_sequence_tokens": 1904,
+    "model_quality_validated": false,
+    "native_include_marker": true,
+    "native_stock_policy_unchanged": true,
+    "original_gpu_bf16": true,
+    "original_gpu_recipe_sha256": "8f7981af67525d286f9839a5834ff37ba0e5885256d1e9f09927bc84a0ab5668",
+    "original_gpu_recipe_unchanged": true,
+    "packages": {
+      "datasets": "5.0.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 196,
+      "batch_size": 4,
+      "decision_rows": 28,
+      "history_tokens_masked": 33740,
+      "json_tokens_supervised": 2469,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 11979,
+      "passed": true,
+      "terminators_supervised": 28
+    },
+    "passed": true,
+    "prior_failed_assumption": "attempt01 incorrectly required the native final assistant marker to be masked",
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 196,
+      "batch_size": 1,
+      "decision_rows": 28,
+      "history_tokens_masked": 33740,
+      "json_tokens_supervised": 2469,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 28
+    },
+    "schema": 1,
+    "scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+    "source_cases": 12,
+    "source_cases_sha256": "e308e392077f6760442896cbad8ed5c460178c6d10b02464df1a2dd51daaaaf6",
+    "split_case_counts": {
+      "test": 3,
+      "train": 9
+    },
+    "split_row_counts": {
+      "test": 9,
+      "train": 19
+    },
+    "stock_completion_policy_sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987",
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "tokenizer_files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "verifier_sha256": "5d22f0579ce8c448b33434ab02b363ca5ef0b3abe0a89a5e9bbce5507083aa21",
+    "weights_loaded": false
+  },
+  "returncode": 0,
+  "started_at_utc": "2026-12-06T12:12:23.597114+00:00",
+  "status": "passed",
+  "stderr_tail": "\nSaving the dataset (0/1 shards):   0%|          | 0/19 [00:00<?, ? examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 8253.08 examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 19/19 [00:00<00:00, 7836.74 examples/s]\n\nSaving the dataset (0/1 shards):   0%|          | 0/9 [00:00<?, ? examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 4250.98 examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 4048.99 examples/s]\n",
+  "stdout_tail": "{\"passed\": true, \"decision_rows\": 28, \"actor_marker_tokens\": 7, \"output\": \"/tmp/alignment-cpu-proof-attempt02.json\"}\n"
+}

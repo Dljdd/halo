@@ -1,0 +1,15 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "attempt01_tokenizer_config": {
+    "source": "checkpoint-2 saved tokenizer reserialization",
+    "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+  },
+  "attempt02_tokenizer_config": {
+    "source": "anonymous official HF SDK download at pinned public revision",
+    "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+    "bytes": 3082
+  },
+  "shared_tokenizer_json_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "shared_pristine_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+}
