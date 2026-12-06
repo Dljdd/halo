@@ -106,7 +106,8 @@ def billing_evidence(path: Path, workspace: str | None, now: datetime | None = N
     age = now - _utc_timestamp(record["verified_at_utc"])
     if age < timedelta(0) or age > timedelta(hours=1):
         raise ValueError("Billing evidence must be no more than one hour old and not from the future")
-    if _utc_timestamp(record["applicable_compute_credit_expires_at_utc"]) <= now + timedelta(seconds=2400):
+    expiry = record["applicable_compute_credit_expires_at_utc"]
+    if expiry is not None and _utc_timestamp(expiry) <= now + timedelta(seconds=2400):
         raise ValueError("Applicable credits must remain active beyond the planned startup and execution window")
     return record
 
@@ -151,6 +152,13 @@ def modal_plan(
         "workspace": workspace,
         "billing_evidence_file": str(billing_file.resolve(strict=True)) if billing_file is not None else None,
         "billing_evidence": record,
+        "credit_expiry_status": (
+            "unverified"
+            if record is None
+            else "unknown"
+            if record["applicable_compute_credit_expires_at_utc"] is None
+            else "known"
+        ),
         "credits_only_ready": record is not None,
         "billing_verification_scope": "manual participant record; provider billing and identity not API-verified",
         "smoke_credit_reserve_usd": 10,
@@ -182,8 +190,11 @@ def _make_worker(volume):
             raise ValueError("Fresh credits-only billing evidence is required")
         now = datetime.now(UTC)
         verified = datetime.fromisoformat(record["verified_at_utc"])
-        expiry = datetime.fromisoformat(record["applicable_compute_credit_expires_at_utc"])
-        if not timedelta(0) <= now - verified <= timedelta(hours=1) or expiry <= now + timedelta(seconds=1800):
+        expiry_value = record["applicable_compute_credit_expires_at_utc"]
+        expiry = datetime.fromisoformat(expiry_value) if expiry_value is not None else None
+        if not timedelta(0) <= now - verified <= timedelta(hours=1) or (
+            expiry is not None and expiry <= now + timedelta(seconds=1800)
+        ):
             raise ValueError("Billing evidence became stale or credit expiry is too close during startup")
         scratch = Path("/tmp/ledgerpay-smoke")
         scratch.mkdir(parents=True, exist_ok=True)

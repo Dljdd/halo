@@ -164,6 +164,15 @@ class ModalSmokeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reviewed"):
             submit(plan, plan["sha256"])
 
+    def test_unknown_expiry_is_explicit_and_keeps_other_execution_guards(self):
+        path = self.billing_file(applicable_compute_credit_expires_at_utc=None)
+        plan = modal_plan(self.bundle, "offline-modal", "ledgerpay-private", None, path, "offline-workspace")
+        self.assertTrue(plan["credits_only_ready"])
+        self.assertEqual("unknown", plan["credit_expiry_status"])
+        self.assertIsNone(plan["billing_evidence"]["applicable_compute_credit_expires_at_utc"])
+        with patch.dict(os.environ, {}, clear=True), self.assertRaisesRegex(ValueError, "MODAL_TOKEN_ID"):
+            submit(plan, plan["sha256"])
+
     def test_mutable_plan_cannot_change_module_resources_or_dispatch(self):
         plan = self.plan(billing=True)
         expected_command = list(plan["command"])
@@ -194,8 +203,11 @@ class ModalSmokeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.plan()
 
-    def _worker_run(self, failure=False, extra=False, oversized=False):
+    def _worker_run(self, failure=False, extra=False, oversized=False, unknown_expiry=False):
         plan = self.plan(billing=True)
+        if unknown_expiry:
+            plan["billing_evidence"]["applicable_compute_credit_expires_at_utc"] = None
+            plan["credit_expiry_status"] = "unknown"
         if oversized:
             plan["max_durable_artifact_bytes"] = 1
         scratch = self.root / "scratch"
@@ -243,6 +255,9 @@ class ModalSmokeTests(unittest.TestCase):
 
     def test_worker_persists_only_completed_artifacts_then_commits(self):
         self._worker_run()
+
+    def test_worker_accepts_explicitly_unknown_credit_expiry(self):
+        self._worker_run(unknown_expiry=True)
 
     def test_failed_training_never_commits_artifacts(self):
         self._worker_run(failure=True)

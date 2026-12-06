@@ -61,8 +61,8 @@ workspace if account ownership changes.
 
 Create a local JSON file outside the input bundle using these exact fields.
 The `null` values below are intentionally incomplete: this template cannot
-authorize a launch. Fill them from the account; unknown credit expiry or free
-storage headroom must remain unresolved and prevents execution.
+authorize a launch. Fill them from the account. Credit expiry may remain
+`null` when unknown; unknown free storage headroom prevents execution.
 
 ```json
 {
@@ -88,8 +88,12 @@ storage headroom must remain unresolved and prevents execution.
 Use ISO 8601 UTC timestamps ending in `Z` or `+00:00`, numbers for money,
 GiB and hours, and JSON booleans for verified checks. The gate requires at
 least $10 of applicable remaining credits and $10 of remaining cycle usage
-allowance. The usage limit must not exceed applicable credits. Credits must
-expire after the planned 40-minute startup and execution window. The $10
+allowance. The usage limit must not exceed applicable credits. When a credit
+expiry is known, it must be after the planned 40-minute startup and execution
+window. Unknown expiry remains `null` and the plan explicitly reports
+`credit_expiry_status: unknown`; no date is inferred. Modal's explicitly
+configured $0 net spend limit remains the provider control against
+out-of-pocket compute if credits expire or are exhausted. The $10
 reserve is a planning threshold, not a provider-enforced job spending cap.
 
 Verify at least 2 GiB of remaining free Volume storage, no storage overage and
@@ -143,7 +147,8 @@ a new plan with the same command plus:
 The plan includes and hashes that record. Submission re-reads it, checks
 freshness and compares the full reviewed plan before importing the Modal SDK.
 An invalid, stale or missing record prevents execution. The worker checks
-freshness and remaining credit lifetime again before starting training.
+freshness and any known credit expiry again before starting training. Unknown
+expiry can lead to an interrupted run, and does not bypass the other checks.
 
 The job requests one H200, 8 CPU cores, 128 GiB RAM and 256 GiB ephemeral disk.
 CPU and RAM requests are also set as hard limits. The function execution timeout
