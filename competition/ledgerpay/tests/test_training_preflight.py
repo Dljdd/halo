@@ -24,7 +24,46 @@ from competition.ledgerpay.training_preflight import (
     machine_report,
     main,
     model_access,
+    training_timeouts,
 )
+
+
+class TrainingBudgetTests(unittest.TestCase):
+    def test_legacy_and_aligned500_deadlines_are_nested_and_bounded(self):
+        for method, steps in (("sft", 2), ("sft", 20), ("offline-grpo", 20), ("sft-aligned", 100)):
+            with self.subTest(method=method, steps=steps):
+                self.assertEqual(
+                    dict(
+                        training_timeout_seconds=1200,
+                        subprocess_timeout_seconds=1500,
+                        worker_timeout_seconds=1800,
+                        startup_timeout_seconds=600,
+                    ),
+                    training_timeouts(steps, method=method),
+                )
+        self.assertEqual(
+            dict(
+                training_timeout_seconds=4800,
+                subprocess_timeout_seconds=5100,
+                worker_timeout_seconds=5400,
+                startup_timeout_seconds=600,
+            ),
+            training_timeouts(500, method="sft-aligned"),
+        )
+
+    def test_extended_steps_require_exact_integer_and_aligned_method(self):
+        for method, steps in (
+            ("sft", 500),
+            ("offline-grpo", 500),
+            ("sft", 100),
+            ("sft-aligned", True),
+            ("sft-aligned", 500.0),
+            ("sft-aligned", "500"),
+            ("sft-aligned", 501),
+            ("other", 2),
+        ):
+            with self.subTest(method=method, steps=steps), self.assertRaises(ValueError):
+                training_timeouts(steps, method=method)
 
 
 def _aligned_bundle(path: Path) -> Path:

@@ -18,6 +18,26 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from competition.ledgerpay.model_reference import MODEL as MODEL
 from competition.ledgerpay.model_reference import REVISION as REVISION
 
+TRAINING_STEPS = (2, 20)
+ALIGNED_TRAINING_STEPS = (2, 20, 100, 500)
+ALIGNED_EXPORT_STEPS = (100, 500)
+
+
+def training_timeouts(steps: int, *, method: str = "sft") -> dict[str, int]:
+    """Validate the bounded training choice and return its nested execution deadlines."""
+    if method not in ("sft", "offline-grpo", "sft-aligned"):
+        raise ValueError("Training method must be sft, offline-grpo or sft-aligned")
+    allowed = ALIGNED_TRAINING_STEPS if method == "sft-aligned" else TRAINING_STEPS
+    if type(steps) is not int or steps not in allowed:
+        raise ValueError("Training steps must be 2 or 20; only sft-aligned also permits 100 or 500")
+    return {
+        "training_timeout_seconds": 4800 if steps == 500 else 1200,
+        "subprocess_timeout_seconds": 5100 if steps == 500 else 1500,
+        "worker_timeout_seconds": 5400 if steps == 500 else 1800,
+        "startup_timeout_seconds": 600,
+    }
+
+
 GIB = 1024**3
 CUDA_PROBE = """
 import importlib.metadata, json
