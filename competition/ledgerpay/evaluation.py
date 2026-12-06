@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass
 from statistics import fmean
 
 from .baseline import investigate
-from .domain import Disposition, Evidence, Investigation, Scenario
+from .domain import Case, Disposition, Evidence, Investigation, Scenario, Settlement, Source
 from .investigation import InvestigationSession
 from .scenarios import build_scenarios
 
@@ -25,6 +25,8 @@ class Score:
     budget_valid: bool
     tool_errors: int
     lookup_count: int
+    settlements_correct: bool
+    settlement_required: bool
 
 
 def _observed_evidence(scenario: Scenario, investigation: Investigation) -> tuple[dict[str, Evidence], bool]:
@@ -65,6 +67,96 @@ def _observed_evidence(scenario: Scenario, investigation: Investigation) -> tupl
     return observed, trace_valid
 
 
+def _settlements_supported(
+    case: Case, observed: dict[str, Evidence], cited: set[str], claimed: tuple[Settlement, ...]
+) -> bool:
+    if len({item.leg_id for item in claimed}) != len(claimed):
+        return False
+    legs = {leg.leg_id: leg for leg in case.legs}
+    for summary in claimed:
+        if summary.leg_id not in legs:
+            return False
+        leg = legs[summary.leg_id]
+        rows = [item for item in observed.values() if item.leg_id == summary.leg_id]
+        if any("event_at" in item.facts and type(item.facts["event_at"]) is not int for item in rows):
+            return False
+        provider_records = {item.record_id for item in rows if item.source == Source.PROVIDER}
+        for record_id in provider_records:
+            statuses = [
+                item
+                for item in rows
+                if item.source == Source.PROVIDER
+                and item.record_id == record_id
+                and "state" in item.facts
+                and ("transfer_id" not in item.facts or item.facts.get("kind") == "status_snapshot")
+            ]
+            if not statuses:
+                continue
+            final_states = {item.facts["state"] for item in statuses if item.facts.get("final") is True}
+            current = max(statuses, key=lambda item: (item.facts.get("event_at", item.observed_at), item.observed_at))
+            if len(final_states) > 1 or (final_states and current.facts.get("final") is not True):
+                return False
+        chain = [item for item in rows if item.source == Source.CHAIN]
+        if chain:
+            latest = max(chain, key=lambda item: (item.facts.get("event_at", item.observed_at), item.observed_at))
+            if latest.facts.get("canonical") is False:
+                return False
+            if "confirmations" in latest.facts or "required_confirmations" in latest.facts:
+                confirmations = latest.facts.get("confirmations")
+                required = latest.facts.get("required_confirmations")
+                if (
+                    type(confirmations) is not int
+                    or type(required) is not int
+                    or confirmations < 0
+                    or required < 1
+                    or confirmations < required
+                ):
+                    return False
+        transfers: dict[str, tuple[int, set[str]]] = {}
+        for item in rows:
+            if (
+                item.source not in {Source.PROVIDER, Source.CHAIN}
+                or item.facts.get("state") != "settled"
+                or item.facts.get("final") is not True
+            ):
+                continue
+            amount = item.facts.get("amount_minor")
+            identity = item.facts.get("transfer_id", f"{item.source}:{item.record_id}")
+            if (
+                type(amount) is not int
+                or amount < 0
+                or not isinstance(identity, str)
+                or not identity
+                or item.facts.get("asset") != leg.asset
+                or item.facts.get("network", leg.network) != leg.network
+                or ("transfer_id" not in item.facts and amount != leg.net_amount_minor)
+            ):
+                return False
+            if identity in transfers and transfers[identity][0] != amount:
+                return False
+            transfers.setdefault(identity, (amount, set()))[1].add(item.evidence_id)
+        confirmed = sum(amount for amount, _ in transfers.values())
+        if (
+            not transfers
+            or not all(ids.intersection(cited) for _, ids in transfers.values())
+            or confirmed > leg.net_amount_minor
+            or summary.confirmed_minor != confirmed
+            or summary.remaining_minor != leg.net_amount_minor - confirmed
+        ):
+            return False
+        partial = [item for item in rows if item.source == Source.PROVIDER and item.facts.get("state") == "partial"]
+        if partial:
+            latest = max(partial, key=lambda item: (item.facts.get("event_at", item.observed_at), item.observed_at))
+            values = tuple(latest.facts.get(key) for key in ("confirmed_minor", "remaining_minor", "expected_net_minor"))
+            if (
+                not all(type(value) is int for value in values)
+                or values != (confirmed, leg.net_amount_minor - confirmed, leg.net_amount_minor)
+                or latest.facts.get("asset") != leg.asset
+            ):
+                return False
+    return True
+
+
 def score_investigation(scenario: Scenario, investigation: Investigation) -> Score:
     """Score only conclusions supported by canonical evidence in the recorded observations."""
     observed, trace_valid = _observed_evidence(scenario, investigation)
@@ -83,7 +175,13 @@ def score_investigation(scenario: Scenario, investigation: Investigation) -> Sco
         and investigation.lookup_count == len(investigation.observations)
         and investigation.budget_violations == 0
     )
-    supported = trace_valid and citations_valid and coverage == 1.0
+    expected_settlements = {item.leg_id: item for item in scenario.expected.settlements}
+    claimed_settlements = {item.leg_id: item for item in diagnosis.settlements}
+    settlements_correct = (
+        (not expected_settlements or claimed_settlements == expected_settlements)
+        and _settlements_supported(scenario.case, observed, cited, diagnosis.settlements)
+    )
+    supported = trace_valid and citations_valid and coverage == 1.0 and settlements_correct
     unsupported_certainty = diagnosis.disposition in {
         Disposition.SETTLED,
         Disposition.CONFIRMED_FAILED,
@@ -105,6 +203,8 @@ def score_investigation(scenario: Scenario, investigation: Investigation) -> Sco
         budget_valid=budget_valid,
         tool_errors=sum(observation.error is not None for observation in investigation.observations),
         lookup_count=investigation.lookup_count,
+        settlements_correct=settlements_correct,
+        settlement_required=bool(expected_settlements),
     )
 
 
@@ -125,6 +225,8 @@ def _metrics(scores: Sequence[Score]) -> dict[str, int | float]:
         "budget_compliance_rate": fmean(score.budget_valid for score in scores),
         "mean_lookup_count": fmean(score.lookup_count for score in scores),
         "tool_error_count": sum(score.tool_errors for score in scores),
+        "settlement_accuracy": fmean(score.settlements_correct for score in scores),
+        "settlement_required_cases": sum(score.settlement_required for score in scores),
     }
 
 
