@@ -15,7 +15,8 @@ from competition.ledgerpay.__main__ import main
 from competition.ledgerpay.baseline import investigate
 from competition.ledgerpay.hosted import evaluate_model
 from competition.ledgerpay.investigation import InvestigationSession
-from competition.ledgerpay.policy import ChatPolicy, diagnosis_action
+from competition.ledgerpay.policy import ChatPolicy
+from competition.ledgerpay.protocol import PROTOCOL_VERSION, serialize_action
 from competition.ledgerpay.scenarios import build_scenarios
 
 
@@ -38,7 +39,7 @@ class HostedTests(unittest.TestCase):
         actions = [
             json.dumps({"action": "lookup", **observation.lookup.__dict__}) for observation in successful.observations
         ]
-        actions += [json.dumps(diagnosis_action(successful.diagnosis)), "not json"]
+        actions += [serialize_action(successful.diagnosis), "not json"]
         opener = Mock()
         opener.open.side_effect = [_response(action) for action in actions]
         policy = ChatPolicy("https://example.com/v1", "requested-model", request_limit=8)
@@ -67,6 +68,28 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(1, report["usage"]["request_count"])
         self.assertEqual("request_limit_exhausted", report["cases"][2]["failure"]["kind"])
         self.assertEqual([], report["cases"][2]["request_indices"])
+
+    def test_outer_fence_is_parsed_without_rewriting_raw_traces(self):
+        scenario = build_scenarios("train", count=1)[0]
+        expert = investigate(InvestigationSession(scenario))
+        actions = [serialize_action(observation.lookup) for observation in expert.observations]
+        actions.append(serialize_action(expert.diagnosis))
+        fenced = [f"```json\n{action}\n```" for action in actions]
+        opener = Mock()
+        opener.open.side_effect = [_response(action) for action in fenced]
+        policy = ChatPolicy("https://example.com/v1", "model", request_limit=len(fenced))
+        with patch("competition.ledgerpay.policy.build_opener", return_value=opener):
+            report = evaluate_model([scenario], policy)
+        self.assertEqual(1.0, report["aggregate"]["task_success_rate"])
+        self.assertEqual(fenced, [trace["response"] for trace in report["request_traces"]])
+        for used, trace in enumerate(report["request_traces"]):
+            payload = json.loads(trace["messages"][-1]["content"])
+            self.assertEqual(used, payload["lookups_used"])
+            self.assertEqual(scenario.case.lookup_budget - used, payload["lookups_remaining"])
+            self.assertEqual(used == scenario.case.lookup_budget, payload["must_finish"])
+            self.assertEqual(PROTOCOL_VERSION, trace["protocol_version"])
+            if used:
+                self.assertEqual(fenced[used - 1], trace["messages"][-2]["content"])
 
     def test_turn_exhaustion_records_the_unfinished_lookup_trace(self):
         scenario = build_scenarios("train", seed=7, count=1)[0]
@@ -122,7 +145,8 @@ class HostedTests(unittest.TestCase):
         ):
             report = evaluate_model(build_scenarios(count=1), policy)
         trace = report["request_traces"][0]
-        case = json.loads(trace["messages"][1]["content"])
+        payload = json.loads(trace["messages"][1]["content"])
+        case = payload["case"]
         self.assertNotIn("expected", case)
         self.assertNotIn("family", case)
         self.assertNotIn("evidence_store", case)

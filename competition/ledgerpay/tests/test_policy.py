@@ -6,7 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from competition.ledgerpay.domain import Diagnosis, Lookup, Source
-from competition.ledgerpay.policy import RejectRedirects, parse_action, validate_endpoint
+from competition.ledgerpay.policy import RejectRedirects, validate_endpoint
+from competition.ledgerpay.protocol import parse_action, serialize_action
 from competition.ledgerpay.readiness import readiness_report
 
 
@@ -24,11 +25,61 @@ class PolicyTests(unittest.TestCase):
                     "evidence_ids": ["ev-1"],
                     "next_action": "escalate",
                     "rationale": "Settlement evidence is missing.",
+                    "settlements": [],
                 }
             )
         )
         self.assertIsInstance(result, Diagnosis)
         self.assertEqual(result.evidence_ids, ("ev-1",))
+
+    def test_one_outer_json_fence_preserves_the_action(self):
+        plain = '{"action":"lookup","source":"provider","record_id":"op-1"}'
+        self.assertEqual(parse_action(plain), parse_action(f"  ```json\n{plain}\n```\n"))
+        self.assertEqual(parse_action(plain), parse_action(f"```json\r\n{plain}\r\n```"))
+
+    def test_parser_rejects_prose_extra_objects_and_non_json_fences(self):
+        action = '{"action":"lookup","source":"provider","record_id":"op-1"}'
+        responses = [
+            f"Here is the action: {action}",
+            f"{action}\n{action}",
+            f"```\n{action}\n```",
+            f"```JSON\n{action}\n```",
+            f"```json\n{action}\n```\nExplanation",
+            f"```json\n{action}\n```\n```json\n{action}\n```",
+            '{"action":"finish","action":"lookup","source":"provider","record_id":"op-1"}',
+            '{"action":"lookup","source":"provider","record_id":"op-1","extra":NaN}',
+        ]
+        for response in responses:
+            with self.subTest(response=response), self.assertRaises(ValueError):
+                parse_action(response)
+
+    def test_settlement_structure_is_validated_without_correcting_numbers(self):
+        action = {
+            "action": "finish",
+            "disposition": "settled",
+            "evidence_ids": [],
+            "next_action": "reconcile_status",
+            "rationale": "A structural example; semantic correctness belongs to the scorer.",
+            "settlements": [{"leg_id": "leg-1", "confirmed_minor": 777, "remaining_minor": 333}],
+        }
+        diagnosis = parse_action(json.dumps(action))
+        self.assertEqual(777, diagnosis.settlements[0].confirmed_minor)
+        self.assertEqual(333, diagnosis.settlements[0].remaining_minor)
+        self.assertEqual(diagnosis, parse_action(serialize_action(diagnosis)))
+        for settlement in (
+            {"leg_id": "leg-1", "confirmed_minor": True, "remaining_minor": 0},
+            {"leg_id": "leg-1", "confirmed_minor": -1, "remaining_minor": 0},
+            {"leg_id": "leg-1", "confirmed_minor": 1.0, "remaining_minor": 0},
+            {"leg_id": "", "confirmed_minor": 0, "remaining_minor": 0},
+            {"leg_id": "leg-1", "confirmed_minor": 0},
+        ):
+            with self.subTest(settlement=settlement), self.assertRaises(ValueError):
+                parse_action(json.dumps({**action, "settlements": [settlement]}))
+        with self.assertRaises(ValueError):
+            parse_action(json.dumps({**action, "settlements": action["settlements"] * 2}))
+        del action["settlements"]
+        with self.assertRaisesRegex(ValueError, "settlements"):
+            parse_action(json.dumps(action))
 
     def test_malformed_actions_are_rejected(self):
         responses = [
