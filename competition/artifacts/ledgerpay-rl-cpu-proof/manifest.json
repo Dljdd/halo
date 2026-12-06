@@ -1,0 +1,45 @@
+{
+  "files": {
+    "attempt01/check.py": {
+      "bytes": 18492,
+      "sha256": "414030690a6c4555c42cc0e5f63b56c967e728306fedc43885c40c5396b25781"
+    },
+    "attempt01/launch.py": {
+      "bytes": 10570,
+      "sha256": "24550ca0200e28779aa4219293945af2219cf3341d63f681a5ccfcd9552382dd"
+    },
+    "attempt01/plan.json": {
+      "bytes": 2223,
+      "sha256": "4ac63b44ef3941963864f693cf3fb8db97569f3d0dd00d6c33dad42dcf9cd3e8"
+    },
+    "attempt01/recipe.yaml": {
+      "bytes": 1343,
+      "sha256": "086674096f8af8f6ef90e0c7cfef915f9c63946aff7fba728ce0fb4985161c25"
+    },
+    "attempt01/result.json": {
+      "bytes": 4478,
+      "sha256": "04f5d467631b8ed0c28d2b95572674a3a1ae323d59f208a36da5ae88eceaa474"
+    },
+    "attempt02/check.py": {
+      "bytes": 19311,
+      "sha256": "88808edf8a1cc8f179e15e57b0adbf4ad82f80c4b199a0c5661b61334c736ee0"
+    },
+    "attempt02/launch.py": {
+      "bytes": 10758,
+      "sha256": "c75c69fb2912b364756e40284d6b1d008c8cae5e121706ce7b592f46ad781140"
+    },
+    "attempt02/plan.json": {
+      "bytes": 2351,
+      "sha256": "871e5b46cf9fbcdaf2fd3f5c67f758cb271e8fa4ee95cdb8ddd7316ba056238c"
+    },
+    "attempt02/recipe.yaml": {
+      "bytes": 1343,
+      "sha256": "086674096f8af8f6ef90e0c7cfef915f9c63946aff7fba728ce0fb4985161c25"
+    },
+    "attempt02/result.json": {
+      "bytes": 11484,
+      "sha256": "aa4decdceb9c9e76a69264f661eedacadc54707921078bdb79e200a789f7cfaa"
+    }
+  },
+  "schema": 1
+}

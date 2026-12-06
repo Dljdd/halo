@@ -1,0 +1,213 @@
+{
+  "billing_evidence_verified_at_utc": "2026-12-06T10:30:46.761814+00:00",
+  "elapsed_seconds": 73.187,
+  "finished_at_utc": "2026-12-06T10:52:28.271854+00:00",
+  "gpu_used": false,
+  "modal_app_id": "ap-WwF8QyFNAZnVN8GYfDa1U1",
+  "plan": {
+    "attempt": 2,
+    "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-eval20.json",
+    "billing_evidence_sha256": "9c1eed0d29d74c441b755f84eb1ef15802155c12a1eec8d40ff4fa4e62b8be5d",
+    "builder_version": "2025.06",
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "creates_volumes_or_buckets": false,
+    "estimate_is_not_actual_billing": true,
+    "estimated_compute_usd": 0.02,
+    "expected_candidates": 108,
+    "expected_groups": 36,
+    "expected_informative_train_validation": [
+      11,
+      1
+    ],
+    "gpu_used": false,
+    "heldout_benchmark_input": false,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "input_bytes": 32449085,
+    "input_file_count": 7,
+    "input_inventory": {
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "gemma-smoke.yaml": "086674096f8af8f6ef90e0c7cfef915f9c63946aff7fba728ce0fb4985161c25",
+      "ledgerpay-actual-rl-collator-check-attempt02.py": "88808edf8a1cc8f179e15e57b0adbf4ad82f80c4b199a0c5661b61334c736ee0",
+      "offline-grpo.jsonl": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+      "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer/tokenizer_config.json": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "launcher_sha256": "c75c69fb2912b364756e40284d6b1d008c8cae5e121706ce7b592f46ad781140",
+    "original_training_recipe_modified": false,
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        2.0,
+        2.0
+      ],
+      "gpu": null,
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        8192,
+        8192
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 300
+    },
+    "scope": "stock_halo_cpu_rl_preparation_no_model_or_trainer",
+    "secrets": [],
+    "serialized_by_value": true,
+    "sha256": "20c9c8f33463fe61963be08ceea228ed6d944d523539c5bd602c1444c8dae4bf",
+    "worker_pickle_bytes": 3665,
+    "worker_pickle_sha256": "b965ccd680a656a980bfe7f32aefd536f7a110f212eb3f863d522a6bbdac366b",
+    "workspace": "dylanmoraes1502"
+  },
+  "proof": {
+    "actual_halo_dataset_loader_executed": true,
+    "assets": {
+      "data_sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+      "model_config_sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "recipe_sha256": "086674096f8af8f6ef90e0c7cfef915f9c63946aff7fba728ce0fb4985161c25",
+      "tokenizer": {
+        "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+      }
+    },
+    "bounds": {
+      "appended_eos": 0,
+      "assistant_ownership_mismatches": 0,
+      "eos_token_ids": [
+        1,
+        106
+      ],
+      "max_completion_tokens": 389,
+      "max_prompt_tokens": 1969,
+      "truncated_completions": 0,
+      "truncated_prompts": 0
+    },
+    "candidates": 108,
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "cuda_initialized": false,
+    "forward_or_backward_run": false,
+    "generation_run": false,
+    "gpu_used": false,
+    "groups": 36,
+    "heldout_benchmark_input": false,
+    "informative_groups": 12,
+    "model": "google/gemma-4-26B-A4B-it",
+    "model_weights_loaded": false,
+    "original_training_recipe_bf16": true,
+    "original_training_recipe_modified": false,
+    "original_training_recipe_sha256": "086674096f8af8f6ef90e0c7cfef915f9c63946aff7fba728ce0fb4985161c25",
+    "parsed_config_bf16": true,
+    "passed": true,
+    "reproduction": {
+      "packages": {
+        "datasets": "5.0.1",
+        "scipy": "1.17.1",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.24.1",
+        "trl": "1.14.2"
+      },
+      "python": "3.12.3",
+      "script_sha256": "88808edf8a1cc8f179e15e57b0adbf4ad82f80c4b199a0c5661b61334c736ee0"
+    },
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "scope": "actual_stock_halo_cpu_rl_data_preparation_no_trainer_or_model",
+    "scoring_api_called": false,
+    "split_results": {
+      "test": {
+        "candidate_rows": 3,
+        "flat_groups_dropped": 3,
+        "groups_before_drop": 4,
+        "informative_groups_kept": 1,
+        "padding_stress": {
+          "batch_size": 4,
+          "candidate_rows": 3,
+          "masked_padding_tokens": 70,
+          "ownership_mismatches": 0,
+          "passed": true,
+          "prompt_context_tokens": 4989,
+          "supervised_completion_tokens": 662
+        },
+        "production": {
+          "batch_size": 1,
+          "candidate_rows": 3,
+          "masked_padding_tokens": 0,
+          "ownership_mismatches": 0,
+          "passed": true,
+          "prompt_context_tokens": 4989,
+          "supervised_completion_tokens": 662
+        }
+      },
+      "train": {
+        "candidate_rows": 33,
+        "flat_groups_dropped": 21,
+        "groups_before_drop": 32,
+        "informative_groups_kept": 11,
+        "padding_stress": {
+          "batch_size": 4,
+          "candidate_rows": 33,
+          "masked_padding_tokens": 4177,
+          "ownership_mismatches": 0,
+          "passed": true,
+          "prompt_context_tokens": 51462,
+          "supervised_completion_tokens": 8236
+        },
+        "production": {
+          "batch_size": 1,
+          "candidate_rows": 33,
+          "masked_padding_tokens": 0,
+          "ownership_mismatches": 0,
+          "passed": true,
+          "prompt_context_tokens": 51462,
+          "supervised_completion_tokens": 8236
+        }
+      }
+    },
+    "split_seed": 42,
+    "stock_sources": {
+      "advantages": {
+        "path": "/workspace/halo/trainers/grpo/objective/advantages.py",
+        "sha256": "fb29c2e416f7de289373b5bfe9a32952dddc14497896c2088898a1ac414dac34"
+      },
+      "collator": {
+        "path": "/workspace/halo/data/collators/offline_grpo.py",
+        "sha256": "dd5d2f8fd219f946dfc6dd787387243ceccc7757fbc80bef90e90fae23d6039f"
+      },
+      "loading": {
+        "path": "/workspace/halo/data/sources/loading.py",
+        "sha256": "0d23fbbf85df3a27b3f0f3c70d66e823e6d0bf00227ad4bdc313162922cc94dd"
+      },
+      "script_render": {
+        "path": "/workspace/scripts/training/grpo/offline.py",
+        "sha256": "cd04c8921f7cddb411a4f115c0b71f4012897f1e427f4a1769d73c3c090c7006"
+      },
+      "split_tokenizer": {
+        "path": "/workspace/halo/trainers/grpo/offline/group_rows.py",
+        "sha256": "d7c3f5813609de09ff51a8276e89afa099b59187976084bf6c87bacada606658"
+      },
+      "tokenizer": {
+        "path": "/workspace/halo/data/pipeline/prompt_completion.py",
+        "sha256": "bf0fbccf707a3e3936a8a7f1fafe99fd1ca682e5108980831c32627b33138ec0"
+      },
+      "trainer_row_join": {
+        "path": "/workspace/halo/trainers/grpo/offline/trainer.py",
+        "sha256": "ac633abf50462317f2ca3ea5312d6c1fa3939aa15c06973af7c8d94bd45ee082"
+      }
+    },
+    "training_or_model_quality_verified": false
+  },
+  "returncode": 0,
+  "started_at_utc": "2026-12-06T10:51:07.510100+00:00",
+  "status": "passed",
+  "stderr_tail": "/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.\n  _cpu_device_warning()\n/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n[INFO|training_args.py:1845] 2026-12-06 10:52:00,126 >> PyTorch: setting up devices\n[INFO|configuration_utils.py:1109] 2026-12-06 10:52:00,128 >> Model config PreTrainedConfig {\n  \"transformers_version\": \"5.24.1\"\n}\n\n[INFO|configuration_utils.py:1154] 2026-12-06 10:52:02,323 >> Generate config GenerationConfig {\n  \"eos_token_id\": [\n    1,\n    106\n  ],\n  \"output_attentions\": false,\n  \"output_hidden_states\": false\n}\n\n\nGenerating train split: 0 examples [00:00, ? examples/s]\nGenerating train split: 36 examples [00:00, 11004.66 examples/s]\n\nfiltering empty prompt (train):   0%|          | 0/32 [00:00<?, ? examples/s]\nfiltering empty prompt (train): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 32/32 [00:00<00:00, 5959.14 examples/s]\n\nfiltering empty prompt (test):   0%|          | 0/4 [00:00<?, ? examples/s]\nfiltering empty prompt (test): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:00<00:00, 1458.63 examples/s]\n\nRendering actual offline groups:   0%|          | 0/32 [00:00<?, ? examples/s]\nRendering actual offline groups: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 32/32 [00:00<00:00, 346.98 examples/s]\n\nRendering actual offline groups:   0%|          | 0/4 [00:00<?, ? examples/s]\nRendering actual offline groups: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:00<00:00, 236.15 examples/s]\n\nTokenizing and expanding training dataset:   0%|          | 0/32 [00:00<?, ? examples/s]\nTokenizing and expanding training dataset: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 32/32 [00:00<00:00, 792.91 examples/s]\n\nTokenizing and expanding evaluation dataset:   0%|          | 0/4 [00:00<?, ? examples/s]\nTokenizing and expanding evaluation dataset: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:00<00:00, 465.23 examples/s]\n",
+  "stdout_tail": "12/06/2026 10:52:02 - INFO - halo.data.sources.loading - Loading dataset from local file: /proof/offline-grpo.jsonl\n12/06/2026 10:52:02 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...\n12/06/2026 10:52:02 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets\n12/06/2026 10:52:02 - INFO - halo.data.sources.corpus - Concatenating 1 test datasets\n12/06/2026 10:52:02 - INFO - halo.data.sources.loading - Training data after schema normalization: 32\n12/06/2026 10:52:02 - INFO - halo.data.sources.loading - Columns in training dataset: ['completions', 'prompt', 'rewards']\n12/06/2026 10:52:02 - INFO - halo.data.sources.loading - Test data after schema normalization: 4\n12/06/2026 10:52:02 - INFO - halo.data.sources.loading - Columns in test dataset: ['completions', 'prompt', 'rewards']\n12/06/2026 10:52:02 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for main.<locals>.<lambda> skips a value of type dict it cannot fingerprint \u2014 changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.\n{\"passed\": true, \"groups\": 36, \"candidates\": 108, \"kept_train_groups\": 11, \"kept_validation_groups\": 1}\n"
+}

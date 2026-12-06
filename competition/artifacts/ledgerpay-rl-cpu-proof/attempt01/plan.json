@@ -1,0 +1,57 @@
+{
+  "scope": "stock_halo_cpu_rl_preparation_no_model_or_trainer",
+  "workspace": "dylanmoraes1502",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "builder_version": "2025.06",
+  "resources": {
+    "cpu": [
+      2.0,
+      2.0
+    ],
+    "memory": [
+      8192,
+      8192
+    ],
+    "gpu": null,
+    "timeout": 300,
+    "startup_timeout": 300,
+    "retries": 0,
+    "max_containers": 1,
+    "min_containers": 0,
+    "buffer_containers": 0,
+    "scaledown_window": 2,
+    "single_use_containers": true,
+    "include_source": false,
+    "serialized": true
+  },
+  "serialized_by_value": true,
+  "worker_pickle_bytes": 3645,
+  "worker_pickle_sha256": "a484500142dfd72b0792249ed3947332f8e64e7c1141b97765205330adb9900d",
+  "input_inventory": {
+    "ledgerpay-actual-rl-collator-check.py": "414030690a6c4555c42cc0e5f63b56c967e728306fedc43885c40c5396b25781",
+    "offline-grpo.jsonl": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+    "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+    "gemma-smoke.yaml": "086674096f8af8f6ef90e0c7cfef915f9c63946aff7fba728ce0fb4985161c25",
+    "tokenizer/tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer/tokenizer_config.json": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2",
+    "tokenizer/chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "input_file_count": 7,
+  "input_bytes": 32448266,
+  "launcher_sha256": "24550ca0200e28779aa4219293945af2219cf3341d63f681a5ccfcd9552382dd",
+  "billing_evidence_file": "/local/ledgerpay-modal-billing-evidence-eval20.json",
+  "billing_evidence_sha256": "9c1eed0d29d74c441b755f84eb1ef15802155c12a1eec8d40ff4fa4e62b8be5d",
+  "secrets": [],
+  "gpu_used": false,
+  "estimated_compute_usd": 0.02,
+  "estimate_is_not_actual_billing": true,
+  "creates_volumes_or_buckets": false,
+  "heldout_benchmark_input": false,
+  "expected_groups": 36,
+  "expected_candidates": 108,
+  "expected_informative_train_validation": [
+    11,
+    1
+  ],
+  "sha256": "84a64c217998d4d4e961c8a1ae96cfd90bcd4ee279048f60a7e576a655317765"
+}
