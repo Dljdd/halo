@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r3.py", line 452, in <module>
+    main()
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r3.py", line 433, in main
+    result = execute(
+             ^^^^^^^^
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r3.py", line 394, in execute
+    report["bootstrap"] = check_bootstrap(
+                          ^^^^^^^^^^^^^^^^
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r3.py", line 308, in check_bootstrap
+    completed = subprocess.run(
+                ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', '/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/reproduce.py', 'run', '--dataset', 'dylowisp/ledgerpe-halo-evaluation', '--revision', '6030d6cef9bc9d54c7a520f5b4c578b7d94c2794', '--sha256', '3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639', '--work-dir', '/tmp/ledgerpe-public-anonymous-three-assets-r3/bootstrap-base', '--check-only']' returned non-zero exit status 1.

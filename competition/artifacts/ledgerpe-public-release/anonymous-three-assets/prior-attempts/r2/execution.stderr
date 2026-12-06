@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py", line 444, in <module>
+    main()
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py", line 425, in main
+    result = execute(
+             ^^^^^^^^
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py", line 375, in execute
+    report["assets"].append(verify_asset(reader, asset, output, adapter_cache))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py", line 193, in verify_asset
+    verified, attributes = verify_metadata(info, asset)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py", line 158, in verify_metadata
+    raise ValueError("Remote LFS SHA256 mismatch")
+ValueError: Remote LFS SHA256 mismatch

@@ -1,0 +1,18 @@
+{
+  "GPU_jobs": 0,
+  "anonymous_HTTP_requests": 1,
+  "assets": [],
+  "authorization_headers_sent": false,
+  "comparison_reexecuted": false,
+  "credential_environment_names_present": [],
+  "downloaded_bytes": 24132,
+  "failure_type": "ValueError",
+  "full_forward_or_merge_equivalence_established": false,
+  "interpreter": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "plan_sha256": "2c9c5aa31728b2c7fa2f1bcf55755e2cd1af6b1dca1ee81d8cdf4820aaa8d3eb",
+  "primary_results_replaced": false,
+  "quality_model_calls": 0,
+  "schema": 1,
+  "status": "failed",
+  "verification_source_sha256": "5a745486d09a1da210c993f5f3e56df29ca01166d726d0189d560c3c4aa217d6"
+}

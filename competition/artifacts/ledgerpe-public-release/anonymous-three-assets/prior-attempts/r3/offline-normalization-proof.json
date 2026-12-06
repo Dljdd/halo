@@ -1,0 +1,33 @@
+{
+  "actual_network_requests": 0,
+  "actual_preserved_model_metadata_passes_strict_r3": true,
+  "all_LFS_records_have_canonical_pointer_pins": true,
+  "all_content_SHA256_and_byte_pins_unchanged": true,
+  "all_paths_and_revisions_preserved": true,
+  "asset_counts": [
+    {
+      "LFS_records_explicitly_normalized": 5,
+      "asset": "model-original-weights",
+      "records": 24
+    },
+    {
+      "LFS_records_explicitly_normalized": 5,
+      "asset": "model-card",
+      "records": 24
+    },
+    {
+      "LFS_records_explicitly_normalized": 2,
+      "asset": "mixed-data",
+      "records": 44
+    },
+    {
+      "LFS_records_explicitly_normalized": 1,
+      "asset": "evaluation",
+      "records": 8
+    }
+  ],
+  "r2_failure_classification": "verifier_conflated_raw_content_blob_with_LFS_pointer_not_model_or_data_quality",
+  "r3_plan_sha256": "801eb781c85db73c06481ac4582b632f6f525740baaf05b353a8b055469f129c",
+  "schema": 1,
+  "status": "passed_offline_only"
+}

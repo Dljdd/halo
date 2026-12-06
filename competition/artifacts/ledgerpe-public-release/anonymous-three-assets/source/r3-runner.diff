@@ -1,0 +1,51 @@
+--- /workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py	2026-12-06 19:22:13.375046242 +0000
++++ /workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r3.py	2026-12-06 19:26:41.523904469 +0000
+@@ -150,12 +150,13 @@
+             if (
+                 not lfs
+                 or lfs.get("sha256") != record["sha256"]
+-                or (
+-                    record.get("git_blob_sha1")
+-                    and entry.get("blobId") != record["git_blob_sha1"]
+-                )
++                or lfs.get("size") != record["bytes"]
++                or lfs.get("pointerSize") != record["git_lfs_pointer_bytes"]
++                or entry.get("blobId") != record["git_lfs_pointer_sha1"]
+             ):
+-                raise ValueError("Remote LFS SHA256 mismatch")
++                raise ValueError(
++                    "Remote LFS content or canonical pointer identity mismatch"
++                )
+         elif lfs or (
+             record.get("git_blob_sha1")
+             and entry.get("blobId") != record["git_blob_sha1"]
+@@ -189,12 +190,12 @@
+             f"https://huggingface.co/api/models/{repo}/revision/{revision}?blobs=true"
+         )
+     raw_info = reader.get(endpoint, 2 * 1024 * 1024)
+-    info = json.loads(raw_info)
+-    verified, attributes = verify_metadata(info, asset)
+-    prefix = f"https://huggingface.co/{repo_prefix(kind)}{repo}/resolve/{revision}/"
+     target = output / asset["name"]
+     target.mkdir()
+     (target / "anonymous-api-metadata.json").write_bytes(raw_info)
++    info = json.loads(raw_info)
++    verified, attributes = verify_metadata(info, asset)
++    prefix = f"https://huggingface.co/{repo_prefix(kind)}{repo}/resolve/{revision}/"
+     for name, record in verified.items():
+         is_adapter = kind == "model" and name == "adapter_model.safetensors"
+         wanted = (
+@@ -224,6 +225,13 @@
+             and git_sha(content) != record["remote_git_blob_sha1"]
+         ):
+             raise ValueError("Downloaded Git object disagrees with metadata")
++        if (
++            record.get("content_git_blob_sha1")
++            and git_sha(content) != record["content_git_blob_sha1"]
++        ):
++            raise ValueError(
++                "Downloaded raw content Git SHA1 differs from the private receipt"
++            )
+         record["downloaded_and_sha256_verified"] = True
+     raw_attributes = reader.get(prefix + ".gitattributes", 65536)
+     if (

@@ -1,0 +1,26 @@
+{
+  "bootstrap_sha256": "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c",
+  "bootstrap_unchanged_outside_checkout_guard_passed": true,
+  "checkout_readable": true,
+  "checkout_write_attempted": false,
+  "credential_values_passed": false,
+  "gid": 1000,
+  "network": "none",
+  "readonly_and_scratch_mounts": {
+    "/bootstrap/reproduce.py": [
+      "ro",
+      "relatime"
+    ],
+    "/checkout": [
+      "ro",
+      "relatime"
+    ],
+    "/scratch": [
+      "rw",
+      "relatime"
+    ]
+  },
+  "schema": 1,
+  "status": "passed",
+  "uid": 1000
+}

@@ -1,0 +1,64 @@
+{
+  "anonymous_access_verified": false,
+  "authorization": "Participant explicitly approved publication in this conversation; later X steering leaves X posting to the participant.",
+  "content_changed": false,
+  "created_repository": false,
+  "files": {
+    ".gitattributes": {
+      "bytes": 2504,
+      "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "lfs_sha256": null
+    },
+    "APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "lfs_sha256": null
+    },
+    "LICENSE": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "lfs_sha256": null
+    },
+    "MMLU-LICENSE.txt": {
+      "bytes": 1070,
+      "git_blob_sha1": "fe20e951e94daaae0c02c070bad000ed85d1ad19",
+      "lfs_sha256": null
+    },
+    "NOTICE.md": {
+      "bytes": 1919,
+      "git_blob_sha1": "87b1ab5b3fc1d6d0af3dc95c0c4fd48925533b9a",
+      "lfs_sha256": null
+    },
+    "README.md": {
+      "bytes": 7672,
+      "git_blob_sha1": "50b92e5cba5f0f35d733070bd70f83a972a3b336",
+      "lfs_sha256": null
+    },
+    "evaluation-bindings.json": {
+      "bytes": 10724,
+      "git_blob_sha1": "ba229d4a8a0034863d821943050649985e50e84d",
+      "lfs_sha256": null
+    },
+    "evaluation-harness.zip": {
+      "bytes": 118332,
+      "git_blob_sha1": "09148d9ae1dbe3c94c651493b11b8368b66edf15",
+      "lfs_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
+    },
+    "reproduce.py": {
+      "bytes": 16950,
+      "git_blob_sha1": "fa64848777b4ce3e2d7ec838b28a901f7bd7d5b3",
+      "lfs_sha256": null
+    }
+  },
+  "hardware_requested": false,
+  "private_after": false,
+  "private_before": true,
+  "repo_id": "dylowisp/ledgerpe-halo-evaluation",
+  "repo_type": "dataset",
+  "revision": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794",
+  "schema": 1,
+  "source_sha256": "f3099fbe4dceb7bfca348b6534e717b732953818f7b0ec4dbc09fc996e7b1f0e",
+  "started_at_utc": "2026-12-06T19:23:22.880092+00:00",
+  "status": "published_content_unchanged_verified",
+  "verified_at_utc": "2026-12-06T19:23:23.352826+00:00"
+}

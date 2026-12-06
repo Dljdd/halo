@@ -1,0 +1,19 @@
+{
+  "anonymous_public_checks": "not_run_before_publication",
+  "final_submission_ready": false,
+  "mode": "prepublication",
+  "models_or_gpu_jobs_started": 0,
+  "publication_API_writes": 0,
+  "remaining": [
+    "Public release and mandatory X steps not validated in structural mode."
+  ],
+  "schema": 1,
+  "security": "not_run_in_structural_mode",
+  "status": "passed",
+  "structural_checks": {
+    "ack_and_section7_preserved": true,
+    "frozen_runtime_files": 17,
+    "historical_private_packet_verified_against": "e82062266973d66f2ab1c298939d536148572986",
+    "points_preserved": 212
+  }
+}

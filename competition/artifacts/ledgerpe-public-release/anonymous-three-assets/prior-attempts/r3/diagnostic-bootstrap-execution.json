@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/reproduce.py",
+    "run",
+    "--dataset",
+    "dylowisp/ledgerpe-halo-evaluation",
+    "--revision",
+    "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794",
+    "--sha256",
+    "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639",
+    "--work-dir",
+    "/tmp/ledgerpe-public-anonymous-r3-diagnostic-bootstrap-base",
+    "--check-only"
+  ],
+  "cwd": "/tmp/ledgerpe-public-anonymous-three-assets-r3/clean-base",
+  "returncode": 1,
+  "credential_free_environment_keys": [
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN",
+    "HF_HUB_DISABLE_TELEMETRY",
+    "HOME",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "LANG",
+    "LC_ALL",
+    "NO_PROXY",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "SSL_CERT_FILE",
+    "http_proxy",
+    "https_proxy",
+    "no_proxy"
+  ]
+}

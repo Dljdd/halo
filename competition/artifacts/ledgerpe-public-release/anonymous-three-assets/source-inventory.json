@@ -1,0 +1,350 @@
+{
+  "configured_secret_values_scanned": 7,
+  "files": [
+    {
+      "compression": "none",
+      "path": "receipt.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/receipt.json",
+      "source_bytes": 59663,
+      "source_sha256": "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c"
+    },
+    {
+      "compression": "none",
+      "path": "execution.stdout",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4.stdout",
+      "source_bytes": 128,
+      "source_sha256": "0398f0864502c3bade2ccc1cb2faeedbcb5e55abb1f22d7243c51e72ada218cd"
+    },
+    {
+      "compression": "none",
+      "path": "execution.stderr",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4.stderr",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "anonymous-api/model-original-weights.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/model-original-weights/anonymous-api-metadata.json",
+      "source_bytes": 24132,
+      "source_sha256": "ce13ac6259219a970c11d01eae7f3b962c56d900e4abc343af7bb57a73926676"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "anonymous-api/model-card.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/model-card/anonymous-api-metadata.json",
+      "source_bytes": 24132,
+      "source_sha256": "9f12b96224f095f376f06b6ecf5e59fa04592d454c0dc06e3d3833605e1990ea"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "anonymous-api/mixed-data.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/mixed-data/anonymous-api-metadata.json",
+      "source_bytes": 7177,
+      "source_sha256": "7cfb7bc6c8a4ccf2773df13a2f3c751e16a171df6907defada3c76e2947f6682"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "anonymous-api/evaluation.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/evaluation/anonymous-api-metadata.json",
+      "source_bytes": 2439,
+      "source_sha256": "d4adfa0cb65d30af7fa7488225f91fb511a8e54232cb3a8fe734473b26f853fa"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/base/receipt.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/bootstrap-base/work/bootstrap-receipt.json",
+      "source_bytes": 6380,
+      "source_sha256": "c6b172a772de8bbfa1b1f3cecc464cc5ab361e3b0f10efe6bec97d4b314f1737"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/base/execution.stdout",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/bootstrap-base.stdout",
+      "source_bytes": 6380,
+      "source_sha256": "c6b172a772de8bbfa1b1f3cecc464cc5ab361e3b0f10efe6bec97d4b314f1737"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/base/execution.stderr",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/bootstrap-base.stderr",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "checkout-inventories/base.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/checkout-base-inventory.json",
+      "source_bytes": 516656,
+      "source_sha256": "64cb51037b23df22b30e8cece8e99af1385a23b72a0930a63a4836903454720f"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/submission/receipt.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/bootstrap-submission/work/bootstrap-receipt.json",
+      "source_bytes": 6380,
+      "source_sha256": "c6b172a772de8bbfa1b1f3cecc464cc5ab361e3b0f10efe6bec97d4b314f1737"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/submission/execution.stdout",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/bootstrap-submission.stdout",
+      "source_bytes": 6380,
+      "source_sha256": "c6b172a772de8bbfa1b1f3cecc464cc5ab361e3b0f10efe6bec97d4b314f1737"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/submission/execution.stderr",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/bootstrap-submission.stderr",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "checkout-inventories/submission.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r4/checkout-submission-inventory.json",
+      "source_bytes": 709495,
+      "source_sha256": "43106a45bf2e008a62fa7b95473df27cd1c753be7e46b834ba3b0e0e2f266358"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r2/receipt.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r2/receipt.json",
+      "source_bytes": 667,
+      "source_sha256": "2c9bfefb5c9564359e0f6135bcd4b606847f4b2cb88fa3a0c47444f32ce8cb22"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r2/execution.stdout",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r2.stdout",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r2/execution.stderr",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r2.stderr",
+      "source_bytes": 1007,
+      "source_sha256": "933f5515df5c70c4820d631dfbafc63a062c9bf3504c677c60f1b0e9260c7c97"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/receipt.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3/receipt.json",
+      "source_bytes": 57476,
+      "source_sha256": "64cf3f7de386cf1b4e2a74415e058f89683a0f6841a1fa38aebdbae62d7197ae"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/execution.stdout",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3.stdout",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/execution.stderr",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3.stderr",
+      "source_bytes": 1374,
+      "source_sha256": "9a1bc080f55ac337b5b6ffa477f4bacdd0f0cc24232c06267f3f573475752036"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "prior-attempts/r3/anonymous-api/model-original-weights.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3/model-original-weights/anonymous-api-metadata.json",
+      "source_bytes": 24132,
+      "source_sha256": "ce13ac6259219a970c11d01eae7f3b962c56d900e4abc343af7bb57a73926676"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "prior-attempts/r3/anonymous-api/model-card.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3/model-card/anonymous-api-metadata.json",
+      "source_bytes": 24132,
+      "source_sha256": "9f12b96224f095f376f06b6ecf5e59fa04592d454c0dc06e3d3833605e1990ea"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "prior-attempts/r3/anonymous-api/mixed-data.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3/mixed-data/anonymous-api-metadata.json",
+      "source_bytes": 7177,
+      "source_sha256": "7cfb7bc6c8a4ccf2773df13a2f3c751e16a171df6907defada3c76e2947f6682"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "prior-attempts/r3/anonymous-api/evaluation.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/anonymous-api-metadata.json",
+      "source_bytes": 2439,
+      "source_sha256": "d4adfa0cb65d30af7fa7488225f91fb511a8e54232cb3a8fe734473b26f853fa"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "prior-attempts/r2/diagnostic-anonymous-model-metadata.json.gz",
+      "source": "/tmp/ledgerpe-public-anonymous-three-assets-r2-diagnostic-model-metadata.json",
+      "source_bytes": 24132,
+      "source_sha256": "ce13ac6259219a970c11d01eae7f3b962c56d900e4abc343af7bb57a73926676"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r2/lfs-diagnosis.json",
+      "source": "/tmp/ledgerpe-public-anonymous-r2-lfs-diagnosis.json",
+      "source_bytes": 2232,
+      "source_sha256": "48dcb9f2a6335e4d9c14e86fe5a009fe99f1d702132dfbe232c196dfe2daa21d"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/offline-normalization-proof.json",
+      "source": "/tmp/ledgerpe-public-anonymous-r3-offline-normalization-proof.json",
+      "source_bytes": 967,
+      "source_sha256": "ab01ea680e260c8679ed93bbbeb18965c87a4f6a2a842d9551822f84a4c6a2cd"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/diagnostic-bootstrap.stdout",
+      "source": "/tmp/ledgerpe-public-anonymous-r3-diagnostic-bootstrap.stdout",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/diagnostic-bootstrap.stderr",
+      "source": "/tmp/ledgerpe-public-anonymous-r3-diagnostic-bootstrap.stderr",
+      "source_bytes": 726,
+      "source_sha256": "511b733770166c041c548b6e293435d37e8dbaf3c87b92ac0f03587230fc7877"
+    },
+    {
+      "compression": "none",
+      "path": "prior-attempts/r3/diagnostic-bootstrap-execution.json",
+      "source": "/tmp/ledgerpe-public-anonymous-r3-diagnostic-bootstrap.execution.json",
+      "source_bytes": 939,
+      "source_sha256": "7140747bd18cc0d9b433e92e715123a56619b0cdf4ca8ef7603ce9280fc0e64a"
+    },
+    {
+      "compression": "none",
+      "path": "bootstrap/mount-uid-network-none-proof.json",
+      "source": "/tmp/ledgerpe-public-anonymous-r4-mount-proof/mount-proof.json",
+      "source_bytes": 562,
+      "source_sha256": "acf350df243675839e13d912dab17709c029b88e1665985730aa1fc8a6f8e3df"
+    },
+    {
+      "compression": "none",
+      "path": "plans/retired-unexecuted-original-name-r1.json",
+      "source": "/tmp/ledgerpay-public-anonymous-three-asset-plan-r1.json",
+      "source_bytes": 27781,
+      "source_sha256": "2dfedf38ad0c110098242d1f376766e7cf2fd1511dfcc95dd41f67dec5bd682f"
+    },
+    {
+      "compression": "none",
+      "path": "plans/failed-r2.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-asset-plan-r2.json",
+      "source_bytes": 28227,
+      "source_sha256": "f5abb5aceaa8df72f1ffb4c654ae72ab99868c6337482734c368b4f3c783ad9e"
+    },
+    {
+      "compression": "none",
+      "path": "plans/executed-r3-r4.json",
+      "source": "/tmp/ledgerpe-public-anonymous-three-asset-plan-r3.json",
+      "source_bytes": 30105,
+      "source_sha256": "801eb781c85db73c06481ac4582b632f6f525740baaf05b353a8b055469f129c"
+    },
+    {
+      "compression": "none",
+      "path": "source/r3-runner.diff",
+      "source": "/tmp/ledgerpe-public-anonymous-r3-runner.diff",
+      "source_bytes": 2452,
+      "source_sha256": "60ad2155df154427de377bab3cb4f61c68d80e2ddca67c3024d1fad60954d4ff"
+    },
+    {
+      "compression": "none",
+      "path": "source/r4-runner.diff",
+      "source": "/tmp/ledgerpe-public-anonymous-r4-runner.diff",
+      "source_bytes": 4533,
+      "source_sha256": "7a9f0a93b233de1275ce08d886a9e9c5c528620b6d146b36bc781ed7208ff5df"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/verify_anonymous_release_r2.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r2.py",
+      "source_bytes": 15887,
+      "source_sha256": "5a745486d09a1da210c993f5f3e56df29ca01166d726d0189d560c3c4aa217d6"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/test_anonymous_release_r2.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/test_anonymous_release_r2.py",
+      "source_bytes": 5193,
+      "source_sha256": "1ffb907e26c78db8557cb721d23da5f3e0121d741aa83c2ea2b6fd0b2a9dc870"
+    },
+    {
+      "compression": "none",
+      "path": "source/run_anonymous_checks_r2.sh",
+      "source": "/workspace/ledgerpay-public-verification-tools/run_anonymous_checks_r2.sh",
+      "source_bytes": 877,
+      "source_sha256": "9e6be2076150e93460e082796fb17176e58c4618a448e2869d4c6985222844a2"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/verify_anonymous_release_r3.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r3.py",
+      "source_bytes": 16269,
+      "source_sha256": "c0dfd4d0c097f15ed5c1c20ac88577f25c6b61d06c64cb04522f6eae6fbd108f"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/test_anonymous_release_r3.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/test_anonymous_release_r3.py",
+      "source_bytes": 6175,
+      "source_sha256": "bffface03d64dae820b190f9ace9488098311cb1674d9501e4adb9b27c49741d"
+    },
+    {
+      "compression": "none",
+      "path": "source/run_anonymous_checks_r3.sh",
+      "source": "/workspace/ledgerpay-public-verification-tools/run_anonymous_checks_r3.sh",
+      "source_bytes": 877,
+      "source_sha256": "d70fe35e3265ea74c53edb56dea43561fe980b0accc979d9096fd6a7ea88598d"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/verify_anonymous_release_r4.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/verify_anonymous_release_r4.py",
+      "source_bytes": 18091,
+      "source_sha256": "6fdbd9b5f8693905ce9de4989e0eb019db01ee5b8d3e1b4af9cc6a9c609b2368"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/test_anonymous_release_r4.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/test_anonymous_release_r4.py",
+      "source_bytes": 7203,
+      "source_sha256": "fbde79f794896b6bbe6642075af5a88df9e98d05ad34bee0718be70f531e8b5c"
+    },
+    {
+      "compression": "none",
+      "path": "source/run_anonymous_checks_r4.sh",
+      "source": "/workspace/ledgerpay-public-verification-tools/run_anonymous_checks_r4.sh",
+      "source_bytes": 877,
+      "source_sha256": "f933d1dad24d1c98f86b834fbcd62f18f1db9fa6bcf118517f973769c2564b9c"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/prepare_anonymous_plan_r2.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/prepare_anonymous_plan_r2.py",
+      "source_bytes": 5751,
+      "source_sha256": "17e17790bfa2a6343e3396107ed0a21e041255b60022229223227fa47374559a"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/prepare_anonymous_plan_r3.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/prepare_anonymous_plan_r3.py",
+      "source_bytes": 6432,
+      "source_sha256": "bffea17975eed6ee71cb2237aabc3a5303b6caecbfa2389321856e486d627182"
+    },
+    {
+      "compression": "gzip-mtime-zero",
+      "path": "source/inspect_anonymous_metadata.py.gz",
+      "source": "/workspace/ledgerpay-public-verification-tools/inspect_anonymous_metadata.py",
+      "source_bytes": 777,
+      "source_sha256": "ceeb8cc291dc4f29c7fe771bc4fa9bade172f8f4bf1a516c065ecf7fc5be9df2"
+    }
+  ],
+  "matches": 0,
+  "schema": 1
+}

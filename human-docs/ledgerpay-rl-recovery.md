@@ -1,4 +1,4 @@
-# Recover stored LedgerPay RL reward groups
+# Recover stored LedgerPe RL reward groups
 
 The [training guide](ledgerpay-training.md) describes the experiment and its limits.
 From the public competition checkout, you can recover the exact executed reward

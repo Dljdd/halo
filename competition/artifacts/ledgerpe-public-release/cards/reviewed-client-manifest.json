@@ -1,0 +1,540 @@
+{
+  "anonymous_retrieval_claim": "Verified immutable asset snapshots:100 file records/13LFS metadata, one full bounded adapter body, two anonymous check-only bootstrap runs; no new quality calls.",
+  "anonymous_verification_receipt": {
+    "100_file_records_including_two_model_revisions": true,
+    "LFS_metadata_records": 13,
+    "all_large_LFS_bodies_downloaded_claimed": false,
+    "bytes": 59663,
+    "canonical_code_path": "competition/artifacts/ledgerpe-public-release/anonymous-three-assets/receipt.json",
+    "path": "/local/ledgerpe-public-anonymous-three-assets-r4/receipt.json",
+    "public_url": "https://github.com/Dljdd/halo/blob/work/competition/artifacts/ledgerpe-public-release/anonymous-three-assets/receipt.json",
+    "quality_model_calls": 0,
+    "sha256": "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c"
+  },
+  "api_calls_during_preparation": 0,
+  "assets": {
+    "evaluation": {
+      "anonymous_verification_status": "passed at explicitly pinned snapshots; bounded content/LFS metadata and two check-only bootstrap scope",
+      "baseline_files": {
+        ".gitattributes": {
+          "bytes": 2504,
+          "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+          "lfs_sha256": null
+        },
+        "APACHE-2.0.txt": {
+          "bytes": 11344,
+          "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+          "lfs_sha256": null
+        },
+        "LICENSE": {
+          "bytes": 5338,
+          "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+          "lfs_sha256": null
+        },
+        "MMLU-LICENSE.txt": {
+          "bytes": 1070,
+          "git_blob_sha1": "fe20e951e94daaae0c02c070bad000ed85d1ad19",
+          "lfs_sha256": null
+        },
+        "NOTICE.md": {
+          "bytes": 1919,
+          "git_blob_sha1": "87b1ab5b3fc1d6d0af3dc95c0c4fd48925533b9a",
+          "lfs_sha256": null
+        },
+        "README.md": {
+          "bytes": 7672,
+          "git_blob_sha1": "50b92e5cba5f0f35d733070bd70f83a972a3b336",
+          "lfs_sha256": null
+        },
+        "evaluation-bindings.json": {
+          "bytes": 10724,
+          "git_blob_sha1": "ba229d4a8a0034863d821943050649985e50e84d",
+          "lfs_sha256": null
+        },
+        "evaluation-harness.zip": {
+          "bytes": 118332,
+          "git_blob_sha1": "09148d9ae1dbe3c94c651493b11b8368b66edf15",
+          "lfs_sha256": "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
+        },
+        "reproduce.py": {
+          "bytes": 16950,
+          "git_blob_sha1": "fa64848777b4ce3e2d7ec838b28a901f7bd7d5b3",
+          "lfs_sha256": null
+        }
+      },
+      "existing_public_required": true,
+      "expected_parent_commit": "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794",
+      "local_evidence": [
+        {
+          "bytes": 16240,
+          "path": "/local/ledgerpe-experiment-repository-renames.json",
+          "sha256": "e774ba0a5c31344efb80bf447277c5e91f96597424b1fa53878802095bf34860"
+        },
+        {
+          "bytes": 2107,
+          "path": "/local/ledgerpe-public-evaluation-visibility-receipt.json",
+          "sha256": "f5fb62c4a754918bdfa127cc8a281596a4077941cf1941b2bced97fc6e29cfdc"
+        },
+        {
+          "bytes": 59663,
+          "path": "/local/ledgerpe-public-anonymous-three-assets-r4/receipt.json",
+          "sha256": "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c"
+        }
+      ],
+      "non_readme_files_must_remain_exact": true,
+      "original_readme_path": "/local/ledgerpay-halo-evaluation-current-stage-r3/README.md",
+      "original_readme_sha256": "1a158fa6a6ff4390cb316c880500bb0e9c12a39247e7888940e5a7820c632605",
+      "readme_bytes": 10053,
+      "readme_git_blob_sha1": "d3ed6cf54ba244ef73d4a32f7952e11df0af54f2",
+      "readme_path": "/local/ledgerpe-public-readme-stages-r3/evaluation/README.md",
+      "readme_sha256": "3e335896317c77b70e2d7b315d4f35f0d16d33087063034275d928c7f88e660b",
+      "repo_id": "dylowisp/ledgerpe-halo-evaluation",
+      "repo_type": "dataset"
+    },
+    "model": {
+      "anonymous_verification_status": "passed at explicitly pinned snapshots; bounded content/LFS metadata and two check-only bootstrap scope",
+      "baseline_files": {
+        ".gitattributes": {
+          "bytes": 1570,
+          "git_blob_sha1": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+          "lfs_sha256": null
+        },
+        "NOTICE.txt": {
+          "bytes": 576,
+          "git_blob_sha1": "f9c4f317468f1a452055d0b694983819277ceac0",
+          "lfs_sha256": null
+        },
+        "README.md": {
+          "bytes": 7349,
+          "git_blob_sha1": "bd2b8fa2c432e2296c05eb793a8ba86165c0e3e7",
+          "lfs_sha256": null
+        },
+        "adapter_config.json": {
+          "bytes": 7742,
+          "git_blob_sha1": "823e1765f1ad016b2c22216ff5fa831b589a3d78",
+          "lfs_sha256": null
+        },
+        "adapter_model.safetensors": {
+          "bytes": 23013024,
+          "git_blob_sha1": "de20bf25473b5c7176dd5d29213373794b69bfd8",
+          "lfs_sha256": "18ae6c055a249f0749d187356bf05c7432503df9e830d0330643f839e1febe0c"
+        },
+        "chat_template.jinja": {
+          "bytes": 18808,
+          "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+          "lfs_sha256": null
+        },
+        "licenses/APACHE-2.0.txt": {
+          "bytes": 11344,
+          "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+          "lfs_sha256": null
+        },
+        "licenses/Halo-LICENSE.txt": {
+          "bytes": 5338,
+          "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+          "lfs_sha256": null
+        },
+        "optimizer.pt": {
+          "bytes": 46115851,
+          "git_blob_sha1": "a72f7160cbca0e55f37f5ed3b5db50ad283368ed",
+          "lfs_sha256": "deb3db92dacd8f161e81fd2e57e67bb206353f4c2de4f434373c7c7828611036"
+        },
+        "processor_config.json": {
+          "bytes": 1689,
+          "git_blob_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+          "lfs_sha256": null
+        },
+        "rng_state.pth": {
+          "bytes": 14581,
+          "git_blob_sha1": "2fdd7ba58c44fce8aed2d750bfd1e382c339155d",
+          "lfs_sha256": "9330d44d22f19e7b60d6c3e2832cbe7eef2f8f6c4151512bd629c48887a5a78e"
+        },
+        "scheduler.pt": {
+          "bytes": 1465,
+          "git_blob_sha1": "008b8474c022b82add496fb64cf208a2fdad7faa",
+          "lfs_sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+        },
+        "tokenizer.json": {
+          "bytes": 32169626,
+          "git_blob_sha1": "1ff9f3e3439a939b971f9919e821bf87e835a503",
+          "lfs_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+        },
+        "tokenizer_config.json": {
+          "bytes": 3730,
+          "git_blob_sha1": "d695b4a42c710ceb095d2a0118290cb5c185afb1",
+          "lfs_sha256": null
+        },
+        "trainer_state.json": {
+          "bytes": 258067,
+          "git_blob_sha1": "a012b7e0c4c8200463bba3599bb0d016cce7b2c9",
+          "lfs_sha256": null
+        },
+        "training-evidence/alignment-manifest.json": {
+          "bytes": 169389,
+          "git_blob_sha1": "5511aa27b5bf42cbf1c7d917827c749589ac5854",
+          "lfs_sha256": null
+        },
+        "training-evidence/alignment-proof.json": {
+          "bytes": 4598,
+          "git_blob_sha1": "53f838414fc4723d1a3d6058a8f6c8e5e5d71a0e",
+          "lfs_sha256": null
+        },
+        "training-evidence/checkpoint-inventory.json": {
+          "bytes": 1630,
+          "git_blob_sha1": "ff0b8d140143b0ed9fcde5c34bc594c97254a4cb",
+          "lfs_sha256": null
+        },
+        "training-evidence/dataset-upload-manifest.json": {
+          "bytes": 7086,
+          "git_blob_sha1": "ff0d0eb0cadfc54a9f8a339f1d0e2e7718921394",
+          "lfs_sha256": null
+        },
+        "training-evidence/dataset-upload-receipt.json": {
+          "bytes": 10682,
+          "git_blob_sha1": "349958ec54c4c63a7933ee827d474baaed1f23ba",
+          "lfs_sha256": null
+        },
+        "training-evidence/metadata.json": {
+          "bytes": 9816,
+          "git_blob_sha1": "2d19dd4767720e07605bbc94fd739ee86a948fc4",
+          "lfs_sha256": null
+        },
+        "training-evidence/original-checkpoint-README.md": {
+          "bytes": 5223,
+          "git_blob_sha1": "f4d3f1dd74c261ed22f5f01dd4625a109d94863f",
+          "lfs_sha256": null
+        },
+        "training-evidence/smoke.yaml": {
+          "bytes": 1440,
+          "git_blob_sha1": "8937a07f1d93784d93dd142ddbb4fe4c79b0b525",
+          "lfs_sha256": null
+        },
+        "training-evidence/training-provenance.json": {
+          "bytes": 3112,
+          "git_blob_sha1": "edc5357e1f1a0a99cecd3b085234e37f9bda762b",
+          "lfs_sha256": null
+        },
+        "training-evidence/training-review.json": {
+          "bytes": 6389,
+          "git_blob_sha1": "8f82af7c2077fc9bb9081202bdbec2da644fdab6",
+          "lfs_sha256": null
+        }
+      },
+      "existing_public_required": true,
+      "expected_parent_commit": "773e9bdb7b6a1dbd7e173ef294774086672a600f",
+      "local_evidence": [
+        {
+          "bytes": 16240,
+          "path": "/local/ledgerpe-experiment-repository-renames.json",
+          "sha256": "e774ba0a5c31344efb80bf447277c5e91f96597424b1fa53878802095bf34860"
+        },
+        {
+          "bytes": 4981,
+          "path": "/local/ledgerpay-public-model-visibility-receipt.json",
+          "sha256": "9a465738f26528b0139c7916317fcbb62ce75bc30ff17ed12114a740fbd421fd"
+        },
+        {
+          "bytes": 59663,
+          "path": "/local/ledgerpe-public-anonymous-three-assets-r4/receipt.json",
+          "sha256": "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c"
+        }
+      ],
+      "non_readme_files_must_remain_exact": true,
+      "original_readme_path": "/local/ledgerpay-selected500-model-card-r1/README.md",
+      "original_readme_sha256": "06f462cd3d4adc73bd30fd5939361d00ed625b542e15781775ea4ff9ffeb5494",
+      "readme_bytes": 9664,
+      "readme_git_blob_sha1": "a736929b5748571e3389b1b52ce2d7a552b0c9cf",
+      "readme_path": "/local/ledgerpe-public-readme-stages-r3/model/README.md",
+      "readme_sha256": "18d08d276830b9e7bab8a01c04bc325614340ba059d7873037a142db65edf591",
+      "repo_id": "dylowisp/ledgerpe-gemma4-halo-mixed-500",
+      "repo_type": "model"
+    },
+    "training": {
+      "anonymous_verification_status": "passed at explicitly pinned snapshots; bounded content/LFS metadata and two check-only bootstrap scope",
+      "baseline_files": {
+        ".gitattributes": {
+          "bytes": 2504,
+          "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+          "lfs_sha256": null
+        },
+        "MANIFEST.json": {
+          "bytes": 6854,
+          "git_blob_sha1": "bc0beb86e075a4dcacfff199e9387e7a6d233bff",
+          "lfs_sha256": null
+        },
+        "NOTICE.txt": {
+          "bytes": 833,
+          "git_blob_sha1": "941e813bb899b571f53331ca1cf67a7e8cbca0af",
+          "lfs_sha256": null
+        },
+        "README.md": {
+          "bytes": 5407,
+          "git_blob_sha1": "a83420c8418ec39a31a7e68bb90eac8e8e516fb3",
+          "lfs_sha256": null
+        },
+        "components/legacy600.jsonl": {
+          "bytes": 2709878,
+          "git_blob_sha1": "cc608078e0696fcc8fcc50b322f4826bf0916941",
+          "lfs_sha256": null
+        },
+        "components/primitive479.jsonl": {
+          "bytes": 2018101,
+          "git_blob_sha1": "39738d7e69f230a205b7d8ad7b1d4bce207496a6",
+          "lfs_sha256": null
+        },
+        "licenses/APACHE-2.0.txt": {
+          "bytes": 11344,
+          "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+          "lfs_sha256": null
+        },
+        "licenses/Halo-LICENSE.txt": {
+          "bytes": 5338,
+          "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+          "lfs_sha256": null
+        },
+        "provenance/case-split-manifest.json": {
+          "bytes": 168911,
+          "git_blob_sha1": "70dbed327bb155bf83f13cc78959d48424e3e371",
+          "lfs_sha256": null
+        },
+        "provenance/code-references.json": {
+          "bytes": 4349,
+          "git_blob_sha1": "e6ca91fac25363498004be18a08edc3da0eec47b",
+          "lfs_sha256": null
+        },
+        "provenance/composition-receipt.json": {
+          "bytes": 54634,
+          "git_blob_sha1": "224be0a558bbbf5e6d37d6802500bfc53828edc4",
+          "lfs_sha256": null
+        },
+        "provenance/historical-arrow-export-receipt-v1.json": {
+          "bytes": 172956,
+          "git_blob_sha1": "79f6cdbeb375ad965317531879d5e80e35f7da14",
+          "lfs_sha256": null
+        },
+        "provenance/independent-training-audit.json": {
+          "bytes": 15591,
+          "git_blob_sha1": "cd4adae339fe77cbf7a0ad768bf4e3e669597333",
+          "lfs_sha256": null
+        },
+        "provenance/legacy600-teacher-replay-receipt.json": {
+          "bytes": 2117,
+          "git_blob_sha1": "2e0c743c38a9e5cbf0ae38456281db68373e146e",
+          "lfs_sha256": null
+        },
+        "provenance/package-provenance.json": {
+          "bytes": 1291,
+          "git_blob_sha1": "7383077c6e04e5e576e876e2332a907066d56ff6",
+          "lfs_sha256": null
+        },
+        "provenance/runtime-v2-inventory.json": {
+          "bytes": 2890,
+          "git_blob_sha1": "d96f0d8b094b0fe729143dead34c14e290827aa8",
+          "lfs_sha256": null
+        },
+        "provenance/runtime-v2-stage-receipt.json": {
+          "bytes": 2609,
+          "git_blob_sha1": "4d32bafd1adb1356a60124497235d856999b33ca",
+          "lfs_sha256": null
+        },
+        "provenance/source-choice-coverage.json": {
+          "bytes": 748,
+          "git_blob_sha1": "8b82166ace7aeed3f27e40c46dc350f2b59a3ac2",
+          "lfs_sha256": null
+        },
+        "reproduction/REPRODUCE.md": {
+          "bytes": 2552,
+          "git_blob_sha1": "e83041afa8d97f76c0b28ef7ef76953443030e07",
+          "lfs_sha256": null
+        },
+        "reproduction/compose-training.py": {
+          "bytes": 7481,
+          "git_blob_sha1": "07d1484415fab939510365a36ccdfd6d3d4958be",
+          "lfs_sha256": null
+        },
+        "reproduction/source/baseline.py": {
+          "bytes": 11739,
+          "git_blob_sha1": "2b79e628a7803852b89a9fd0981235b4008f86e9",
+          "lfs_sha256": null
+        },
+        "reproduction/source/datasets.py": {
+          "bytes": 4899,
+          "git_blob_sha1": "26b42f4470ab02929ed4190b7ebfca107bb75371",
+          "lfs_sha256": null
+        },
+        "reproduction/source/evaluation.py": {
+          "bytes": 12886,
+          "git_blob_sha1": "9557dc3136ee9c72dc5ed3435644da225b4faf0d",
+          "lfs_sha256": null
+        },
+        "reproduction/source/investigation.py": {
+          "bytes": 3208,
+          "git_blob_sha1": "00ffc223163d80b57d0c1b08b0973dcd862eb591",
+          "lfs_sha256": null
+        },
+        "reproduction/source/primitive_curriculum.py": {
+          "bytes": 20185,
+          "git_blob_sha1": "36d902b5a63f13135a787aabc8fd3ae1dfaa01b8",
+          "lfs_sha256": null
+        },
+        "reproduction/source/scenarios.py": {
+          "bytes": 12183,
+          "git_blob_sha1": "703428b00f9899e225fde19baa8185c5b794a547",
+          "lfs_sha256": null
+        },
+        "reproduction/source/training_export.py": {
+          "bytes": 9143,
+          "git_blob_sha1": "d52218bc787d80c1c30b8f62e414f66b394d7a49",
+          "lfs_sha256": null
+        },
+        "runtime/aligned-dataset/dataset_dict.json": {
+          "bytes": 29,
+          "git_blob_sha1": "31145eaf92f08c428500ba08c6ee6e186851a3ac",
+          "lfs_sha256": null
+        },
+        "runtime/aligned-dataset/test/data-00000-of-00001.arrow": {
+          "bytes": 1696608,
+          "git_blob_sha1": "1a6d8ee392bfa0bc56c002dbf15fb28f9d8aacc9",
+          "lfs_sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7"
+        },
+        "runtime/aligned-dataset/test/dataset_info.json": {
+          "bytes": 341,
+          "git_blob_sha1": "e52de29567778e64a030d2b3dc4d7761388acfd5",
+          "lfs_sha256": null
+        },
+        "runtime/aligned-dataset/test/state.json": {
+          "bytes": 247,
+          "git_blob_sha1": "bd39a7d2ef6894cfdc3402dd9db95e4a14cd41ea",
+          "lfs_sha256": null
+        },
+        "runtime/aligned-dataset/train/data-00000-of-00001.arrow": {
+          "bytes": 6709416,
+          "git_blob_sha1": "c31bf9f91c032ea07800ddb950239417bd8fe197",
+          "lfs_sha256": "085f6c8eb382988a9c052610d06c814a88ed1978ab72044d1315507fbb5f7cf1"
+        },
+        "runtime/aligned-dataset/train/dataset_info.json": {
+          "bytes": 341,
+          "git_blob_sha1": "e52de29567778e64a030d2b3dc4d7761388acfd5",
+          "lfs_sha256": null
+        },
+        "runtime/aligned-dataset/train/state.json": {
+          "bytes": 247,
+          "git_blob_sha1": "fddf7d177f5da87115294371db2f4e6e16495c05",
+          "lfs_sha256": null
+        },
+        "runtime/alignment-manifest.json": {
+          "bytes": 169389,
+          "git_blob_sha1": "5511aa27b5bf42cbf1c7d917827c749589ac5854",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/__init__.py": {
+          "bytes": 75,
+          "git_blob_sha1": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/domain.py": {
+          "bytes": 3401,
+          "git_blob_sha1": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/model_reference.py": {
+          "bytes": 170,
+          "git_blob_sha1": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/protocol.py": {
+          "bytes": 6908,
+          "git_blob_sha1": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/run_smoke.py": {
+          "bytes": 26631,
+          "git_blob_sha1": "6b34529876b7547be25168b810274ff02b2535ed",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/training_alignment.py": {
+          "bytes": 33303,
+          "git_blob_sha1": "bbcb5f006696ba9ea969dc3ebe266540fb8357e5",
+          "lfs_sha256": null
+        },
+        "runtime/competition/ledgerpay/training_preflight.py": {
+          "bytes": 22788,
+          "git_blob_sha1": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+          "lfs_sha256": null
+        },
+        "runtime/gemma-aligned.jinja": {
+          "bytes": 18808,
+          "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+          "lfs_sha256": null
+        },
+        "runtime/gemma-smoke.yaml": {
+          "bytes": 1366,
+          "git_blob_sha1": "44fca23ece662cea77b3667b1c8cb9ecb6d2a770",
+          "lfs_sha256": null
+        },
+        "runtime/source-trajectories.jsonl": {
+          "bytes": 4727979,
+          "git_blob_sha1": "ca320305b74ef6f843b95aff600aca3f8b6b75ca",
+          "lfs_sha256": null
+        }
+      },
+      "existing_public_required": true,
+      "expected_parent_commit": "5623d3f14915b07bd37808e5ea6fe9fefa0bce79",
+      "local_evidence": [
+        {
+          "bytes": 16240,
+          "path": "/local/ledgerpe-experiment-repository-renames.json",
+          "sha256": "e774ba0a5c31344efb80bf447277c5e91f96597424b1fa53878802095bf34860"
+        },
+        {
+          "bytes": 8332,
+          "path": "/local/ledgerpe-public-training-visibility-receipt.json",
+          "sha256": "1433be2ce7dcb092d5582e13c8be5ecfa24732e034d434f541f60410b91b86b2"
+        },
+        {
+          "bytes": 59663,
+          "path": "/local/ledgerpe-public-anonymous-three-assets-r4/receipt.json",
+          "sha256": "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c"
+        }
+      ],
+      "non_readme_files_must_remain_exact": true,
+      "original_readme_path": "/local/ledgerpay-halo-mixed-incidents-private-stage/README.md",
+      "original_readme_sha256": "f217f4cd1997a73fc63bba9ce65a6552743db711a5877ebafb35021852899fd3",
+      "readme_bytes": 10493,
+      "readme_git_blob_sha1": "5365b1d003f6521a074af9e7a0188a848430bb95",
+      "readme_path": "/local/ledgerpe-public-readme-stages-r3/training/README.md",
+      "readme_sha256": "460b22bd6dd8b598986db73eaddfeb7ad69c0a2e6e897e56196cea5a40ba4d7a",
+      "repo_id": "dylowisp/ledgerpe-halo-mixed-incidents",
+      "repo_type": "dataset"
+    }
+  },
+  "creates_deletes_settings_visibility_or_non_readme_writes_allowed": false,
+  "current_privacy_text": "All three selected repositories are public; historical source pins retained without asserting any older staging repository is public.",
+  "execution_filesystem": "Root final HF client: host /tmp mounted as /local; payload/evidence byte hashes unchanged.",
+  "host_manifest_sha256": "241ed3760b80f5c35aa546914e7355db395742dd38237093ad164cbbcc935a02",
+  "metrics_preserved": {
+    "regressions_disclosed": true,
+    "supported_required_settlements": {
+      "base": 86,
+      "denominator": 207,
+      "trained": 82
+    },
+    "task_success": {
+      "base": 37,
+      "denominator": 216,
+      "trained": 63
+    },
+    "unsupported_certainty": {
+      "base": 46,
+      "trained": 55
+    }
+  },
+  "only_remote_path_allowed": "README.md",
+  "prepared_at_utc": "2026-12-06T19:28:19.759424+00:00",
+  "previous_stage_preserved": "/tmp/ledgerpe-public-readme-stages-r2",
+  "schema": 1,
+  "sha256": "46ccd445f05533ce68b313cf841b487cfba51c8b94a407e735d8ac1a99ed1b82",
+  "status": "reviewable_readme_only_stages_NO_API_CALLS",
+  "updater_path": "/local/ledgerpe-update-public-readmes-r1.py",
+  "updater_sha256": "de76edea09e620038b45d69f46487872057337926ca4ec9333413cebfddbb091"
+}

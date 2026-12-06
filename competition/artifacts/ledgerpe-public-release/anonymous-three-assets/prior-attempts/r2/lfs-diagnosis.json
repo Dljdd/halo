@@ -1,0 +1,53 @@
+{
+  "cause": "Private receipt git_blob_sha1 for LFS entries hashes full local file bytes; raw API blobId hashes the committed Git LFS pointer. Anonymous r2 incorrectly compared these different objects. Content SHA256 and sizes all match.",
+  "requests_this_derivation": 0,
+  "rows": [
+    {
+      "canonical_LFS_pointer_git_sha1": "de20bf25473b5c7176dd5d29213373794b69bfd8",
+      "canonical_pointer_matches_raw_API": true,
+      "name": "adapter_model.safetensors",
+      "raw_API_blobId": "de20bf25473b5c7176dd5d29213373794b69bfd8",
+      "recorded_git_blob_sha1_is_raw_content_blob": true,
+      "sha256_matches_private": true,
+      "size_matches_private": true
+    },
+    {
+      "canonical_LFS_pointer_git_sha1": "a72f7160cbca0e55f37f5ed3b5db50ad283368ed",
+      "canonical_pointer_matches_raw_API": true,
+      "name": "optimizer.pt",
+      "raw_API_blobId": "a72f7160cbca0e55f37f5ed3b5db50ad283368ed",
+      "recorded_git_blob_sha1_is_raw_content_blob": true,
+      "sha256_matches_private": true,
+      "size_matches_private": true
+    },
+    {
+      "canonical_LFS_pointer_git_sha1": "2fdd7ba58c44fce8aed2d750bfd1e382c339155d",
+      "canonical_pointer_matches_raw_API": true,
+      "name": "rng_state.pth",
+      "raw_API_blobId": "2fdd7ba58c44fce8aed2d750bfd1e382c339155d",
+      "recorded_git_blob_sha1_is_raw_content_blob": true,
+      "sha256_matches_private": true,
+      "size_matches_private": true
+    },
+    {
+      "canonical_LFS_pointer_git_sha1": "008b8474c022b82add496fb64cf208a2fdad7faa",
+      "canonical_pointer_matches_raw_API": true,
+      "name": "scheduler.pt",
+      "raw_API_blobId": "008b8474c022b82add496fb64cf208a2fdad7faa",
+      "recorded_git_blob_sha1_is_raw_content_blob": true,
+      "sha256_matches_private": true,
+      "size_matches_private": true
+    },
+    {
+      "canonical_LFS_pointer_git_sha1": "1ff9f3e3439a939b971f9919e821bf87e835a503",
+      "canonical_pointer_matches_raw_API": true,
+      "name": "tokenizer.json",
+      "raw_API_blobId": "1ff9f3e3439a939b971f9919e821bf87e835a503",
+      "recorded_git_blob_sha1_is_raw_content_blob": true,
+      "sha256_matches_private": true,
+      "size_matches_private": true
+    }
+  ],
+  "schema": 1,
+  "status": "root_cause_confirmed"
+}

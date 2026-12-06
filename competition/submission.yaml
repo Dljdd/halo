@@ -1,11 +1,11 @@
-# REVIEW-ONLY OUTSIDE-REPO VARIANT. Actual clean staged scoring passed; immutable evaluation HF revision remains pending.
+# LedgerPe Halo submission; final review awaits the participant X post.
 schema: 1
 track: ft-gemma
 partner_tracks:
 - openrouter
 - modal
 - white-circle
-title: LedgerPay transaction investigation
+title: LedgerPe transaction investigation
 description: 'A synthetic payment-investigation prototype: 500-step Halo attention-LoRA improves frozen canonical
   task success from 37/216 to 63/216 case-evaluations, but required-settlement correctness falls from 86/207
   to 82/207 and unsupported certainty rises from 46 to 55. These mixed results do not establish production
@@ -23,7 +23,7 @@ run:
     from urllib.parse import urlsplit
     from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-    dataset = "dylowisp/ledgerpay-halo-evaluation"
+    dataset = "dylowisp/ledgerpe-halo-evaluation"
     revision = "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794"
     script_sha256 = "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
     archive_sha256 = "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
@@ -89,8 +89,7 @@ result:
     output cap768, 648 investigation action attempts plus72 canary generations per model. All failures remain
     in denominators. Required-settlement and unsupported-certainty regressions are retained.  Separate post-selection
     reproduction ran the same staged bootstrap/archive from actual clean base and submission clones; all main
-    seed metrics matched the primary result. These additional points do not replace the primary. Anonymous
-    HTTP retrieval/public availability remain unverified.'
+    seed metrics matched the primary result. These additional points do not replace the primary. Anonymous pinned-asset checks and check-only bootstrap runs from both clean checkouts passed; these download checks add no model-quality measurements.'
   points:
   - label: Primary payment success seed71001, same72 cases
     baseline: 0.1527777777777778
@@ -747,13 +746,13 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: https://huggingface.co/dylowisp/ledgerpay-gemma4-halo-mixed-500
+  checkpoint: https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-mixed-500
   recipe: competition/artifacts/ledgerpay-mixed-500/smoke.yaml
   command: halo launch sft /tmp/ledgerpay-smoke/ledgerpay-gemma-mixed-500/smoke.yaml -n 1
-  dataset: https://huggingface.co/datasets/dylowisp/ledgerpay-halo-mixed-incidents
+  dataset: https://huggingface.co/datasets/dylowisp/ledgerpe-halo-mixed-incidents
   dataset_code: competition/ledgerpay/training_export.py
   generated_with:
-  - Deterministic evidence-only LedgerPay teacher policy:1,079 synthetic case trajectories
+  - Deterministic evidence-only LedgerPe teacher policy:1,079 synthetic case trajectories
   - OpenRouter Gemma candidates were used only in the separate offline-RL experiment
   eval_command: |-
     python - "$MODEL_ALIAS" "$LEDGERPAY_PHASE" <<'PY'
@@ -766,7 +765,7 @@ finetune:
     from urllib.parse import urlsplit
     from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-    dataset = "dylowisp/ledgerpay-halo-evaluation"
+    dataset = "dylowisp/ledgerpe-halo-evaluation"
     revision = "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794"
     script_sha256 = "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
     archive_sha256 = "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
@@ -815,7 +814,7 @@ finetune:
         "--output", f"/tmp/ledgerpay-{sys.argv[2]}-reports",
     ])
     PY
-  eval_data: "https://huggingface.co/datasets/dylowisp/ledgerpay-halo-evaluation/resolve/6030d6cef9bc9d54c7a520f5b4c578b7d94c2794/evaluation-harness.zip"
+  eval_data: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-evaluation/resolve/6030d6cef9bc9d54c7a520f5b4c578b7d94c2794/evaluation-harness.zip"
   post: ''
 partner:
   used: 'OpenRouter served hosted diagnostics and separate offline-RL candidates: 394 recorded requests, historical
@@ -848,7 +847,7 @@ builds_on:
 - https://huggingface.co/google/gemma-4-26B-A4B-it
 - https://huggingface.co/datasets/cais/mmlu
 - https://github.com/vllm-project/vllm
-writeup: "https://huggingface.co/spaces/dylowisp/ledgerpay-halo-writeup"
+writeup: "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup"
 artifacts:
 - competition/artifacts
 agents:
@@ -861,14 +860,12 @@ notes: 'The frozen DEV-only rule selected mixed500 before any primary final call
   to 82/207 required settlements and 46 to 55 unsupported-certainty cases. No checkpoint was selected using
   final or canary results. Separate staged-archive live scoring from clean f085/5ec clones passed; all additional
   main seed metrics exactly match the primary and are retained as separate verification points. No candidate
-  was reselected. Anonymous HTTP retrieval remains unverified.'
-limitations: Fictional evidence-limited payment investigations, not live LedgerPay integrations or production
+  was reselected. Anonymous pinned-asset and clean-checkout check-only verification passed; see the public-release receipt.'
+limitations: Fictional evidence-limited payment investigations, not live LedgerPe integrations or production
   financial validation. Primary task success is 63/216 versus 37/216; required-settlement
   correctness and unsupported certainty regress. 72 unique cases and 24 unique canary questions are each repeated
   3 times, not 216/72 independent items or full MMLU. Adapter arithmetic checks pass all 1,013 tensors but
-  do not prove cross-engine forward equivalence or bitwise resume equality. Model/data/evaluation assets remain
-  private; public release, the X post and final review remain pending. The live reproduction
-  exercised staged archive mode, not the anonymous HTTP download wrapper. Scorer-only wall-clock duration
+  do not prove cross-engine forward equivalence or bitwise resume equality. Selected model, training data, evaluation package and writeup are public. The participant X post and final review remain pending. Live model scoring used staged archive mode; separate anonymous check-only runs verified the public download path. Scorer-only wall-clock duration
   is unavailable, so run.minutes remains null.
 extra:
   model: "google/gemma-4-26B-A4B-it"
@@ -889,15 +886,14 @@ extra:
   selection: "competition/artifacts/ledgerpay-mixed-candidate-selection/selection.json"
   selection_sha256: "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
   selection_rule_sha256: "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
-  evaluation_dataset: "dylowisp/ledgerpay-halo-evaluation"
+  evaluation_dataset: "dylowisp/ledgerpe-halo-evaluation"
   evaluation_revision: "6030d6cef9bc9d54c7a520f5b4c578b7d94c2794"
   evaluation_archive_sha256: "3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639"
   evaluation_bootstrap_sha256: "048e8cd421bb36b4c967d7634d63871ebd198d6d5ea4dcf60ca6d3ed9674672c"
   execution_protocol_sha256: "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d"
   clean_wrapper_validation: "PASS: separate live staged-archive score commands from actual clean f085/5ec\
     \ clones; full traces and every raw metric retained at competition/artifacts/ledgerpay-clean-reproduction-mixed500-r1.\
-    \ Independent review45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196. Anonymous HTTP retrieval\
-    \ remains unverified; scorer-only duration not measured."
+    \ Independent review45c307ed6ccb5ca741c06260fee74a4338b2046cc0f217c34d1a8eb38e540196. Separate anonymous pinned downloads and clean base/submission check-only runs passed in receipt736f0d5a; scorer-only duration not measured."
   team_lead: "@Dljdd"
   x_handle: "@dylowisp"
   other_published_work: "No additional reused published work identified; Halo/Gemma/MMLU/vLLM credited in\
@@ -910,14 +906,21 @@ extra:
   clean_reproduction_additional_points: "36 main aggregate/per-seed verification points; all other composition\
     \ metrics, raw traces, errors and identities retained in the complete archive; none replaces the primary\
     \ result."
-  model_card_revision: "773e9bdb7b6a1dbd7e173ef294774086672a600f"
-  model_card_update: "README-only private update; all 23 checkpoint/resume/source files unchanged from evaluated revision 87f70b1d7b8b278d377b18db93fc224a63fdb2b5."
-  writeup_visibility: "private; participant approval required before public release"
+  model_card_revision: "6984bb9e0a93e4f28997747448f2a9ea1f7f1361"
+  model_card_update: "Public LedgerPe README-only updates; all 23 checkpoint/resume/source files unchanged from evaluated revision 87f70b1d7b8b278d377b18db93fc224a63fdb2b5."
+  writeup_visibility: "public static LedgerPe Space; no live inference or paid hardware"
   x_post_draft: "competition/X_POST_DRAFT.txt"
   training_data_counts: "1079 source cases: 863 training and 216 validation cases; 2011 training and 507 validation decisions, 2518 decisions total. Known-family cross-entropy validation with teaching-primitive reuse."
   training_protocol: "Fresh-base rank-16 attention LoRA, alpha 32, learning rate 1e-4, seed 0; 500 steps with fresh checkpoint 499-to-500 resume and all 230 adapter tensors restored."
-  writeup_revision: "4905256283bebdbfc130d97690fd5dafd9584e0e"
-  writeup_receipt: "competition/artifacts/ledgerpay-private-writeup-live-verified/private-upload-receipt.json"
+  writeup_revision: "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7"
+  writeup_receipt: "competition/artifacts/ledgerpe-public-release/ledgerpe-writeup-release-content-update-receipt.json"
   private_asset_receipts: "competition/artifacts/ledgerpay-private-final-assets-r3"
   account_evidence: "competition/artifacts/ledgerpay-final-account-1804/combined-receipt.json"
   validation_scope: "404 targeted native checks plus owned Ruff checks passed at unchanged runtime source 5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67; see competition/artifacts/ledgerpay-owned-halo-qa-5ecb3c4b. Broader Halo conventions gate remains failed with all 33 failures and 19 errors retained at competition/artifacts/ledgerpay-checkout-conventions-6b9819e6; includes an unresolved GPT-OSS bf16 cosine assertion. No Halo core changes, skips or assertion weakening were used."
+  public_release_evidence: "competition/artifacts/ledgerpe-public-release"
+  anonymous_release_receipt: "competition/artifacts/ledgerpe-public-release/anonymous-three-assets/receipt.json"
+  anonymous_release_sha256: "736f0d5adf238880d85a3cb6cef012175daacdb7cf4c4123c9b62b87d1d41f8c"
+  anonymous_release_scope: "100 file records and 13 LFS identities checked; one adapter body fully hashed; original bootstrap and archive verified from clean base and submission checkouts in check-only mode. No added model-quality run."
+  training_card_revision: "78cda8f78d592764620a6f793f2624266fc522c9"
+  evaluation_card_revision: "1e8e8565c61656c5a662c2e174d578670de56680"
+  public_card_update_receipt: "competition/artifacts/ledgerpe-public-release/ledgerpe-public-readme-update-r3-receipt.json"

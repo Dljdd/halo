@@ -1,0 +1,24 @@
+{
+  "API_writes": 0,
+  "actual_model_or_GPU_calls": 0,
+  "command": [
+    "bash",
+    "/workspace/ledgerpay-public-verification-tools/run_anonymous_checks_r4.sh",
+    "--plan",
+    "/tmp/ledgerpe-public-anonymous-three-asset-plan-r3.json",
+    "--plan-sha256",
+    "801eb781c85db73c06481ac4582b632f6f525740baaf05b353a8b055469f129c",
+    "--output",
+    "/tmp/ledgerpe-public-anonymous-three-assets-r4",
+    "--source-repo",
+    "/workspace/halo-private",
+    "--submission-ref",
+    "e82062266973d66f2ab1c298939d536148572986"
+  ],
+  "no_weights_datasets_or_checkout_trees_archived": true,
+  "root_publication_actions_recorded_elsewhere": true,
+  "schema": 1,
+  "source": "Agent execution tool calls in this conversation",
+  "source_sha256": "6fdbd9b5f8693905ce9de4989e0eb019db01ee5b8d3e1b4af9cc6a9c609b2368",
+  "wrapper_sha256": "f933d1dad24d1c98f86b834fbcd62f18f1db9fa6bcf118517f973769c2564b9c"
+}

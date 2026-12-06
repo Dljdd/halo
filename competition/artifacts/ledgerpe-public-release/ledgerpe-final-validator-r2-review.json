@@ -1,0 +1,44 @@
+{
+  "actual_container_preflight": {
+    "assets_source": "caller_supplied_sha_verified_bytes",
+    "bootstrap_anonymous_dataset_branch_exercised": false,
+    "bootstrap_mode": "staged_archive_check_only",
+    "bootstrap_mount": "/bootstrap:ro",
+    "checkout_mount": "/checkout:ro",
+    "environment": "network_disabled_cpu_container",
+    "model_calls": 0,
+    "preflight": {
+      "canary_unique_question_count": 24,
+      "case_evaluations": 216,
+      "cases_per_pass": 72,
+      "input_sha256": {
+        "execution_protocol.json": "c8e0f7769748f1cf26d82eced64c878f7ab478d8fce1d4065e85fc4f948c884d",
+        "frozen_eval_manifest.json": "b308ab2f3e729773cefa07826747a9f3dd8a15382270952eea1ad91421a1e05e",
+        "regression/questions.jsonl": "04928cd431f3264b702a0483f5548913d4075266660eb793b49522ea116c96cd"
+      },
+      "ordered_case_ids_sha256": "fad430065c65c4334bd114edee8b6a8a4a689b1e5cab85999d68e9851e5be16a",
+      "pass_count": 3,
+      "unique_case_count": 72
+    },
+    "scratch_mount": "/scratch",
+    "status": "passed"
+  },
+  "all_selected_public_api_assertions_retained": true,
+  "api_writes": 0,
+  "credential_values_accessed": false,
+  "existing_tmp_git_sentinel_preserved": true,
+  "final_mode_rejects_current_blank_x": true,
+  "full212_structural_check_passed": true,
+  "model_or_gpu_jobs": 0,
+  "no_halo_or_ml_runtime_imports": true,
+  "pending_x_structural_mode_passed": true,
+  "public_network_checks_run": false,
+  "r1_preserved_sha256": "b04db4785ff7b8a4d15aba92eede98fee801c979e066ecfcdffc93ee75dc9d9b",
+  "r2_sha256": "33f9e0dd29989dd6dabd4a803d0dce80bc967d52cfc516944d2006513d315d3e",
+  "schema": 1,
+  "scope_tests": {
+    "allowed_named_history_and_pending_x": 7,
+    "rejected_stale_selected_or_global_claims": 6
+  },
+  "status": "passed"
+}

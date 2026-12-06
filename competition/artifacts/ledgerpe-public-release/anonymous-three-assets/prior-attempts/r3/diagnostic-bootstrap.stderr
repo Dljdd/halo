@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/reproduce.py", line 399, in <module>
+    main()
+  File "/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/reproduce.py", line 384, in main
+    result = execute(
+             ^^^^^^^^
+  File "/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/reproduce.py", line 261, in execute
+    work_dir = _outside_checkout(work_dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ledgerpe-public-anonymous-three-assets-r3/evaluation/reproduce.py", line 105, in _outside_checkout
+    raise ValueError("Scratch and outputs must be outside the checkout")
+ValueError: Scratch and outputs must be outside the checkout

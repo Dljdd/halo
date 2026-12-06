@@ -1,0 +1,42 @@
+{
+  "authorization": "Participant requested LedgerPe naming including Hugging Face repositories in this conversation.",
+  "content_changed": false,
+  "created_repositories": false,
+  "deleted_repositories": false,
+  "moves": [
+    {
+      "files": {
+        ".gitattributes": {
+          "bytes": 1519,
+          "git_blob_sha1": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+          "lfs_sha256": null
+        },
+        "README.md": {
+          "bytes": 742,
+          "git_blob_sha1": "fb7bff0859e0f8aba29c02848c7246897be98b20",
+          "lfs_sha256": null
+        },
+        "index.html": {
+          "bytes": 31311,
+          "git_blob_sha1": "9b2fc1bd646b561c47ab733b24a54abd18a690da",
+          "lfs_sha256": null
+        },
+        "style.css": {
+          "bytes": 388,
+          "git_blob_sha1": "114adf441e9032febb46bc056b2a8bb651075f0d",
+          "lfs_sha256": null
+        }
+      },
+      "from_id": "dylowisp/ledgerpay-halo-writeup",
+      "private": true,
+      "repo_type": "space",
+      "revision": "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7",
+      "status": "renamed_content_and_revision_preserved",
+      "to_id": "dylowisp/ledgerpe-halo-writeup",
+      "verified_at_utc": "2026-12-06T19:43:49.759601+00:00"
+    }
+  ],
+  "schema": 1,
+  "status": "all_requested_renames_verified",
+  "visibility_changed": false
+}

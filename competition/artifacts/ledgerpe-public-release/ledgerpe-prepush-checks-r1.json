@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "prepush_current_changed_files_and_existing_history",
+  "structural_checks": {
+    "points_preserved": 212,
+    "historical_private_packet_verified_against": "e82062266973d66f2ab1c298939d536148572986",
+    "frozen_runtime_files": 17,
+    "ack_and_section7_preserved": true
+  },
+  "security": {
+    "credential_values_scanned": 7,
+    "changed_files": 1091,
+    "changed_bytes": 28498677,
+    "history_blobs": 1139,
+    "history_blob_bytes": 29697941,
+    "credential_value_matches": 0,
+    "changed_file_list_sha256": "70be9dfd45e9a712a0998b949bb872e1c4943dfc5164c5e12543a44359333015",
+    "history_stream_sha256": "1e2b0044a0351a67d778c2fe01135d9e72b50e31f4c3236997f301b3b31e9cb1"
+  },
+  "new_commit_history_not_yet_created": true,
+  "final_submission_ready": false
+}

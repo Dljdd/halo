@@ -1,12 +1,12 @@
-# LedgerPay investigation
+# LedgerPe investigation
 
 Track: **ft-gemma**; partner tracks: OpenRouter, Modal and White Circle. Team lead:
-@Dljdd. X: @dylowisp. Intended final public branch: `work`. Publication and final
-review remain pending.
+@Dljdd. X: @dylowisp. Public branch: `work`. Code, selected model, datasets and
+writeup are public; the participant X post and final review remain pending.
 
 The selected 500-step Halo attention LoRA improves canonical investigation success
 on fictional payment incidents, with regressions in settlement grounding and
-unsupported certainty. It is a research prototype without live LedgerPay integration.
+unsupported certainty. It is a research prototype without live LedgerPe integration.
 
 | Primary measurement | Base | Mixed500 |
 | --- | ---: | ---: |
@@ -38,23 +38,24 @@ checks cover all 1,013 tensors; cross-engine forward equivalence remains unteste
 The 404 targeted software checks passed; broader Halo conventions checks remain
 failed, with their reports linked in the manifest.
 
-The selected adapter is `dylowisp/ledgerpay-gemma4-halo-mixed-500@87f70b1…`;
-training data is `dylowisp/ledgerpay-halo-mixed-incidents@5623d3f…`. Exact revisions
+The selected adapter is `dylowisp/ledgerpe-gemma4-halo-mixed-500@87f70b1…`;
+training data is `dylowisp/ledgerpe-halo-mixed-incidents@5623d3f…`. Exact revisions
 and the SHA-verified bootstrap download command are in `submission.yaml`.
 After preparing the pinned model server and bootstrap as described in
 [the reproduction guide](../human-docs/ledgerpay-public-reproduction.md), score either model:
 
 ```bash
 python /tmp/ledgerpay-reproduce.py run \
-  --dataset dylowisp/ledgerpay-halo-evaluation --revision 6030d6cef9bc9d54c7a520f5b4c578b7d94c2794 \
+  --dataset dylowisp/ledgerpe-halo-evaluation --revision 6030d6cef9bc9d54c7a520f5b4c578b7d94c2794 \
   --sha256 3345a417913d5c6d579ffba6defc44ab9e84b8e7e602fcac0d5c98d657e0d639 \
   --work-dir "/tmp/ledgerpay-${LEDGERPAY_PHASE}-harness" \
   --base-url http://127.0.0.1:19001/v1 --model "$MODEL_ALIAS" \
   --output "/tmp/ledgerpay-${LEDGERPAY_PHASE}-reports"
 ```
 
-The scorer requires an already served model. Anonymous public download remains
-unverified while assets are private; scorer-only duration is unmeasured.
+The scorer requires an already served model. Anonymous pinned downloads and
+check-only bootstrap runs passed from both clean checkouts in receipt `736f0d5a…`;
+these add no model-quality run. Scorer-only duration is unmeasured.
 
 OpenRouter supplied diagnostics and separate RL candidates; White Circle supplied
 audit rewards for a separate two-step Halo RL smoke. Modal ran training, resume,
