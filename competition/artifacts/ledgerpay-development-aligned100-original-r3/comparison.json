@@ -1,0 +1,11 @@
+{
+  "base_task_success_rate": 0.3055555555555556,
+  "case_count_per_model": 36,
+  "not_valid_final_score": true,
+  "pair_count": 1,
+  "passed": true,
+  "provenance_verified": false,
+  "purpose": "training_family_development_only",
+  "seed": 61001,
+  "trained_task_success_rate": 0.5277777777777778
+}

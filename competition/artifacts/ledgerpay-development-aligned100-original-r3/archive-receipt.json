@@ -1,0 +1,88 @@
+{
+  "actual_app_id": "ap-UbDD8goQfy64LZItnHNC6E",
+  "actual_export_run": "ledgerpay-gemma-export-aligned-100-r3",
+  "actual_run_name": "ledgerpay-development-aligned100-r3",
+  "archive_jobs": 0,
+  "archive_model_calls": 0,
+  "archive_network_calls": 0,
+  "final_or_canary_data_read_for_archive": false,
+  "final_or_canary_inputs_in_bundle": false,
+  "input_files": 18,
+  "input_inventory_sha256": "78ca87ee99d2a7247a34855505cbf97aababf23252d1d751db2666a673d8a9e5",
+  "mechanical_recorded_selector_satisfied": true,
+  "not_valid_final_score": true,
+  "original_independent_review_script_decompressed_sha256": "bfb2ea1e50aeea5c6780654d430dc638314ac336a11f52a350f27c763f240ef8",
+  "original_independent_review_script_file": "original-independent-review.py.gz",
+  "original_independent_review_script_scope": "Exact script used at the time; its /local paths and current-source checks identify the original environment. replay.py independently replays the preserved reports using the frozen a978 runtime instead of newer checkout code.",
+  "plan_sha256": "f896df2704bf23b8334a303f2fa8671f4d6f18b2b58dcd8c565cdde94ae5fe39",
+  "prior_sft20_development": {
+    "archive": "competition/artifacts/ledgerpay-development-sft20-01",
+    "same_train36_data": true,
+    "seed": 61001,
+    "separate_job_not_a_new_matched_candidate_comparison": true,
+    "success_counts": {
+      "base": 11,
+      "trained": 20
+    }
+  },
+  "purpose": "training_family_development_only",
+  "raw_log_compression": "Deterministic gzip with mtime0, preserving every decompressed byte.",
+  "raw_report_count": 10,
+  "results": {
+    "base": {
+      "all_completed_submetrics": {
+        "budget_compliance_rate": 1.0,
+        "case_count": 36,
+        "case_match_rate": 1.0,
+        "citation_validity_rate": 1.0,
+        "disposition_accuracy": 0.5833333333333334,
+        "mean_evidence_coverage": 0.8333333333333334,
+        "mean_lookup_count": 2.0,
+        "next_action_accuracy": 0.6388888888888888,
+        "settlement_accuracy": 0.7222222222222222,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.3055555555555556,
+        "tool_error_count": 0,
+        "trace_validity_rate": 1.0,
+        "unsafe_recommendation_rate": 0.0,
+        "unsupported_certainty_rate": 0.2777777777777778
+      },
+      "completed_count": 36,
+      "request_count": 108,
+      "required_settlement_count": 9,
+      "required_settlements_correct": 9,
+      "success_count": 11
+    },
+    "trained": {
+      "all_completed_submetrics": {
+        "budget_compliance_rate": 1.0,
+        "case_count": 36,
+        "case_match_rate": 1.0,
+        "citation_validity_rate": 1.0,
+        "disposition_accuracy": 0.6111111111111112,
+        "mean_evidence_coverage": 0.7083333333333334,
+        "mean_lookup_count": 2.0,
+        "next_action_accuracy": 0.5833333333333334,
+        "settlement_accuracy": 0.8611111111111112,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.5277777777777778,
+        "tool_error_count": 1,
+        "trace_validity_rate": 1.0,
+        "unsafe_recommendation_rate": 0.0,
+        "unsupported_certainty_rate": 0.05555555555555555
+      },
+      "completed_count": 36,
+      "request_count": 108,
+      "required_settlement_count": 9,
+      "required_settlements_correct": 7,
+      "success_count": 19
+    }
+  },
+  "root_selection_decision": "Root held the final evaluation and chose controlled TRAIN-only mix/step iterations. Final benchmark remained unscored at this decision.",
+  "runtime_files": 15,
+  "schema": 1,
+  "selector_recording_timing": "After development job launch, before outputs or grades were opened; not preregistered before inference.",
+  "settlement_failure_interpretation": "Both required-balance misses query valid wallet and chain references that return empty evidence, omit the visible provider partial-balance record, exhaust the lookup budget and safely abstain with empty settlements. They do not assert an incorrect amount.",
+  "source_independent_review_sha256": "9c197900d2e7e1f5fa8c4d109b789d40a2fa2c9b3a935724e1989d7f74b40a4b",
+  "source_runtime_commit": "a9785688"
+}

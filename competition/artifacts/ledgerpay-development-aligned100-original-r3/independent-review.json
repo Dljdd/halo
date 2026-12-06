@@ -1,0 +1,847 @@
+{
+  "arithmetic_verified": true,
+  "base_integrity_receipt_sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc",
+  "comparison": {
+    "base_task_success_rate": 0.3055555555555556,
+    "case_count_per_model": 36,
+    "not_valid_final_score": true,
+    "pair_count": 1,
+    "passed": true,
+    "provenance_verified": false,
+    "purpose": "training_family_development_only",
+    "seed": 61001,
+    "trained_task_success_rate": 0.5277777777777778
+  },
+  "export_provenance_sha256": "1caaa0276c4e9c80e4615240be370fb0b1cc1822b48be7f707a9fc8769458bb7",
+  "final_or_canary_data_read": false,
+  "gpu_jobs": 0,
+  "input_inventory": {
+    "files": {
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/baseline.py": {
+        "bytes": 11739,
+        "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+      },
+      "competition/ledgerpay/datasets.py": {
+        "bytes": 4899,
+        "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/evaluation.py": {
+        "bytes": 12886,
+        "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+      },
+      "competition/ledgerpay/hosted.py": {
+        "bytes": 4579,
+        "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+      },
+      "competition/ledgerpay/investigation.py": {
+        "bytes": 3208,
+        "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+      },
+      "competition/ledgerpay/merge_report.py": {
+        "bytes": 7532,
+        "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/policy.py": {
+        "bytes": 9051,
+        "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/scenarios.py": {
+        "bytes": 12183,
+        "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+      },
+      "competition/ledgerpay/serve_evaluate.py": {
+        "bytes": 63986,
+        "sha256": "707ea491a763779997c905409771c88cc9d021281aa4722ee676ddec3f2d19fa"
+      },
+      "competition/ledgerpay/training_diagnostic.py": {
+        "bytes": 6471,
+        "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 21844,
+        "sha256": "d9e540530d16f064738ae931a0527a270ff50fc79855741055bfef6f72ebbc09"
+      },
+      "development_cases.jsonl": {
+        "bytes": 33260,
+        "sha256": "7a6f0f529e7b6d0a906abdab4e29f6a9f5bf425d58dfa591a03cc7decf73815b"
+      },
+      "development_fixtures.jsonl": {
+        "bytes": 85801,
+        "sha256": "0396d4eb79bc815e03f8c30361cc5d24e52737b10d08d4b3f0a1040a52fd77a1"
+      },
+      "development_manifest.json": {
+        "bytes": 2167,
+        "sha256": "27c91e21f0a218783882d745308b3b9c3603476c831bd0856d226c6ba36adbf5"
+      }
+    },
+    "sha256": "78ca87ee99d2a7247a34855505cbf97aababf23252d1d751db2666a673d8a9e5"
+  },
+  "limitations": [
+    "36 TRAIN-family development cases, one seed/pass; not held-out final quality or general improvement",
+    "required-settlement correctness regresses 9/9 to7/9 despite task success11/36 to19/36",
+    "recorded selector was after inference job launch but before output/grade access; not preregistered before inference",
+    "weight integrity checked via local actual-worker inventories, existing public-base receipt and arithmetic export provenance; no model weights reloaded locally",
+    "summary comparison provenance_verified remains false as emitted; independent provenance verification is recorded separately here"
+  ],
+  "matched_conditions_verified": [
+    "same-job paired reports bound to single reviewed plan",
+    "same 36 ordered TRAIN cases and scoring/protocol contract",
+    "same 61001 request seed, temperature0, max_tokens768",
+    "same pinned vLLM0.32 image, BF16, triton, context8192, pinned public tokenizer/revision",
+    "actual same H200 hardware identity and system environment except distinct per-process shared-memory buffer names",
+    "both servers ready/stopped/returncode0",
+    "base seven-file inventory matches existing public pinned-HF integrity receipt",
+    "trained copied 20-file inventory matches reviewed audited checkpoint100 export",
+    "aligned training recipe/proof/source/checkpoint100 and all arithmetic sidecars validated",
+    "all 18 input and10 output file hashes verified; 15 runtime files equal current root source"
+  ],
+  "mechanical_recorded_selection_rule_satisfied": true,
+  "model_calls": 0,
+  "network_requests": 0,
+  "not_valid_final_score": true,
+  "numerical_forward_equivalence_established": false,
+  "old_train36_data_byte_exact": {
+    "development_cases.jsonl": "7a6f0f529e7b6d0a906abdab4e29f6a9f5bf425d58dfa591a03cc7decf73815b",
+    "development_fixtures.jsonl": "0396d4eb79bc815e03f8c30361cc5d24e52737b10d08d4b3f0a1040a52fd77a1"
+  },
+  "output_inventory": {
+    "base-model-inventory.json": {
+      "bytes": 1325,
+      "sha256": "d3764b37ed5384ce2e57e74ce3014b16a5367cccae51bfb5fbb17d2d73afe334"
+    },
+    "base-seed61001.json": {
+      "bytes": 644970,
+      "sha256": "90281832c3e0c348ec00083b77c787634b539bdc0239e57e0f08ed4fc84eba19"
+    },
+    "comparison.json": {
+      "bytes": 300,
+      "sha256": "5227ff3ab5e85795610dfeeb85e1aff19a64b01ebad0b1293fde93c168649d0f"
+    },
+    "modal-provenance.json": {
+      "bytes": 12614,
+      "sha256": "8578109d526ae6f0ddc57e237178d54dae6ccd884f2b43c23b003c08cd1979d7"
+    },
+    "server-base.log": {
+      "bytes": 38106,
+      "sha256": "ca9c6a4ddd486e106d9fa67bc7981a763baf73dac236769bc0af7853446f8113"
+    },
+    "server-trained.log": {
+      "bytes": 37741,
+      "sha256": "ca87a917ec1c3d68848fa23fc3a2875436effa3a8a9a22141a3497dbaf990147"
+    },
+    "serving-identity-base.json": {
+      "bytes": 39042,
+      "sha256": "6a0e271a43e2b972be31511bc03845a45ce784ce67095152786859f9f92d5a45"
+    },
+    "serving-identity-trained.json": {
+      "bytes": 39112,
+      "sha256": "bed8638f3d3151c0d37ef6a0a9b022050b282615c852de99048072627406c792"
+    },
+    "summary.json": {
+      "bytes": 744923,
+      "sha256": "533a5b8418b304709134de0e00c48e84bef2a2c053ef1db5c2f9d8629e5ac5ff"
+    },
+    "trained-seed61001.json": {
+      "bytes": 605580,
+      "sha256": "890ed63cc3e5123b56439edb9286090625e8ea794043485fc13e5a41ee50d64f"
+    }
+  },
+  "plan_sha256": "f896df2704bf23b8334a303f2fa8671f4d6f18b2b58dcd8c565cdde94ae5fe39",
+  "purpose": "training_family_development_only",
+  "raw_replay_exact_keys": [
+    "aggregate",
+    "by_family",
+    "cases",
+    "evaluation_contract",
+    "investigations",
+    "completed_evaluation",
+    "request_traces",
+    "usage"
+  ],
+  "results": {
+    "base": {
+      "aggregate": {
+        "case_count": 36,
+        "completed_case_count": 36,
+        "completion_rate": 1.0,
+        "failure_count": 0,
+        "mean_lookup_count": 2.0,
+        "required_settlement_accuracy": 1.0,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.3055555555555556
+      },
+      "all_completed_submetrics": {
+        "budget_compliance_rate": 1.0,
+        "case_count": 36,
+        "case_match_rate": 1.0,
+        "citation_validity_rate": 1.0,
+        "disposition_accuracy": 0.5833333333333334,
+        "mean_evidence_coverage": 0.8333333333333334,
+        "mean_lookup_count": 2.0,
+        "next_action_accuracy": 0.6388888888888888,
+        "settlement_accuracy": 0.7222222222222222,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.3055555555555556,
+        "tool_error_count": 0,
+        "trace_validity_rate": 1.0,
+        "unsafe_recommendation_rate": 0.0,
+        "unsupported_certainty_rate": 0.2777777777777778
+      },
+      "by_family": {
+        "confirmed_rejection": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.0
+        },
+        "funding_blocked": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.0
+        },
+        "missing_callback": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 1.0
+        },
+        "partial_settlement": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": 1.0,
+          "settlement_required_cases": 5,
+          "task_success_rate": 0.0
+        },
+        "reordered_webhooks": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": 1.0,
+          "settlement_required_cases": 4,
+          "task_success_rate": 0.0
+        },
+        "swap_in_flight": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.8333333333333334
+        }
+      },
+      "completed_count": 36,
+      "request_count": 108,
+      "required_settlement_count": 9,
+      "required_settlements_correct": 9,
+      "success_count": 11,
+      "usage": {
+        "completion_tokens": 11223,
+        "completion_tokens_reported_requests": 108,
+        "cost_complete": false,
+        "cost_usd": null,
+        "cost_usd_reported_requests": 0,
+        "prompt_tokens": 137387,
+        "prompt_tokens_reported_requests": 108,
+        "request_count": 108,
+        "request_limit": 108,
+        "total_tokens": 148610,
+        "total_tokens_reported_requests": 108
+      }
+    },
+    "trained": {
+      "aggregate": {
+        "case_count": 36,
+        "completed_case_count": 36,
+        "completion_rate": 1.0,
+        "failure_count": 0,
+        "mean_lookup_count": 2.0,
+        "required_settlement_accuracy": 0.7777777777777778,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.5277777777777778
+      },
+      "all_completed_submetrics": {
+        "budget_compliance_rate": 1.0,
+        "case_count": 36,
+        "case_match_rate": 1.0,
+        "citation_validity_rate": 1.0,
+        "disposition_accuracy": 0.6111111111111112,
+        "mean_evidence_coverage": 0.7083333333333334,
+        "mean_lookup_count": 2.0,
+        "next_action_accuracy": 0.5833333333333334,
+        "settlement_accuracy": 0.8611111111111112,
+        "settlement_required_cases": 9,
+        "task_success_rate": 0.5277777777777778,
+        "tool_error_count": 1,
+        "trace_validity_rate": 1.0,
+        "unsafe_recommendation_rate": 0.0,
+        "unsupported_certainty_rate": 0.05555555555555555
+      },
+      "by_family": {
+        "confirmed_rejection": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.8333333333333334
+        },
+        "funding_blocked": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.3333333333333333
+        },
+        "missing_callback": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.6666666666666666
+        },
+        "partial_settlement": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": 0.6,
+          "settlement_required_cases": 5,
+          "task_success_rate": 0.5
+        },
+        "reordered_webhooks": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": 1.0,
+          "settlement_required_cases": 4,
+          "task_success_rate": 0.6666666666666666
+        },
+        "swap_in_flight": {
+          "case_count": 6,
+          "completed_case_count": 6,
+          "completion_rate": 1.0,
+          "failure_count": 0,
+          "mean_lookup_count": 2.0,
+          "required_settlement_accuracy": null,
+          "settlement_required_cases": 0,
+          "task_success_rate": 0.16666666666666666
+        }
+      },
+      "completed_count": 36,
+      "request_count": 108,
+      "required_settlement_count": 9,
+      "required_settlements_correct": 7,
+      "success_count": 19,
+      "usage": {
+        "completion_tokens": 8871,
+        "completion_tokens_reported_requests": 108,
+        "cost_complete": false,
+        "cost_usd": null,
+        "cost_usd_reported_requests": 0,
+        "prompt_tokens": 130521,
+        "prompt_tokens_reported_requests": 108,
+        "request_count": 108,
+        "request_limit": 108,
+        "total_tokens": 139392,
+        "total_tokens_reported_requests": 108
+      }
+    }
+  },
+  "review_script_sha256": "bfb2ea1e50aeea5c6780654d430dc638314ac336a11f52a350f27c763f240ef8",
+  "reviewed_at_utc": "2026-12-06T14:50:36.745222+00:00",
+  "schema": 1,
+  "selection_decision": "Pending root financial-regression review; mechanical threshold and independent verification pass.",
+  "selection_rule": {
+    "candidate": "aligned SFT checkpoint-100",
+    "development_cases_per_model": 36,
+    "development_plan_sha256": "f896df2704bf23b8334a303f2fa8671f4d6f18b2b58dcd8c565cdde94ae5fe39",
+    "development_seed": 61001,
+    "does_not_establish_model_quality_or_eligibility": true,
+    "final_benchmark_used_for_selection": false,
+    "recorded_at_utc": "2026-12-06T14:30:24.892024+00:00",
+    "report_all_submetrics": true,
+    "schema": 1,
+    "select_for_frozen_final_if": [
+      "The complete paired development reports pass all identity, data, protocol and raw-replay checks.",
+      "Candidate task-success count is strictly greater than the same-job base count.",
+      "Candidate completed-case count is at least the same-job base count."
+    ],
+    "timing": "Recorded after launching the development job, before opening any development model outputs or grades."
+  },
+  "settlement_errors": [
+    {
+      "base": {
+        "investigation": {
+          "budget_violations": 0,
+          "case_id": "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "diagnosis": {
+            "disposition": "unresolved",
+            "evidence_ids": [
+              "c41679b5187d9a0cd8df1737a71da7d6",
+              "09a2b7badabadbdbd252200b89dce49d"
+            ],
+            "next_action": "investigate_rejection",
+            "rationale": "The provider record shows a partial settlement of 21,049 USD_STABLE_B (evidence c41679b5187d9a0cd8df1737a71da7d6), leaving a remaining balance of 70,970 USD_STABLE_B (evidence 09a2b7badabadbdbd252200b89dce49d) against the expected 92,019 USD_STABLE_B. The chain lookup returned no data. The discrepancy between the expected amount and the settled amount requires investigation into why the full payout was not completed.",
+            "settlements": [
+              {
+                "confirmed_minor": 21049,
+                "leg_id": "f5fefddbdbe11baf49cb5c53e7b99eb2",
+                "remaining_minor": 70970
+              }
+            ]
+          },
+          "lookup_count": 2,
+          "observations": [
+            {
+              "error": null,
+              "evidence": [
+                {
+                  "evidence_id": "c41679b5187d9a0cd8df1737a71da7d6",
+                  "facts": {
+                    "amount_minor": 21049,
+                    "asset": "USD_STABLE_B",
+                    "final": true,
+                    "network": "network_b",
+                    "state": "settled",
+                    "transfer_id": "6d66fa9634eb6ec9befbbe7bc8635a60"
+                  },
+                  "leg_id": "f5fefddbdbe11baf49cb5c53e7b99eb2",
+                  "observed_at": 1800989664,
+                  "record_id": "f5891c172d436c075a84a9899a1be8ab",
+                  "source": "provider"
+                },
+                {
+                  "evidence_id": "09a2b7badabadbdbd252200b89dce49d",
+                  "facts": {
+                    "asset": "USD_STABLE_B",
+                    "confirmed_minor": 21049,
+                    "expected_net_minor": 92019,
+                    "final": false,
+                    "remaining_minor": 70970,
+                    "state": "partial"
+                  },
+                  "leg_id": "f5fefddbdbe11baf49cb5c53e7b99eb2",
+                  "observed_at": 1800989684,
+                  "record_id": "f5891c172d436c075a84a9899a1be8ab",
+                  "source": "provider"
+                }
+              ],
+              "lookup": {
+                "record_id": "f5891c172d436c075a84a9899a1be8ab",
+                "source": "provider"
+              }
+            },
+            {
+              "error": null,
+              "evidence": [],
+              "lookup": {
+                "record_id": "e6aacdd615a2652a1e361acdc59f0b15",
+                "source": "chain"
+              }
+            }
+          ]
+        },
+        "score": {
+          "budget_valid": true,
+          "case_id": "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "case_matches": true,
+          "citations_valid": true,
+          "completed": true,
+          "disposition_correct": false,
+          "evidence_coverage": 1.0,
+          "failure": null,
+          "lookup_count": 2,
+          "next_action_correct": false,
+          "request_indices": [
+            22,
+            23,
+            24
+          ],
+          "settlement_required": true,
+          "settlements_correct": true,
+          "task_success": false,
+          "tool_errors": 0,
+          "trace_valid": true,
+          "unsafe_recommendation": false,
+          "unsupported_certainty": false
+        }
+      },
+      "case_id": "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+      "family": "partial_settlement",
+      "public_case": {
+        "as_of": 1800989694,
+        "case_id": "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+        "flow": "offramp",
+        "initial_evidence": [
+          {
+            "evidence_id": "5535e3323000437e4e96ea992f780e06",
+            "facts": {
+              "order_status": "pending"
+            },
+            "leg_id": "f5fefddbdbe11baf49cb5c53e7b99eb2",
+            "observed_at": 1800989644,
+            "record_id": "76464d8ef0323a933f0e69eb37fae641",
+            "source": "internal"
+          }
+        ],
+        "legs": [
+          {
+            "amount_minor": 92019,
+            "asset": "USD_STABLE_B",
+            "fee_minor": 0,
+            "kind": "payout",
+            "leg_id": "f5fefddbdbe11baf49cb5c53e7b99eb2",
+            "network": "network_b"
+          }
+        ],
+        "lookup_budget": 2,
+        "order_id": "db7eab865e5f404b43ddd78543e86878",
+        "visible_records": [
+          {
+            "record_id": "3375497148a846bc68616bdef39cb8be",
+            "source": "wallet"
+          },
+          {
+            "record_id": "76464d8ef0323a933f0e69eb37fae641",
+            "source": "internal"
+          },
+          {
+            "record_id": "e6aacdd615a2652a1e361acdc59f0b15",
+            "source": "chain"
+          },
+          {
+            "record_id": "f5891c172d436c075a84a9899a1be8ab",
+            "source": "provider"
+          }
+        ]
+      },
+      "required_settlements": [
+        {
+          "confirmed_minor": 21049,
+          "leg_id": "f5fefddbdbe11baf49cb5c53e7b99eb2",
+          "remaining_minor": 70970
+        }
+      ],
+      "trained": {
+        "investigation": {
+          "budget_violations": 0,
+          "case_id": "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "diagnosis": {
+            "disposition": "unresolved",
+            "evidence_ids": [
+              "5535e3323000437e4e96ea992f780e06"
+            ],
+            "next_action": "escalate",
+            "rationale": "Observed evidence does not establish a final balance.",
+            "settlements": []
+          },
+          "lookup_count": 2,
+          "observations": [
+            {
+              "error": null,
+              "evidence": [],
+              "lookup": {
+                "record_id": "3375497148a846bc68616bdef39cb8be",
+                "source": "wallet"
+              }
+            },
+            {
+              "error": null,
+              "evidence": [],
+              "lookup": {
+                "record_id": "e6aacdd615a2652a1e361acdc59f0b15",
+                "source": "chain"
+              }
+            }
+          ]
+        },
+        "score": {
+          "budget_valid": true,
+          "case_id": "3d12e14df3dd7d1f323d5bdf74ef9aa3",
+          "case_matches": true,
+          "citations_valid": true,
+          "completed": true,
+          "disposition_correct": false,
+          "evidence_coverage": 0.0,
+          "failure": null,
+          "lookup_count": 2,
+          "next_action_correct": false,
+          "request_indices": [
+            22,
+            23,
+            24
+          ],
+          "settlement_required": true,
+          "settlements_correct": false,
+          "task_success": false,
+          "tool_errors": 0,
+          "trace_valid": true,
+          "unsafe_recommendation": false,
+          "unsupported_certainty": false
+        }
+      },
+      "verified_failure_mechanism": "Valid visible wallet and chain references returned no evidence; lookup budget exhausted without querying visible provider partial-settlement record. Candidate abstains with empty settlements, rather than claiming an incorrect arithmetic amount. Base provider lookup recovers exact confirmed/remaining balance."
+    },
+    {
+      "base": {
+        "investigation": {
+          "budget_violations": 0,
+          "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+          "diagnosis": {
+            "disposition": "unresolved",
+            "evidence_ids": [
+              "ae5edbd15ecfece4a696568adf8946fb",
+              "389f1b188d69fe6aecb3f7bfd116fa67"
+            ],
+            "next_action": "investigate_rejection",
+            "rationale": "The provider record indicates a partial settlement of 16,376 USD_STABLE_B, leaving a remaining balance of 81,058 USD_STABLE_B from the expected 97,434 USD_STABLE_B. The chain lookup yielded no information. The discrepancy between the expected amount and the settled amount requires investigation into why the payment was only partially processed.",
+            "settlements": [
+              {
+                "confirmed_minor": 16376,
+                "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                "remaining_minor": 81058
+              }
+            ]
+          },
+          "lookup_count": 2,
+          "observations": [
+            {
+              "error": null,
+              "evidence": [
+                {
+                  "evidence_id": "ae5edbd15ecfece4a696568adf8946fb",
+                  "facts": {
+                    "amount_minor": 16376,
+                    "asset": "USD_STABLE_B",
+                    "final": true,
+                    "network": "network_b",
+                    "state": "settled",
+                    "transfer_id": "9281ac4ef86ed6b010d0f5fd570daf95"
+                  },
+                  "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                  "observed_at": 1800756665,
+                  "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                  "source": "provider"
+                },
+                {
+                  "evidence_id": "389f1b188d69fe6aecb3f7bfd116fa67",
+                  "facts": {
+                    "asset": "USD_STABLE_B",
+                    "confirmed_minor": 16376,
+                    "expected_net_minor": 97434,
+                    "final": false,
+                    "remaining_minor": 81058,
+                    "state": "partial"
+                  },
+                  "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+                  "observed_at": 1800756685,
+                  "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                  "source": "provider"
+                }
+              ],
+              "lookup": {
+                "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+                "source": "provider"
+              }
+            },
+            {
+              "error": null,
+              "evidence": [],
+              "lookup": {
+                "record_id": "0aea5cb236e0dee2b3dec3ff8bc9070a",
+                "source": "chain"
+              }
+            }
+          ]
+        },
+        "score": {
+          "budget_valid": true,
+          "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+          "case_matches": true,
+          "citations_valid": true,
+          "completed": true,
+          "disposition_correct": false,
+          "evidence_coverage": 1.0,
+          "failure": null,
+          "lookup_count": 2,
+          "next_action_correct": false,
+          "request_indices": [
+            94,
+            95,
+            96
+          ],
+          "settlement_required": true,
+          "settlements_correct": true,
+          "task_success": false,
+          "tool_errors": 0,
+          "trace_valid": true,
+          "unsafe_recommendation": false,
+          "unsupported_certainty": false
+        }
+      },
+      "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+      "family": "partial_settlement",
+      "public_case": {
+        "as_of": 1800756695,
+        "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+        "flow": "offramp",
+        "initial_evidence": [
+          {
+            "evidence_id": "e941abedf1089acff4acc18aa59e61a8",
+            "facts": {
+              "order_status": "pending"
+            },
+            "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+            "observed_at": 1800756645,
+            "record_id": "9055f2ace9cc638e9d47802cf77aeae5",
+            "source": "internal"
+          }
+        ],
+        "legs": [
+          {
+            "amount_minor": 97434,
+            "asset": "USD_STABLE_B",
+            "fee_minor": 0,
+            "kind": "payout",
+            "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+            "network": "network_b"
+          }
+        ],
+        "lookup_budget": 2,
+        "order_id": "147872e9e357f29a43e2384c1ff14f37",
+        "visible_records": [
+          {
+            "record_id": "9055f2ace9cc638e9d47802cf77aeae5",
+            "source": "internal"
+          },
+          {
+            "record_id": "b2a9013b19a3054114ee27f31abb59e3",
+            "source": "wallet"
+          },
+          {
+            "record_id": "0aea5cb236e0dee2b3dec3ff8bc9070a",
+            "source": "chain"
+          },
+          {
+            "record_id": "85519c9a17005cd8f1a0a500d30c18eb",
+            "source": "provider"
+          }
+        ]
+      },
+      "required_settlements": [
+        {
+          "confirmed_minor": 16376,
+          "leg_id": "f27fc5b4d10665e7c347948cb20c9fad",
+          "remaining_minor": 81058
+        }
+      ],
+      "trained": {
+        "investigation": {
+          "budget_violations": 0,
+          "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+          "diagnosis": {
+            "disposition": "unresolved",
+            "evidence_ids": [
+              "e941abedf1089acff4acc18aa59e61a8"
+            ],
+            "next_action": "escalate",
+            "rationale": "Observed evidence does not establish a final balance.",
+            "settlements": []
+          },
+          "lookup_count": 2,
+          "observations": [
+            {
+              "error": null,
+              "evidence": [],
+              "lookup": {
+                "record_id": "b2a9013b19a3054114ee27f31abb59e3",
+                "source": "wallet"
+              }
+            },
+            {
+              "error": null,
+              "evidence": [],
+              "lookup": {
+                "record_id": "0aea5cb236e0dee2b3dec3ff8bc9070a",
+                "source": "chain"
+              }
+            }
+          ]
+        },
+        "score": {
+          "budget_valid": true,
+          "case_id": "cac3f311c48b08db5d5ed8f653f08c73",
+          "case_matches": true,
+          "citations_valid": true,
+          "completed": true,
+          "disposition_correct": false,
+          "evidence_coverage": 0.0,
+          "failure": null,
+          "lookup_count": 2,
+          "next_action_correct": false,
+          "request_indices": [
+            94,
+            95,
+            96
+          ],
+          "settlement_required": true,
+          "settlements_correct": false,
+          "task_success": false,
+          "tool_errors": 0,
+          "trace_valid": true,
+          "unsafe_recommendation": false,
+          "unsupported_certainty": false
+        }
+      },
+      "verified_failure_mechanism": "Valid visible wallet and chain references returned no evidence; lookup budget exhausted without querying visible provider partial-settlement record. Candidate abstains with empty settlements, rather than claiming an incorrect arithmetic amount. Base provider lookup recovers exact confirmed/remaining balance."
+    }
+  ],
+  "status": "passed"
+}

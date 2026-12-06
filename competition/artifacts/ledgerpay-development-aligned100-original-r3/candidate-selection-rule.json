@@ -1,0 +1,17 @@
+{
+  "candidate": "aligned SFT checkpoint-100",
+  "development_cases_per_model": 36,
+  "development_plan_sha256": "f896df2704bf23b8334a303f2fa8671f4d6f18b2b58dcd8c565cdde94ae5fe39",
+  "development_seed": 61001,
+  "does_not_establish_model_quality_or_eligibility": true,
+  "final_benchmark_used_for_selection": false,
+  "recorded_at_utc": "2026-12-06T14:30:24.892024+00:00",
+  "report_all_submetrics": true,
+  "schema": 1,
+  "select_for_frozen_final_if": [
+    "The complete paired development reports pass all identity, data, protocol and raw-replay checks.",
+    "Candidate task-success count is strictly greater than the same-job base count.",
+    "Candidate completed-case count is at least the same-job base count."
+  ],
+  "timing": "Recorded after launching the development job, before opening any development model outputs or grades."
+}

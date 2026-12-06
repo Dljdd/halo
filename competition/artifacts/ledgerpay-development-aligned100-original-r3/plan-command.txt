@@ -1,0 +1,12 @@
+python -m competition.ledgerpay.modal_evaluate \
+  --bundle /local/ledgerpay-aligned100-development-inputs-a9785688 \
+  --run-name ledgerpay-development-aligned100-r3 \
+  --model-volume ledgerpay-private-exports \
+  --model-run ledgerpay-gemma-export-aligned-100-r3 \
+  --output-volume ledgerpay-private-development \
+  --workspace dylanmoraes1502 \
+  --billing-evidence /local/ledgerpay-mixed-billing-after-export100-r2/billing-evidence.json \
+  --export-review /local/ledgerpay-export-aligned100-provenance.json \
+  --purpose training_family_development_only \
+  --candidate-method sft-aligned \
+  --dry-run

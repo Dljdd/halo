@@ -1,0 +1,10 @@
+{
+  "comparison_complete": true,
+  "embedded_summary_semantically_equal_to_raw_summary_file": true,
+  "embedded_summary_stored_separately_as": "summary.json",
+  "path": "/ledgerpay-development-aligned100-r3",
+  "reason_not_duplicated": "The provider result embeds the same complete summary already preserved byte-exact as summary.json.",
+  "source_result_bytes": 777932,
+  "source_result_sha256": "19ea9a04fc8f3afbf0f11279557f1544381f6c0c3e05ae9e00cb150511ddca06",
+  "volume": "ledgerpay-private-development"
+}

@@ -1,0 +1,66 @@
+{
+  "account_calls": 0,
+  "arithmetic_tensor_count": 1013,
+  "bundle_files": 18,
+  "bundle_inventory_sha256": "78ca87ee99d2a7247a34855505cbf97aababf23252d1d751db2666a673d8a9e5",
+  "candidate_method": "sft-aligned",
+  "case_count": 36,
+  "checkpoint_step": 100,
+  "export_review_sha256": "1caaa0276c4e9c80e4615240be370fb0b1cc1822b48be7f707a9fc8769458bb7",
+  "export_run": "ledgerpay-gemma-export-aligned-100-r3",
+  "families": {
+    "confirmed_rejection": 6,
+    "funding_blocked": 6,
+    "missing_callback": 6,
+    "partial_settlement": 6,
+    "reordered_webhooks": 6,
+    "swap_in_flight": 6
+  },
+  "final_data_or_canary_or_execution_protocol_read": false,
+  "fixture_or_gold_values_inspected": false,
+  "jobs_launched": 0,
+  "matched_models": 2,
+  "maximum_requests": 216,
+  "model_calls": 0,
+  "not_valid_final_score": true,
+  "numerical_forward_equivalence_established": false,
+  "old_train36_file_hashes_identical": true,
+  "ordered_case_ids_sha256": "e07f3d873fd0500444e8565454d76a779b206abf91b4108be82a36df6292920f",
+  "plan_file_sha256": "b2846ccfccd89b19a647b361d689002aea4c7274b7a2e182965040009d689992",
+  "plan_sha256": "f896df2704bf23b8334a303f2fa8671f4d6f18b2b58dcd8c565cdde94ae5fe39",
+  "production_source_modified": false,
+  "purpose": "training_family_development_only",
+  "request_limit_per_model": 108,
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "gpu": "H200",
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 3600
+  },
+  "reviewed_at_utc": "2026-12-06T14:30:11.636258+00:00",
+  "runtime_files_current_and_verified": 15,
+  "schema": 1,
+  "seed": 61001,
+  "source_volume_read_only": true,
+  "status": "input_bindings_verified",
+  "train_data_file_hashes": {
+    "development_cases.jsonl": "7a6f0f529e7b6d0a906abdab4e29f6a9f5bf425d58dfa591a03cc7decf73815b",
+    "development_fixtures.jsonl": "0396d4eb79bc815e03f8c30361cc5d24e52737b10d08d4b3f0a1040a52fd77a1"
+  }
+}

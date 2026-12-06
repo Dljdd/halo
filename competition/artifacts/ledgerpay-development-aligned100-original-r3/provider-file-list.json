@@ -1,0 +1,62 @@
+[
+  {
+    "filename": "ledgerpay-development-aligned100-r3/base-model-inventory.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:35:33+00:00",
+    "size": 1325
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/base-seed61001.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:36:37+00:00",
+    "size": 644970
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/comparison.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:40:55+00:00",
+    "size": 300
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/modal-provenance.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:40:55+00:00",
+    "size": 12614
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/server-base.log",
+    "type": "file",
+    "created_modified": "2026-12-06 14:36:38+00:00",
+    "size": 38106
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/server-trained.log",
+    "type": "file",
+    "created_modified": "2026-12-06 14:40:55+00:00",
+    "size": 37741
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/serving-identity-base.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:36:38+00:00",
+    "size": 39042
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/serving-identity-trained.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:40:55+00:00",
+    "size": 39112
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/summary.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:40:55+00:00",
+    "size": 744923
+  },
+  {
+    "filename": "ledgerpay-development-aligned100-r3/trained-seed61001.json",
+    "type": "file",
+    "created_modified": "2026-12-06 14:40:54+00:00",
+    "size": 605580
+  }
+]
