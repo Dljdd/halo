@@ -13,7 +13,7 @@ import time
 import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SOURCE_MODULES = (
     "__init__",
@@ -188,7 +188,7 @@ class _HFRedirects(HTTPRedirectHandler):
 
 def download(dataset: str, revision: str, filename: str) -> bytes:
     url = hf_url(dataset, revision, filename)
-    opener = build_opener(ProxyHandler({}), _HFRedirects())
+    opener = build_opener(_HFRedirects())
     request = Request(url, headers={"Accept-Encoding": "identity", "User-Agent": "ledgerpay-public-harness/1"})
     started, payload = time.monotonic(), bytearray()
     with opener.open(request, timeout=15) as response:

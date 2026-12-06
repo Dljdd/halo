@@ -308,7 +308,7 @@ class PublicHarnessTests(unittest.TestCase):
             "GET",
         )
 
-    def test_download_is_anonymous_proxy_free_and_bounded(self):
+    def test_download_is_anonymous_with_default_proxy_and_bounded(self):
         class Response(io.BytesIO):
             def geturl(self):
                 return "https://huggingface.co/synthetic"
@@ -317,7 +317,8 @@ class PublicHarnessTests(unittest.TestCase):
         opener.open.return_value = Response(b"synthetic archive")
         with patch.object(reproduce, "build_opener", return_value=opener) as build:
             self.assertEqual(reproduce.download("fixture/evaluation", "a" * 40, "harness.zip"), b"synthetic archive")
-        self.assertEqual(build.call_args.args[0].proxies, {})
+        self.assertEqual(len(build.call_args.args), 1)
+        self.assertIsInstance(build.call_args.args[0], reproduce._HFRedirects)
         self.assertNotIn("Authorization", dict(opener.open.call_args.args[0].header_items()))
         opener.open.return_value = Response(b"123456")
         with (

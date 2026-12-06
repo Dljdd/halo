@@ -91,7 +91,7 @@ import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 dataset = "TO_BE_FILLED_NAMESPACE/TO_BE_FILLED_DATASET"
 revision = "TO_BE_FILLED_40_LOWERCASE_HEX"
@@ -121,7 +121,7 @@ class Redirects(HTTPRedirectHandler):
         return super().redirect_request(request, response, code, message, headers, newurl)
 
 url = f"https://huggingface.co/datasets/{dataset}/resolve/{revision}/reproduce.py"
-opener = build_opener(ProxyHandler({}), Redirects())
+opener = build_opener(Redirects())
 with opener.open(Request(url, headers={"Accept-Encoding": "identity"}), timeout=15) as response:
     hf_https(response.geturl())
     content = response.read(256 * 1024 + 1)
@@ -144,9 +144,10 @@ os.execv(sys.executable, [
 PY
 ```
 
-The archive loader limits downloads to Hugging Face HTTPS, disables proxies and
-sends no authorization header. It verifies the full archive SHA256 before parsing
-or extracting it. It rejects missing, duplicate, unexpected and symlink entries,
+The archive loader limits downloads to Hugging Face HTTPS and respects system
+proxy settings. It sends no Hugging Face authorization header. Proxy credentials,
+when configured, belong to the system transport route. It verifies the full archive
+SHA256 before parsing or extracting it. It rejects missing, duplicate, unexpected and symlink entries,
 and checks every file against the canonical inventory before creating scratch.
 The child excludes checkout, user-site and `PYTHONPATH` imports, binds the owned
 package to extracted source and drops inherited credentials. SHA verification
