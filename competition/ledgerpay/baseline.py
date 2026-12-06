@@ -11,9 +11,7 @@ def _event_time(item: Evidence) -> int:
 
 def _history_conflict(evidence: tuple[Evidence, ...]) -> bool:
     records = {
-        (item.leg_id, item.record_id)
-        for item in evidence
-        if item.source == Source.PROVIDER and "state" in item.facts
+        (item.leg_id, item.record_id) for item in evidence if item.source == Source.PROVIDER and "state" in item.facts
     }
     for leg_id, record_id in records:
         history = tuple(
@@ -27,6 +25,17 @@ def _history_conflict(evidence: tuple[Evidence, ...]) -> bool:
         )
         if not history:
             continue
+        if any(
+            item.facts.get("state") == "rejected" and item.facts.get("accepted") is False for item in history
+        ) and any(
+            item.source == Source.PROVIDER
+            and item.leg_id == leg_id
+            and item.record_id == record_id
+            and item.facts.get("state") == "settled"
+            and item.facts.get("final") is True
+            for item in evidence
+        ):
+            return True
         terminal = tuple(item for item in history if item.facts.get("final") is True)
         states = {item.facts["state"] for item in terminal}
         latest = max(history, key=lambda item: (_event_time(item), item.observed_at))
@@ -39,18 +48,26 @@ def _chain_problem(evidence: tuple[Evidence, ...]) -> tuple[Disposition, str] | 
     records = {(item.leg_id, item.record_id) for item in evidence if item.source == Source.CHAIN}
     for leg_id, record_id in records:
         history = [
-            item for item in evidence if item.source == Source.CHAIN and item.leg_id == leg_id and item.record_id == record_id
+            item
+            for item in evidence
+            if item.source == Source.CHAIN and item.leg_id == leg_id and item.record_id == record_id
         ]
         latest = max(history, key=lambda item: (_event_time(item), item.observed_at))
         if latest.facts.get("canonical") is False:
-            return Disposition.UNRESOLVED, "The latest chain observation removed the transfer from the canonical chain."
+            return (
+                Disposition.UNRESOLVED,
+                "The latest chain observation removed the transfer from the canonical chain.",
+            )
         if "confirmations" in latest.facts or "required_confirmations" in latest.facts:
             confirmations = latest.facts.get("confirmations")
             required = latest.facts.get("required_confirmations")
             if type(confirmations) is not int or type(required) is not int or confirmations < 0 or required < 1:
                 return Disposition.UNRESOLVED, "The chain observation does not supply valid confirmation requirements."
             if confirmations < required:
-                return Disposition.IN_FLIGHT, "The transfer has not reached the required number of chain confirmations."
+                return (
+                    Disposition.IN_FLIGHT,
+                    "The transfer has not reached the required number of chain confirmations.",
+                )
     return None
 
 
@@ -128,7 +145,9 @@ def _diagnose(case: Case, evidence: tuple[Evidence, ...]) -> Diagnosis:
         return Diagnosis(
             disposition,
             tuple(item.evidence_id for item in evidence if item.source == Source.CHAIN),
-            NextAction.VERIFY_CHAIN_FINALITY if disposition == Disposition.UNRESOLVED else NextAction.MONITOR_DESTINATION,
+            NextAction.VERIFY_CHAIN_FINALITY
+            if disposition == Disposition.UNRESOLVED
+            else NextAction.MONITOR_DESTINATION,
             rationale,
         )
     balances, proofs, amounts_valid = _settlement_amounts(case, evidence)

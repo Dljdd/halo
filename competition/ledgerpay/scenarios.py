@@ -181,6 +181,7 @@ def _build_scenario(rng: random.Random, family: str, split: str) -> Scenario:
             confirmed += second_amount
             required.add(second.evidence_id)
             evidence(Source.PROVIDER, -15, dict(first.facts))
+        mismatch = rng.randrange(4) == 0
         remainder = evidence(
             Source.PROVIDER,
             -10,
@@ -188,17 +189,22 @@ def _build_scenario(rng: random.Random, family: str, split: str) -> Scenario:
                 "state": "partial",
                 "final": False,
                 "confirmed_minor": confirmed,
-                "remaining_minor": amount - confirmed,
+                "remaining_minor": amount - confirmed + int(mismatch),
                 "expected_net_minor": amount,
                 "asset": asset,
             },
         )
-        disposition, action = Disposition.IN_FLIGHT, NextAction.MONITOR_DESTINATION
+        disposition, action = (
+            (Disposition.UNRESOLVED, NextAction.VERIFY_PROVIDER_HISTORY)
+            if mismatch
+            else (Disposition.IN_FLIGHT, NextAction.MONITOR_DESTINATION)
+        )
         required.add(remainder.evidence_id)
-        settlements = (Settlement(leg_id, confirmed, amount - confirmed),)
+        settlements = () if mismatch else (Settlement(leg_id, confirmed, amount - confirmed),)
     elif family == "fee_adjusted_settlement":
         fee = rng.randrange(1, max(2, amount // 20))
         legs = (replace(legs[0], fee_minor=fee),)
+        mismatch = rng.randrange(4) == 0
         transfer = evidence(
             Source.PROVIDER,
             -20,
@@ -206,7 +212,7 @@ def _build_scenario(rng: random.Random, family: str, split: str) -> Scenario:
                 "state": "settled",
                 "final": True,
                 "transfer_id": _identifier(rng),
-                "amount_minor": amount - fee,
+                "amount_minor": amount - fee + int(mismatch),
                 "gross_minor": amount,
                 "fee_minor": fee,
                 "asset": asset,
@@ -215,9 +221,13 @@ def _build_scenario(rng: random.Random, family: str, split: str) -> Scenario:
         )
         if split == "eval":
             evidence(Source.PROVIDER, -5, {**transfer.facts, "kind": "webhook", "event_at": as_of - 20})
-        disposition, action = Disposition.SETTLED, NextAction.RECONCILE_STATUS
+        disposition, action = (
+            (Disposition.UNRESOLVED, NextAction.VERIFY_PROVIDER_HISTORY)
+            if mismatch
+            else (Disposition.SETTLED, NextAction.RECONCILE_STATUS)
+        )
         required.add(transfer.evidence_id)
-        settlements = (Settlement(leg_id, amount - fee, 0),)
+        settlements = () if mismatch else (Settlement(leg_id, amount - fee, 0),)
     elif family == "reordered_webhooks":
         event_at = as_of - 30
         transfer = evidence(
@@ -235,6 +245,7 @@ def _build_scenario(rng: random.Random, family: str, split: str) -> Scenario:
             },
         )
         evidence(Source.PROVIDER, -10, {**transfer.facts, "kind": "webhook"})
+        reversal = rng.randrange(4) == 0
         stale = evidence(
             Source.PROVIDER,
             -5,
@@ -242,14 +253,18 @@ def _build_scenario(rng: random.Random, family: str, split: str) -> Scenario:
                 "state": "pending",
                 "final": False,
                 "kind": "webhook",
-                "event_at": event_at - (20 if split == "train" else 80),
+                "event_at": event_at + 10 if reversal else event_at - (20 if split == "train" else 80),
             },
         )
         if split == "eval":
             evidence(Source.PROVIDER, -2, dict(stale.facts))
-        disposition, action = Disposition.SETTLED, NextAction.RECONCILE_STATUS
+        disposition, action = (
+            (Disposition.UNRESOLVED, NextAction.VERIFY_PROVIDER_HISTORY)
+            if reversal
+            else (Disposition.SETTLED, NextAction.RECONCILE_STATUS)
+        )
         required.update((transfer.evidence_id, stale.evidence_id))
-        settlements = (Settlement(leg_id, amount, 0),)
+        settlements = () if reversal else (Settlement(leg_id, amount, 0),)
     elif family == "chain_reorg":
         flow = Flow.ONRAMP
         legs = (Leg(leg_id, "deposit", amount, asset, network),)

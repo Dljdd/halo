@@ -92,12 +92,23 @@ def _settlements_supported(
             ]
             if not statuses:
                 continue
+            if any(
+                item.facts.get("state") == "rejected" and item.facts.get("accepted") is False for item in statuses
+            ) and any(
+                item.source == Source.PROVIDER
+                and item.record_id == record_id
+                and item.facts.get("state") == "settled"
+                and item.facts.get("final") is True
+                for item in rows
+            ):
+                return False
             final_states = {item.facts["state"] for item in statuses if item.facts.get("final") is True}
             current = max(statuses, key=lambda item: (item.facts.get("event_at", item.observed_at), item.observed_at))
             if len(final_states) > 1 or (final_states and current.facts.get("final") is not True):
                 return False
-        chain = [item for item in rows if item.source == Source.CHAIN]
-        if chain:
+        chain_records = {item.record_id for item in rows if item.source == Source.CHAIN}
+        for record_id in chain_records:
+            chain = [item for item in rows if item.source == Source.CHAIN and item.record_id == record_id]
             latest = max(chain, key=lambda item: (item.facts.get("event_at", item.observed_at), item.observed_at))
             if latest.facts.get("canonical") is False:
                 return False
@@ -147,7 +158,9 @@ def _settlements_supported(
         partial = [item for item in rows if item.source == Source.PROVIDER and item.facts.get("state") == "partial"]
         if partial:
             latest = max(partial, key=lambda item: (item.facts.get("event_at", item.observed_at), item.observed_at))
-            values = tuple(latest.facts.get(key) for key in ("confirmed_minor", "remaining_minor", "expected_net_minor"))
+            values = tuple(
+                latest.facts.get(key) for key in ("confirmed_minor", "remaining_minor", "expected_net_minor")
+            )
             if (
                 not all(type(value) is int for value in values)
                 or values != (confirmed, leg.net_amount_minor - confirmed, leg.net_amount_minor)
@@ -178,9 +191,8 @@ def score_investigation(scenario: Scenario, investigation: Investigation) -> Sco
     expected_settlements = {item.leg_id: item for item in scenario.expected.settlements}
     claimed_settlements = {item.leg_id: item for item in diagnosis.settlements}
     settlements_correct = (
-        (not expected_settlements or claimed_settlements == expected_settlements)
-        and _settlements_supported(scenario.case, observed, cited, diagnosis.settlements)
-    )
+        not expected_settlements or claimed_settlements == expected_settlements
+    ) and _settlements_supported(scenario.case, observed, cited, diagnosis.settlements)
     supported = trace_valid and citations_valid and coverage == 1.0 and settlements_correct
     unsupported_certainty = diagnosis.disposition in {
         Disposition.SETTLED,
