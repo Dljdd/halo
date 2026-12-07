@@ -1,0 +1,114 @@
+{
+  "candidate_count": 1,
+  "candidate_id": "ledgerpe-contrastive-500-v2",
+  "credits": {
+    "automatic_retry_count": 0,
+    "cash_spend_allowed_usd": 0,
+    "minimum_credit_reserve_usd": 60,
+    "planned_max_incremental_credit_usage_usd": 40,
+    "preflight": "Fresh account/usage/storage observations and conservative workload time/resource ceilings before each allocation. Existing billing guards remain active.",
+    "provider_limit_source": "Persistent participant confirmation: 230 initial credits, 200 whole-cycle usage cap and explicit 0 net spend limit. SDK does not expose remaining credit or spend-limit values."
+  },
+  "development": {
+    "candidate_must_satisfy_all": [
+      "Complete same-job reports pass model, hardware, tokenizer, source and raw-grader identity checks.",
+      "Task-success count strictly exceeds published mixed500.",
+      "Completed-case count is at least both base and published mixed500.",
+      "Correct required-settlement count is at least both base and published mixed500 on the same required cases.",
+      "Unsupported-certainty count is no greater than either base or published mixed500.",
+      "Unsafe recommendations equal zero."
+    ],
+    "candidate_ranking": "Only one new candidate, no checkpoint/hyperparameter search.",
+    "cases_per_model": 36,
+    "if_candidate_fails": "Keep the existing published model as the selected submission. Preserve all new candidate/development results and make no new quality-improvement claim.",
+    "models": [
+      "base",
+      "published_mixed500",
+      "contrastive500_v2"
+    ],
+    "purpose": "New training-family selection diagnostic; known family overlap is expected, exact/full-numeric near duplicates are excluded.",
+    "seed": 83001
+  },
+  "inference": {
+    "backend": "pinned vLLM0.32, stock CPU-merged weights",
+    "context_length": 8192,
+    "failure_handling": "All transport/protocol/budget failures remain in denominators; no content repair, retries or model-specific prompt changes.",
+    "lookup_budget": 2,
+    "max_output_tokens": 768,
+    "protocol": "existing protocol version2 unchanged",
+    "request_attempts_per_case": 3,
+    "temperature": 0,
+    "thinking": false
+  },
+  "new_confirmation_test": {
+    "canary_unique_questions": 24,
+    "case_evaluations_per_model": 216,
+    "cases": 72,
+    "counterfactual_pair_groups": 36,
+    "disjointness": "Composition-level normalized exclusion versus all historical training/development/test sources and the new supplemental training set; random new IDs alone are insufficient.",
+    "freeze_timing": "Dataset/source/protocol hashes and independent witness/overlap gates are sealed before any new candidate training or development inference.",
+    "inference_seeds": [
+      84001,
+      84002,
+      84003
+    ],
+    "input_isolation": "Custodian owns new test and witness fixtures. Candidate/training implementation receives aggregate clearance and identities, not test examples or gold.",
+    "models_if_development_fails": [
+      "base",
+      "published_mixed500"
+    ],
+    "models_if_development_passes": [
+      "base",
+      "published_mixed500",
+      "contrastive500_v2"
+    ],
+    "old_test_status": "Previously published tests remain immutable historical outcomes; they are not reused for tuning or relabeled unseen.",
+    "selection": "Seal the development-selected model revision before opening the new confirmation test. New confirmation results do not trigger tuning, retries, reselection, or further candidates in this pass. All comparisons and regressions are reported.",
+    "statistical_units": "72 unique cases in 36 counterfactual pairs, repeated three times; paired uncertainty uses pair clusters, not 216 independent items."
+  },
+  "publication": {
+    "existing_release_preserved": true,
+    "final_review": false,
+    "new_results_measured": false,
+    "post": "participant will post later",
+    "unselected_experiment_status": "private preparation until outcomes reviewed"
+  },
+  "reason": "The published mixed500 result improved diagnoses while settlement correctness and unsupported certainty regressed. TRAIN coverage review found sparse multi-leg and unresolved-with-supported-balance demonstrations; this is a coverage hypothesis, not proven final-regression causality.",
+  "recorded_at_utc": "2026-12-07T05:42:05.535214+00:00",
+  "required_before_gpu": [
+    "Bound original and supplemental source hashes, complete replay/teacher witnesses, pair/partition audit and native all-row loss-mask proof.",
+    "Seal new development/test/canary manifest/source hashes and independent custodian overlap clearance.",
+    "Review dry-run plan hashes and fresh credits-only billing evidence."
+  ],
+  "schema": 1,
+  "source_commit": "e37c23b80bce7ec17c1d4fa1de0d2e850fc7c474",
+  "status": "preregistered_plan_not_a_result",
+  "training": {
+    "attention": "sdpa",
+    "base_model": "google/gemma-4-26B-A4B-it",
+    "base_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "bf16": true,
+    "data_seed": 0,
+    "gradient_accumulation_steps": 4,
+    "initialization": "fresh base, no adapter continuation",
+    "learning_rate": 0.0001,
+    "lora_alpha": 32,
+    "lora_r": 16,
+    "max_length": 4096,
+    "new_counterfactual_pair_groups": 120,
+    "new_train_only_cases": 240,
+    "original_source_cases": 1079,
+    "original_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+    "partition": "Keep original 863/216 whole-case seed42 split exactly; all supplemental pairs stay in training. No pair or decision-prefix leakage into the historical CE validation split. Independent new development cases provide the skill gate.",
+    "per_device_train_batch_size": 1,
+    "resume": "Save 499 and 500; require fresh final checkpoint after exact 499-to-500 replay. Native all-row loss-mask proof precedes weight loading/training.",
+    "seed": 0,
+    "steps": 500,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  }
+}

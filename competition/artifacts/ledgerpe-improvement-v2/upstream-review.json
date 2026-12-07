@@ -1,0 +1,23 @@
+{
+  "observed_at_utc": "2026-12-07T05:42:41.847771+00:00",
+  "upstream_tip": "4a6c0a60420262c1da8de11b32277a0d1bc1581b",
+  "previously_reviewed_tip": "70cd62be9e925056afac9b8fa005bb72573079f8",
+  "changed_files": [
+    "AGENTS.md",
+    "README.md",
+    "competition/setup.sh",
+    "competition/submission.yaml"
+  ],
+  "change": "Deadline and judging/announcement dates extended; no model/scoring rule change in this delta.",
+  "cutoff_as_published": "Dec13 11:59PM PT, Dec14 07:59 UTC",
+  "cutoff_dubai": "2026-12-14 11:59 Asia/Dubai",
+  "setup": {
+    "origin_private": true,
+    "public_direct_halo_fork": true,
+    "base_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+    "track": "ft-gemma",
+    "acknowledgment": "@Dljdd 2026-12-04, already recorded",
+    "base_ancestor_of_both_work_and_upstream": true
+  },
+  "base_commit_changed": false
+}
