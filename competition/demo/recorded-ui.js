@@ -29,6 +29,22 @@
     item.onclick = callback;
     return item;
   }
+  function arithmeticFlag(leg, claims) {
+    if (!claims.length) return ['unchecked', 'Arithmetic not checked: no model balance reported.'];
+    if (claims.length !== 1) return ['unchecked', 'Arithmetic not checked: duplicate model balances for this leg.'];
+    if (![leg.amount_minor, leg.fee_minor].every(Number.isSafeInteger)) {
+      return ['unchecked', 'Arithmetic not checked: contract amounts exceed exact display precision.'];
+    }
+    const claim = claims[0];
+    if (![claim.confirmed_minor, claim.remaining_minor].every(value => typeof value === 'string' && value.trim() === value && /^(0|[1-9]\d*)$/.test(value))) {
+      return ['unchecked', 'Arithmetic not checked: exact nonnegative model integer strings are unavailable.'];
+    }
+    const total = BigInt(claim.confirmed_minor) + BigInt(claim.remaining_minor);
+    const net = BigInt(leg.amount_minor) - BigInt(leg.fee_minor);
+    return total === net
+      ? ['consistent', 'Arithmetic only: reported amounts sum to contract net.']
+      : ['inconsistent', 'Arithmetic only: model amounts do not sum to contract net ('+total.toString()+' reported; '+net.toString()+' contract).'];
+  }
   function mode(recorded) {
     root.hidden = !recorded;
     byId('workspace').hidden = recorded;
@@ -113,14 +129,21 @@
     }
     result.append(node('h3', 'Per-leg model-reported balances'));
     result.append(node('p', 'Integer asset minor units. Model claims below are not corrected or endorsed.'));
+    result.append(node('p', 'Arithmetic flags check confirmed + remaining = gross − fee only. They do not establish evidence support or model accuracy.'));
     c.legs.forEach(leg => {
-      const balance = diagnosis && diagnosis.settlements.find(item => item.leg_id === leg.leg_id);
+      const claims = diagnosis ? diagnosis.settlements.filter(item => item.leg_id === leg.leg_id) : [];
+      const balance = claims[0];
       result.append(node('div', leg.leg_id+' · '+leg.asset+' / '+leg.network, 'replay-leg-label'));
       const amounts = node('div', undefined, 'replay-amount');
       [['Contract net', leg.amount_minor-leg.fee_minor], ['Model confirmed', balance ? balance.confirmed_minor : 'Not reported'], ['Model remaining', balance ? balance.remaining_minor : 'Not reported']].forEach(([label, value]) => {
         const item = node('div', label); item.append(node('b', number(value))); amounts.append(item);
       });
       result.append(amounts, node('p', number(leg.amount_minor)+' gross − '+number(leg.fee_minor)+' fee'));
+      const [arithmeticStatus, arithmeticMessage] = arithmeticFlag(leg, claims);
+      const flag = node(arithmeticStatus === 'unchecked' ? 'p' : 'div', arithmeticMessage,
+        'replay-arithmetic'+(arithmeticStatus === 'unchecked' ? '' : ' replay-audit'+(arithmeticStatus === 'inconsistent' ? ' failed' : '')));
+      flag.dataset.arithmetic = arithmeticStatus;
+      result.append(flag);
     });
     if (diagnosis) {
       const knownLegs = new Set(c.legs.map(leg => leg.leg_id));

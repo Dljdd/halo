@@ -69,6 +69,18 @@ decimal model-reported balances. Malformed/transport/budget failures remain
 visible. Only observed citations link to evidence; unseen citations stay marked
 unverified. No model-supplied string becomes HTML or a DOM selector.
 
+The recorded view also checks each reported leg's arithmetic using exact integer
+strings: confirmed + remaining must equal the disclosed gross − fee. A mismatch
+is flagged without correcting any value. Missing or duplicate claims and contract
+amounts beyond JavaScript's exact integer range remain unchecked. This local
+arithmetic fact check establishes neither evidence support nor model accuracy;
+the original canonical audit and raw responses remain unchanged.
+
+`node competition/demo/test_arithmetic.cjs` exercises this flag with synthetic
+correct, inconsistent, missing, duplicate and oversized integer claims at desktop
+and mobile sizes. It does not open the actual replay data file. Use a fresh output
+path through `LEDGERPE_ARITHMETIC_CHECK_OUTPUT` to preserve previous screenshots.
+
 Offline synthetic checks:
 
 ```sh
