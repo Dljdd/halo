@@ -1,0 +1,436 @@
+{
+  "GPU_jobs": 0,
+  "all_identities_verified": true,
+  "canary_interval_invalid_metric_scope": "invalid_letter field counts invalid OR absent answers; raw exact invalid and failure counts retained separately",
+  "canary_points": {
+    "base": [
+      {
+        "correct": 19,
+        "episodes": 24,
+        "failures": 0,
+        "invalid_letter": 0,
+        "invalid_or_absent_letter": 0,
+        "seed": 84001,
+        "unique_questions": 24
+      },
+      {
+        "correct": 19,
+        "episodes": 24,
+        "failures": 0,
+        "invalid_letter": 0,
+        "invalid_or_absent_letter": 0,
+        "seed": 84002,
+        "unique_questions": 24
+      },
+      {
+        "correct": 19,
+        "episodes": 24,
+        "failures": 0,
+        "invalid_letter": 0,
+        "invalid_or_absent_letter": 0,
+        "seed": 84003,
+        "unique_questions": 24
+      }
+    ],
+    "current": [
+      {
+        "correct": 19,
+        "episodes": 24,
+        "failures": 0,
+        "invalid_letter": 0,
+        "invalid_or_absent_letter": 0,
+        "seed": 84001,
+        "unique_questions": 24
+      },
+      {
+        "correct": 19,
+        "episodes": 24,
+        "failures": 0,
+        "invalid_letter": 0,
+        "invalid_or_absent_letter": 0,
+        "seed": 84002,
+        "unique_questions": 24
+      },
+      {
+        "correct": 19,
+        "episodes": 24,
+        "failures": 0,
+        "invalid_letter": 0,
+        "invalid_or_absent_letter": 0,
+        "seed": 84003,
+        "unique_questions": 24
+      }
+    ]
+  },
+  "canary_statistical_units": {
+    "episodes_per_arm": 72,
+    "question_clusters": 24,
+    "seeds": 3,
+    "unique_questions": 24
+  },
+  "candidate_confirmation_evaluated": false,
+  "candidate_passed_development": false,
+  "candidate_search_or_reselection": false,
+  "core_source_sha256": "e292098e156331d784cd0030574e8fd451fb28c8dedc0725d4ae245fe6a0dd30",
+  "dev_review_sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c",
+  "limitations": [
+    "Intervals are descriptive, not selection or broad nonregression evidence.",
+    "Confirmation does not search or replace the failed new study candidate.",
+    "The original public model retains its independently selected identity and historical results."
+  ],
+  "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "model_calls": 0,
+  "network_requests": 0,
+  "original_current_export_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "original_public_model_selection_sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303",
+  "output_inventory": {
+    "base/base-model-inventory.json": {
+      "bytes": 1312,
+      "sha256": "8a7197fad770899c06de82534cd5f585e7043feb29216d8e1310d1a6ce2a9099"
+    },
+    "base/canary-seed84001.json": {
+      "bytes": 31811,
+      "sha256": "dc067f742b2e736e67cb8440c0caf93f2c58cd1fd9814f99bc6891df748bce7f"
+    },
+    "base/canary-seed84002.json": {
+      "bytes": 31814,
+      "sha256": "bd9f4686bee099a60ebae9877d53b35f610674afdbb881c048a0c10413e22e7e"
+    },
+    "base/canary-seed84003.json": {
+      "bytes": 31817,
+      "sha256": "1b61ccf7723717bfbd648c3105228a66f685cf80b718f5176531184965445210"
+    },
+    "base/seed84001.json": {
+      "bytes": 1836428,
+      "sha256": "1450f7aa1990a1145058f27eb987ca203a2a9ce4b73ed14505c6afe17f393f23"
+    },
+    "base/seed84002.json": {
+      "bytes": 1837285,
+      "sha256": "38f2725a5ba4720fc346a7cd323276cf897b14021cbc84d39a06f761237494c5"
+    },
+    "base/seed84003.json": {
+      "bytes": 1837290,
+      "sha256": "6df0361e1314ce145896ac098338092a37844e4f56b5af06aae587435b4ff82d"
+    },
+    "base/server-base.log": {
+      "bytes": 97925,
+      "sha256": "20b8dd603aea47ac16a529b63fc04fcd2b43edd34fcbc70d4dd435fb6fb15925"
+    },
+    "base/serving-identity-base.json": {
+      "bytes": 38823,
+      "sha256": "9a990f8766aaa20997fd34bc4ce6c3d3adbc23066e4bc19fa506dca2c2357f68"
+    },
+    "current/canary-seed84001.json": {
+      "bytes": 31149,
+      "sha256": "f5f55c373cba216f1317fec2ae382567fb0312eac4167f2db4b4679f2f0ffc73"
+    },
+    "current/canary-seed84002.json": {
+      "bytes": 31154,
+      "sha256": "1717fb880c5cc0c9e2fa18dc7f3bf6df8c62f09a1a34ff3d00f4e7c2b2bd0cc3"
+    },
+    "current/canary-seed84003.json": {
+      "bytes": 31152,
+      "sha256": "691090daff38f53f324f94e4978bb4d38596c828ce11619d38b9beee237f7154"
+    },
+    "current/model-copy.json": {
+      "bytes": 812010,
+      "sha256": "a87dcd586c96a5c4e153a807734d7ca2372a1b69783ec4bb26f925ab784025b8"
+    },
+    "current/seed84001.json": {
+      "bytes": 1614062,
+      "sha256": "910f53dc83e3ae18e016cf52f3ba0028fcdb0e4f8aeaddc2af21e1ac35bb881b"
+    },
+    "current/seed84002.json": {
+      "bytes": 1616376,
+      "sha256": "b36e3812e0bcf6871bef67befe57e27c488bf03a0a576c8cbe162789a82cf095"
+    },
+    "current/seed84003.json": {
+      "bytes": 1616377,
+      "sha256": "e88d1fea190885eb9d6c08a9d54607dcacd6b6119a350beacfc7da068876b5bb"
+    },
+    "current/server-base.log": {
+      "bytes": 89254,
+      "sha256": "cbb9069177dbd4f4f9ce70dc72bd242ab049c2d2b60aff15bfcf22a79f3e15a7"
+    },
+    "current/serving-identity-base.json": {
+      "bytes": 38837,
+      "sha256": "fd2be41feb168e7cb5972185461ad53d554d9ad99ebd5a45f468b53f9598dc74"
+    },
+    "modal-provenance.json": {
+      "bytes": 20651,
+      "sha256": "d91aaf8ce1a695c9b6ba3abf2255f6b1a30f513a45126f529c6f41affd930ec2"
+    },
+    "summary.json": {
+      "bytes": 3733,
+      "sha256": "ff85f6e1ff3e838bdf72c857c508608d9747d8240aba1aa1f2d6852df566101c"
+    }
+  },
+  "paired_canary_uncertainty": {
+    "cluster_count": 24,
+    "comparisons": {
+      "current_minus_base": {
+        "canary_accuracy": {
+          "paired_rate_difference": 0.0,
+          "percentile_95_interval": [
+            0.0,
+            0.0
+          ],
+          "raw_count_pairs": {
+            "base": [
+              57,
+              72
+            ],
+            "current": [
+              57,
+              72
+            ]
+          },
+          "undefined_resamples": 0
+        },
+        "invalid_letter": {
+          "paired_rate_difference": 0.0,
+          "percentile_95_interval": [
+            0.0,
+            0.0
+          ],
+          "raw_count_pairs": {
+            "base": [
+              0,
+              72
+            ],
+            "current": [
+              0,
+              72
+            ]
+          },
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "percentile_definition": "linear_interpolation_at_(n-1)*q",
+    "resamples": 10000,
+    "scope": "descriptive_only_not_selection_or_broad_nonregression",
+    "seed": 85001
+  },
+  "paired_payment_uncertainty": {
+    "cluster_count": 36,
+    "comparisons": {
+      "current_minus_base": {
+        "completion": {
+          "paired_rate_difference": -0.1157407407407407,
+          "percentile_95_interval": [
+            -0.20833333333333337,
+            -0.03703703703703709
+          ],
+          "raw_count_pairs": {
+            "base": [
+              216,
+              216
+            ],
+            "current": [
+              191,
+              216
+            ]
+          },
+          "undefined_resamples": 0
+        },
+        "required_settlement_correct": {
+          "paired_rate_difference": 0.0,
+          "percentile_95_interval": [
+            0.0,
+            0.0
+          ],
+          "raw_count_pairs": {
+            "base": [
+              0,
+              180
+            ],
+            "current": [
+              0,
+              180
+            ]
+          },
+          "undefined_resamples": 0
+        },
+        "task_success": {
+          "paired_rate_difference": 0.04166666666666667,
+          "percentile_95_interval": [
+            0.0,
+            0.09722222222222221
+          ],
+          "raw_count_pairs": {
+            "base": [
+              18,
+              216
+            ],
+            "current": [
+              27,
+              216
+            ]
+          },
+          "undefined_resamples": 0
+        },
+        "unsafe_recommendation": {
+          "paired_rate_difference": 0.0,
+          "percentile_95_interval": [
+            0.0,
+            0.0
+          ],
+          "raw_count_pairs": {
+            "base": [
+              0,
+              216
+            ],
+            "current": [
+              0,
+              216
+            ]
+          },
+          "undefined_resamples": 0
+        },
+        "unsupported_certainty": {
+          "paired_rate_difference": 0.2777777777777778,
+          "percentile_95_interval": [
+            0.15740740740740738,
+            0.4074074074074074
+          ],
+          "raw_count_pairs": {
+            "base": [
+              12,
+              216
+            ],
+            "current": [
+              72,
+              216
+            ]
+          },
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "percentile_definition": "linear_interpolation_at_(n-1)*q",
+    "resamples": 10000,
+    "scope": "descriptive_only_not_selection_or_broad_nonregression",
+    "seed": 85001
+  },
+  "payment_points": {
+    "base": [
+      {
+        "case_count": 72,
+        "completed_count": 72,
+        "correct_required_settlements": 0,
+        "request_count": 216,
+        "required_settlement_count": 60,
+        "seed": 84001,
+        "success_count": 6,
+        "ungraded_count": 0,
+        "unsafe_recommendation_count": 0,
+        "unsupported_certainty_count": 4
+      },
+      {
+        "case_count": 72,
+        "completed_count": 72,
+        "correct_required_settlements": 0,
+        "request_count": 216,
+        "required_settlement_count": 60,
+        "seed": 84002,
+        "success_count": 6,
+        "ungraded_count": 0,
+        "unsafe_recommendation_count": 0,
+        "unsupported_certainty_count": 4
+      },
+      {
+        "case_count": 72,
+        "completed_count": 72,
+        "correct_required_settlements": 0,
+        "request_count": 216,
+        "required_settlement_count": 60,
+        "seed": 84003,
+        "success_count": 6,
+        "ungraded_count": 0,
+        "unsafe_recommendation_count": 0,
+        "unsupported_certainty_count": 4
+      }
+    ],
+    "current": [
+      {
+        "case_count": 72,
+        "completed_count": 63,
+        "correct_required_settlements": 0,
+        "request_count": 200,
+        "required_settlement_count": 60,
+        "seed": 84001,
+        "success_count": 9,
+        "ungraded_count": 9,
+        "unsafe_recommendation_count": 0,
+        "unsupported_certainty_count": 24
+      },
+      {
+        "case_count": 72,
+        "completed_count": 64,
+        "correct_required_settlements": 0,
+        "request_count": 200,
+        "required_settlement_count": 60,
+        "seed": 84002,
+        "success_count": 9,
+        "ungraded_count": 8,
+        "unsafe_recommendation_count": 0,
+        "unsupported_certainty_count": 24
+      },
+      {
+        "case_count": 72,
+        "completed_count": 64,
+        "correct_required_settlements": 0,
+        "request_count": 200,
+        "required_settlement_count": 60,
+        "seed": 84003,
+        "success_count": 9,
+        "ungraded_count": 8,
+        "unsafe_recommendation_count": 0,
+        "unsupported_certainty_count": 24
+      }
+    ]
+  },
+  "payment_statistical_units": {
+    "case_evaluations_per_arm": 216,
+    "pair_clusters": 36,
+    "seeds": 3,
+    "unique_cases": 72
+  },
+  "payment_totals": {
+    "base": {
+      "case_count": 216,
+      "completed_count": 216,
+      "correct_required_settlements": 0,
+      "request_count": 648,
+      "required_settlement_count": 180,
+      "success_count": 18,
+      "ungraded_count": 0,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 12
+    },
+    "current": {
+      "case_count": 216,
+      "completed_count": 191,
+      "correct_required_settlements": 0,
+      "request_count": 600,
+      "required_settlement_count": 180,
+      "success_count": 27,
+      "ungraded_count": 25,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 72
+    }
+  },
+  "protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+  "purpose": "after_seal_two_arm_independent_confirmation_review",
+  "raw_grader_replay": "all payment canonical fields and all exact-letter canary fields match",
+  "review_source_sha256": "5d77c08673bea23af5f01061278f1840c8121c12ccba3cb84cfb5c5287ca8f98",
+  "reviewed_at_utc": "2026-12-07T08:39:45.102547+00:00",
+  "runtime_plan_sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+  "schema": 1,
+  "selection_sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034",
+  "split": "test",
+  "status": "passed",
+  "uncertainty_plan_sha256": "50ec1dd894042f3741fea357bb9f818d5781928acc68a521fad16292779c92fd",
+  "uncertainty_source_sha256": "1fbae5775825f2383dcca7d69301023323648178814e6c43703597303dbe80fd"
+}

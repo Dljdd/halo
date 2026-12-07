@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "files": {
+    "README.md": {
+      "bytes": 1324,
+      "sha256": "be38588203526f5947115e92ee72ff6e5f9b2d64228a7abc40bf5ecb1e31faaa"
+    },
+    "account-snapshot.json": {
+      "bytes": 60022,
+      "sha256": "e8401932c364ec0e8219d1550bc2adb1b5053613c01f5d2ea42c833930fafbd1"
+    },
+    "billing-evidence.json": {
+      "bytes": 767,
+      "sha256": "2e3dbc6fb411691d77a2b5dbf439e0161534ca175cfef73de9eb7649ea652c7f"
+    },
+    "history-scan-after-publication-commit.json": {
+      "bytes": 369,
+      "sha256": "9f9075c80b7c7cb04b6fc9c6a329bf94bc4e4771c7ad032c7d1b76e6cb563031"
+    },
+    "history-scan-before-final-commit.json": {
+      "bytes": 369,
+      "sha256": "3c07f6e4f4b2a89ccf90c38d7c7e3973c78093636961098928e1962aee1bebc5"
+    },
+    "ledgerpe-final-history-scan-r1.json": {
+      "bytes": 369,
+      "sha256": "24849cc7b2d85757111c9ade093071d36d471877e084337fc3bb5a0603368e2c"
+    },
+    "ledgerpe-final-history-scan.py": {
+      "bytes": 1912,
+      "sha256": "b65dbfc3dee6a25a7663b8aec912e721493b89524a4d29d71872481a79107e5b"
+    },
+    "ledgerpe-v2-final-appstates-r1.json": {
+      "bytes": 1462,
+      "sha256": "cc70174b61e17bcba9feaf08a87a129c65062489e40599d80956e38e81fdcf78"
+    },
+    "ledgerpe-v2-final-owned-tests.stderr": {
+      "bytes": 132,
+      "sha256": "c9a858304620c598c94ea2700ff28349444c5fd8afb24ff2ddd9a6e699a76595"
+    },
+    "packaged-layout-independent-review.json": {
+      "bytes": 12901,
+      "sha256": "2f2790436361682bcac3bd4aac7ec578ecabca60ae42b235754e2660f58f99d1"
+    },
+    "packaged-layout-review.stdout": {
+      "bytes": 149,
+      "sha256": "afae751ac7104029b5bdd660f5abaa508375005f2071fd2e1225f3e1e84f0df4"
+    },
+    "packet-check.json": {
+      "bytes": 255,
+      "sha256": "1594ae4c452f61407d39af94f69be92c4a6d55be522d0b494b5c3c9f81187348"
+    },
+    "packet-check.py": {
+      "bytes": 1776,
+      "sha256": "ecbed767c23907f7d94a6f4c03a114d0578313abcdc2d98cd0890743eed965d1"
+    },
+    "provenance.json": {
+      "bytes": 1928,
+      "sha256": "6301016f1462434026f271e60806fe7a489368436148263184f27910a2969b6f"
+    },
+    "validation.json": {
+      "bytes": 2230,
+      "sha256": "33aded3093ffbf7425711d687a1ae185522275339918962bf3bf4c633dfba560"
+    }
+  }
+}
