@@ -1,0 +1,20 @@
+{
+  "automatic_retries": 0,
+  "candidate": "ledgerpe-contrastive-500-v2",
+  "credits_only": true,
+  "custodian_clearance_sha256": "d48eefee98a6af78233a70bf444036d91ebd8811824a8ccb6048b1e73466e5ef",
+  "incremental_credit_budget_usd": 40,
+  "model_test_data_seen_by_training": false,
+  "native_proof_result_sha256": "28d8558840ec59deb8c141f218363cc7f3e56144f380322c1ee42addd9970097",
+  "native_proof_weights_loaded": false,
+  "native_rows_verified": 3238,
+  "net_cash_spend_limit_usd": 0,
+  "observation": "prelaunch admission review; no model job started by this review",
+  "plan_sha256": "531e868172ef03a63caf4b869811a41e39afa0f157193d9f59d50b04c8b969e6",
+  "reviewed_at_utc": "2026-12-07T06:22:50.306700+00:00",
+  "schema": 1,
+  "study_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "study_protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+  "training_bundle_sha256": "c8b179f4e081c57ea87401f29049d10964242a3a604921eb33a5bf0b18a85559",
+  "training_source_sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+}

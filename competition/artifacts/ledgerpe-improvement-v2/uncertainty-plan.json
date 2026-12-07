@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-07T06:22:50.307018+00:00",
+  "model_outcomes_seen": false,
+  "confidence_interval": "paired percentile bootstrap95%,10000resamples,seed85001",
+  "payment_unit": "Counterfactual pair cluster; keep both cases and all three repeated seeds together. Resample36pairclusters with replacement. Compute paired rate differences from resampled sums and matching case denominators; required-money ratios retain their actual required-case denominator.",
+  "canary_unit": "Unique question cluster; retain its three repeats together. Resample24questions. Narrow canary only.",
+  "comparisons": [
+    "candidate versus base",
+    "candidate versus existing mixed500",
+    "existing mixed500 versus base"
+  ],
+  "selection_role": "None; report descriptively alongside all raw counts. Development selection and separate public-update gates use their preregistered counts, not these intervals."
+}
