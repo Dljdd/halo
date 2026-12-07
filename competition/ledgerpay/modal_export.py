@@ -24,6 +24,8 @@ from competition.ledgerpay.modal_smoke import IMAGE, billing_evidence, build_fai
 from competition.ledgerpay.run_smoke import bundle_inventory
 from competition.ledgerpay.serve_evaluate import build_aligned_training_validator
 from competition.ledgerpay.training_preflight import ALIGNED_EXPORT_STEPS, MODEL, REVISION
+from competition.ledgerpay.training_review_v2 import CONTRACT as V2_TRAINING_CONTRACT
+from competition.ledgerpay.training_review_v2 import build_training_validator
 
 RESOURCE_PARAMETERS = (
     ("cpu", (8.0, 8.0)),
@@ -233,9 +235,9 @@ def build_checkpoint_reader():
     return inspect
 
 
-def build_training_reader():
+def build_training_reader(validator=None):
     """Bind an aligned checkpoint to reviewed completion, recipe and native-mask evidence."""
-    validate = build_aligned_training_validator()
+    validate = build_aligned_training_validator() if validator is None else validator
 
     def inspect(root: Path, source_run: str, trusted_mount: Path | None = None) -> dict:
         if trusted_mount is not None:
@@ -359,6 +361,7 @@ def export_plan(
     training_review: Path | None = None,
     arithmetic_audit_checker: Path | None = None,
     base_integrity_review: Path | None = None,
+    training_contract: str = "schema1",
 ) -> dict:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_name):
         raise ValueError("Invalid export run name")
@@ -368,6 +371,10 @@ def export_plan(
         raise ValueError("Use distinct named private source and output Volumes")
     if method not in ("sft", "sft-aligned"):
         raise ValueError("Export method must be sft or sft-aligned")
+    if training_contract not in ("schema1", V2_TRAINING_CONTRACT) or (
+        training_contract != "schema1" and method != "sft-aligned"
+    ):
+        raise ValueError("Select an explicit supported aligned training review contract")
     if method == "sft" and (source_run is not None or training_review is not None):
         raise ValueError("Legacy SFT20 export does not accept aligned training options")
     arithmetic = None
@@ -377,6 +384,8 @@ def export_plan(
                 "Explicit arithmetic audit requires an aligned SFT100 or SFT500 candidate and both reviewed audit inputs"
             )
         arithmetic = arithmetic_inputs(arithmetic_audit_checker, base_integrity_review)
+    if training_contract == V2_TRAINING_CONTRACT and arithmetic is None:
+        raise ValueError("Schema2 export requires the unchanged complete arithmetic audit")
     training = None
     source_checkpoint = f"/source{SOURCE_CHECKPOINT}"
     if method == "sft-aligned":
@@ -386,7 +395,8 @@ def export_plan(
             or training_review is None
         ):
             raise ValueError("Aligned export requires a reviewed source run and training evidence directory")
-        training = build_training_reader()(training_review, source_run)
+        validator = build_training_validator() if training_contract == V2_TRAINING_CONTRACT else None
+        training = build_training_reader(validator)(training_review, source_run)
         expected_step = training["recipe"]["max_steps"]
         if type(expected_step) is not int or expected_step not in ALIGNED_EXPORT_STEPS:
             raise ValueError("Aligned export requires a reviewed 100-step or 500-step training recipe")
@@ -479,18 +489,30 @@ def export_plan(
         plan["billing_provenance_source_sha256"] = hashlib.sha256(
             Path(__file__).with_name("modal_billing.py").read_bytes()
         ).hexdigest()
+    if training_contract == V2_TRAINING_CONTRACT:
+        plan["training_review_contract"] = training_contract
+        plan["training_review_source_sha256"] = hashlib.sha256(
+            Path(__file__).with_name("training_review_v2.py").read_bytes()
+        ).hexdigest()
     if arithmetic is not None:
         plan["arithmetic_audit"] = arithmetic
     plan["sha256"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return plan
 
 
-def make_export_worker(volume, arithmetic: bool = False):
+def make_export_worker(volume, arithmetic: bool = False, training_contract: str = "schema1"):
     if type(arithmetic) is not bool:
         raise ValueError("Worker arithmetic mode must be an explicit boolean")
     arithmetic_mode = arithmetic
+    if training_contract not in ("schema1", V2_TRAINING_CONTRACT) or (
+        training_contract == V2_TRAINING_CONTRACT and not arithmetic
+    ):
+        raise ValueError("Schema2 workers require the explicit contract and arithmetic audit")
+    training_mode = training_contract
+    training_source = hashlib.sha256(Path(__file__).with_name("training_review_v2.py").read_bytes()).hexdigest()
     inspect_checkpoint, inspect_merged = build_checkpoint_reader(), build_merged_reader()
-    inspect_training = build_training_reader()
+    validator = build_training_validator() if training_contract == V2_TRAINING_CONTRACT else None
+    inspect_training = build_training_reader(validator)
     validate_arithmetic = validate_arithmetic_report if arithmetic else None
     run_bounded = build_bounded_command_runner()
     persist_failure = build_failure_writer()
@@ -500,6 +522,10 @@ def make_export_worker(volume, arithmetic: bool = False):
     def worker(plan: dict) -> dict:
         if bool(plan.get("arithmetic_audit")) != arithmetic_mode:
             raise ValueError("Worker arithmetic mode differs from the reviewed plan")
+        if plan.get("training_review_contract", "schema1") != training_mode or (
+            training_mode != "schema1" and plan.get("training_review_source_sha256") != training_source
+        ):
+            raise ValueError("Worker training review contract or source differs from the reviewed plan")
         record = plan["billing_evidence"]
         if not plan["export_ready"] or not record:
             raise ValueError("Export requires reviewed checkpoint and credits-only billing evidence")
@@ -817,6 +843,7 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
         Path(plan["arithmetic_audit"]["inputs"]["base_integrity_review"]["path"])
         if plan.get("arithmetic_audit")
         else None,
+        plan.get("training_review_contract", "schema1"),
     )
     if actual != plan or actual["sha256"] != expected_plan_sha256 or not actual["export_ready"]:
         raise ValueError("Export requires the complete unchanged reviewed plan")
@@ -854,7 +881,13 @@ def submit(plan: dict, expected_plan_sha256: str) -> dict:
             image=image,
             volumes={"/source": source.with_mount_options(read_only=True), "/artifacts": output},
             **dict(RESOURCE_PARAMETERS),
-        )(make_export_worker(output, arithmetic=bool(plan.get("arithmetic_audit"))))
+        )(
+            make_export_worker(
+                output,
+                arithmetic=bool(plan.get("arithmetic_audit")),
+                training_contract=plan.get("training_review_contract", "schema1"),
+            )
+        )
         if billing_evidence(Path(plan["billing_evidence_file"]), plan["workspace"]) != plan["billing_evidence"]:
             raise ValueError("Export billing record changed before submission")
         with app.run():
@@ -875,6 +908,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--training-review", type=Path)
     parser.add_argument("--arithmetic-audit-checker", type=Path)
     parser.add_argument("--base-integrity-review", type=Path)
+    parser.add_argument("--training-contract", choices=("schema1", V2_TRAINING_CONTRACT), default="schema1")
     parser.add_argument("--expected-plan-sha256")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -892,6 +926,7 @@ def main(argv: list[str] | None = None) -> int:
             args.training_review,
             args.arithmetic_audit_checker,
             args.base_integrity_review,
+            args.training_contract,
         )
         if args.dry_run:
             result = {"dry_run": True, "plan": plan}
