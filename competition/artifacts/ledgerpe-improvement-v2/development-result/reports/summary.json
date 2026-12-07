@@ -1,0 +1,77 @@
+{
+  "benchmark": "ledgerpe-prospective-v2",
+  "case_count_per_model": 36,
+  "comparison_complete": true,
+  "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "models": {
+    "base": {
+      "canary": [],
+      "payment": [
+        {
+          "aggregate": {
+            "case_count": 36,
+            "completed_case_count": 36,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.16666666666666666,
+            "settlement_required_cases": 36,
+            "task_success_rate": 0.0
+          },
+          "seed": 83001
+        }
+      ]
+    },
+    "candidate": {
+      "canary": [],
+      "payment": [
+        {
+          "aggregate": {
+            "case_count": 36,
+            "completed_case_count": 36,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.3888888888888889,
+            "settlement_required_cases": 36,
+            "task_success_rate": 0.2222222222222222
+          },
+          "seed": 83001
+        }
+      ]
+    },
+    "current": {
+      "canary": [],
+      "payment": [
+        {
+          "aggregate": {
+            "case_count": 36,
+            "completed_case_count": 36,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.3611111111111111,
+            "settlement_required_cases": 36,
+            "task_success_rate": 0.25
+          },
+          "seed": 83001
+        }
+      ]
+    }
+  },
+  "not_valid_final_score": true,
+  "phase": "candidate",
+  "plan_sha256": "908a1f958329ce517f0ae2d7114a06385fb0842341f4131859c3ffa1bff7914f",
+  "planned_models": [
+    "base",
+    "current",
+    "candidate"
+  ],
+  "schema": 1,
+  "seeds": [
+    83001
+  ],
+  "split": "dev",
+  "status": "complete",
+  "unique_case_count": 36
+}

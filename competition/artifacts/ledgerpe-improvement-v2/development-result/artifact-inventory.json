@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "files": {
+    "independent-review.json": {
+      "bytes": 5520,
+      "sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c"
+    },
+    "retriever-preparation.json": {
+      "bytes": 1466,
+      "sha256": "f1f3df50fb45820d25e56d55b43a48b218abb263838ad33f68d6138efef70c33"
+    },
+    "retrieve.py": {
+      "bytes": 17312,
+      "sha256": "e70328656064343b3cf49eedcd1015fb6c2c20ebeb715921963961d63443df09"
+    },
+    "download-review.json": {
+      "bytes": 4417,
+      "sha256": "af5faa8aed2a8460f83a1d7cd45b841599cc4635d5588db9b6432cb522d94b89"
+    },
+    "selection.json": {
+      "bytes": 2049,
+      "sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034"
+    },
+    "reports/modal-provenance.json": {
+      "bytes": 16320,
+      "sha256": "9e781057e4aefd6301a0c58dacabc6c43da5db061a55b5b59002d8861e8c8db0"
+    },
+    "reports/summary.json": {
+      "bytes": 1978,
+      "sha256": "4ff05d2ac8cec1d3acc929297d3b3e85fe9ab508d1e1d4194d7a9a1dd6670e3d"
+    },
+    "independent-review-source/review_core.py": {
+      "bytes": 8203,
+      "sha256": "e292098e156331d784cd0030574e8fd451fb28c8dedc0725d4ae245fe6a0dd30"
+    },
+    "independent-review-source/README.md": {
+      "bytes": 3174,
+      "sha256": "65532af643e9ab82956741ec966fa6828260229f6cb3b3062f8f1ff33d1d1630"
+    },
+    "independent-review-source/review.py": {
+      "bytes": 15456,
+      "sha256": "4d06276fed949b98551a780b60831545780668179ff9ce78ea90531e66e749e1"
+    },
+    "independent-review-source/preparation-r2.json": {
+      "bytes": 1918,
+      "sha256": "1b93e5d4cbf5d625d2059ceee738e4e816b51a9945e2ff8c8f27e7bd72ac7856"
+    },
+    "independent-review-source/paired_uncertainty.py": {
+      "bytes": 8072,
+      "sha256": "1fbae5775825f2383dcca7d69301023323648178814e6c43703597303dbe80fd"
+    },
+    "independent-review-source/test_review.py": {
+      "bytes": 9595,
+      "sha256": "38eaed07bc42bd66c43461ed174053a06486c47087583efce93a9aebebea1ed2"
+    },
+    "independent-review-source/preparation.json": {
+      "bytes": 1505,
+      "sha256": "485b9701142faf2a3cdeadfef1f747ae52533194199b0225b6f4ef7df1f84a81"
+    },
+    "reports/candidate/serving-identity-base.json": {
+      "bytes": 38824,
+      "sha256": "0e821bcbc8e226c518e15779e38e8e14b7d3316443601e37e45c19b2afe3996c"
+    },
+    "reports/candidate/server-base.log": {
+      "bytes": 37063,
+      "sha256": "76689836308b106a291679154fa7a0a7c33068d2a067550b431062509292142e"
+    },
+    "reports/candidate/seed83001.json.gz": {
+      "bytes": 35002,
+      "sha256": "9f6cc72f3c581962cacb69cfce9c9a1e2591bfb89d154da2bd2ae4fc2424694c"
+    },
+    "reports/candidate/model-copy.json.gz": {
+      "bytes": 180480,
+      "sha256": "4abc9726c47056686e525a10742122ec818521df531e8e81ca92509c3fff9a2c"
+    },
+    "reports/current/serving-identity-base.json": {
+      "bytes": 38816,
+      "sha256": "000e8dec01986496f290393563147e278afe52d2cd0e1e0593ac707863cfed9e"
+    },
+    "reports/current/server-base.log": {
+      "bytes": 37762,
+      "sha256": "54eb0c3d9fe0a512b4b8cbb748fa3448de9a9f1850aa005b574f2cecf2b270ad"
+    },
+    "reports/current/seed83001.json.gz": {
+      "bytes": 35467,
+      "sha256": "088984915762e7c1aef863cf7f13023a249e3b7472feb286a5a96dd120e14e88"
+    },
+    "reports/current/model-copy.json.gz": {
+      "bytes": 153918,
+      "sha256": "56e76172545b52827e1eabf0001dda233fc51b9b3ba024b8f9eb5aa301714c84"
+    },
+    "reports/base/serving-identity-base.json": {
+      "bytes": 38806,
+      "sha256": "e969fc3d9c981abad317ad5e6df33a8a643de01ba901e15ebac982d0c513c98c"
+    },
+    "reports/base/server-base.log": {
+      "bytes": 38795,
+      "sha256": "9d335892f3ae76c4c134000e6925e5b6d9c68f2e8de7f5daa954359c1e224e97"
+    },
+    "reports/base/base-model-inventory.json": {
+      "bytes": 1311,
+      "sha256": "a405537095e1581b79377864f49d49d18cd8cf5c6b03dee08c1e937706328d34"
+    },
+    "reports/base/seed83001.json.gz": {
+      "bytes": 42298,
+      "sha256": "2acdf17466e8ae22205c29847b3e8e19d86e14747b1d9491f2aafd11a7262675"
+    }
+  },
+  "actual_values_scanned": 7,
+  "matches": 0,
+  "quality_gate_passed": false,
+  "all_model_failures_retained": true
+}

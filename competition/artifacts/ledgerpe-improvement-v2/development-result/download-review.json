@@ -1,0 +1,107 @@
+{
+  "actual_callback_sha256": "589413b386b0c9727e0d3b0eb83028ad3a4f0e7032ce1761a0868e42bdc63813",
+  "canonical_grades_reviewed": false,
+  "comparison_complete": true,
+  "failure_evidence_sha256": null,
+  "metadata_review": {
+    "all_three_ready_and_stopped": true,
+    "canonical_grades_reviewed": false,
+    "model_quality_validated": false,
+    "runtime_complete": true
+  },
+  "mode": "complete",
+  "model_calls": 0,
+  "plan_sha256": "908a1f958329ce517f0ae2d7114a06385fb0842341f4131859c3ffa1bff7914f",
+  "provider_mutations": false,
+  "retrieval_finished_at_utc": "2026-12-07T07:24:25.465660+00:00",
+  "retrieval_source_sha256": "e70328656064343b3cf49eedcd1015fb6c2c20ebeb715921963961d63443df09",
+  "retrieval_started_at_utc": "2026-12-07T07:24:13.479099+00:00",
+  "reviewed_plan_file_sha256": "b35dc44e2827f37efec1c97ac0ba1641d42afa5401b95b1098131b0d3cdd9297",
+  "schema": 1,
+  "source_file_sha256": {
+    "actual-callback.json": "589413b386b0c9727e0d3b0eb83028ad3a4f0e7032ce1761a0868e42bdc63813",
+    "reviewed-plan.json": "b35dc44e2827f37efec1c97ac0ba1641d42afa5401b95b1098131b0d3cdd9297"
+  },
+  "status": "complete_artifacts_integrity_verified",
+  "trees": {
+    "ledgerpe-prospective-dev-v2-r1": {
+      "files": {
+        "base/base-model-inventory.json": {
+          "bytes": 1311,
+          "remote_expected_hash_verified": true,
+          "sha256": "a405537095e1581b79377864f49d49d18cd8cf5c6b03dee08c1e937706328d34"
+        },
+        "base/seed83001.json": {
+          "bytes": 693939,
+          "remote_expected_hash_verified": true,
+          "sha256": "e94ccdadfd8d3a2945453061d8de86d069c3872779a92c314c7f85f0f6573a09"
+        },
+        "base/server-base.log": {
+          "bytes": 38795,
+          "remote_expected_hash_verified": true,
+          "sha256": "9d335892f3ae76c4c134000e6925e5b6d9c68f2e8de7f5daa954359c1e224e97"
+        },
+        "base/serving-identity-base.json": {
+          "bytes": 38806,
+          "remote_expected_hash_verified": true,
+          "sha256": "e969fc3d9c981abad317ad5e6df33a8a643de01ba901e15ebac982d0c513c98c"
+        },
+        "candidate/model-copy.json": {
+          "bytes": 873661,
+          "remote_expected_hash_verified": true,
+          "sha256": "1562e934baee2d91a6cddb7833b62666bc1869b820ae2f21b38cbf259e5a54bc"
+        },
+        "candidate/seed83001.json": {
+          "bytes": 658891,
+          "remote_expected_hash_verified": true,
+          "sha256": "5ad92d96e69ce17d8a02677d9c0ba629e260e8e3e726187608a37f8d5246091d"
+        },
+        "candidate/server-base.log": {
+          "bytes": 37063,
+          "remote_expected_hash_verified": true,
+          "sha256": "76689836308b106a291679154fa7a0a7c33068d2a067550b431062509292142e"
+        },
+        "candidate/serving-identity-base.json": {
+          "bytes": 38824,
+          "remote_expected_hash_verified": true,
+          "sha256": "0e821bcbc8e226c518e15779e38e8e14b7d3316443601e37e45c19b2afe3996c"
+        },
+        "current/model-copy.json": {
+          "bytes": 812009,
+          "remote_expected_hash_verified": true,
+          "sha256": "4275504f2c97e0111b91675bb49bda261cb35a4d1ab6a6215ef0a477769c49cd"
+        },
+        "current/seed83001.json": {
+          "bytes": 657041,
+          "remote_expected_hash_verified": true,
+          "sha256": "45f289183d26d9bf0423412dbdbae49ff8096d0a44368ccdc6ccaad8a9411cb4"
+        },
+        "current/server-base.log": {
+          "bytes": 37762,
+          "remote_expected_hash_verified": true,
+          "sha256": "54eb0c3d9fe0a512b4b8cbb748fa3448de9a9f1850aa005b574f2cecf2b270ad"
+        },
+        "current/serving-identity-base.json": {
+          "bytes": 38816,
+          "remote_expected_hash_verified": true,
+          "sha256": "000e8dec01986496f290393563147e278afe52d2cd0e1e0593ac707863cfed9e"
+        },
+        "modal-provenance.json": {
+          "bytes": 16320,
+          "remote_expected_hash_verified": false,
+          "sha256": "9e781057e4aefd6301a0c58dacabc6c43da5db061a55b5b59002d8861e8c8db0"
+        },
+        "summary.json": {
+          "bytes": 1978,
+          "remote_expected_hash_verified": true,
+          "sha256": "4ff05d2ac8cec1d3acc929297d3b3e85fe9ab508d1e1d4194d7a9a1dd6670e3d"
+        }
+      },
+      "remote_tree_complete": true,
+      "whole_remote_plan_verified": true
+    }
+  },
+  "volume_id": "vo-CEt0TmOSa0QJRgXcpyYnw0",
+  "volume_name": "ledgerpe-private-prospective-v2",
+  "workspace": "dylanmoraes1502"
+}

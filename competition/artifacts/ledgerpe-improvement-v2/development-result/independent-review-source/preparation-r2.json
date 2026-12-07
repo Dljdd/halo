@@ -1,0 +1,42 @@
+{
+  "GPU_jobs": 0,
+  "TEST_mode": "fails_before_any_fixture/report_access_without_seal; fullaftersealimplementationintentionallynotenabledyet",
+  "actual_DEV_TEST_or_canary_data_read": false,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 85001,
+  "development_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "known_remaining_work": [
+    "Run DEV reviewer on actual complete three-arm artifacts after launch",
+    "Add actual sealed TEST/canary replay integration only after root authorization",
+    "Compare paired server environment fields excluding phase-dependent values if necessary after actual shape review"
+  ],
+  "model_calls": 0,
+  "network_requests": 0,
+  "readme_sha256": "65532af643e9ab82956741ec966fa6828260229f6cb3b3062f8f1ff33d1d1630",
+  "root_files_modified": false,
+  "ruff": "passed",
+  "schema": 1,
+  "scope": "offline_preparation_only_no_actual_DEV_TEST_or_canary_items_read",
+  "selection_alignment": "all36cases require settlements; ordered case/required digests identical; correctmoney<=completed; current versus candidate taskthreshold unchanged",
+  "source_files": {
+    "paired_uncertainty.py": {
+      "bytes": 8072,
+      "sha256": "1fbae5775825f2383dcca7d69301023323648178814e6c43703597303dbe80fd"
+    },
+    "review.py": {
+      "bytes": 15456,
+      "sha256": "4d06276fed949b98551a780b60831545780668179ff9ce78ea90531e66e749e1"
+    },
+    "review_core.py": {
+      "bytes": 8203,
+      "sha256": "e292098e156331d784cd0030574e8fd451fb28c8dedc0725d4ae245fe6a0dd30"
+    },
+    "test_review.py": {
+      "bytes": 9595,
+      "sha256": "38eaed07bc42bd66c43461ed174053a06486c47087583efce93a9aebebea1ed2"
+    }
+  },
+  "supersedes_preparation_sha256": "485b9701142faf2a3cdeadfef1f747ae52533194199b0225b6f4ef7df1f84a81",
+  "synthetic_tests_passed": 8,
+  "uncertainty_plan_sha256": "50ec1dd894042f3741fea357bb9f818d5781928acc68a521fad16292779c92fd"
+}

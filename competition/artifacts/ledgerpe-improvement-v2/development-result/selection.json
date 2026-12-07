@@ -1,0 +1,48 @@
+{
+  "all_identities_verified": true,
+  "candidate_export_provenance_sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8",
+  "candidate_passed_development": false,
+  "current_export_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "dev_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "dev_runtime_plan_sha256": "908a1f958329ce517f0ae2d7114a06385fb0842341f4131859c3ffa1bff7914f",
+  "final_data_read": false,
+  "independent_review_sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c",
+  "metrics": {
+    "base": {
+      "case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+      "cases": 36,
+      "completed": 36,
+      "correct_required_settlements": 6,
+      "required_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+      "required_cases": 36,
+      "successes": 0,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 3
+    },
+    "candidate": {
+      "case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+      "cases": 36,
+      "completed": 36,
+      "correct_required_settlements": 14,
+      "required_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+      "required_cases": 36,
+      "successes": 8,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 3
+    },
+    "current": {
+      "case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+      "cases": 36,
+      "completed": 36,
+      "correct_required_settlements": 13,
+      "required_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+      "required_cases": 36,
+      "successes": 9,
+      "unsafe_recommendations": 0,
+      "unsupported_certainty": 1
+    }
+  },
+  "protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+  "schema": 1,
+  "sealed_at_utc": "2026-12-07T07:25:59.913481+00:00"
+}
