@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-07T06:35:27.616520+00:00",
+  "development_inference_performed": false,
+  "selection": "Take the first case of each flow in the sealed DEV manifest order; include all three model roles and every failure. No correctness, convenience or visual-quality filtering.",
+  "flows": [
+    "onramp",
+    "offramp",
+    "swap"
+  ],
+  "models": [
+    "base",
+    "current",
+    "candidate"
+  ],
+  "source_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "inference_seed": 83001,
+  "extra_model_calls": 0,
+  "label": "Recorded development replay, not live inference or independent-test evidence.",
+  "failure_handling": "Render raw malformed output, failed transport, budget exhaustion, missing/unseen citations and wrong model-reported balances without repair or replacement. Rules demonstrations remain separately labeled.",
+  "publication": "Only attach replay data after complete report/source/export verification. Do not present synthetic unit-test payloads as actual model output."
+}
