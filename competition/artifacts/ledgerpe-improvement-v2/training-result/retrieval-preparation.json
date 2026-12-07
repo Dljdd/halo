@@ -1,0 +1,21 @@
+{
+  "account_calls": 0,
+  "actual_new_run_retrieved": false,
+  "files": {
+    "ledgerpe-v2-training-retrieve-command.txt": "717075f6aa1e9ff28b06c71c88347141ad19f2c1bc6d6054db456402b87d34a7",
+    "ledgerpe-v2-training-retrieve-review-test.py": "d587d489844eabc3a398eb6d73e5d49a8cf0fee808c43b35fc700fec68a127a4",
+    "ledgerpe-v2-training-retrieve-review-tests.log": "6510ec1d46688ad534a63daa113011a011a19b28b237ce1debea172cc368800b",
+    "ledgerpe-v2-training-retrieve-review.py": "8d18b759447beb13995d9f84cdfe4c003f2330203764d2cc9d6b4f01e080bf62",
+    "ledgerpe-v2-training-retrieve-usage.md": "546d5969086abce196f7ba6ed91cb17fce480b64cec0090b9fe22ebe0fb5de29"
+  },
+  "independent_read_only_review": "passed",
+  "model_calls": 0,
+  "new_training_completion_claimed": false,
+  "offline_tests": 5,
+  "offline_tests_passed": true,
+  "provider_jobs": 0,
+  "ruff_passed": true,
+  "schema": 1,
+  "script_sha256": "8d18b759447beb13995d9f84cdfe4c003f2330203764d2cc9d6b4f01e080bf62",
+  "status": "prepared_not_executed"
+}

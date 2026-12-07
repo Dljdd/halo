@@ -1,0 +1,92 @@
+{
+  "alignment-manifest.json": {
+    "bytes": 222898,
+    "mtime": 1796624588,
+    "type": 1
+  },
+  "alignment-proof.json": {
+    "bytes": 4599,
+    "mtime": 1796624653,
+    "type": 1
+  },
+  "checkpoint-500/README.md": {
+    "bytes": 5223,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "checkpoint-500/adapter_config.json": {
+    "bytes": 7742,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "checkpoint-500/adapter_model.safetensors": {
+    "bytes": 23013024,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "checkpoint-500/chat_template.jinja": {
+    "bytes": 18808,
+    "mtime": 1796625994,
+    "type": 1
+  },
+  "checkpoint-500/optimizer.pt": {
+    "bytes": 46115851,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "checkpoint-500/processor_config.json": {
+    "bytes": 1689,
+    "mtime": 1796625994,
+    "type": 1
+  },
+  "checkpoint-500/rng_state.pth": {
+    "bytes": 14581,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "checkpoint-500/scheduler.pt": {
+    "bytes": 1465,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "checkpoint-500/tokenizer.json": {
+    "bytes": 32169626,
+    "mtime": 1796625994,
+    "type": 1
+  },
+  "checkpoint-500/tokenizer_config.json": {
+    "bytes": 3730,
+    "mtime": 1796625994,
+    "type": 1
+  },
+  "checkpoint-500/trainer_state.json": {
+    "bytes": 258665,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "metadata.json": {
+    "bytes": 10003,
+    "mtime": 1796625998,
+    "type": 1
+  },
+  "modal-plan.json": {
+    "bytes": 6558,
+    "mtime": 1796625999,
+    "type": 1
+  },
+  "resume.log": {
+    "bytes": 166959,
+    "mtime": 1796625995,
+    "type": 1
+  },
+  "smoke.yaml": {
+    "bytes": 1442,
+    "mtime": 1796624601,
+    "type": 1
+  },
+  "train.log": {
+    "bytes": 945600,
+    "mtime": 1796625877,
+    "type": 1
+  }
+}

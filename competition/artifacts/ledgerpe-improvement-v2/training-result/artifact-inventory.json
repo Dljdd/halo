@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "all_seven_actual_values_scanned": true,
+  "files": {
+    "retrieval-preparation.json": {
+      "bytes": 1013,
+      "sha256": "a7c01588f986dde2336ce6e77f980301c3b78cd27e56080d863c9ac68d54c5b5"
+    },
+    "review.json": {
+      "bytes": 1479,
+      "sha256": "65bba2e9cf81588d6790e75c029eecb9c601e12b23c286e76a9ab374ad56db89"
+    },
+    "download-inventory.json": {
+      "bytes": 2508,
+      "sha256": "7cc3280136076059fb1284ed383830a83851ce831a8cb1e2bf300289843d0f16"
+    },
+    "cpu-export-reviewed-plan.json": {
+      "bytes": 278106,
+      "sha256": "db907122fb24ccbb09d7b16d934545128a5cbb41024d5da3c8c01e63c06abfff"
+    },
+    "remote-listing-before.json": {
+      "bytes": 1752,
+      "sha256": "36f6f3212fbb9503e8134d9f9bcf6ce9da9a958a29f18e60c4f98dc63def2fa3"
+    },
+    "retrieve_review.py": {
+      "bytes": 17323,
+      "sha256": "8d18b759447beb13995d9f84cdfe4c003f2330203764d2cc9d6b4f01e080bf62"
+    },
+    "checkpoint-review.json": {
+      "bytes": 1630,
+      "sha256": "c09c76700242763e5ae84e4708ac424fb00d248c7bcae56ca899343d394b5aa1"
+    },
+    "training-evidence/train.log.gz": {
+      "bytes": 73374,
+      "sha256": "20d853bba010848bcc3f0d573e1545e45dc43ed7bab9cbcd687d5fedf796ad17"
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4599,
+      "sha256": "414789802657bd965005374b6e4cf1be7365e6919cf7e8ca81bffa7f99a4b822"
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1442,
+      "sha256": "eb96111983ecec57958f0f46768a2f82efddad417ab05930a940569dd343f362"
+    },
+    "training-evidence/resume.log.gz": {
+      "bytes": 16978,
+      "sha256": "62fc8a878a9abe70096bc3ce3b2f1e7df9c4b1dc58fa1bba91e5f0d83d9f95ef"
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 222898,
+      "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 10003,
+      "sha256": "46ab5b3c2fb317b7aa4847c71c986407390ff7e9270c40c8185e42e266f75b9d"
+    },
+    "training-evidence/modal-plan.json": {
+      "bytes": 6558,
+      "sha256": "97397cd4af3085ccd63f8bcae88fa5850ea198d3938fa550548730f0dc90add4"
+    },
+    "checkpoint-metadata/adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "checkpoint-metadata/trainer_state.json.gz": {
+      "bytes": 38895,
+      "sha256": "4f2ee444d7d198e390cdcded76728e8b2dc63bdce9d19e1c0709e2c659cecd16"
+    }
+  },
+  "contains_weights": false,
+  "evaluation_performed": false
+}

@@ -1,0 +1,177 @@
+{
+  "artifact_path": "/artifacts/ledgerpe-contrastive-500-v2",
+  "backend_source_sha256": "7aa6bec50ca644d36ed521f0b745f1cf38ed62d0ebc2ed9a10823522586923ea",
+  "billing_evidence": {
+    "applicable_compute_credit_expires_at_utc": null,
+    "applicable_compute_credit_remaining_usd": 140,
+    "artifact_cleanup_planned_within_hours": 4,
+    "compute_credit_active": true,
+    "compute_credit_applicable": true,
+    "cycle_usage_usd": 24.49,
+    "free_volume_storage_headroom_gib": 700,
+    "net_spend_limit_explicitly_set": true,
+    "net_spend_limit_usd": 0,
+    "provenance_file": "provenance.json",
+    "provenance_sha256": "3efe475b1dd56ae971859bd939aee54ce77d18cab28e1f046ebec1820e1feb94",
+    "schema": 2,
+    "storage_overage_usd": 0,
+    "token_workspace_verified": true,
+    "usage_limit_usd": 200,
+    "verification_method": "participant_confirmed_limits_plus_modal_api_usage",
+    "verified_at_utc": "2026-12-07T06:21:30.080143+00:00",
+    "workspace": "dylanmoraes1502"
+  },
+  "billing_evidence_file": "/local/ledgerpe-v2-billing-20261207T062121Z/billing-evidence.json",
+  "billing_provenance_source_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d",
+  "billing_verification_scope": "fresh API identity, usage and storage-charge observations; limits and grant remain participant-confirmed, not API-verified",
+  "bundle": "/local/ledgerpe-contrastive-1319-aligned-v3",
+  "bundle_inventory": {
+    "files": {
+      "aligned-dataset/dataset_dict.json": {
+        "bytes": 29,
+        "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362"
+      },
+      "aligned-dataset/test/data-00000-of-00001.arrow": {
+        "bytes": 1696608,
+        "sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7"
+      },
+      "aligned-dataset/test/dataset_info.json": {
+        "bytes": 341,
+        "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+      },
+      "aligned-dataset/test/state.json": {
+        "bytes": 247,
+        "sha256": "ce9f0028b0709783b3317b592cdbde5f3e00fd79f56cfd1b39107afd76ab8c71"
+      },
+      "aligned-dataset/train/data-00000-of-00002.arrow": {
+        "bytes": 4562888,
+        "sha256": "f9880ab119366911d0d494453d97a358b474983191f8f77e00d733f489ce0e6b"
+      },
+      "aligned-dataset/train/data-00001-of-00002.arrow": {
+        "bytes": 4513600,
+        "sha256": "4a952bff8d731793faa62d84b84f0254e7cd99ab1870ff6296bb6ba064b4a76d"
+      },
+      "aligned-dataset/train/dataset_info.json": {
+        "bytes": 341,
+        "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+      },
+      "aligned-dataset/train/state.json": {
+        "bytes": 306,
+        "sha256": "8bd581df360937dd593a6f09f0ed4a11f5b736c877b05936cd2d5c81cce27b91"
+      },
+      "alignment-manifest.json": {
+        "bytes": 222898,
+        "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+      },
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/run_smoke.py": {
+        "bytes": 26631,
+        "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+      },
+      "competition/ledgerpay/training_alignment.py": {
+        "bytes": 36306,
+        "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "gemma-aligned.jinja": {
+        "bytes": 18808,
+        "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+      },
+      "gemma-smoke.yaml": {
+        "bytes": 1385,
+        "sha256": "3491be5ed527bf7b29b3e640e68e18e8887469eeea40c2ac70c15b619d26493e"
+      },
+      "source-trajectories.jsonl": {
+        "bytes": 5822277,
+        "sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+      }
+    },
+    "sha256": "c8b179f4e081c57ea87401f29049d10964242a3a604921eb33a5bf0b18a85559"
+  },
+  "command": [
+    "python",
+    "-m",
+    "competition.ledgerpay.run_smoke",
+    "--bundle",
+    "/inputs",
+    "--scratch",
+    "/tmp/ledgerpay-smoke",
+    "--halo-root",
+    "/workspace",
+    "--run-name",
+    "ledgerpe-contrastive-500-v2",
+    "--expected-bundle-sha256",
+    "c8b179f4e081c57ea87401f29049d10964242a3a604921eb33a5bf0b18a85559",
+    "--steps",
+    "500",
+    "--method",
+    "sft-aligned"
+  ],
+  "cost_excludes": "image build, startup, container idle time, storage and network charges",
+  "credit_expiry_status": "unknown",
+  "credits_only_ready": true,
+  "environment": {
+    "HALO_IN_CONTAINER": "1",
+    "PYTHONPATH": "/inputs:/workspace"
+  },
+  "estimated_30_minute_compute_usd": 3.194928,
+  "hf_secret": null,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "image_builder_version": "2025.06",
+  "max_durable_artifact_bytes": 2147483648,
+  "method": "sft-aligned",
+  "minimum_free_local_disk_gib": 180,
+  "minimum_free_ram_gib": 96,
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "gpu": "H200",
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 5400
+  },
+  "resume_failure_recovery": true,
+  "run_name": "ledgerpe-contrastive-500-v2",
+  "runtime_preflight_performed": false,
+  "sha256": "531e868172ef03a63caf4b869811a41e39afa0f157193d9f59d50b04c8b969e6",
+  "smoke_credit_reserve_usd": 20,
+  "steps": 500,
+  "subprocess_timeout_seconds": 5100,
+  "training_timeout_seconds": 4800,
+  "training_verified": false,
+  "volume": "ledgerpay-private-mixed-aligned",
+  "volume_version": 2,
+  "workspace": "dylanmoraes1502"
+}

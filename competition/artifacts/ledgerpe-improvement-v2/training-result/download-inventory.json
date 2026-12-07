@@ -1,0 +1,74 @@
+{
+  "alignment-manifest.json": {
+    "bytes": 222898,
+    "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+  },
+  "alignment-proof.json": {
+    "bytes": 4599,
+    "sha256": "414789802657bd965005374b6e4cf1be7365e6919cf7e8ca81bffa7f99a4b822"
+  },
+  "checkpoint-500/README.md": {
+    "bytes": 5223,
+    "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+  },
+  "checkpoint-500/adapter_config.json": {
+    "bytes": 7742,
+    "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+  },
+  "checkpoint-500/adapter_model.safetensors": {
+    "bytes": 23013024,
+    "sha256": "ac17dabd9b1c9eb368a36e41bb0a9e544abc17f02c66fd2751fbcdff3cf89329"
+  },
+  "checkpoint-500/chat_template.jinja": {
+    "bytes": 18808,
+    "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+  },
+  "checkpoint-500/optimizer.pt": {
+    "bytes": 46115851,
+    "sha256": "2b83be69123ad2669d4adad9b2f53033460aec902a902d7549120801790e02aa"
+  },
+  "checkpoint-500/processor_config.json": {
+    "bytes": 1689,
+    "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+  },
+  "checkpoint-500/rng_state.pth": {
+    "bytes": 14581,
+    "sha256": "4ebf051c59ffd6538f81d81fb6469af3c11eb4aa4378a9c9359e0946e82a2c65"
+  },
+  "checkpoint-500/scheduler.pt": {
+    "bytes": 1465,
+    "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+  },
+  "checkpoint-500/tokenizer.json": {
+    "bytes": 32169626,
+    "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+  },
+  "checkpoint-500/tokenizer_config.json": {
+    "bytes": 3730,
+    "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+  },
+  "checkpoint-500/trainer_state.json": {
+    "bytes": 258665,
+    "sha256": "4f75676d46148bebd0f84148ba3678afb28dbb8e736132d4fe1e852488bda33b"
+  },
+  "metadata.json": {
+    "bytes": 10003,
+    "sha256": "46ab5b3c2fb317b7aa4847c71c986407390ff7e9270c40c8185e42e266f75b9d"
+  },
+  "modal-plan.json": {
+    "bytes": 6558,
+    "sha256": "97397cd4af3085ccd63f8bcae88fa5850ea198d3938fa550548730f0dc90add4"
+  },
+  "resume.log": {
+    "bytes": 166959,
+    "sha256": "3385289bc1519cd6c98ec2441855b7c04bdec66f62bec8d7f6caae5129a5505a"
+  },
+  "smoke.yaml": {
+    "bytes": 1442,
+    "sha256": "eb96111983ecec57958f0f46768a2f82efddad417ab05930a940569dd343f362"
+  },
+  "train.log": {
+    "bytes": 945600,
+    "sha256": "5db7c99721fb4681b615a8a959a067edca3b559e6a7be539590bfe29036765a4"
+  }
+}

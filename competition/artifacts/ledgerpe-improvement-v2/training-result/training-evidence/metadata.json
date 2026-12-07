@@ -1,0 +1,384 @@
+{
+  "alignment_runtime_proof": {
+    "actor_marker_examples": [
+      {
+        "decision_index": 0,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          883,
+          884,
+          885,
+          886,
+          887,
+          888,
+          889
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 1,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 2,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1346,
+          1347,
+          1348,
+          1349,
+          1350,
+          1351,
+          1352
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 3,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          917,
+          918,
+          919,
+          920,
+          921,
+          922,
+          923
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      }
+    ],
+    "actor_marker_token_count": 7,
+    "actor_marker_token_ids": [
+      105,
+      4368,
+      107,
+      100,
+      45518,
+      107,
+      101
+    ],
+    "case_disjoint": true,
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "decision_rows": 3238,
+    "generation_or_scoring_api_calls": false,
+    "gpu_config_sha256": "f5bd19ca9d94c0bc8704d6f4ec9101aea47ca2d7770cd90402e7e24feb69f1e5",
+    "gpu_used": false,
+    "historical_turns_unchanged": true,
+    "maximum_sequence_tokens": 2178,
+    "model_quality_validated": false,
+    "native_include_marker": true,
+    "original_gpu_bf16": true,
+    "packages": {
+      "datasets": "5.0.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 22666,
+      "batch_size": 4,
+      "decision_rows": 3238,
+      "history_tokens_masked": 3685597,
+      "json_tokens_supervised": 288461,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 1324512,
+      "passed": true,
+      "terminators_supervised": 3238
+    },
+    "passed": true,
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 22666,
+      "batch_size": 1,
+      "decision_rows": 3238,
+      "history_tokens_masked": 3685597,
+      "json_tokens_supervised": 288461,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 3238
+    },
+    "schema": 1,
+    "scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+    "split_case_counts": {
+      "test": 216,
+      "train": 1103
+    },
+    "split_row_counts": {
+      "test": 507,
+      "train": 2731
+    },
+    "stock_completion_policy_sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987",
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "tokenizer_files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "verifier_sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e",
+    "weights_loaded": false
+  },
+  "commands": [
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpe-contrastive-500-v2/smoke.yaml",
+      "-n",
+      "1"
+    ],
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpe-contrastive-500-v2/smoke.yaml",
+      "-n",
+      "1",
+      "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpe-contrastive-500-v2/checkpoints/checkpoint-499"
+    ]
+  ],
+  "filesystem": "overlay",
+  "finished_at": "2026-12-07T06:46:38.801582+00:00",
+  "method": "sft-aligned",
+  "preflight": {
+    "capacity": {
+      "available_ram_gib": 127.66,
+      "free_scratch_gib": 512.0,
+      "passed": true,
+      "planning_minimum_disk_gib": 180,
+      "planning_minimum_ram_gib": 96
+    },
+    "cuda": {
+      "observed": {
+        "cuda": true,
+        "free_bytes": 149572157440,
+        "halo_version": "1.3.0",
+        "name": "NVIDIA H200",
+        "total_bytes": 150123511808
+      },
+      "passed": true,
+      "planning_minimum_free_gib": 72
+    },
+    "dataset": {
+      "case_group_split_verified": true,
+      "passed": true,
+      "row_count": 3238,
+      "runtime_mask_proof_executed": false,
+      "semantic_arrow_rows_checked": true,
+      "split_case_counts": {
+        "test": 216,
+        "train": 1103
+      },
+      "split_row_counts": {
+        "test": 507,
+        "train": 2731
+      },
+      "token_lengths_checked": false
+    },
+    "model_access": {
+      "passed": true,
+      "status": 200
+    }
+  },
+  "publication_performed": false,
+  "served_or_merged_verified": false,
+  "source": {
+    "files": {
+      "aligned-dataset/dataset_dict.json": {
+        "bytes": 29,
+        "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362"
+      },
+      "aligned-dataset/test/data-00000-of-00001.arrow": {
+        "bytes": 1696608,
+        "sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7"
+      },
+      "aligned-dataset/test/dataset_info.json": {
+        "bytes": 341,
+        "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+      },
+      "aligned-dataset/test/state.json": {
+        "bytes": 247,
+        "sha256": "ce9f0028b0709783b3317b592cdbde5f3e00fd79f56cfd1b39107afd76ab8c71"
+      },
+      "aligned-dataset/train/data-00000-of-00002.arrow": {
+        "bytes": 4562888,
+        "sha256": "f9880ab119366911d0d494453d97a358b474983191f8f77e00d733f489ce0e6b"
+      },
+      "aligned-dataset/train/data-00001-of-00002.arrow": {
+        "bytes": 4513600,
+        "sha256": "4a952bff8d731793faa62d84b84f0254e7cd99ab1870ff6296bb6ba064b4a76d"
+      },
+      "aligned-dataset/train/dataset_info.json": {
+        "bytes": 341,
+        "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+      },
+      "aligned-dataset/train/state.json": {
+        "bytes": 306,
+        "sha256": "8bd581df360937dd593a6f09f0ed4a11f5b736c877b05936cd2d5c81cce27b91"
+      },
+      "alignment-manifest.json": {
+        "bytes": 222898,
+        "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+      },
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/run_smoke.py": {
+        "bytes": 26631,
+        "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+      },
+      "competition/ledgerpay/training_alignment.py": {
+        "bytes": 36306,
+        "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "gemma-aligned.jinja": {
+        "bytes": 18808,
+        "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+      },
+      "gemma-smoke.yaml": {
+        "bytes": 1385,
+        "sha256": "3491be5ed527bf7b29b3e640e68e18e8887469eeea40c2ac70c15b619d26493e"
+      },
+      "source-trajectories.jsonl": {
+        "bytes": 5822277,
+        "sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+      }
+    },
+    "sha256": "c8b179f4e081c57ea87401f29049d10964242a3a604921eb33a5bf0b18a85559"
+  },
+  "started_at": "2026-12-07T06:23:21.828115+00:00",
+  "status": "complete",
+  "steps": 500,
+  "training_verified": true
+}
