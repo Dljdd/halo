@@ -1,0 +1,14 @@
+{
+  "repo_id": "dylowisp/ledgerpe-halo-evaluation-v2",
+  "exists": true,
+  "private": true,
+  "revision": "7cc07d1c8707aa4c7c593e1a61f514cfb2257a7b",
+  "files": {
+    ".gitattributes": {
+      "bytes": 2504,
+      "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "lfs_sha256": null
+    }
+  },
+  "provider_mutations": false
+}

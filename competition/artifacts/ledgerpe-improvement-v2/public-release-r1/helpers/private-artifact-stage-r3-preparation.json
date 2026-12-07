@@ -1,0 +1,21 @@
+{
+  "HF_calls": 0,
+  "actual_secret_values_scan_performed": false,
+  "all_other_source_bytes_unchanged": true,
+  "change": "one regex character class permits leading underscore filesystem components",
+  "files": {
+    "ledgerpe-private-artifact-stage-r3-stock-compatibility.json": "365f9155723ab2c7341e1aeb91a52abb12ed81ff02eeff028a7cd36dbb2a46b2",
+    "ledgerpe-private-artifact-stage-r3-test.py": "f8766da3ce3ad93d28f9dd7dcd749fa7cd8373fcd193526ea27f45a5b653de6a",
+    "ledgerpe-private-artifact-stage-r3-tests.log": "dc96b6e665c2dd049bcd475c10823e24ee31b8cb9e043b3d9065673cb79a1690",
+    "ledgerpe-private-artifact-stage-r3-usage.md": "533e348ccf102c0fd95fa2cf60357460b9de56504ceb061dc79bb3bdefdbb77d",
+    "ledgerpe-private-artifact-stage-r3.py": "987e272ccfada2da35b9ac1444f945ce3b3ffb26bfed0cd1be5ac005cc78b876"
+  },
+  "helper_sha256": "987e272ccfada2da35b9ac1444f945ce3b3ffb26bfed0cd1be5ac005cc78b876",
+  "offline_tests": 14,
+  "offline_tests_passed": true,
+  "r2_helper_sha256_preserved": "89bd8f843371456deff71304bfa045666c65d1780f18a954a15c2913909a2bbc",
+  "ruff_check_format_passed": true,
+  "schema": 1,
+  "stages_prepared_or_uploaded": false,
+  "status": "prepared_only_not_executed"
+}

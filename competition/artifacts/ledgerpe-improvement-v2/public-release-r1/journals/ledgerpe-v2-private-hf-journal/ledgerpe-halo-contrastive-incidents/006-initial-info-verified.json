@@ -1,0 +1,17 @@
+{
+  "at_utc": "2026-12-07T07:25:04.754340+00:00",
+  "initial_files": {
+    ".gitattributes": {
+      "blob_id": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "bytes": 2504,
+      "lfs_sha256": null
+    }
+  },
+  "phase": "initial-info",
+  "plan_sha256": "8e74efb4114103a489e5fb32e19e2a7a3c6c0d5a6da768cc87d8343a9387f966",
+  "private": true,
+  "revision": "a8d870c7620992824798a1031ff41f8cdbf090d0",
+  "schema": 1,
+  "sequence": 6,
+  "status": "verified"
+}

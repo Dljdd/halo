@@ -1,0 +1,9 @@
+{
+  "at_utc": "2026-12-07T07:36:43.747608+00:00",
+  "phase": "upload",
+  "plan_sha256": "ee04257e12e6e060476f5df7dca1ef7cf0467453cdcba8c08e583962b003c7ff",
+  "revision": "ad36541d8ed92bff9ecace2953bd0c0d8d5364ca",
+  "schema": 1,
+  "sequence": 8,
+  "status": "returned"
+}

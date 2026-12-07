@@ -1,0 +1,22 @@
+{
+  "actual_HF_calls": 0,
+  "actual_reconciliation_receipt_schema_checked_offline": true,
+  "actual_reconciliation_receipt_sha256": "3e33c80ce01e21599cc4947d0cc921209105e093596f7a0ee4479dc3ce8acbb1",
+  "actual_reconciliation_report_sha256": "4c84cd31b2f8d0d7492e29653e87f6c4166cbf0870c743ce4ac24118f40d77b3",
+  "content_mutations": 0,
+  "files": {
+    "ledgerpe-publish-experimental-hf-test.py": "d2faddf511fd07fd331a5c32f89d7843d6ab0c370c63f1f5c530a12885c90711",
+    "ledgerpe-publish-experimental-hf-tests.log": "1b54efcc5921b299c636a41792dd881ae51d8c50d94908ff51a21bee9a697e03",
+    "ledgerpe-publish-experimental-hf-usage.md": "81e47022d3a587491aa29a0cda51c71e8e70193b015b5e667e4e18f81d29ab10",
+    "ledgerpe-publish-experimental-hf.py": "60c59715b9d29bd067dbb95c5e1a90ae724be4f67c8ad1e09ef854ce8095c1ed"
+  },
+  "helper_sha256": "60c59715b9d29bd067dbb95c5e1a90ae724be4f67c8ad1e09ef854ce8095c1ed",
+  "independent_read_only_review_passed": true,
+  "offline_tests": 7,
+  "offline_tests_passed": true,
+  "real_secret_values_read": false,
+  "ruff_check_format_passed": true,
+  "schema": 1,
+  "status": "prepared_only_not_executed",
+  "visibility_changes": 0
+}

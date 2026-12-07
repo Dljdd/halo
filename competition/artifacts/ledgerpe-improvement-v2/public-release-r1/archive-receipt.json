@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "status": "verified_artifact_only_archive",
+  "file_inventory_sha256": "b5d8c468a5a71ab2ca45ef74e4940e30428e259c70e414a1279a46b16783d5e8",
+  "inventory_file_count": 125,
+  "copied_source_storage_records": 120,
+  "anonymous_receipt_sha256": "af9f7f8feab00a8e1b40b793bd76b14b398c077d35e29eb420ddda8fb52feac2",
+  "anonymous_metadata_records": 94,
+  "anonymous_full_bodies_verified": 70,
+  "anonymous_full_body_bytes": 134014976,
+  "r2_browser_combinations": 18,
+  "r2_screenshots": 18,
+  "model_or_dataset_binaries_in_archive": false,
+  "earlier_artifacts_overwritten": false,
+  "provider_mutations_by_this_task": 0,
+  "new_model_calls": 0,
+  "seven_credential_scan": "passed raw and decompressed gzip",
+  "independent_review": "GREEN",
+  "artifact_bytes_before_inventory_and_receipt": 7033790
+}

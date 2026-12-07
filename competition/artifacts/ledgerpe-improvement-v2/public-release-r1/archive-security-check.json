@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "all new release and r2 demo files before final inventory/receipt; raw and decompressed gzip",
+  "files_scanned": 125,
+  "configured_values_scanned": 7,
+  "configured_value_matches": 0,
+  "prior_credential_pattern_scan": "passed",
+  "independent_review": "GREEN;120 source/storage identities,5 demo source bindings,18 combinations and18 PNGs independently verified",
+  "full_anonymous_body_hashes_rechecked": 70,
+  "provider_mutations_by_verification": 0,
+  "model_calls": 0,
+  "largest_file_bytes": 447625,
+  "symlinks": 0
+}

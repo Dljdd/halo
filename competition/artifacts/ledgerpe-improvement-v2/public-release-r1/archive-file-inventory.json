@@ -1,0 +1,502 @@
+{
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/README.md": {
+    "bytes": 1237,
+    "sha256": "423e4dbe3eda4701940d0a33de6a1ae1f8415fa799d33befbcb80d22af552174"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-offramp-base.png": {
+    "bytes": 447625,
+    "sha256": "96186cf08eec0853fdc59eb7f5ee067a6d293ce17e9d6d59fcbb7d7a2712588c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-offramp-candidate.png": {
+    "bytes": 387250,
+    "sha256": "714cbba5ba05418d9bf543c021fbbae38b014df80e8b7df214a3c704eb97b0f0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-offramp-current.png": {
+    "bytes": 387011,
+    "sha256": "de64e18c1c8228247b16f02ec86235c0b883b776c0034c78c7f7e207cb00cecd"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-onramp-base.png": {
+    "bytes": 412644,
+    "sha256": "9bae1e2d7bfd179e49f4aaa6d52e235104b7b61b882a3a74fcac084a8c3033b7"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-onramp-candidate.png": {
+    "bytes": 347848,
+    "sha256": "b0d43c95ee8b9e9464af57e2785aac14f00d0ccfb09a04711f69ba0543614c49"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-onramp-current.png": {
+    "bytes": 344748,
+    "sha256": "735db41f14df4032d841da0cdad596f18942041fd42a3d08b2a26dfc1d3d456c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-swap-base.png": {
+    "bytes": 394950,
+    "sha256": "4c8ad6d33dd22038c91c87398218dec695faea73c62113216395d9b2d9010d16"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-swap-candidate.png": {
+    "bytes": 347294,
+    "sha256": "566241c1518ad5476690acd3c862fc7f975fa2611bf6f4f6f7a985056dd5472e"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-1440-swap-current.png": {
+    "bytes": 349892,
+    "sha256": "4aacbee835c39fa7b36617495b758cfbcf63f1e7c77f6d9ff29992c477d848e1"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-offramp-base.png": {
+    "bytes": 390557,
+    "sha256": "c0a58e380ad69d5788f2a6796138219af50095af487299d2e45b89fbfdc3a7d8"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-offramp-candidate.png": {
+    "bytes": 342831,
+    "sha256": "d43cff01c12322f66e4f899466405f626abbffbae58478ae74943f35d2ec17f2"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-offramp-current.png": {
+    "bytes": 345881,
+    "sha256": "dedf59ea67dcc12c15c9da74f633f81c72d8bc3c71f5218f6bf6c2db5c5b6876"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-onramp-base.png": {
+    "bytes": 366375,
+    "sha256": "278ef35bab1f13b3006a04e4d4d5e57d0fa087235fd3c275a14a2e6ff1049d95"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-onramp-candidate.png": {
+    "bytes": 312534,
+    "sha256": "c076c8352f7952b394ff146d56b570af9195b4f8a716167b7feb286a50aa6eff"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-onramp-current.png": {
+    "bytes": 308825,
+    "sha256": "4fecfe76629a28d772898e6595b027a1c51d95241941bc73e7d756581777eb30"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-swap-base.png": {
+    "bytes": 356243,
+    "sha256": "5ed91c09de0bad7152935c22f96e600c63224aeafc60f5f38ea0f7f4b6263235"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-swap-candidate.png": {
+    "bytes": 311377,
+    "sha256": "1a517fb42a6ea09795bccaeb26a6c5b6711788e27b0cc483382b66e4b258ecf0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-390-swap-current.png": {
+    "bytes": 315708,
+    "sha256": "6d51027a2a8e24207c51764533c122e43c059fbd893ed38d170996d8c717c068"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/actual-replay-browser-checks.json": {
+    "bytes": 6391,
+    "sha256": "4850b931441cc27bb59899d5813ad8daaed46e3e3297cc4a16c4f7cec9e558b3"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/check_actual_replay.cjs": {
+    "bytes": 12863,
+    "sha256": "5931372c06086957f71cf68f986eedabf7e1c121085fd3287238dbc9e5361acc"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/demo-replay/r2/usage.md": {
+    "bytes": 2048,
+    "sha256": "7f61b6f26c94eddec1c8e5e9292b97fb6d417a221adffe68ae077bc1a7be7321"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/README.md": {
+    "bytes": 3614,
+    "sha256": "4d15df96edd52e7e9fc2518435ba115856f8a659e1d11ed97ce7f5c79fdbb55c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/check.py": {
+    "bytes": 9294,
+    "sha256": "d0f9a76f51af483b77c13c3804b84c8b38360f18308caae1a53110a12bcf1897"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/current-model-card-README.md": {
+    "bytes": 12699,
+    "sha256": "9fde016374bcf2bf9897f458f54952365fff4a41901b6bed7f26100e976acdbd"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/current-model-card-api-metadata.json": {
+    "bytes": 24163,
+    "sha256": "2f8841e2ed1206224f8414efc3e4190407abb39cf85123ca0376de2591dfa6ba"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/receipt.json": {
+    "bytes": 24919,
+    "sha256": "af9f7f8feab00a8e1b40b793bd76b14b398c077d35e29eb420ddda8fb52feac2"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/rejected-model-README.md": {
+    "bytes": 5412,
+    "sha256": "92ad40e0ec9203beca73d433b3c8ed9f2b698ba3e34b54d1df78017bda9bc202"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/rejected-model-api-metadata.json": {
+    "bytes": 24825,
+    "sha256": "469cf802bcad70ad80a3f77a81bad7190c022013f7e7927ea47b443ee93ff454"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/staged-body-git-hash-review.json": {
+    "bytes": 427,
+    "sha256": "3f3b2170df079180b5118bc48537b387ca891ebf634ed1fd340b0542269e9ce8"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/training-README.md": {
+    "bytes": 3982,
+    "sha256": "d44d4e3456ef3e2ea8be2359dc99f90dfc90411f6ca7d1b8b41e04b34ad732ea"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/anonymous/training-api-metadata.json": {
+    "bytes": 6545,
+    "sha256": "2bef3ec61875b6a25f7b46ec9df91e197ce859ae6288c87b4790405b11826f25"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/archive-security-check.json": {
+    "bytes": 561,
+    "sha256": "b65cb3c92a8ebe5fae83bb8c02e6ead191d13fd0a3ab4161dffba4c3711ee695"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/README-parent.md": {
+    "bytes": 9664,
+    "sha256": "18d08d276830b9e7bab8a01c04bc325614340ba059d7873037a142db65edf591"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/README-updated.md": {
+    "bytes": 12699,
+    "sha256": "9fde016374bcf2bf9897f458f54952365fff4a41901b6bed7f26100e976acdbd"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/disclosure.md": {
+    "bytes": 3033,
+    "sha256": "99b483968aee22733e9e80b31f751ae335e0024c901010036f02cd93efb1156e"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/intent.jsonl": {
+    "bytes": 1100,
+    "sha256": "04e703c46dc601b27449a7314ddd6788f6009b953d91881e7ea3e3970ec48287"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/parent-inventory.json": {
+    "bytes": 4566,
+    "sha256": "6c21dbacc8a872b461edbf1574554af5a05f54d47e1946613742a300980fcf75"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/parent-read.py": {
+    "bytes": 1092,
+    "sha256": "72208328611cab5ca18f617d6a870af6f1a25a817e2f91bb37a0c73ad45e67fd"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/plan.json": {
+    "bytes": 572,
+    "sha256": "174be413007a703543791a304cff476de773c8eb01072f704a377dd3cb7b9ae1"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/preparation.json": {
+    "bytes": 1882,
+    "sha256": "ccd5ec9f53b4509a5a030e040e8883683702653a36a78ea4fda1f4885b08cdff"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/test_update.py": {
+    "bytes": 9369,
+    "sha256": "fe75dbe76e6f38092717c386f31cffaf3ffe829f11b217b8f3671793fa6f367f"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/update-result.json": {
+    "bytes": 127,
+    "sha256": "11d9e22d91f011c894b9577f01055813d104a19131ae4041ecd1ccffa1a08978"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/update.py": {
+    "bytes": 15680,
+    "sha256": "9ece447f20c722fdc08474a79d0f837dd0428aa51d0a61a9a001d64dd40bd2d7"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/current-model-card/usage.md": {
+    "bytes": 4099,
+    "sha256": "039b4fb17bf272bf2803976bcd817fed75a614634614224fcc41b22f8bb811f0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/private-artifact-stage-r3-preparation.json": {
+    "bytes": 1199,
+    "sha256": "e43b7bbaebea006684f17e8aa4e57eb97df7bf8ba8cadf9eef1dec40c42f3ea7"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/private-artifact-stage-r3-stock-compatibility.json": {
+    "bytes": 347,
+    "sha256": "365f9155723ab2c7341e1aeb91a52abb12ed81ff02eeff028a7cd36dbb2a46b2"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/private-artifact-stage-r3-test.py": {
+    "bytes": 12414,
+    "sha256": "f8766da3ce3ad93d28f9dd7dcd749fa7cd8373fcd193526ea27f45a5b653de6a"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/private-artifact-stage-r3-usage.md": {
+    "bytes": 11323,
+    "sha256": "533e348ccf102c0fd95fa2cf60357460b9de56504ceb061dc79bb3bdefdbb77d"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/private-artifact-stage-r3.py": {
+    "bytes": 27397,
+    "sha256": "987e272ccfada2da35b9ac1444f945ce3b3ffb26bfed0cd1be5ac005cc78b876"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/publish-experimental-hf-preparation.json": {
+    "bytes": 1159,
+    "sha256": "43f64c27b301b5b4822e688f34a120f4b29fc2333d38df1d8dfe7d11c1e7ce31"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/publish-experimental-hf-test.py": {
+    "bytes": 7951,
+    "sha256": "d2faddf511fd07fd331a5c32f89d7843d6ab0c370c63f1f5c530a12885c90711"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/publish-experimental-hf-usage.md": {
+    "bytes": 7559,
+    "sha256": "81e47022d3a587491aa29a0cda51c71e8e70193b015b5e667e4e18f81d29ab10"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/helpers/publish-experimental-hf.py": {
+    "bytes": 19879,
+    "sha256": "60c59715b9d29bd067dbb95c5e1a90ae724be4f67c8ad1e09ef854ce8095c1ed"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/historical-evaluation-attempt/existence-read.json": {
+    "bytes": 343,
+    "sha256": "a0fbd5e140b7d8cc14bc3a0a2d707fbaaf8ba20844428d31f0b1831d2b4e1a56"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/historical-evaluation-attempt/existence-read.py": {
+    "bytes": 804,
+    "sha256": "21199e623f66787e7d2d4d4eb031fd28b44531d1ab8bbf27d70621c4628b0b43"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/historical-evaluation-attempt/reconciliation-journal.json": {
+    "bytes": 1408,
+    "sha256": "9267a2fc58cc17f52dd10a5277f4502bded4ee7c1f83beeb7c8bbb55c96ca3da"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/001-identity-intent.json": {
+    "bytes": 234,
+    "sha256": "4ce342ac0c1547fb712149cfe021d772096198ec0a079632a969964a8bb0e33b"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/002-identity-verified.json": {
+    "bytes": 240,
+    "sha256": "2d910d07f4d2d0e22c00ecd115c76f085f1c3ba3f51c98d0f931521783cd7522"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/003-create-intent.json": {
+    "bytes": 333,
+    "sha256": "e0cdb8662c0d7756a0514314acf2388620d959f000f35bd269a6206f1b78f7e0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/004-create-returned.json": {
+    "bytes": 304,
+    "sha256": "a5b36a6510187130bf3dbe414c1017035969fd11a6be31f753950646112cec74"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/005-initial-info-intent.json": {
+    "bytes": 238,
+    "sha256": "f50f2579384b3054ae6838241a82b5662fee6114acfe31b73d8c65c3886f5bc4"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/006-initial-info-verified.json": {
+    "bytes": 459,
+    "sha256": "8de7993003ba4833de5a8347dcb0194151af29543321491c68edb2f199d6be87"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/007-upload-intent.json": {
+    "bytes": 404,
+    "sha256": "f4171560205cf454647d80d4e0f272847c3cbeacbfb5762a26d54088c4ba91a3"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/008-upload-returned.json": {
+    "bytes": 271,
+    "sha256": "ac570830ff6d51531ee5c53df794b5b64e6f239941006b2434025b73c16aa298"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/009-verify-intent.json": {
+    "bytes": 232,
+    "sha256": "b6de2237d2d223f9cc2d0be3f30fa47fe2447921d49851c98c34ab5e1d3f5741"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/010-attempt-stopped.json": {
+    "bytes": 322,
+    "sha256": "44dd015a86d1b574be3372d38b271178a1fb49eeebb4bef56afebca1d31ac4fe"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500/plan.json": {
+    "bytes": 8578,
+    "sha256": "7357455f6fb446c12f596990a40dbd84c076ed1b4f9890fd427f551c6b072392"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/001-identity-intent.json": {
+    "bytes": 234,
+    "sha256": "9864a72dda74277a03a63afa1d4843e0792a00bf6c95113bd5b5a511165a2ce6"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/002-identity-verified.json": {
+    "bytes": 240,
+    "sha256": "d450c6ba57c3b8031a6eaeb63e93681cb5471f23cb6f5b0d8477b6a0a54f009c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/003-create-intent.json": {
+    "bytes": 332,
+    "sha256": "e3e0898073623dc6a7af9e645f7efb132aa7f9e12f35c5b8a52ab911aaabd47a"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/004-create-returned.json": {
+    "bytes": 303,
+    "sha256": "82c1b746756940054040fee91bf668970a448c379f1a8a72286ad98cf53b5354"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/005-initial-info-intent.json": {
+    "bytes": 238,
+    "sha256": "f0e7c0952ac31c72854d88e89aa8024386e62372defd6fdd4c406e86ca694bd0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/006-initial-info-verified.json": {
+    "bytes": 459,
+    "sha256": "d3bc51b5e4eaf93ce128bded577a852640b90c47a7e93bbc7d805b73f05d23c3"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/007-upload-intent.json": {
+    "bytes": 404,
+    "sha256": "0f74900f0e70b1c6c61f6140a4e639b8c7b52e229b296dd30266bc6aeee00fd5"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/008-upload-returned.json": {
+    "bytes": 271,
+    "sha256": "f397caf01bae6e86b70fde28fbb77f1c8248c055cb592c8aca13c99657e0bd5b"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/009-verify-intent.json": {
+    "bytes": 232,
+    "sha256": "f291a40fc53145536d190f14b6b93d9544dffa3a4dc761f665785ad7184aba86"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/010-head-intent.json": {
+    "bytes": 231,
+    "sha256": "593df2e7b36e60d43e123820d87b0514944c9b12f200ab56fbaab6677b8df350"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/011-verification-complete.json": {
+    "bytes": 327,
+    "sha256": "85272097106c18d0ac94fc68bc9c7faefaaad647298c388f11a39e01f481fbf0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/plan.json": {
+    "bytes": 10146,
+    "sha256": "88ade828a29800272f18ce217b516c83cc40c3289eda980ad782d22e70ef9b28"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-contrastive-incidents/receipt.json": {
+    "bytes": 9051,
+    "sha256": "9a8657a722597cd7bf3a9b4e6eb94ef95ee0b8927504e0bd1a3d96809b6983bf"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/001-identity-intent.json": {
+    "bytes": 234,
+    "sha256": "060005e96844a5e1c69d33944bab27eea73ea67914dbc3ef3a2d1ba654ec63e5"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/002-identity-verified.json": {
+    "bytes": 240,
+    "sha256": "952c70a982bd3baf558f992d9a3e55b6f77dbff7c63f19f5c980f07a095ecce4"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/003-create-intent.json": {
+    "bytes": 324,
+    "sha256": "1e5b74bf04282236e6ec07d9487b9fad60bbb2009730ba4d4bf7e6f80ed83b46"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/004-create-failed-or-unknown.json": {
+    "bytes": 342,
+    "sha256": "b0633aaa7254ae21a2281e7c2b4af876fdad06ea6ff57d7a8876077847e70122"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/005-attempt-stopped.json": {
+    "bytes": 322,
+    "sha256": "3fbc44aea107c15222c827e7a6b9c8951e96562d17383c7477df555bcc48655c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/006-continuation-intent.json": {
+    "bytes": 1012,
+    "sha256": "97b16e5141c8291c74eeb9d028cb9449f89eb3f5c2b69068cdc40480b082fee6"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/007-continuation-preflight-verified.json": {
+    "bytes": 303,
+    "sha256": "1d5356c349893356786d69e74274258b52aec5d4f1a3f855ac4dba7b4f1a7a7a"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/008-continuation-upload-intent.json": {
+    "bytes": 282,
+    "sha256": "405bf9acc87e18d65bd11c282d8f899021288aee8b15afc25d34488d5622da4f"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/009-continuation-upload-returned.json": {
+    "bytes": 134,
+    "sha256": "a239e34b538e5ca36be08a7914a55ad5059e61885e9e47488e178f5c85f87214"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/010-continuation-audit.json": {
+    "bytes": 23184,
+    "sha256": "bae55cfaa96267ef3992413fd7d3424525368bd0f276e70bddc3808723fe1781"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/continuation-receipt.json": {
+    "bytes": 29762,
+    "sha256": "de3a685e26530dcce2231f69fd69d46adcd0293eafdabed6f3e4feefdc5ede33"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-private-hf-journal/ledgerpe-halo-evaluation-v2/plan.json": {
+    "bytes": 30871,
+    "sha256": "b8173c5a2916deea3a3be1590a2e6fca508a4b57452baf9c32847f212ccc6c2c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-gemma4-halo-contrastive-500/001-preflight-intent.json": {
+    "bytes": 585,
+    "sha256": "c75b8778ce35441fd6b50456b0277db1f99cfef46c93cf0d3a7ab44039bd3b8b"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-gemma4-halo-contrastive-500/002-preflight-verified.json": {
+    "bytes": 5480,
+    "sha256": "75580ab25ae2c51d47adaf3fc2d6935714cd6294a74f23a89823d0cf5fee966c"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-gemma4-halo-contrastive-500/003-visibility-intent.json": {
+    "bytes": 403,
+    "sha256": "476095b0879cee2f7be1b67485417744e9ffac39bc698aa3edc1d146a4ce9955"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-gemma4-halo-contrastive-500/004-visibility-returned.json": {
+    "bytes": 164,
+    "sha256": "120beaf38e24aee1dd9e7ebff4b0a6745923d38c2f3a42afdd38babe56cf348b"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-gemma4-halo-contrastive-500/005-verification-complete.json": {
+    "bytes": 6537,
+    "sha256": "c32127558e98124c624d66c1fadeaf2f824b423cdf2e414dc496aa0af1aa23c9"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-halo-contrastive-incidents/001-preflight-intent.json": {
+    "bytes": 585,
+    "sha256": "4b8bea6e962c0fe911cf623f96825010995f60592085dab56009d775d05670e4"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-halo-contrastive-incidents/002-preflight-verified.json": {
+    "bytes": 6726,
+    "sha256": "cfef94aff0699f23abb2d2791667cbfaee2e8fe334093960c83f5f9ce4c70033"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-halo-contrastive-incidents/003-visibility-intent.json": {
+    "bytes": 404,
+    "sha256": "472b0b15f6aa84f1554e19660624eef62b846fd0fa815de6add173c51ba275b8"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-halo-contrastive-incidents/004-visibility-returned.json": {
+    "bytes": 164,
+    "sha256": "fbfa7090899412da6d33fea78d12e9ead2d40aeb26d3d5369d12745a4db1eb90"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/journals/ledgerpe-v2-publication-journal/ledgerpe-halo-contrastive-incidents/005-verification-complete.json": {
+    "bytes": 7852,
+    "sha256": "157a891cee2567581a8391630e7c83bd03eefae44f16b2defe1041eb4a3427c0"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-private-artifact-stage-r3-tests.log.gz": {
+    "bytes": 636,
+    "sha256": "6484588f9be23c7a69d06751844f08b09a7dd3348575506083956f8ffe7da267"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-publish-experimental-hf-tests.log.gz": {
+    "bytes": 365,
+    "sha256": "4b54c5c495fba93423f3a6675c2a3db37d75fdb5759ead96b51000c9c89e7b3b"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-current-model-disclosure-update.stderr.gz": {
+    "bytes": 132,
+    "sha256": "3cbe53f5f32779100377cdab562210c17785ae19c5b4836fe2b09480b0a8d3b4"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-evaluation-upload-r1.stderr.gz": {
+    "bytes": 133,
+    "sha256": "027b88b5af68667831065d065b34523fb382492ebf89b0d2ea099bc797e384bf"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-evaluation-upload-r1.stdout.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-model-publication.stderr.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-model-reconciliation-read-r1.stderr.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-model-reconciliation-read-r1.stdout.gz": {
+    "bytes": 220,
+    "sha256": "a19b02264eeaf032eb3339fc40eab76700ccb17209c01b87f75451e96b8ebc4b"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-model-upload-r4.stderr.gz": {
+    "bytes": 2144,
+    "sha256": "19406130bc8ee507a11fe04e731018fda18a42fed839ecfcafc928ab515b47ff"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-model-upload-r4.stdout.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-training-publication.stderr.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/logs/ledgerpe-v2-hf-training-upload-r3.stderr.gz": {
+    "bytes": 785,
+    "sha256": "d6a0961c84c6d889060c91b8e90993f0cb0a2b6d34bff1eef6227341f87e5651"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/rejected-model/publication-receipt.json": {
+    "bytes": 5130,
+    "sha256": "239db93276dc4cab82253514919e6055bf8be3f37fd293a4e9b29c5219c86726"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/rejected-model/reconciled-private-receipt.json": {
+    "bytes": 8131,
+    "sha256": "3e33c80ce01e21599cc4947d0cc921209105e093596f7a0ee4479dc3ce8acbb1"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/rejected-model/reconciliation-journal.json": {
+    "bytes": 2870,
+    "sha256": "a0201ae7f29a1e678af69ec545b0d300a2b5befee5384b8d5dedb466768bc384"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/rejected-model/reconciliation-read.json": {
+    "bytes": 3838,
+    "sha256": "4c84cd31b2f8d0d7492e29653e87f6c4166cbf0870c743ce4ac24118f40d77b3"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/rejected-model/reconciliation-read.py": {
+    "bytes": 1693,
+    "sha256": "9649f6af9fa5461594dfc71de1ad8049ce9fba68590d35a0ca6fd1195f1fdc88"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/rejected-model/upload-plan.json": {
+    "bytes": 8578,
+    "sha256": "7357455f6fb446c12f596990a40dbd84c076ed1b4f9890fd427f551c6b072392"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/source-and-storage-inventory.json": {
+    "bytes": 60499,
+    "sha256": "5480d1bfa4b586f49108068702a02cd8d6f4bff073667eac34a3bce6459f3b89"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/training/private-upload-receipt.json": {
+    "bytes": 7979,
+    "sha256": "7841e6b306cd652a11dca8ed96b40fb5cc757166087ac55381a54bef8904a7f8"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/training/publication-receipt.json": {
+    "bytes": 6179,
+    "sha256": "c4b53f3c408e4f57ce13a4b959d8a1954c1bf34a55ed9073599edfe40496ed65"
+  },
+  "competition/artifacts/ledgerpe-improvement-v2/public-release-r1/training/upload-plan.json": {
+    "bytes": 10146,
+    "sha256": "88ade828a29800272f18ce217b516c83cc40c3289eda980ad782d22e70ef9b28"
+  }
+}

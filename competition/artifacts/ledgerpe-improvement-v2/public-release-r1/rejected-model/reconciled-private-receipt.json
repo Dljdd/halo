@@ -1,0 +1,180 @@
+{
+  "artifact_role": "experimental_not_selected",
+  "checked_at_utc": "2026-12-07T07:43:54.815926+00:00",
+  "existing_repositories_modified": false,
+  "files": {
+    "NOTICE.txt": {
+      "bytes": 557,
+      "git_blob_sha1": "d72fb25d9dde3663df2b8b5ed9cbacf5e8d79588",
+      "sha256": "3ba13d5bd03b1f3ff2cfa3bce76a9cf4b22f8e58c807a6dc5e3ce52fe1533e16"
+    },
+    "README.md": {
+      "bytes": 5412,
+      "git_blob_sha1": "982a5ab233ca94e429a563bd6fa70ed4ddbac7e1",
+      "sha256": "92ad40e0ec9203beca73d433b3c8ed9f2b698ba3e34b54d1df78017bda9bc202"
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "git_blob_sha1": "823e1765f1ad016b2c22216ff5fa831b589a3d78",
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "git_blob_sha1": "6d9b327213f8846949e6e1dd71e1ee8d5253e17d",
+      "sha256": "ac17dabd9b1c9eb368a36e41bb0a9e544abc17f02c66fd2751fbcdff3cf89329"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "checkpoint-stage-receipt.json": {
+      "bytes": 1861,
+      "git_blob_sha1": "7c89d939331142a43d47eabf963ce1821218af93",
+      "sha256": "b8993a4e63998c942e21cc5b8a8537d5a47064f09d93111bcfcef28558617613"
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "merge-evidence/arithmetic-audit.json": {
+      "bytes": 494211,
+      "git_blob_sha1": "4a7b1ae961288b3598c1667d1350c672428f64f7",
+      "sha256": "82a1b88168c4c003169fcb7643bf70d26d84f6d32060d124615e1bce12570d9a"
+    },
+    "merge-evidence/arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "git_blob_sha1": "f9aeb082ff9efe02f7883417f645deaf34a418a7",
+      "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    "merge-evidence/checkpoint-metadata.json": {
+      "bytes": 258665,
+      "git_blob_sha1": "15efd84cd180a800051e2ff7a9dd811b572639e0",
+      "sha256": "4f75676d46148bebd0f84148ba3678afb28dbb8e736132d4fe1e852488bda33b"
+    },
+    "merge-evidence/download-review.json": {
+      "bytes": 2171,
+      "git_blob_sha1": "6739b0c93ad8c2c05c84cba29a6665ba9b400e6b",
+      "sha256": "1b66d9cad4dfb27b4c5dab04fb5cbcca91c0dafab2486891c3109cc026472a7e"
+    },
+    "merge-evidence/merged/model.safetensors.index.json": {
+      "bytes": 103158,
+      "git_blob_sha1": "59bbc05b88db9d4538c8f3d098f92cc507e3575a",
+      "sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+    },
+    "merge-evidence/pre-arithmetic-provenance.json": {
+      "bytes": 281797,
+      "git_blob_sha1": "238d5aa9e7644a5fd5eaa8e8e77dcfc1378ffdd1",
+      "sha256": "979860b61da2cda695937695deda86fd3195aa1e7bcb695b919fcde970af92e3"
+    },
+    "merge-evidence/provenance.json": {
+      "bytes": 833105,
+      "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+      "sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+    },
+    "optimizer.pt": {
+      "bytes": 46115851,
+      "git_blob_sha1": "3d4d72fe3fbe044266bb53e0ba19fd1e0ed480a8",
+      "sha256": "2b83be69123ad2669d4adad9b2f53033460aec902a902d7549120801790e02aa"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "git_blob_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "git_blob_sha1": "60ae1d29f4b9025f5bdff45f20717219064831cf",
+      "sha256": "4ebf051c59ffd6538f81d81fb6469af3c11eb4aa4378a9c9359e0946e82a2c65"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "git_blob_sha1": "fae41f26ca032db9fe7ac544a381eac6ff762615",
+      "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "git_blob_sha1": "c7c5ee3d681ef0152087345da5165560cba9df1d",
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "git_blob_sha1": "d695b4a42c710ceb095d2a0118290cb5c185afb1",
+      "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+    },
+    "trainer_state.json": {
+      "bytes": 258665,
+      "git_blob_sha1": "15efd84cd180a800051e2ff7a9dd811b572639e0",
+      "sha256": "4f75676d46148bebd0f84148ba3678afb28dbb8e736132d4fe1e852488bda33b"
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 222898,
+      "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+      "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4599,
+      "git_blob_sha1": "510e725924b39c2ba21ae8345bbf7372454cd515",
+      "sha256": "414789802657bd965005374b6e4cf1be7365e6919cf7e8ca81bffa7f99a4b822"
+    },
+    "training-evidence/checkpoint-inventory.json": {
+      "bytes": 1630,
+      "git_blob_sha1": "25afd2c99293ad3e1fd308d98a5d3cb2d693fe51",
+      "sha256": "c09c76700242763e5ae84e4708ac424fb00d248c7bcae56ca899343d394b5aa1"
+    },
+    "training-evidence/checkpoint-review-summary.json": {
+      "bytes": 1479,
+      "git_blob_sha1": "142c760586a0b4ee1795a6fb0fc5f82e7836a9f0",
+      "sha256": "65bba2e9cf81588d6790e75c029eecb9c601e12b23c286e76a9ab374ad56db89"
+    },
+    "training-evidence/merged-export-provenance.json": {
+      "bytes": 833105,
+      "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+      "sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 10003,
+      "git_blob_sha1": "e1f9acdff18352973f0208e767b6a67d6b432378",
+      "sha256": "46ab5b3c2fb317b7aa4847c71c986407390ff7e9270c40c8185e42e266f75b9d"
+    },
+    "training-evidence/original-checkpoint-README.md": {
+      "bytes": 5223,
+      "git_blob_sha1": "f4d3f1dd74c261ed22f5f01dd4625a109d94863f",
+      "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1442,
+      "git_blob_sha1": "3ce3119e9ca3435f878aef3ab09394ae6cb09cd7",
+      "sha256": "eb96111983ecec57958f0f46768a2f82efddad417ab05930a940569dd343f362"
+    }
+  },
+  "inventory_sha256": "83b0c1522ab547c4b3c1bbadee0978ae0d273376ada7afe59b9404ae80f95ce1",
+  "journal": "/local/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500",
+  "original_stopped_journal": "/local/ledgerpe-v2-private-hf-journal/ledgerpe-gemma4-halo-contrastive-500",
+  "original_verifier_passed": false,
+  "plan_sha256": "ee04257e12e6e060476f5df7dca1ef7cf0467453cdcba8c08e583962b003c7ff",
+  "private": true,
+  "public_release_performed": false,
+  "reconciliation_reason": "The complete upload succeeded; HF appended the single tokenizer.json LFS tracking rule. Independent read-only review verified the exact append, private HEAD, all 30 source-file identities and no missing or unexpected data. No create, upload, rollback or retry occurred during reconciliation.",
+  "reconciliation_report_sha256": "4c84cd31b2f8d0d7492e29653e87f6c4166cbf0870c743ce4ac24118f40d77b3",
+  "repo_id": "dylowisp/ledgerpe-gemma4-halo-contrastive-500",
+  "repo_type": "model",
+  "revision": "ad36541d8ed92bff9ecace2953bd0c0d8d5364ca",
+  "schema": 1,
+  "selection_effect": "none",
+  "server_managed_files": {
+    ".gitattributes": {
+      "bytes": 1570,
+      "git_blob_sha1": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+    }
+  },
+  "status": "verified_private_experimental_backup",
+  "verification_method": "read_only_reconciliation"
+}

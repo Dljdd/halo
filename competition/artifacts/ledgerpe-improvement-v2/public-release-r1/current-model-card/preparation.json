@@ -1,0 +1,45 @@
+{
+  "status": "prepared_local_review_passed_not_uploaded",
+  "repository": "dylowisp/ledgerpe-gemma4-halo-mixed-500",
+  "parent_commit": "6984bb9e0a93e4f28997747448f2a9ea1f7f1361",
+  "original_readme_sha256": "18d08d276830b9e7bab8a01c04bc325614340ba059d7873037a142db65edf591",
+  "DEV_review_sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c",
+  "TEST_review_sha256": "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f",
+  "protected_non_readme_entries": 24,
+  "mock_tests": 6,
+  "offline_python": "3.12 Docker network none",
+  "ruff_check_format": "passed",
+  "independent_review": "GREEN at exact helper source SHA",
+  "actual_review_metadata_read": true,
+  "raw_TEST_or_gold_read": false,
+  "configured_values_scanned": 7,
+  "credential_matches": 0,
+  "provider_calls": 0,
+  "provider_mutations": 0,
+  "files": {
+    "/tmp/ledgerpe-update-current-model-disclosure.py": {
+      "bytes": 15680,
+      "sha256": "9ece447f20c722fdc08474a79d0f837dd0428aa51d0a61a9a001d64dd40bd2d7"
+    },
+    "/tmp/test_ledgerpe_model_disclosure.py": {
+      "bytes": 9369,
+      "sha256": "fe75dbe76e6f38092717c386f31cffaf3ffe829f11b217b8f3671793fa6f367f"
+    },
+    "/tmp/ledgerpe-current-model-confirmation-disclosure.md": {
+      "bytes": 3033,
+      "sha256": "99b483968aee22733e9e80b31f751ae335e0024c901010036f02cd93efb1156e"
+    },
+    "/tmp/ledgerpe-current-model-disclosure-stage-r1/README.md": {
+      "bytes": 12699,
+      "sha256": "9fde016374bcf2bf9897f458f54952365fff4a41901b6bed7f26100e976acdbd"
+    },
+    "/tmp/ledgerpe-current-model-disclosure-plan-r1.json": {
+      "bytes": 572,
+      "sha256": "174be413007a703543791a304cff476de773c8eb01072f704a377dd3cb7b9ae1"
+    },
+    "/tmp/ledgerpe-current-model-disclosure-usage.md": {
+      "bytes": 4099,
+      "sha256": "039b4fb17bf272bf2803976bcd817fed75a614634614224fcc41b22f8bb811f0"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-07T07:34:55.547953+00:00",
+  "file_count": 30,
+  "inventory_sha256": "83b0c1522ab547c4b3c1bbadee0978ae0d273376ada7afe59b9404ae80f95ce1",
+  "mutation": true,
+  "parent_commit": "4a53d5a3741e96bdb2ba13acc2d24120362b8158",
+  "phase": "upload",
+  "plan_sha256": "ee04257e12e6e060476f5df7dca1ef7cf0467453cdcba8c08e583962b003c7ff",
+  "schema": 1,
+  "sequence": 7,
+  "status": "intent"
+}

@@ -1,0 +1,13 @@
+{
+  "baseline_inventory_sha256": "6c21dbacc8a872b461edbf1574554af5a05f54d47e1946613742a300980fcf75",
+  "disclosure_sha256": "99b483968aee22733e9e80b31f751ae335e0024c901010036f02cd93efb1156e",
+  "parent_commit": "6984bb9e0a93e4f28997747448f2a9ea1f7f1361",
+  "publication_authorized": true,
+  "readme": {
+    "bytes": 12699,
+    "sha256": "9fde016374bcf2bf9897f458f54952365fff4a41901b6bed7f26100e976acdbd"
+  },
+  "repository": "dylowisp/ledgerpe-gemma4-halo-mixed-500",
+  "schema": 1,
+  "updater_sha256": "9ece447f20c722fdc08474a79d0f837dd0428aa51d0a61a9a001d64dd40bd2d7"
+}

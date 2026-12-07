@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-12-07T07:34:54.758522+00:00",
+  "phase": "create",
+  "plan_sha256": "ee04257e12e6e060476f5df7dca1ef7cf0467453cdcba8c08e583962b003c7ff",
+  "private_requested": true,
+  "repo_id": "dylowisp/ledgerpe-gemma4-halo-contrastive-500",
+  "schema": 1,
+  "sequence": 4,
+  "status": "returned"
+}

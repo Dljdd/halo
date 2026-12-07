@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-07T08:38:53.985911+00:00",
+  "content_changed": false,
+  "created_repository": false,
+  "from_private": true,
+  "hardware_requested": false,
+  "phase": "visibility",
+  "repo_id": "dylowisp/ledgerpe-gemma4-halo-contrastive-500",
+  "repo_type": "model",
+  "schema": 1,
+  "sequence": 3,
+  "settings_changed_except_visibility": false,
+  "status": "intent",
+  "visibility": "public"
+}

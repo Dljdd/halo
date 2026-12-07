@@ -1,0 +1,1 @@
+{"status": "actual_training_stage_path_compatibility_passed", "stage_files": 37, "stage_bytes": 29314051, "dunder_init_present": true, "helper_sha256": "987e272ccfada2da35b9ac1444f945ce3b3ffb26bfed0cd1be5ac005cc78b876", "synthetic_scan_values_only": true, "actual_secret_scan_performed": false, "HF_calls": 0, "stage_prepared_or_uploaded": false}

@@ -1,0 +1,11 @@
+{
+  "at_utc": "2026-12-07T07:36:44.197769+00:00",
+  "automatic_retry_allowed": false,
+  "error_type": "ValueError",
+  "phase": "attempt",
+  "plan_sha256": "ee04257e12e6e060476f5df7dca1ef7cf0467453cdcba8c08e583962b003c7ff",
+  "requires_manual_reconciliation": true,
+  "schema": 1,
+  "sequence": 10,
+  "status": "stopped"
+}

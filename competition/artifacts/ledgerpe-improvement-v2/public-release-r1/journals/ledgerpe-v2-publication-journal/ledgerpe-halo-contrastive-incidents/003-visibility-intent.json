@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-07T08:35:02.315470+00:00",
+  "content_changed": false,
+  "created_repository": false,
+  "from_private": true,
+  "hardware_requested": false,
+  "phase": "visibility",
+  "repo_id": "dylowisp/ledgerpe-halo-contrastive-incidents",
+  "repo_type": "dataset",
+  "schema": 1,
+  "sequence": 3,
+  "settings_changed_except_visibility": false,
+  "status": "intent",
+  "visibility": "public"
+}

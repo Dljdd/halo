@@ -1,0 +1,201 @@
+{
+  "at_utc": "2026-12-07T08:35:02.313744+00:00",
+  "files": {
+    ".gitattributes": {
+      "bytes": 2504,
+      "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "lfs_sha256": null
+    },
+    "NOTICE-original.txt": {
+      "bytes": 833,
+      "git_blob_sha1": "941e813bb899b571f53331ca1cf67a7e8cbca0af",
+      "lfs_sha256": null
+    },
+    "NOTICE.txt": {
+      "bytes": 342,
+      "git_blob_sha1": "2e593aad48fadf037e2170bdbb2bf23dc9eacf89",
+      "lfs_sha256": null
+    },
+    "README.md": {
+      "bytes": 3982,
+      "git_blob_sha1": "1e83dbf7516cf5a024a375736883c98b2b3a4430",
+      "lfs_sha256": null
+    },
+    "alignment-manifest.json": {
+      "bytes": 222898,
+      "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+      "lfs_sha256": null
+    },
+    "contrastive-train-only/coverage-receipt.json": {
+      "bytes": 2609,
+      "git_blob_sha1": "d7b64e3d2b446d356f40006679fca39b898eac0d",
+      "lfs_sha256": null
+    },
+    "contrastive-train-only/pair-manifest.json": {
+      "bytes": 41112,
+      "git_blob_sha1": "cd12a254ff008efe17fe49f227d2272e9b5b698d",
+      "lfs_sha256": null
+    },
+    "contrastive-train-only/schema2-extension.json": {
+      "bytes": 13417,
+      "git_blob_sha1": "c3092a608d1eb2ea5aa73dd3dc4c0f36a4f5116a",
+      "lfs_sha256": null
+    },
+    "contrastive-train-only/source-trajectories.jsonl": {
+      "bytes": 1094298,
+      "git_blob_sha1": "a934b2233839014529ca0cd496704b17929db891",
+      "lfs_sha256": null
+    },
+    "contrastive-train-only/training-fixtures.jsonl": {
+      "bytes": 395378,
+      "git_blob_sha1": "7c774a6bb787b3a2eb38a228681e1d8b4b474dad",
+      "lfs_sha256": null
+    },
+    "gemma-aligned.jinja": {
+      "bytes": 18808,
+      "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+      "lfs_sha256": null
+    },
+    "gemma-smoke.yaml": {
+      "bytes": 1385,
+      "git_blob_sha1": "0bb00983407cbd985606ea34b3f81f380b87ed0d",
+      "lfs_sha256": null
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "lfs_sha256": null
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "lfs_sha256": null
+    },
+    "original-source-trajectories.jsonl": {
+      "bytes": 4727979,
+      "git_blob_sha1": "ca320305b74ef6f843b95aff600aca3f8b6b75ca",
+      "lfs_sha256": null
+    },
+    "runtime/aligned-dataset/dataset_dict.json": {
+      "bytes": 29,
+      "git_blob_sha1": "31145eaf92f08c428500ba08c6ee6e186851a3ac",
+      "lfs_sha256": null
+    },
+    "runtime/aligned-dataset/test/data-00000-of-00001.arrow": {
+      "bytes": 1696608,
+      "git_blob_sha1": "1a6d8ee392bfa0bc56c002dbf15fb28f9d8aacc9",
+      "lfs_sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7"
+    },
+    "runtime/aligned-dataset/test/dataset_info.json": {
+      "bytes": 341,
+      "git_blob_sha1": "e52de29567778e64a030d2b3dc4d7761388acfd5",
+      "lfs_sha256": null
+    },
+    "runtime/aligned-dataset/test/state.json": {
+      "bytes": 247,
+      "git_blob_sha1": "bd39a7d2ef6894cfdc3402dd9db95e4a14cd41ea",
+      "lfs_sha256": null
+    },
+    "runtime/aligned-dataset/train/data-00000-of-00002.arrow": {
+      "bytes": 4562888,
+      "git_blob_sha1": "7f968dab29c8a00e43a42dacf9ab353d0c2d35fb",
+      "lfs_sha256": "f9880ab119366911d0d494453d97a358b474983191f8f77e00d733f489ce0e6b"
+    },
+    "runtime/aligned-dataset/train/data-00001-of-00002.arrow": {
+      "bytes": 4513600,
+      "git_blob_sha1": "695d2490d81f293fe5df612a88c57a05eaec8619",
+      "lfs_sha256": "4a952bff8d731793faa62d84b84f0254e7cd99ab1870ff6296bb6ba064b4a76d"
+    },
+    "runtime/aligned-dataset/train/dataset_info.json": {
+      "bytes": 341,
+      "git_blob_sha1": "e52de29567778e64a030d2b3dc4d7761388acfd5",
+      "lfs_sha256": null
+    },
+    "runtime/aligned-dataset/train/state.json": {
+      "bytes": 306,
+      "git_blob_sha1": "15eed9506c78afcaa20221aafb6f16268b290864",
+      "lfs_sha256": null
+    },
+    "runtime/alignment-manifest.json": {
+      "bytes": 222898,
+      "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "git_blob_sha1": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "git_blob_sha1": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/model_reference.py": {
+      "bytes": 170,
+      "git_blob_sha1": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "git_blob_sha1": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/run_smoke.py": {
+      "bytes": 26631,
+      "git_blob_sha1": "6b34529876b7547be25168b810274ff02b2535ed",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/training_alignment.py": {
+      "bytes": 36306,
+      "git_blob_sha1": "5a54739d5dc3a34d8c7d6eb7b2fd21ed41a6dacc",
+      "lfs_sha256": null
+    },
+    "runtime/competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "git_blob_sha1": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+      "lfs_sha256": null
+    },
+    "runtime/gemma-aligned.jinja": {
+      "bytes": 18808,
+      "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+      "lfs_sha256": null
+    },
+    "runtime/gemma-smoke.yaml": {
+      "bytes": 1385,
+      "git_blob_sha1": "0bb00983407cbd985606ea34b3f81f380b87ed0d",
+      "lfs_sha256": null
+    },
+    "runtime/source-trajectories.jsonl": {
+      "bytes": 5822277,
+      "git_blob_sha1": "38fdda951b6a1ff7a8ed4a85fbde55cef0155ac5",
+      "lfs_sha256": null
+    },
+    "source-trajectories.jsonl": {
+      "bytes": 5822277,
+      "git_blob_sha1": "38fdda951b6a1ff7a8ed4a85fbde55cef0155ac5",
+      "lfs_sha256": null
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4599,
+      "git_blob_sha1": "510e725924b39c2ba21ae8345bbf7372454cd515",
+      "lfs_sha256": null
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 10003,
+      "git_blob_sha1": "e1f9acdff18352973f0208e767b6a67d6b432378",
+      "lfs_sha256": null
+    },
+    "training-evidence/smoke-actual-500.yaml": {
+      "bytes": 1442,
+      "git_blob_sha1": "3ce3119e9ca3435f878aef3ab09394ae6cb09cd7",
+      "lfs_sha256": null
+    }
+  },
+  "head": "91dc125644ec81e22679ccbc923f560cef6c0dfe",
+  "phase": "preflight",
+  "private": true,
+  "schema": 1,
+  "sequence": 2,
+  "status": "verified"
+}

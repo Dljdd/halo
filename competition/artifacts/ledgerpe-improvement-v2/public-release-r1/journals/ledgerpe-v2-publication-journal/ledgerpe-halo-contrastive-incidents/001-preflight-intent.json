@@ -1,0 +1,15 @@
+{
+  "artifact_role": "experimental_not_selected",
+  "at_utc": "2026-12-07T08:35:01.080939+00:00",
+  "expected_head": "91dc125644ec81e22679ccbc923f560cef6c0dfe",
+  "original_verifier_passed": true,
+  "phase": "preflight",
+  "publisher_source_sha256": "60c59715b9d29bd067dbb95c5e1a90ae724be4f67c8ad1e09ef854ce8095c1ed",
+  "repo_id": "dylowisp/ledgerpe-halo-contrastive-incidents",
+  "repo_type": "dataset",
+  "schema": 1,
+  "selection_effect": "none",
+  "sequence": 1,
+  "source_receipt_sha256": "7841e6b306cd652a11dca8ed96b40fb5cc757166087ac55381a54bef8904a7f8",
+  "status": "intent"
+}

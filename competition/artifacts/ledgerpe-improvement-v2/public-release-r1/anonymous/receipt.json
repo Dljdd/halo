@@ -1,0 +1,567 @@
+{
+  "assets": [
+    {
+      "all_repository_bodies_downloaded": true,
+      "bodies": {
+        ".gitattributes": {
+          "bytes": 2504,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+          "redirect_count": 1,
+          "sha256": "9e75dd981de037ec3769f24f790e126bc5a160b6871f510214e68dc70649aeeb"
+        },
+        "NOTICE-original.txt": {
+          "bytes": 833,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "941e813bb899b571f53331ca1cf67a7e8cbca0af",
+          "redirect_count": 1,
+          "sha256": "aa8e8cd8b6e79cf7c31d327333dbadbc8e6acfeceb2ca108dd3f68c4d369cfed"
+        },
+        "NOTICE.txt": {
+          "bytes": 342,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "2e593aad48fadf037e2170bdbb2bf23dc9eacf89",
+          "redirect_count": 1,
+          "sha256": "f821fdea9448921d13218fec745616de851809e352982abd1628ae4fa14b7f6a"
+        },
+        "README.md": {
+          "bytes": 3982,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "1e83dbf7516cf5a024a375736883c98b2b3a4430",
+          "redirect_count": 1,
+          "sha256": "d44d4e3456ef3e2ea8be2359dc99f90dfc90411f6ca7d1b8b41e04b34ad732ea"
+        },
+        "alignment-manifest.json": {
+          "bytes": 222898,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+          "redirect_count": 1,
+          "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+        },
+        "contrastive-train-only/coverage-receipt.json": {
+          "bytes": 2609,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "d7b64e3d2b446d356f40006679fca39b898eac0d",
+          "redirect_count": 1,
+          "sha256": "37c1927b49ad36d544a6b2c95fd6430c9049c2f4863de1cb8faeec4b5a48a2b5"
+        },
+        "contrastive-train-only/pair-manifest.json": {
+          "bytes": 41112,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "cd12a254ff008efe17fe49f227d2272e9b5b698d",
+          "redirect_count": 1,
+          "sha256": "835cd7ad292e2d3a7ab61beeaa9bdffc5ead7ae3a785624dbb48b57f7fbfca4c"
+        },
+        "contrastive-train-only/schema2-extension.json": {
+          "bytes": 13417,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "c3092a608d1eb2ea5aa73dd3dc4c0f36a4f5116a",
+          "redirect_count": 1,
+          "sha256": "e53d117fc663847662622df1d8d07bdf348ab704ef8d9d375750444235c27ee1"
+        },
+        "contrastive-train-only/source-trajectories.jsonl": {
+          "bytes": 1094298,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "a934b2233839014529ca0cd496704b17929db891",
+          "redirect_count": 1,
+          "sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d"
+        },
+        "contrastive-train-only/training-fixtures.jsonl": {
+          "bytes": 395378,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "7c774a6bb787b3a2eb38a228681e1d8b4b474dad",
+          "redirect_count": 1,
+          "sha256": "59a4560b357447b7bb24eb2e22e9f6dbccfff3166e307e565ad9165218ad1306"
+        },
+        "gemma-aligned.jinja": {
+          "bytes": 18808,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+          "redirect_count": 1,
+          "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+        },
+        "gemma-smoke.yaml": {
+          "bytes": 1385,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "0bb00983407cbd985606ea34b3f81f380b87ed0d",
+          "redirect_count": 1,
+          "sha256": "3491be5ed527bf7b29b3e640e68e18e8887469eeea40c2ac70c15b619d26493e"
+        },
+        "licenses/APACHE-2.0.txt": {
+          "bytes": 11344,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+          "redirect_count": 1,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+        },
+        "licenses/Halo-LICENSE.txt": {
+          "bytes": 5338,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+          "redirect_count": 1,
+          "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+        },
+        "original-source-trajectories.jsonl": {
+          "bytes": 4727979,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "ca320305b74ef6f843b95aff600aca3f8b6b75ca",
+          "redirect_count": 1,
+          "sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f"
+        },
+        "runtime/aligned-dataset/dataset_dict.json": {
+          "bytes": 29,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "31145eaf92f08c428500ba08c6ee6e186851a3ac",
+          "redirect_count": 1,
+          "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362"
+        },
+        "runtime/aligned-dataset/test/data-00000-of-00001.arrow": {
+          "bytes": 1696608,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "fcb7ef5668f63f46c4b2329b48ee1aaead409ff4",
+          "redirect_count": 1,
+          "sha256": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7"
+        },
+        "runtime/aligned-dataset/test/dataset_info.json": {
+          "bytes": 341,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "e52de29567778e64a030d2b3dc4d7761388acfd5",
+          "redirect_count": 1,
+          "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+        },
+        "runtime/aligned-dataset/test/state.json": {
+          "bytes": 247,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "bd39a7d2ef6894cfdc3402dd9db95e4a14cd41ea",
+          "redirect_count": 1,
+          "sha256": "ce9f0028b0709783b3317b592cdbde5f3e00fd79f56cfd1b39107afd76ab8c71"
+        },
+        "runtime/aligned-dataset/train/data-00000-of-00002.arrow": {
+          "bytes": 4562888,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "b81f5f702c0f2f14310d6e806cf86db9a0d9415b",
+          "redirect_count": 1,
+          "sha256": "f9880ab119366911d0d494453d97a358b474983191f8f77e00d733f489ce0e6b"
+        },
+        "runtime/aligned-dataset/train/data-00001-of-00002.arrow": {
+          "bytes": 4513600,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "014f98bebfb2f2f72e772b1a606ebdc41c4ead55",
+          "redirect_count": 1,
+          "sha256": "4a952bff8d731793faa62d84b84f0254e7cd99ab1870ff6296bb6ba064b4a76d"
+        },
+        "runtime/aligned-dataset/train/dataset_info.json": {
+          "bytes": 341,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "e52de29567778e64a030d2b3dc4d7761388acfd5",
+          "redirect_count": 1,
+          "sha256": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847"
+        },
+        "runtime/aligned-dataset/train/state.json": {
+          "bytes": 306,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "15eed9506c78afcaa20221aafb6f16268b290864",
+          "redirect_count": 1,
+          "sha256": "8bd581df360937dd593a6f09f0ed4a11f5b736c877b05936cd2d5c81cce27b91"
+        },
+        "runtime/alignment-manifest.json": {
+          "bytes": 222898,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+          "redirect_count": 1,
+          "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+        },
+        "runtime/competition/ledgerpay/__init__.py": {
+          "bytes": 75,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+          "redirect_count": 1,
+          "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+        },
+        "runtime/competition/ledgerpay/domain.py": {
+          "bytes": 3401,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+          "redirect_count": 1,
+          "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+        },
+        "runtime/competition/ledgerpay/model_reference.py": {
+          "bytes": 170,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+          "redirect_count": 1,
+          "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+        },
+        "runtime/competition/ledgerpay/protocol.py": {
+          "bytes": 6908,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+          "redirect_count": 1,
+          "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+        },
+        "runtime/competition/ledgerpay/run_smoke.py": {
+          "bytes": 26631,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "6b34529876b7547be25168b810274ff02b2535ed",
+          "redirect_count": 1,
+          "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+        },
+        "runtime/competition/ledgerpay/training_alignment.py": {
+          "bytes": 36306,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "5a54739d5dc3a34d8c7d6eb7b2fd21ed41a6dacc",
+          "redirect_count": 1,
+          "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+        },
+        "runtime/competition/ledgerpay/training_preflight.py": {
+          "bytes": 22788,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+          "redirect_count": 1,
+          "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+        },
+        "runtime/gemma-aligned.jinja": {
+          "bytes": 18808,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+          "redirect_count": 1,
+          "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+        },
+        "runtime/gemma-smoke.yaml": {
+          "bytes": 1385,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "0bb00983407cbd985606ea34b3f81f380b87ed0d",
+          "redirect_count": 1,
+          "sha256": "3491be5ed527bf7b29b3e640e68e18e8887469eeea40c2ac70c15b619d26493e"
+        },
+        "runtime/source-trajectories.jsonl": {
+          "bytes": 5822277,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "38fdda951b6a1ff7a8ed4a85fbde55cef0155ac5",
+          "redirect_count": 1,
+          "sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+        },
+        "source-trajectories.jsonl": {
+          "bytes": 5822277,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "38fdda951b6a1ff7a8ed4a85fbde55cef0155ac5",
+          "redirect_count": 1,
+          "sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+        },
+        "training-evidence/alignment-proof.json": {
+          "bytes": 4599,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "510e725924b39c2ba21ae8345bbf7372454cd515",
+          "redirect_count": 1,
+          "sha256": "414789802657bd965005374b6e4cf1be7365e6919cf7e8ca81bffa7f99a4b822"
+        },
+        "training-evidence/metadata.json": {
+          "bytes": 10003,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "e1f9acdff18352973f0208e767b6a67d6b432378",
+          "redirect_count": 1,
+          "sha256": "46ab5b3c2fb317b7aa4847c71c986407390ff7e9270c40c8185e42e266f75b9d"
+        },
+        "training-evidence/smoke-actual-500.yaml": {
+          "bytes": 1442,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "3ce3119e9ca3435f878aef3ab09394ae6cb09cd7",
+          "redirect_count": 1,
+          "sha256": "eb96111983ecec57958f0f46768a2f82efddad417ab05930a940569dd343f362"
+        }
+      },
+      "body_bytes": 29316555,
+      "body_count": 38,
+      "kind": "dataset",
+      "lfs_metadata_count": 3,
+      "local_bindings": {
+        "/tmp/ledgerpe-v2-hf-training-publication.stdout": "c4b53f3c408e4f57ce13a4b959d8a1954c1bf34a55ed9073599edfe40496ed65",
+        "/tmp/ledgerpe-v2-hf-training-upload-snapshot-r3/plan.json": "88ade828a29800272f18ce217b516c83cc40c3289eda980ad782d22e70ef9b28"
+      },
+      "metadata_file_count": 38,
+      "metadata_sha256": "2bef3ec61875b6a25f7b46ec9df91e197ce859ae6288c87b4790405b11826f25",
+      "metadata_verified": true,
+      "repo": "dylowisp/ledgerpe-halo-contrastive-incidents",
+      "revision": "91dc125644ec81e22679ccbc923f560cef6c0dfe",
+      "role": "training",
+      "status": "passed"
+    },
+    {
+      "all_repository_bodies_downloaded": true,
+      "bodies": {
+        ".gitattributes": {
+          "bytes": 1570,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+          "redirect_count": 1,
+          "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+        },
+        "NOTICE.txt": {
+          "bytes": 557,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "d72fb25d9dde3663df2b8b5ed9cbacf5e8d79588",
+          "redirect_count": 1,
+          "sha256": "3ba13d5bd03b1f3ff2cfa3bce76a9cf4b22f8e58c807a6dc5e3ce52fe1533e16"
+        },
+        "README.md": {
+          "bytes": 5412,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "982a5ab233ca94e429a563bd6fa70ed4ddbac7e1",
+          "redirect_count": 1,
+          "sha256": "92ad40e0ec9203beca73d433b3c8ed9f2b698ba3e34b54d1df78017bda9bc202"
+        },
+        "adapter_config.json": {
+          "bytes": 7742,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "823e1765f1ad016b2c22216ff5fa831b589a3d78",
+          "redirect_count": 1,
+          "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 23013024,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "6d9b327213f8846949e6e1dd71e1ee8d5253e17d",
+          "redirect_count": 1,
+          "sha256": "ac17dabd9b1c9eb368a36e41bb0a9e544abc17f02c66fd2751fbcdff3cf89329"
+        },
+        "chat_template.jinja": {
+          "bytes": 18808,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+          "redirect_count": 1,
+          "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+        },
+        "checkpoint-stage-receipt.json": {
+          "bytes": 1861,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "7c89d939331142a43d47eabf963ce1821218af93",
+          "redirect_count": 1,
+          "sha256": "b8993a4e63998c942e21cc5b8a8537d5a47064f09d93111bcfcef28558617613"
+        },
+        "licenses/APACHE-2.0.txt": {
+          "bytes": 11344,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+          "redirect_count": 1,
+          "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+        },
+        "licenses/Halo-LICENSE.txt": {
+          "bytes": 5338,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+          "redirect_count": 1,
+          "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+        },
+        "merge-evidence/arithmetic-audit.json": {
+          "bytes": 494211,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "4a7b1ae961288b3598c1667d1350c672428f64f7",
+          "redirect_count": 1,
+          "sha256": "82a1b88168c4c003169fcb7643bf70d26d84f6d32060d124615e1bce12570d9a"
+        },
+        "merge-evidence/arithmetic-source-preflight.json": {
+          "bytes": 973,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "f9aeb082ff9efe02f7883417f645deaf34a418a7",
+          "redirect_count": 1,
+          "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+        },
+        "merge-evidence/checkpoint-metadata.json": {
+          "bytes": 258665,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "15efd84cd180a800051e2ff7a9dd811b572639e0",
+          "redirect_count": 1,
+          "sha256": "4f75676d46148bebd0f84148ba3678afb28dbb8e736132d4fe1e852488bda33b"
+        },
+        "merge-evidence/download-review.json": {
+          "bytes": 2171,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "6739b0c93ad8c2c05c84cba29a6665ba9b400e6b",
+          "redirect_count": 1,
+          "sha256": "1b66d9cad4dfb27b4c5dab04fb5cbcca91c0dafab2486891c3109cc026472a7e"
+        },
+        "merge-evidence/merged/model.safetensors.index.json": {
+          "bytes": 103158,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "59bbc05b88db9d4538c8f3d098f92cc507e3575a",
+          "redirect_count": 1,
+          "sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+        },
+        "merge-evidence/pre-arithmetic-provenance.json": {
+          "bytes": 281797,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "238d5aa9e7644a5fd5eaa8e8e77dcfc1378ffdd1",
+          "redirect_count": 1,
+          "sha256": "979860b61da2cda695937695deda86fd3195aa1e7bcb695b919fcde970af92e3"
+        },
+        "merge-evidence/provenance.json": {
+          "bytes": 833105,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+          "redirect_count": 1,
+          "sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+        },
+        "optimizer.pt": {
+          "bytes": 46115851,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "3d4d72fe3fbe044266bb53e0ba19fd1e0ed480a8",
+          "redirect_count": 1,
+          "sha256": "2b83be69123ad2669d4adad9b2f53033460aec902a902d7549120801790e02aa"
+        },
+        "processor_config.json": {
+          "bytes": 1689,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+          "redirect_count": 1,
+          "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+        },
+        "rng_state.pth": {
+          "bytes": 14581,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "60ae1d29f4b9025f5bdff45f20717219064831cf",
+          "redirect_count": 1,
+          "sha256": "4ebf051c59ffd6538f81d81fb6469af3c11eb4aa4378a9c9359e0946e82a2c65"
+        },
+        "scheduler.pt": {
+          "bytes": 1465,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "fae41f26ca032db9fe7ac544a381eac6ff762615",
+          "redirect_count": 1,
+          "sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+        },
+        "tokenizer.json": {
+          "bytes": 32169626,
+          "final_host": "us.aws.cdn.hf.co",
+          "git_blob_sha1": "c7c5ee3d681ef0152087345da5165560cba9df1d",
+          "redirect_count": 1,
+          "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+        },
+        "tokenizer_config.json": {
+          "bytes": 3730,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "d695b4a42c710ceb095d2a0118290cb5c185afb1",
+          "redirect_count": 1,
+          "sha256": "b767583b60f70a8fb23fc7208ed6da4dd56a318501e08afb50925b6e8f9a99d2"
+        },
+        "trainer_state.json": {
+          "bytes": 258665,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "15efd84cd180a800051e2ff7a9dd811b572639e0",
+          "redirect_count": 1,
+          "sha256": "4f75676d46148bebd0f84148ba3678afb28dbb8e736132d4fe1e852488bda33b"
+        },
+        "training-evidence/alignment-manifest.json": {
+          "bytes": 222898,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+          "redirect_count": 1,
+          "sha256": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18"
+        },
+        "training-evidence/alignment-proof.json": {
+          "bytes": 4599,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "510e725924b39c2ba21ae8345bbf7372454cd515",
+          "redirect_count": 1,
+          "sha256": "414789802657bd965005374b6e4cf1be7365e6919cf7e8ca81bffa7f99a4b822"
+        },
+        "training-evidence/checkpoint-inventory.json": {
+          "bytes": 1630,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "25afd2c99293ad3e1fd308d98a5d3cb2d693fe51",
+          "redirect_count": 1,
+          "sha256": "c09c76700242763e5ae84e4708ac424fb00d248c7bcae56ca899343d394b5aa1"
+        },
+        "training-evidence/checkpoint-review-summary.json": {
+          "bytes": 1479,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "142c760586a0b4ee1795a6fb0fc5f82e7836a9f0",
+          "redirect_count": 1,
+          "sha256": "65bba2e9cf81588d6790e75c029eecb9c601e12b23c286e76a9ab374ad56db89"
+        },
+        "training-evidence/merged-export-provenance.json": {
+          "bytes": 833105,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+          "redirect_count": 1,
+          "sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+        },
+        "training-evidence/metadata.json": {
+          "bytes": 10003,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "e1f9acdff18352973f0208e767b6a67d6b432378",
+          "redirect_count": 1,
+          "sha256": "46ab5b3c2fb317b7aa4847c71c986407390ff7e9270c40c8185e42e266f75b9d"
+        },
+        "training-evidence/original-checkpoint-README.md": {
+          "bytes": 5223,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "f4d3f1dd74c261ed22f5f01dd4625a109d94863f",
+          "redirect_count": 1,
+          "sha256": "01fd0cd517107d546bc283ab61c2d4b8272d42fb998d1aa9772e89a0e23d8b70"
+        },
+        "training-evidence/smoke.yaml": {
+          "bytes": 1442,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "3ce3119e9ca3435f878aef3ab09394ae6cb09cd7",
+          "redirect_count": 1,
+          "sha256": "eb96111983ecec57958f0f46768a2f82efddad417ab05930a940569dd343f362"
+        }
+      },
+      "body_bytes": 104685722,
+      "body_count": 31,
+      "kind": "model",
+      "lfs_metadata_count": 5,
+      "local_bindings": {
+        "/tmp/ledgerpe-v2-hf-model-publication.stdout": "239db93276dc4cab82253514919e6055bf8be3f37fd293a4e9b29c5219c86726",
+        "/tmp/ledgerpe-v2-hf-model-upload-snapshot-r4/plan.json": "7357455f6fb446c12f596990a40dbd84c076ed1b4f9890fd427f551c6b072392"
+      },
+      "metadata_file_count": 31,
+      "metadata_sha256": "469cf802bcad70ad80a3f77a81bad7190c022013f7e7927ea47b443ee93ff454",
+      "metadata_verified": true,
+      "repo": "dylowisp/ledgerpe-gemma4-halo-contrastive-500",
+      "revision": "ad36541d8ed92bff9ecace2953bd0c0d8d5364ca",
+      "role": "rejected-model",
+      "status": "passed"
+    },
+    {
+      "all_repository_bodies_downloaded": false,
+      "bodies": {
+        "README.md": {
+          "bytes": 12699,
+          "final_host": "huggingface.co",
+          "git_blob_sha1": "249b0d0b67636f49d4ee3c918a7df000e9eec899",
+          "redirect_count": 1,
+          "sha256": "9fde016374bcf2bf9897f458f54952365fff4a41901b6bed7f26100e976acdbd"
+        }
+      },
+      "body_bytes": 12699,
+      "body_count": 1,
+      "kind": "model",
+      "lfs_metadata_count": 5,
+      "local_bindings": {
+        "parent_inventory_sha256": "6c21dbacc8a872b461edbf1574554af5a05f54d47e1946613742a300980fcf75",
+        "staged_readme_sha256": "9fde016374bcf2bf9897f458f54952365fff4a41901b6bed7f26100e976acdbd"
+      },
+      "metadata_file_count": 25,
+      "metadata_sha256": "2f8841e2ed1206224f8414efc3e4190407abb39cf85123ca0376de2591dfa6ba",
+      "metadata_verified": true,
+      "repo": "dylowisp/ledgerpe-gemma4-halo-mixed-500",
+      "revision": "b40e92db6b7c70d1d560ecf8c2f9e3a343132e67",
+      "role": "current-model-card",
+      "status": "passed"
+    }
+  ],
+  "authorization_headers_sent": false,
+  "checked_at_utc": "2026-12-07T08:48:16.042172+00:00",
+  "credentials_in_environment": false,
+  "max_file_bytes": 67108864,
+  "max_total_download_bytes": 201326592,
+  "metadata_file_records": 94,
+  "model_calls": 0,
+  "provider_mutations": 0,
+  "schema": 1,
+  "scope": "anonymous pinned public metadata and body verification; no model-quality calls",
+  "status": "passed",
+  "verified_body_bytes": 134014976,
+  "verified_body_count": 70
+}

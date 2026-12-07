@@ -1,0 +1,166 @@
+{
+  "at_utc": "2026-12-07T08:38:53.984148+00:00",
+  "files": {
+    ".gitattributes": {
+      "bytes": 1570,
+      "git_blob_sha1": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "lfs_sha256": null
+    },
+    "NOTICE.txt": {
+      "bytes": 557,
+      "git_blob_sha1": "d72fb25d9dde3663df2b8b5ed9cbacf5e8d79588",
+      "lfs_sha256": null
+    },
+    "README.md": {
+      "bytes": 5412,
+      "git_blob_sha1": "982a5ab233ca94e429a563bd6fa70ed4ddbac7e1",
+      "lfs_sha256": null
+    },
+    "adapter_config.json": {
+      "bytes": 7742,
+      "git_blob_sha1": "823e1765f1ad016b2c22216ff5fa831b589a3d78",
+      "lfs_sha256": null
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "git_blob_sha1": "ea38d01b6b22e779ed12a843bc8efe17eea52e62",
+      "lfs_sha256": "ac17dabd9b1c9eb368a36e41bb0a9e544abc17f02c66fd2751fbcdff3cf89329"
+    },
+    "chat_template.jinja": {
+      "bytes": 18808,
+      "git_blob_sha1": "89cacb7d1c522898820f5ff85f7289ff1f7b7447",
+      "lfs_sha256": null
+    },
+    "checkpoint-stage-receipt.json": {
+      "bytes": 1861,
+      "git_blob_sha1": "7c89d939331142a43d47eabf963ce1821218af93",
+      "lfs_sha256": null
+    },
+    "licenses/APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "lfs_sha256": null
+    },
+    "licenses/Halo-LICENSE.txt": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "lfs_sha256": null
+    },
+    "merge-evidence/arithmetic-audit.json": {
+      "bytes": 494211,
+      "git_blob_sha1": "4a7b1ae961288b3598c1667d1350c672428f64f7",
+      "lfs_sha256": null
+    },
+    "merge-evidence/arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "git_blob_sha1": "f9aeb082ff9efe02f7883417f645deaf34a418a7",
+      "lfs_sha256": null
+    },
+    "merge-evidence/checkpoint-metadata.json": {
+      "bytes": 258665,
+      "git_blob_sha1": "15efd84cd180a800051e2ff7a9dd811b572639e0",
+      "lfs_sha256": null
+    },
+    "merge-evidence/download-review.json": {
+      "bytes": 2171,
+      "git_blob_sha1": "6739b0c93ad8c2c05c84cba29a6665ba9b400e6b",
+      "lfs_sha256": null
+    },
+    "merge-evidence/merged/model.safetensors.index.json": {
+      "bytes": 103158,
+      "git_blob_sha1": "59bbc05b88db9d4538c8f3d098f92cc507e3575a",
+      "lfs_sha256": null
+    },
+    "merge-evidence/pre-arithmetic-provenance.json": {
+      "bytes": 281797,
+      "git_blob_sha1": "238d5aa9e7644a5fd5eaa8e8e77dcfc1378ffdd1",
+      "lfs_sha256": null
+    },
+    "merge-evidence/provenance.json": {
+      "bytes": 833105,
+      "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+      "lfs_sha256": null
+    },
+    "optimizer.pt": {
+      "bytes": 46115851,
+      "git_blob_sha1": "39727fc1d3218909d922456120de44a418d15e83",
+      "lfs_sha256": "2b83be69123ad2669d4adad9b2f53033460aec902a902d7549120801790e02aa"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "git_blob_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+      "lfs_sha256": null
+    },
+    "rng_state.pth": {
+      "bytes": 14581,
+      "git_blob_sha1": "decfc3c7258465834b9ac39faae2641111a1a005",
+      "lfs_sha256": "4ebf051c59ffd6538f81d81fb6469af3c11eb4aa4378a9c9359e0946e82a2c65"
+    },
+    "scheduler.pt": {
+      "bytes": 1465,
+      "git_blob_sha1": "008b8474c022b82add496fb64cf208a2fdad7faa",
+      "lfs_sha256": "89cad16d128662378972a04231352280540003e0ba60cc3a56cb088a5f338b3d"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "git_blob_sha1": "1ff9f3e3439a939b971f9919e821bf87e835a503",
+      "lfs_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3730,
+      "git_blob_sha1": "d695b4a42c710ceb095d2a0118290cb5c185afb1",
+      "lfs_sha256": null
+    },
+    "trainer_state.json": {
+      "bytes": 258665,
+      "git_blob_sha1": "15efd84cd180a800051e2ff7a9dd811b572639e0",
+      "lfs_sha256": null
+    },
+    "training-evidence/alignment-manifest.json": {
+      "bytes": 222898,
+      "git_blob_sha1": "063849725e61a462965f564d5bd2a136db20bdba",
+      "lfs_sha256": null
+    },
+    "training-evidence/alignment-proof.json": {
+      "bytes": 4599,
+      "git_blob_sha1": "510e725924b39c2ba21ae8345bbf7372454cd515",
+      "lfs_sha256": null
+    },
+    "training-evidence/checkpoint-inventory.json": {
+      "bytes": 1630,
+      "git_blob_sha1": "25afd2c99293ad3e1fd308d98a5d3cb2d693fe51",
+      "lfs_sha256": null
+    },
+    "training-evidence/checkpoint-review-summary.json": {
+      "bytes": 1479,
+      "git_blob_sha1": "142c760586a0b4ee1795a6fb0fc5f82e7836a9f0",
+      "lfs_sha256": null
+    },
+    "training-evidence/merged-export-provenance.json": {
+      "bytes": 833105,
+      "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+      "lfs_sha256": null
+    },
+    "training-evidence/metadata.json": {
+      "bytes": 10003,
+      "git_blob_sha1": "e1f9acdff18352973f0208e767b6a67d6b432378",
+      "lfs_sha256": null
+    },
+    "training-evidence/original-checkpoint-README.md": {
+      "bytes": 5223,
+      "git_blob_sha1": "f4d3f1dd74c261ed22f5f01dd4625a109d94863f",
+      "lfs_sha256": null
+    },
+    "training-evidence/smoke.yaml": {
+      "bytes": 1442,
+      "git_blob_sha1": "3ce3119e9ca3435f878aef3ab09394ae6cb09cd7",
+      "lfs_sha256": null
+    }
+  },
+  "head": "ad36541d8ed92bff9ecace2953bd0c0d8d5364ca",
+  "phase": "preflight",
+  "private": true,
+  "schema": 1,
+  "sequence": 2,
+  "status": "verified"
+}

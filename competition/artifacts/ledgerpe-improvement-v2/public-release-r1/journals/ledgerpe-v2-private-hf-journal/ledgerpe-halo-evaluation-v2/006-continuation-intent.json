@@ -1,0 +1,25 @@
+{
+  "at_utc": "2026-12-07T08:47:54.430545+00:00",
+  "changed_payload_files": [
+    "README.md"
+  ],
+  "continuation_source_sha256": "d36168d609f8c4dbd2e1d8c50e1ebdd69f9f0cee2dd79d971c3b947209efaafc",
+  "create_api_will_not_be_called": true,
+  "expected_initial_files": {
+    ".gitattributes": {
+      "bytes": 2504,
+      "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "lfs_sha256": null
+    }
+  },
+  "expected_private_initial_head": "7cc07d1c8707aa4c7c593e1a61f514cfb2257a7b",
+  "new_payload_plan_sha256": "b9bda213d1f2cb9381d0ca161483132c97195ba051eb1aa9bbad3d4c9847da9e",
+  "original_create_timeout_retained": true,
+  "original_events_sha256": "9267a2fc58cc17f52dd10a5277f4502bded4ee7c1f83beeb7c8bbb55c96ca3da",
+  "original_plan_sha256": "e5ca9397fe1d0354b482a0753d0a182835491b6bb0d5e6997bff92447ca7ee0b",
+  "phase": "continuation",
+  "reconciliation_proof_sha256": "a0fbd5e140b7d8cc14bc3a0a2d707fbaaf8ba20844428d31f0b1831d2b4e1a56",
+  "schema": 1,
+  "sequence": 6,
+  "status": "intent"
+}
