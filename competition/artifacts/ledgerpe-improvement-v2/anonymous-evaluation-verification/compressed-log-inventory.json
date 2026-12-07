@@ -1,0 +1,26 @@
+{
+  "base-check.log.gz": {
+    "original_bytes": 8124,
+    "original_sha256": "1ac972660c7398578d107d9130c11dd7ce3fa48a6bbaa67ef55dbe39134cfb8d"
+  },
+  "base-checkout.log.gz": {
+    "original_bytes": 93,
+    "original_sha256": "a31b118b5265c21115f139db927e12645ec3cb0dda00d1d4918780c8b9e3cd89"
+  },
+  "base-clone.log.gz": {
+    "original_bytes": 69,
+    "original_sha256": "6a8fbd1bd5a94dab46606ddb040d9bcb280f0c815ecdd44def04b4b75d989255"
+  },
+  "submission-check.log.gz": {
+    "original_bytes": 8124,
+    "original_sha256": "1ac972660c7398578d107d9130c11dd7ce3fa48a6bbaa67ef55dbe39134cfb8d"
+  },
+  "submission-checkout.log.gz": {
+    "original_bytes": 86,
+    "original_sha256": "1abdbf877b408194517855ce9d373f5ba3788c8e665b11eb7383e09f36a29343"
+  },
+  "submission-clone.log.gz": {
+    "original_bytes": 75,
+    "original_sha256": "adb31107d9e41769978a808883b7c833143059e4bf736fd0302557b15b2fff92"
+  }
+}

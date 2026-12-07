@@ -1,0 +1,653 @@
+{
+  "allowed_initial_server_files": [
+    ".gitattributes"
+  ],
+  "artifact_role": "experimental_not_selected",
+  "commit_transport": "one_parent_bound_SDK_commit_attempt_LFS_transfers_may_retry",
+  "create_transport": "one_bounded_POST_visibility_private_no_redirect_no_retry",
+  "evidence_files": {
+    "evidence/study-review.json": {
+      "bytes": 12901,
+      "git_blob_sha1": "4fc0f45afe04291e2dbfa659a3c08356c491b9b0",
+      "sha256": "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f"
+    }
+  },
+  "existing_repo_policy": "create_new_only_exist_ok_false_no_retry",
+  "files": {
+    "APACHE-2.0.txt": {
+      "bytes": 11344,
+      "git_blob_sha1": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "sha256": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa"
+    },
+    "LICENSE": {
+      "bytes": 5338,
+      "git_blob_sha1": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "sha256": "58c2a2c8093df1729183bfa7d02dca473984b95a21c7bd10dd7524bb3d36eb51"
+    },
+    "MMLU-LICENSE.txt": {
+      "bytes": 1070,
+      "git_blob_sha1": "fe20e951e94daaae0c02c070bad000ed85d1ad19",
+      "sha256": "5d841b9eee8bf0d721359b79fbae956a8b426d3139bfefee32149c7d4f2a1a9c"
+    },
+    "NOTICE.md": {
+      "bytes": 983,
+      "git_blob_sha1": "a8c694d2c8c3cd1287b979af1f4016d3af41a761",
+      "sha256": "dba9b22e52675507762d466aee1a1f105375fb7bcb32867fc35610950ba4d182"
+    },
+    "README.md": {
+      "bytes": 7303,
+      "git_blob_sha1": "581117872c2090b953f68aaa4ca1b61c05f7cd5d",
+      "sha256": "2f2abe3484ad2e46346a1602cc103496639e4fd755f5578c6e5bd7763a01d5a2"
+    },
+    "confirmation-independent-review.json": {
+      "bytes": 12901,
+      "git_blob_sha1": "4fc0f45afe04291e2dbfa659a3c08356c491b9b0",
+      "sha256": "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f"
+    },
+    "confirmation-plan.json": {
+      "bytes": 17559,
+      "git_blob_sha1": "0c07a88bed542c24715c3211c7942c98af9fb2a1",
+      "sha256": "8d5f9eef5ee38a422202fa8eff28912793c7bf79a48944f4f7fb8ba1cf669c43"
+    },
+    "confirmation-post-review-checks.json": {
+      "bytes": 1135,
+      "git_blob_sha1": "5cdec7a9c242857e56b70383a8f6366d7529d575",
+      "sha256": "5fb7947f6e9605cdf858de5997e383f66f3bec533ed54b645edd14496d8d370f"
+    },
+    "confirmation-reports/base/base-model-inventory.json": {
+      "bytes": 1312,
+      "git_blob_sha1": "c503517939f60cdf7a8eda781b1972ce81765af1",
+      "sha256": "8a7197fad770899c06de82534cd5f585e7043feb29216d8e1310d1a6ce2a9099"
+    },
+    "confirmation-reports/base/canary-seed84001.json": {
+      "bytes": 31811,
+      "git_blob_sha1": "fb07302a0d7905075c2de98b273f8f1b25726d65",
+      "sha256": "dc067f742b2e736e67cb8440c0caf93f2c58cd1fd9814f99bc6891df748bce7f"
+    },
+    "confirmation-reports/base/canary-seed84002.json": {
+      "bytes": 31814,
+      "git_blob_sha1": "00ddd07bbaf244f3f0491e84d73e9c7c32c14556",
+      "sha256": "bd9f4686bee099a60ebae9877d53b35f610674afdbb881c048a0c10413e22e7e"
+    },
+    "confirmation-reports/base/canary-seed84003.json": {
+      "bytes": 31817,
+      "git_blob_sha1": "7c19ce17b3086c956f844d017ec04b9c073ecc59",
+      "sha256": "1b61ccf7723717bfbd648c3105228a66f685cf80b718f5176531184965445210"
+    },
+    "confirmation-reports/base/seed84001.json": {
+      "bytes": 1836428,
+      "git_blob_sha1": "4efe5d39fe5e90b2d292eac223afba1d19345443",
+      "sha256": "1450f7aa1990a1145058f27eb987ca203a2a9ce4b73ed14505c6afe17f393f23"
+    },
+    "confirmation-reports/base/seed84002.json": {
+      "bytes": 1837285,
+      "git_blob_sha1": "3d7f142977a9cd3cb84e1109071272ec6aefcfd9",
+      "sha256": "38f2725a5ba4720fc346a7cd323276cf897b14021cbc84d39a06f761237494c5"
+    },
+    "confirmation-reports/base/seed84003.json": {
+      "bytes": 1837290,
+      "git_blob_sha1": "6cfd90a1d3c6aeb6a808b776dde39a5d2e08343e",
+      "sha256": "6df0361e1314ce145896ac098338092a37844e4f56b5af06aae587435b4ff82d"
+    },
+    "confirmation-reports/base/server-base.log": {
+      "bytes": 97925,
+      "git_blob_sha1": "57f7af090e815d62ef4f9d05ac314f4fc17ab972",
+      "sha256": "20b8dd603aea47ac16a529b63fc04fcd2b43edd34fcbc70d4dd435fb6fb15925"
+    },
+    "confirmation-reports/base/serving-identity-base.json": {
+      "bytes": 38823,
+      "git_blob_sha1": "0615fe2de10bc4c0df7a393169f9e068c62c0acb",
+      "sha256": "9a990f8766aaa20997fd34bc4ce6c3d3adbc23066e4bc19fa506dca2c2357f68"
+    },
+    "confirmation-reports/current/canary-seed84001.json": {
+      "bytes": 31149,
+      "git_blob_sha1": "a31bec976f8a54083d5ead778fbe7ce0ca5ab57f",
+      "sha256": "f5f55c373cba216f1317fec2ae382567fb0312eac4167f2db4b4679f2f0ffc73"
+    },
+    "confirmation-reports/current/canary-seed84002.json": {
+      "bytes": 31154,
+      "git_blob_sha1": "e697eed1e687d55d0cb1b592d2691b4dd7a52ed4",
+      "sha256": "1717fb880c5cc0c9e2fa18dc7f3bf6df8c62f09a1a34ff3d00f4e7c2b2bd0cc3"
+    },
+    "confirmation-reports/current/canary-seed84003.json": {
+      "bytes": 31152,
+      "git_blob_sha1": "5182fed60da55ed4203457e471ff68a50dd336c5",
+      "sha256": "691090daff38f53f324f94e4978bb4d38596c828ce11619d38b9beee237f7154"
+    },
+    "confirmation-reports/current/model-copy.json": {
+      "bytes": 812010,
+      "git_blob_sha1": "d4d7cdb62747459d243d98028fe789e6ccde0e8a",
+      "sha256": "a87dcd586c96a5c4e153a807734d7ca2372a1b69783ec4bb26f925ab784025b8"
+    },
+    "confirmation-reports/current/seed84001.json": {
+      "bytes": 1614062,
+      "git_blob_sha1": "1f286deed471d83ef737164aaaa0e51b1b4b2d02",
+      "sha256": "910f53dc83e3ae18e016cf52f3ba0028fcdb0e4f8aeaddc2af21e1ac35bb881b"
+    },
+    "confirmation-reports/current/seed84002.json": {
+      "bytes": 1616376,
+      "git_blob_sha1": "07ae59fe9935fff44dafe715247a2bfdbc3c45f3",
+      "sha256": "b36e3812e0bcf6871bef67befe57e27c488bf03a0a576c8cbe162789a82cf095"
+    },
+    "confirmation-reports/current/seed84003.json": {
+      "bytes": 1616377,
+      "git_blob_sha1": "89247524883ef21ba8e0537f490769d45cc5c200",
+      "sha256": "e88d1fea190885eb9d6c08a9d54607dcacd6b6119a350beacfc7da068876b5bb"
+    },
+    "confirmation-reports/current/server-base.log": {
+      "bytes": 89254,
+      "git_blob_sha1": "49652e66840b8aed0ac7ca6cb0dfc3579aefd1c1",
+      "sha256": "cbb9069177dbd4f4f9ce70dc72bd242ab049c2d2b60aff15bfcf22a79f3e15a7"
+    },
+    "confirmation-reports/current/serving-identity-base.json": {
+      "bytes": 38837,
+      "git_blob_sha1": "d50bf665f16b7816a0bc2f5beeabeefaa17752ea",
+      "sha256": "fd2be41feb168e7cb5972185461ad53d554d9ad99ebd5a45f468b53f9598dc74"
+    },
+    "confirmation-reports/modal-provenance.json": {
+      "bytes": 20651,
+      "git_blob_sha1": "4bb9483aea0697578d9df3a59d6b66a4f4e6519a",
+      "sha256": "d91aaf8ce1a695c9b6ba3abf2255f6b1a30f513a45126f529c6f41affd930ec2"
+    },
+    "confirmation-reports/summary.json": {
+      "bytes": 3733,
+      "git_blob_sha1": "6a05ff42c062059e25e5f6cb0242700299596ac7",
+      "sha256": "ff85f6e1ff3e838bdf72c857c508608d9747d8240aba1aa1f2d6852df566101c"
+    },
+    "development-independent-review.json": {
+      "bytes": 5520,
+      "git_blob_sha1": "87fb843aede39e9cabc329e6fabc583f6240da2e",
+      "sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c"
+    },
+    "development-plan.json": {
+      "bytes": 14105,
+      "git_blob_sha1": "1252e19daa45ee031837d553de551cc4bd2dbb46",
+      "sha256": "b35dc44e2827f37efec1c97ac0ba1641d42afa5401b95b1098131b0d3cdd9297"
+    },
+    "development-reports/base/base-model-inventory.json": {
+      "bytes": 1311,
+      "git_blob_sha1": "4179bc5cc7cb5641ea7d45b6febea5e1e570c2b8",
+      "sha256": "a405537095e1581b79377864f49d49d18cd8cf5c6b03dee08c1e937706328d34"
+    },
+    "development-reports/base/seed83001.json": {
+      "bytes": 693939,
+      "git_blob_sha1": "e299544a04e0ea287eb1da0d311596fda2d9499d",
+      "sha256": "e94ccdadfd8d3a2945453061d8de86d069c3872779a92c314c7f85f0f6573a09"
+    },
+    "development-reports/base/server-base.log": {
+      "bytes": 38795,
+      "git_blob_sha1": "a9ce84f741f67a3508009fe4848c8f552a702acd",
+      "sha256": "9d335892f3ae76c4c134000e6925e5b6d9c68f2e8de7f5daa954359c1e224e97"
+    },
+    "development-reports/base/serving-identity-base.json": {
+      "bytes": 38806,
+      "git_blob_sha1": "27c9d7cc1e75d61d2d24726594f07ec5d3f5913a",
+      "sha256": "e969fc3d9c981abad317ad5e6df33a8a643de01ba901e15ebac982d0c513c98c"
+    },
+    "development-reports/candidate/model-copy.json": {
+      "bytes": 873661,
+      "git_blob_sha1": "c7c7f2d4dcfdafd04c573513de6ef6c804d9a342",
+      "sha256": "1562e934baee2d91a6cddb7833b62666bc1869b820ae2f21b38cbf259e5a54bc"
+    },
+    "development-reports/candidate/seed83001.json": {
+      "bytes": 658891,
+      "git_blob_sha1": "2160732ae828c77757b9a4b3229d6a1c86a2ba98",
+      "sha256": "5ad92d96e69ce17d8a02677d9c0ba629e260e8e3e726187608a37f8d5246091d"
+    },
+    "development-reports/candidate/server-base.log": {
+      "bytes": 37063,
+      "git_blob_sha1": "503a5251934f147ad312b3f76336edd27b1a0802",
+      "sha256": "76689836308b106a291679154fa7a0a7c33068d2a067550b431062509292142e"
+    },
+    "development-reports/candidate/serving-identity-base.json": {
+      "bytes": 38824,
+      "git_blob_sha1": "b19fd56c562631ea1ad9f2718798b0df816912c5",
+      "sha256": "0e821bcbc8e226c518e15779e38e8e14b7d3316443601e37e45c19b2afe3996c"
+    },
+    "development-reports/current/model-copy.json": {
+      "bytes": 812009,
+      "git_blob_sha1": "1714484919193cfdc35e21b412ec9f0b6fbf3a7b",
+      "sha256": "4275504f2c97e0111b91675bb49bda261cb35a4d1ab6a6215ef0a477769c49cd"
+    },
+    "development-reports/current/seed83001.json": {
+      "bytes": 657041,
+      "git_blob_sha1": "2eeabb333f6779b2955bec2c7b4a5d628fff8399",
+      "sha256": "45f289183d26d9bf0423412dbdbae49ff8096d0a44368ccdc6ccaad8a9411cb4"
+    },
+    "development-reports/current/server-base.log": {
+      "bytes": 37762,
+      "git_blob_sha1": "eea3565337c2d8d3d1e3e0a9f49cd149c705d9e2",
+      "sha256": "54eb0c3d9fe0a512b4b8cbb748fa3448de9a9f1850aa005b574f2cecf2b270ad"
+    },
+    "development-reports/current/serving-identity-base.json": {
+      "bytes": 38816,
+      "git_blob_sha1": "abd58514a8308d7a115c6274e27139f1d51ec4b6",
+      "sha256": "000e8dec01986496f290393563147e278afe52d2cd0e1e0593ac707863cfed9e"
+    },
+    "development-reports/modal-provenance.json": {
+      "bytes": 16320,
+      "git_blob_sha1": "007b8065c2dc0da7f145436c01b4aa89ac4557fb",
+      "sha256": "9e781057e4aefd6301a0c58dacabc6c43da5db061a55b5b59002d8861e8c8db0"
+    },
+    "development-reports/summary.json": {
+      "bytes": 1978,
+      "git_blob_sha1": "a2cc403bca7740af99a37bfd3908ca557b6c5a42",
+      "sha256": "4ff05d2ac8cec1d3acc929297d3b3e85fe9ab508d1e1d4194d7a9a1dd6670e3d"
+    },
+    "development-selection.json": {
+      "bytes": 2049,
+      "git_blob_sha1": "58b53ee7c68f07acfa38ba78f912281d45439cc1",
+      "sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034"
+    },
+    "evaluation-bindings.json": {
+      "bytes": 2262,
+      "git_blob_sha1": "245f31c5c99834edd077933ebcf54b8277de9653",
+      "sha256": "19f1ebfb815d5c28be2c01c09bb2d057fe91c522a0ac1aee9479c4992167b7a3"
+    },
+    "independent-review-source/README.md": {
+      "bytes": 3174,
+      "git_blob_sha1": "f93522a7d9ce702268e50aea04f0c782034acdca",
+      "sha256": "65532af643e9ab82956741ec966fa6828260229f6cb3b3062f8f1ff33d1d1630"
+    },
+    "independent-review-source/TEST-REVIEW.md": {
+      "bytes": 3480,
+      "git_blob_sha1": "1145b5f7e571c1ab46637a22a71f4fdcfc86ca42",
+      "sha256": "2a800031712fe98d8a83531664c25bd52dc272fac13a543b97e008793411ddf8"
+    },
+    "independent-review-source/paired_uncertainty.py": {
+      "bytes": 8072,
+      "git_blob_sha1": "9fe03b36b285fee581682e809ebd880838251df7",
+      "sha256": "1fbae5775825f2383dcca7d69301023323648178814e6c43703597303dbe80fd"
+    },
+    "independent-review-source/preparation-r2.json": {
+      "bytes": 1918,
+      "git_blob_sha1": "726d59207e587d9aabe8bd71a8ced75e6fa99bce",
+      "sha256": "1b93e5d4cbf5d625d2059ceee738e4e816b51a9945e2ff8c8f27e7bd72ac7856"
+    },
+    "independent-review-source/review.py": {
+      "bytes": 15456,
+      "git_blob_sha1": "81c8a626d37521b5e8381afa6c0ee2deded451f1",
+      "sha256": "4d06276fed949b98551a780b60831545780668179ff9ce78ea90531e66e749e1"
+    },
+    "independent-review-source/review_core.py": {
+      "bytes": 8203,
+      "git_blob_sha1": "57a402450ce2484a043cf012ea97de47413696d6",
+      "sha256": "e292098e156331d784cd0030574e8fd451fb28c8dedc0725d4ae245fe6a0dd30"
+    },
+    "independent-review-source/review_test.py": {
+      "bytes": 20142,
+      "git_blob_sha1": "a685cc4ea71caa5f78270416e579b8409536be39",
+      "sha256": "5d77c08673bea23af5f01061278f1840c8121c12ccba3cb84cfb5c5287ca8f98"
+    },
+    "independent-review-source/test-preparation-r1.json": {
+      "bytes": 1552,
+      "git_blob_sha1": "6c794404145dd7329c6162d52b1dc28fa8ac54bb",
+      "sha256": "2ef8bb48a45b204fbad3f4172d0b1d8e54baece47b5fefa48fa56da4a0962327"
+    },
+    "independent-review-source/test_confirmation.py": {
+      "bytes": 4107,
+      "git_blob_sha1": "1b4488eccbc0c150364f3a2039fa4922fea4c08c",
+      "sha256": "14ed0f2f12bade8e5779aceb782a5d1497f1de77a650fee662c02dd4f0b00af6"
+    },
+    "independent-review-source/test_review.py": {
+      "bytes": 9595,
+      "git_blob_sha1": "b0805fa70c334026cf6fdf559a184a03dc159518",
+      "sha256": "38eaed07bc42bd66c43461ed174053a06486c47087583efce93a9aebebea1ed2"
+    },
+    "ledgerpe-contrastive-500-v2-export-provenance.json": {
+      "bytes": 833105,
+      "git_blob_sha1": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+      "sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+    },
+    "ledgerpe-v2-current-export-provenance.json": {
+      "bytes": 773399,
+      "git_blob_sha1": "389c5492471b06645e1895ec9befdf6f470d0d4d",
+      "sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "git_blob_sha1": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/baseline.py": {
+      "bytes": 11739,
+      "git_blob_sha1": "2b79e628a7803852b89a9fd0981235b4008f86e9",
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/compositional.py": {
+      "bytes": 14470,
+      "git_blob_sha1": "9842b8b2ff2085e4e0e0b9ee21b5302882c4c887",
+      "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/compositional_freeze.py": {
+      "bytes": 14537,
+      "git_blob_sha1": "155b94c44204b5951095166f46aa6f3d10ceb078",
+      "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/datasets.py": {
+      "bytes": 4899,
+      "git_blob_sha1": "26b42f4470ab02929ed4190b7ebfca107bb75371",
+      "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "git_blob_sha1": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/evaluation.py": {
+      "bytes": 12886,
+      "git_blob_sha1": "9557dc3136ee9c72dc5ed3435644da225b4faf0d",
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/hosted.py": {
+      "bytes": 4579,
+      "git_blob_sha1": "fe5bc83e78c5f2867a295388797373bd67880732",
+      "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/investigation.py": {
+      "bytes": 3208,
+      "git_blob_sha1": "00ffc223163d80b57d0c1b08b0973dcd862eb591",
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/merge_report.py": {
+      "bytes": 7532,
+      "git_blob_sha1": "0e9938667a309543a487c9640d2165074ce4d963",
+      "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/model_reference.py": {
+      "bytes": 170,
+      "git_blob_sha1": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/policy.py": {
+      "bytes": 9051,
+      "git_blob_sha1": "33117c3344a4b2ca946964781574344738956daf",
+      "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "git_blob_sha1": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/scenarios.py": {
+      "bytes": 12183,
+      "git_blob_sha1": "703428b00f9899e225fde19baa8185c5b794a547",
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/serve_evaluate.py": {
+      "bytes": 65123,
+      "git_blob_sha1": "8e88359c3183a3a8416f01ae4f7f9ccd70af361e",
+      "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/training_diagnostic.py": {
+      "bytes": 6471,
+      "git_blob_sha1": "1551a7a491ca0e46b4a732273bf8e952f331bfbe",
+      "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "git_blob_sha1": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/training_review_v2.py": {
+      "bytes": 28417,
+      "git_blob_sha1": "a99dba0e22ea3bb4d37e0fd72f5ed0c0b8741d7e",
+      "sha256": "a7fd8f75b03560a3ff120b961ca9b00134eeede454f7fc83b6c29b0d7259e92b"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/__init__.py": {
+      "bytes": 88,
+      "git_blob_sha1": "84dc486d21d643e9b4e1c0cc772c2efd84cfd844",
+      "sha256": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/data.py": {
+      "bytes": 10227,
+      "git_blob_sha1": "71b11288cfcfe88ff6fe0e4673e61a140b47b2bb",
+      "sha256": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/runtime.py": {
+      "bytes": 14173,
+      "git_blob_sha1": "5988760b0f3a5c81674431a8230ec3b16640c4c8",
+      "sha256": "c28a06cc71a3caba6a99b9e77577b498d78e3015a826ac451c717d2f33c6c548"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/scoring.py": {
+      "bytes": 3510,
+      "git_blob_sha1": "4f25bf0f1db9812efa304620752dae3fd5e1c1b0",
+      "sha256": "091f027874e43f58a65e505e4e63377637dafc53bf6bb25e120362ce4509d7fd"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/dev_cases.jsonl": {
+      "bytes": 25294,
+      "git_blob_sha1": "ff2e25d95af8c406b28ab140339a5ff6c005eb73",
+      "sha256": "7c5965ce2740181f6ef86b223331fc18241a3bdb76c933be8d220d73ce65dcc7"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/dev_fixtures.jsonl": {
+      "bytes": 78706,
+      "git_blob_sha1": "01420d64e038a29cd2486787455e2d3e0d90578a",
+      "sha256": "e2e28837f67353eb94e9e85824ced0a7492c6cdabba47e9afcb22cc090bf701c"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/dev_pairs.json": {
+      "bytes": 3311,
+      "git_blob_sha1": "9184e6060491f78f7adf510d3244a002369b7472",
+      "sha256": "92a11b751ccf6b9d306e96e46d007cc3eccdf421733d5d6922b03ff0acec19f7"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/evaluation_manifest.json": {
+      "bytes": 21442,
+      "git_blob_sha1": "778e40f06dedbf6ab0fa424cb8f7f626775ad031",
+      "sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667"
+    },
+    "ledgerpe-v2-dev-inputs-final-r1/execution_protocol.json": {
+      "bytes": 7392,
+      "git_blob_sha1": "581e3bf9dd6ad083d01d2f7636a812dc6a4cb2cd",
+      "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+    },
+    "ledgerpe-v2-evaluation-harness.zip": {
+      "bytes": 130210,
+      "git_blob_sha1": "0fad95728f55c0d3ac893281af24803e015ef8d4",
+      "sha256": "ac0faa2344c6932c993b8fd1cdf8dbe035f424537983b0b67861727863c3eafa"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "git_blob_sha1": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/baseline.py": {
+      "bytes": 11739,
+      "git_blob_sha1": "2b79e628a7803852b89a9fd0981235b4008f86e9",
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/compositional.py": {
+      "bytes": 14470,
+      "git_blob_sha1": "9842b8b2ff2085e4e0e0b9ee21b5302882c4c887",
+      "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/compositional_freeze.py": {
+      "bytes": 14537,
+      "git_blob_sha1": "155b94c44204b5951095166f46aa6f3d10ceb078",
+      "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/datasets.py": {
+      "bytes": 4899,
+      "git_blob_sha1": "26b42f4470ab02929ed4190b7ebfca107bb75371",
+      "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "git_blob_sha1": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/evaluation.py": {
+      "bytes": 12886,
+      "git_blob_sha1": "9557dc3136ee9c72dc5ed3435644da225b4faf0d",
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/hosted.py": {
+      "bytes": 4579,
+      "git_blob_sha1": "fe5bc83e78c5f2867a295388797373bd67880732",
+      "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/investigation.py": {
+      "bytes": 3208,
+      "git_blob_sha1": "00ffc223163d80b57d0c1b08b0973dcd862eb591",
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/merge_report.py": {
+      "bytes": 7532,
+      "git_blob_sha1": "0e9938667a309543a487c9640d2165074ce4d963",
+      "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/model_reference.py": {
+      "bytes": 170,
+      "git_blob_sha1": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/policy.py": {
+      "bytes": 9051,
+      "git_blob_sha1": "33117c3344a4b2ca946964781574344738956daf",
+      "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "git_blob_sha1": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/scenarios.py": {
+      "bytes": 12183,
+      "git_blob_sha1": "703428b00f9899e225fde19baa8185c5b794a547",
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/serve_evaluate.py": {
+      "bytes": 65123,
+      "git_blob_sha1": "8e88359c3183a3a8416f01ae4f7f9ccd70af361e",
+      "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/training_diagnostic.py": {
+      "bytes": 6471,
+      "git_blob_sha1": "1551a7a491ca0e46b4a732273bf8e952f331bfbe",
+      "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "git_blob_sha1": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/training_review_v2.py": {
+      "bytes": 28417,
+      "git_blob_sha1": "a99dba0e22ea3bb4d37e0fd72f5ed0c0b8741d7e",
+      "sha256": "a7fd8f75b03560a3ff120b961ca9b00134eeede454f7fc83b6c29b0d7259e92b"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/__init__.py": {
+      "bytes": 88,
+      "git_blob_sha1": "84dc486d21d643e9b4e1c0cc772c2efd84cfd844",
+      "sha256": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/data.py": {
+      "bytes": 10227,
+      "git_blob_sha1": "71b11288cfcfe88ff6fe0e4673e61a140b47b2bb",
+      "sha256": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/runtime.py": {
+      "bytes": 14173,
+      "git_blob_sha1": "5988760b0f3a5c81674431a8230ec3b16640c4c8",
+      "sha256": "c28a06cc71a3caba6a99b9e77577b498d78e3015a826ac451c717d2f33c6c548"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/scoring.py": {
+      "bytes": 3510,
+      "git_blob_sha1": "4f25bf0f1db9812efa304620752dae3fd5e1c1b0",
+      "sha256": "091f027874e43f58a65e505e4e63377637dafc53bf6bb25e120362ce4509d7fd"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/evaluation_manifest.json": {
+      "bytes": 21442,
+      "git_blob_sha1": "778e40f06dedbf6ab0fa424cb8f7f626775ad031",
+      "sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/execution_protocol.json": {
+      "bytes": 7392,
+      "git_blob_sha1": "581e3bf9dd6ad083d01d2f7636a812dc6a4cb2cd",
+      "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/regression/manifest.json": {
+      "bytes": 1116,
+      "git_blob_sha1": "77eeb3a8b945c344ee24369d742d99f4b085c3a4",
+      "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/regression/questions.jsonl": {
+      "bytes": 7875,
+      "git_blob_sha1": "d446b7ed08f134ed19b4176b7d2b61644e10512d",
+      "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/test_cases.jsonl": {
+      "bytes": 50030,
+      "git_blob_sha1": "2a48598f35e8dce3bc0577921e6c015d3588964d",
+      "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/test_fixtures.jsonl": {
+      "bytes": 299298,
+      "git_blob_sha1": "b688084069973f51478f0d7902585e47667fd193",
+      "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+    },
+    "ledgerpe-v2-test-inputs-final-r1/test_pairs.json": {
+      "bytes": 6587,
+      "git_blob_sha1": "59dfa44d520e2dc3b1fb4a053c5717a77b092b8d",
+      "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+    },
+    "original-selection/selection-rule.json": {
+      "bytes": 3058,
+      "git_blob_sha1": "3ca21f787f777268b17063fc3f56b24b21a80914",
+      "sha256": "cdbe4c5e46b2b6cfe582fac51e54adf5bb1577bca05e5006b40f54cfb30f6d6a"
+    },
+    "original-selection/selection.json": {
+      "bytes": 6772,
+      "git_blob_sha1": "9391cae31d5911a5f76567d916da50a8065405de",
+      "sha256": "2f9f0e28082f0a6ae6ce216c72f4ba36876ba78115a366b7d56c7b23d992d303"
+    },
+    "reproduce.py": {
+      "bytes": 16738,
+      "git_blob_sha1": "5249dca12d49ab6b6119fd16889a81d89b76dbc9",
+      "sha256": "47606767f122963e4fa9eba13d22cdad2ace6f6e944d318806774df3ff922d1e"
+    },
+    "retired-original-evaluation-manifest.json": {
+      "bytes": 20140,
+      "git_blob_sha1": "7b3b66587582277442285932a5bf7d0f9973a0e7",
+      "sha256": "1c3e68616ca88d5d541e8c17b367825a4cdb764d1b695599001fa938f9467860"
+    },
+    "retired-original-study-protocol.json": {
+      "bytes": 5984,
+      "git_blob_sha1": "5f31e2a2f3095b708f46fa10e015903f540470ae",
+      "sha256": "61fb468baa5a9002870172638eb94fbea511407a5c6073936a02235362b5aae0"
+    },
+    "uncertainty-plan.json": {
+      "bytes": 926,
+      "git_blob_sha1": "19bc5a1e7a7cd3667f130d18215830f49b04d346",
+      "sha256": "50ec1dd894042f3741fea357bb9f818d5781928acc68a521fad16292779c92fd"
+    }
+  },
+  "folder": "/local/ledgerpe-v2-hf-evaluation-upload-snapshot-r2/files",
+  "helper_source_sha256": "987e272ccfada2da35b9ac1444f945ce3b3ffb26bfed0cd1be5ac005cc78b876",
+  "inventory_sha256": "d34bb73d4beb3072dff218ae55c766a01f3afc28f4de188ea46b7ad74bda23e7",
+  "journal_root": "/local/ledgerpe-v2-private-hf-journal",
+  "prepared_at_utc": "2026-12-07T08:38:36.079156+00:00",
+  "private": true,
+  "public_visibility_change_authorized": false,
+  "quality_gain_asserted": false,
+  "repo_id": "dylowisp/ledgerpe-halo-evaluation-v2",
+  "repo_type": "dataset",
+  "schema": 1,
+  "secret_scan": {
+    "configured_values_checked": 7,
+    "matches": 0,
+    "names": [
+      "HF_TOKEN",
+      "GH_TOKEN",
+      "MODAL_TOKEN_ID",
+      "MODAL_TOKEN_SECRET",
+      "MODAL_CREDIT_CODE",
+      "WHITECIRCLE_API_KEY",
+      "OPENROUTER_API_KEY"
+    ],
+    "raw_gzip_and_zip_members_checked": true
+  },
+  "selection_effect": "none",
+  "sha256": "b9bda213d1f2cb9381d0ca161483132c97195ba051eb1aa9bbad3d4c9847da9e",
+  "snapshot": "/local/ledgerpe-v2-hf-evaluation-upload-snapshot-r2",
+  "source": "/local/ledgerpe-v2-hf-evaluation-stage-r1",
+  "source_manifest_sha256": "f057d5a3dbcd70ab6b9458cb1535e5bf0bfafcee384a2313f368ee7f017ae70c"
+}

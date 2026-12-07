@@ -1,0 +1,39 @@
+{
+  "awaiting_exact_public_revision": true,
+  "counts_and_ci_independent_recalculation": "passed",
+  "credential_scan": {
+    "configured_values_present": 7,
+    "explicit_names": [
+      "MODAL_TOKEN_ID",
+      "MODAL_TOKEN_SECRET",
+      "MODAL_CREDIT_CODE",
+      "OPENROUTER_API_KEY",
+      "WHITECIRCLE_API_KEY",
+      "HF_TOKEN",
+      "GH_TOKEN"
+    ],
+    "matches": 0
+  },
+  "network_provider_model_calls": 0,
+  "offline_fake_network_tests_passed": 5,
+  "schema": 1,
+  "source_files": {
+    "ledgerpe-v2-anonymous-verify.py": {
+      "bytes": 11901,
+      "sha256": "5d52f2e6c26849f6fa83f35b363aad3d9c422a8c889d8afa687505116ef004ad"
+    },
+    "ledgerpe-v2-counts-ci-independent-check.json": {
+      "bytes": 3812,
+      "sha256": "bcd44115814684fe8fbf3a60a5001773f8701ce277bc2e854cb97aaf8cfcbf62"
+    },
+    "ledgerpe-v2-review-confirmation-counts.py": {
+      "bytes": 5317,
+      "sha256": "7fa0adda2c0b7caabb61b32ca8bc31ad37aad059735a4d380a35689b38659343"
+    },
+    "test_ledgerpe_v2_anonymous_verify.py": {
+      "bytes": 3624,
+      "sha256": "1dae1d5c86a1b2ec2ca4c157a8a2aebe8043f1acb6a74a24283b26e1506eecf5"
+    }
+  },
+  "status": "prepared_not_executed_against_HF"
+}

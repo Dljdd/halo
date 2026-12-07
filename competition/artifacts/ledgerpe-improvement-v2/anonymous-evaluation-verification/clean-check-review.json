@@ -1,0 +1,207 @@
+{
+  "anonymous_revision": "0ecfde79afd9721e87cb198973c8cbe320d940d1",
+  "checks": {
+    "base": {
+      "bootstrap_receipt_sha256": "1ac972660c7398578d107d9130c11dd7ce3fa48a6bbaa67ef55dbe39134cfb8d",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "--network",
+        "none",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,nosuid,size=64m",
+        "-v",
+        "/tmp/ledgerpe-v2-public-clean-checks-r1/base:/checkout:ro",
+        "-v",
+        "/tmp/ledgerpe-v2-public-anonymous-r1/payload:/payload:ro",
+        "-v",
+        "/tmp/ledgerpe-v2-public-clean-checks-r1/base-scratch:/scratch",
+        "-w",
+        "/checkout",
+        "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "python",
+        "-I",
+        "-B",
+        "/payload/reproduce.py",
+        "run",
+        "--profile",
+        "ledgerpe-prospective-v2",
+        "--archive",
+        "/payload/ledgerpe-v2-evaluation-harness.zip",
+        "--sha256",
+        "ac0faa2344c6932c993b8fd1cdf8dbe035f424537983b0b67861727863c3eafa",
+        "--work-dir",
+        "/scratch/harness",
+        "--check-only"
+      ],
+      "commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+      "preflight": {
+        "benchmark_id": "ledgerpe-prospective-v2",
+        "canary_evaluations": 72,
+        "canary_question_count": 24,
+        "case_count": 72,
+        "case_evaluations": 216,
+        "evaluation_contract": {
+          "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+          "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+          "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+          "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+          "protocol_version": 2,
+          "scenarios_sha256": "b69befd6aaa581311c8feff1baee980fc19e83be1d470a29549cd41091c4f3d7"
+        },
+        "files": {
+          "execution_protocol.json": {
+            "bytes": 7392,
+            "name": "execution_protocol.json",
+            "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+          },
+          "regression/manifest.json": {
+            "bytes": 1116,
+            "name": "regression/manifest.json",
+            "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+          },
+          "regression/questions.jsonl": {
+            "bytes": 7875,
+            "name": "regression/questions.jsonl",
+            "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+          },
+          "test_cases.jsonl": {
+            "bytes": 50030,
+            "name": "test_cases.jsonl",
+            "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+          },
+          "test_fixtures.jsonl": {
+            "bytes": 299298,
+            "name": "test_fixtures.jsonl",
+            "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+          },
+          "test_pairs.json": {
+            "bytes": 6587,
+            "name": "test_pairs.json",
+            "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+          }
+        },
+        "inference_seeds": [
+          84001,
+          84002,
+          84003
+        ],
+        "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+        "pass_count": 3,
+        "scope": "Local input verification only; no quality, serving or weight identity claim.",
+        "split": "test",
+        "study_protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+      },
+      "status": "passed",
+      "status_after": ""
+    },
+    "submission": {
+      "bootstrap_receipt_sha256": "1ac972660c7398578d107d9130c11dd7ce3fa48a6bbaa67ef55dbe39134cfb8d",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "--network",
+        "none",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,nosuid,size=64m",
+        "-v",
+        "/tmp/ledgerpe-v2-public-clean-checks-r1/submission:/checkout:ro",
+        "-v",
+        "/tmp/ledgerpe-v2-public-anonymous-r1/payload:/payload:ro",
+        "-v",
+        "/tmp/ledgerpe-v2-public-clean-checks-r1/submission-scratch:/scratch",
+        "-w",
+        "/checkout",
+        "sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "python",
+        "-I",
+        "-B",
+        "/payload/reproduce.py",
+        "run",
+        "--profile",
+        "ledgerpe-prospective-v2",
+        "--archive",
+        "/payload/ledgerpe-v2-evaluation-harness.zip",
+        "--sha256",
+        "ac0faa2344c6932c993b8fd1cdf8dbe035f424537983b0b67861727863c3eafa",
+        "--work-dir",
+        "/scratch/harness",
+        "--check-only"
+      ],
+      "commit": "d99136e82fcbd6606a4b44769d0f073fb8014651",
+      "preflight": {
+        "benchmark_id": "ledgerpe-prospective-v2",
+        "canary_evaluations": 72,
+        "canary_question_count": 24,
+        "case_count": 72,
+        "case_evaluations": 216,
+        "evaluation_contract": {
+          "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+          "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+          "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+          "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+          "protocol_version": 2,
+          "scenarios_sha256": "b69befd6aaa581311c8feff1baee980fc19e83be1d470a29549cd41091c4f3d7"
+        },
+        "files": {
+          "execution_protocol.json": {
+            "bytes": 7392,
+            "name": "execution_protocol.json",
+            "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+          },
+          "regression/manifest.json": {
+            "bytes": 1116,
+            "name": "regression/manifest.json",
+            "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+          },
+          "regression/questions.jsonl": {
+            "bytes": 7875,
+            "name": "regression/questions.jsonl",
+            "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+          },
+          "test_cases.jsonl": {
+            "bytes": 50030,
+            "name": "test_cases.jsonl",
+            "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+          },
+          "test_fixtures.jsonl": {
+            "bytes": 299298,
+            "name": "test_fixtures.jsonl",
+            "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+          },
+          "test_pairs.json": {
+            "bytes": 6587,
+            "name": "test_pairs.json",
+            "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+          }
+        },
+        "inference_seeds": [
+          84001,
+          84002,
+          84003
+        ],
+        "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+        "pass_count": 3,
+        "scope": "Local input verification only; no quality, serving or weight identity claim.",
+        "split": "test",
+        "study_protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+      },
+      "status": "passed",
+      "status_after": ""
+    }
+  },
+  "download_review_sha256": "7d7c8fd5d917a0160b0c630bba4d4cedb2a9576fae075ab2d6425a459603465d",
+  "model_calls": 0,
+  "network": "disabled_for_every_bootstrap_check",
+  "quality_measured": false,
+  "schema": 1,
+  "status": "passed"
+}

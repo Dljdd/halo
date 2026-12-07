@@ -1,0 +1,621 @@
+{
+  "private": false,
+  "sha": "0ecfde79afd9721e87cb198973c8cbe320d940d1",
+  "siblings": [
+    {
+      "blobId": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "rfilename": ".gitattributes",
+      "size": 2504
+    },
+    {
+      "blobId": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "rfilename": "APACHE-2.0.txt",
+      "size": 11344
+    },
+    {
+      "blobId": "0613ca15c517651cb440940813bc3c4f641ea922",
+      "rfilename": "LICENSE",
+      "size": 5338
+    },
+    {
+      "blobId": "fe20e951e94daaae0c02c070bad000ed85d1ad19",
+      "rfilename": "MMLU-LICENSE.txt",
+      "size": 1070
+    },
+    {
+      "blobId": "a8c694d2c8c3cd1287b979af1f4016d3af41a761",
+      "rfilename": "NOTICE.md",
+      "size": 983
+    },
+    {
+      "blobId": "581117872c2090b953f68aaa4ca1b61c05f7cd5d",
+      "rfilename": "README.md",
+      "size": 7303
+    },
+    {
+      "blobId": "4fc0f45afe04291e2dbfa659a3c08356c491b9b0",
+      "rfilename": "confirmation-independent-review.json",
+      "size": 12901
+    },
+    {
+      "blobId": "0c07a88bed542c24715c3211c7942c98af9fb2a1",
+      "rfilename": "confirmation-plan.json",
+      "size": 17559
+    },
+    {
+      "blobId": "5cdec7a9c242857e56b70383a8f6366d7529d575",
+      "rfilename": "confirmation-post-review-checks.json",
+      "size": 1135
+    },
+    {
+      "blobId": "c503517939f60cdf7a8eda781b1972ce81765af1",
+      "rfilename": "confirmation-reports/base/base-model-inventory.json",
+      "size": 1312
+    },
+    {
+      "blobId": "fb07302a0d7905075c2de98b273f8f1b25726d65",
+      "rfilename": "confirmation-reports/base/canary-seed84001.json",
+      "size": 31811
+    },
+    {
+      "blobId": "00ddd07bbaf244f3f0491e84d73e9c7c32c14556",
+      "rfilename": "confirmation-reports/base/canary-seed84002.json",
+      "size": 31814
+    },
+    {
+      "blobId": "7c19ce17b3086c956f844d017ec04b9c073ecc59",
+      "rfilename": "confirmation-reports/base/canary-seed84003.json",
+      "size": 31817
+    },
+    {
+      "blobId": "4efe5d39fe5e90b2d292eac223afba1d19345443",
+      "rfilename": "confirmation-reports/base/seed84001.json",
+      "size": 1836428
+    },
+    {
+      "blobId": "3d7f142977a9cd3cb84e1109071272ec6aefcfd9",
+      "rfilename": "confirmation-reports/base/seed84002.json",
+      "size": 1837285
+    },
+    {
+      "blobId": "6cfd90a1d3c6aeb6a808b776dde39a5d2e08343e",
+      "rfilename": "confirmation-reports/base/seed84003.json",
+      "size": 1837290
+    },
+    {
+      "blobId": "57f7af090e815d62ef4f9d05ac314f4fc17ab972",
+      "rfilename": "confirmation-reports/base/server-base.log",
+      "size": 97925
+    },
+    {
+      "blobId": "0615fe2de10bc4c0df7a393169f9e068c62c0acb",
+      "rfilename": "confirmation-reports/base/serving-identity-base.json",
+      "size": 38823
+    },
+    {
+      "blobId": "a31bec976f8a54083d5ead778fbe7ce0ca5ab57f",
+      "rfilename": "confirmation-reports/current/canary-seed84001.json",
+      "size": 31149
+    },
+    {
+      "blobId": "e697eed1e687d55d0cb1b592d2691b4dd7a52ed4",
+      "rfilename": "confirmation-reports/current/canary-seed84002.json",
+      "size": 31154
+    },
+    {
+      "blobId": "5182fed60da55ed4203457e471ff68a50dd336c5",
+      "rfilename": "confirmation-reports/current/canary-seed84003.json",
+      "size": 31152
+    },
+    {
+      "blobId": "d4d7cdb62747459d243d98028fe789e6ccde0e8a",
+      "rfilename": "confirmation-reports/current/model-copy.json",
+      "size": 812010
+    },
+    {
+      "blobId": "1f286deed471d83ef737164aaaa0e51b1b4b2d02",
+      "rfilename": "confirmation-reports/current/seed84001.json",
+      "size": 1614062
+    },
+    {
+      "blobId": "07ae59fe9935fff44dafe715247a2bfdbc3c45f3",
+      "rfilename": "confirmation-reports/current/seed84002.json",
+      "size": 1616376
+    },
+    {
+      "blobId": "89247524883ef21ba8e0537f490769d45cc5c200",
+      "rfilename": "confirmation-reports/current/seed84003.json",
+      "size": 1616377
+    },
+    {
+      "blobId": "49652e66840b8aed0ac7ca6cb0dfc3579aefd1c1",
+      "rfilename": "confirmation-reports/current/server-base.log",
+      "size": 89254
+    },
+    {
+      "blobId": "d50bf665f16b7816a0bc2f5beeabeefaa17752ea",
+      "rfilename": "confirmation-reports/current/serving-identity-base.json",
+      "size": 38837
+    },
+    {
+      "blobId": "4bb9483aea0697578d9df3a59d6b66a4f4e6519a",
+      "rfilename": "confirmation-reports/modal-provenance.json",
+      "size": 20651
+    },
+    {
+      "blobId": "6a05ff42c062059e25e5f6cb0242700299596ac7",
+      "rfilename": "confirmation-reports/summary.json",
+      "size": 3733
+    },
+    {
+      "blobId": "87fb843aede39e9cabc329e6fabc583f6240da2e",
+      "rfilename": "development-independent-review.json",
+      "size": 5520
+    },
+    {
+      "blobId": "1252e19daa45ee031837d553de551cc4bd2dbb46",
+      "rfilename": "development-plan.json",
+      "size": 14105
+    },
+    {
+      "blobId": "4179bc5cc7cb5641ea7d45b6febea5e1e570c2b8",
+      "rfilename": "development-reports/base/base-model-inventory.json",
+      "size": 1311
+    },
+    {
+      "blobId": "e299544a04e0ea287eb1da0d311596fda2d9499d",
+      "rfilename": "development-reports/base/seed83001.json",
+      "size": 693939
+    },
+    {
+      "blobId": "a9ce84f741f67a3508009fe4848c8f552a702acd",
+      "rfilename": "development-reports/base/server-base.log",
+      "size": 38795
+    },
+    {
+      "blobId": "27c9d7cc1e75d61d2d24726594f07ec5d3f5913a",
+      "rfilename": "development-reports/base/serving-identity-base.json",
+      "size": 38806
+    },
+    {
+      "blobId": "c7c7f2d4dcfdafd04c573513de6ef6c804d9a342",
+      "rfilename": "development-reports/candidate/model-copy.json",
+      "size": 873661
+    },
+    {
+      "blobId": "2160732ae828c77757b9a4b3229d6a1c86a2ba98",
+      "rfilename": "development-reports/candidate/seed83001.json",
+      "size": 658891
+    },
+    {
+      "blobId": "503a5251934f147ad312b3f76336edd27b1a0802",
+      "rfilename": "development-reports/candidate/server-base.log",
+      "size": 37063
+    },
+    {
+      "blobId": "b19fd56c562631ea1ad9f2718798b0df816912c5",
+      "rfilename": "development-reports/candidate/serving-identity-base.json",
+      "size": 38824
+    },
+    {
+      "blobId": "1714484919193cfdc35e21b412ec9f0b6fbf3a7b",
+      "rfilename": "development-reports/current/model-copy.json",
+      "size": 812009
+    },
+    {
+      "blobId": "2eeabb333f6779b2955bec2c7b4a5d628fff8399",
+      "rfilename": "development-reports/current/seed83001.json",
+      "size": 657041
+    },
+    {
+      "blobId": "eea3565337c2d8d3d1e3e0a9f49cd149c705d9e2",
+      "rfilename": "development-reports/current/server-base.log",
+      "size": 37762
+    },
+    {
+      "blobId": "abd58514a8308d7a115c6274e27139f1d51ec4b6",
+      "rfilename": "development-reports/current/serving-identity-base.json",
+      "size": 38816
+    },
+    {
+      "blobId": "007b8065c2dc0da7f145436c01b4aa89ac4557fb",
+      "rfilename": "development-reports/modal-provenance.json",
+      "size": 16320
+    },
+    {
+      "blobId": "a2cc403bca7740af99a37bfd3908ca557b6c5a42",
+      "rfilename": "development-reports/summary.json",
+      "size": 1978
+    },
+    {
+      "blobId": "58b53ee7c68f07acfa38ba78f912281d45439cc1",
+      "rfilename": "development-selection.json",
+      "size": 2049
+    },
+    {
+      "blobId": "245f31c5c99834edd077933ebcf54b8277de9653",
+      "rfilename": "evaluation-bindings.json",
+      "size": 2262
+    },
+    {
+      "blobId": "f93522a7d9ce702268e50aea04f0c782034acdca",
+      "rfilename": "independent-review-source/README.md",
+      "size": 3174
+    },
+    {
+      "blobId": "1145b5f7e571c1ab46637a22a71f4fdcfc86ca42",
+      "rfilename": "independent-review-source/TEST-REVIEW.md",
+      "size": 3480
+    },
+    {
+      "blobId": "9fe03b36b285fee581682e809ebd880838251df7",
+      "rfilename": "independent-review-source/paired_uncertainty.py",
+      "size": 8072
+    },
+    {
+      "blobId": "726d59207e587d9aabe8bd71a8ced75e6fa99bce",
+      "rfilename": "independent-review-source/preparation-r2.json",
+      "size": 1918
+    },
+    {
+      "blobId": "81c8a626d37521b5e8381afa6c0ee2deded451f1",
+      "rfilename": "independent-review-source/review.py",
+      "size": 15456
+    },
+    {
+      "blobId": "57a402450ce2484a043cf012ea97de47413696d6",
+      "rfilename": "independent-review-source/review_core.py",
+      "size": 8203
+    },
+    {
+      "blobId": "a685cc4ea71caa5f78270416e579b8409536be39",
+      "rfilename": "independent-review-source/review_test.py",
+      "size": 20142
+    },
+    {
+      "blobId": "6c794404145dd7329c6162d52b1dc28fa8ac54bb",
+      "rfilename": "independent-review-source/test-preparation-r1.json",
+      "size": 1552
+    },
+    {
+      "blobId": "1b4488eccbc0c150364f3a2039fa4922fea4c08c",
+      "rfilename": "independent-review-source/test_confirmation.py",
+      "size": 4107
+    },
+    {
+      "blobId": "b0805fa70c334026cf6fdf559a184a03dc159518",
+      "rfilename": "independent-review-source/test_review.py",
+      "size": 9595
+    },
+    {
+      "blobId": "0355c7a46aba19c459c33e6514a0bf651b6ed2ec",
+      "rfilename": "ledgerpe-contrastive-500-v2-export-provenance.json",
+      "size": 833105
+    },
+    {
+      "blobId": "389c5492471b06645e1895ec9befdf6f470d0d4d",
+      "rfilename": "ledgerpe-v2-current-export-provenance.json",
+      "size": 773399
+    },
+    {
+      "blobId": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/__init__.py",
+      "size": 75
+    },
+    {
+      "blobId": "2b79e628a7803852b89a9fd0981235b4008f86e9",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/baseline.py",
+      "size": 11739
+    },
+    {
+      "blobId": "9842b8b2ff2085e4e0e0b9ee21b5302882c4c887",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/compositional.py",
+      "size": 14470
+    },
+    {
+      "blobId": "155b94c44204b5951095166f46aa6f3d10ceb078",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/compositional_freeze.py",
+      "size": 14537
+    },
+    {
+      "blobId": "26b42f4470ab02929ed4190b7ebfca107bb75371",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/datasets.py",
+      "size": 4899
+    },
+    {
+      "blobId": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/domain.py",
+      "size": 3401
+    },
+    {
+      "blobId": "9557dc3136ee9c72dc5ed3435644da225b4faf0d",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/evaluation.py",
+      "size": 12886
+    },
+    {
+      "blobId": "fe5bc83e78c5f2867a295388797373bd67880732",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/hosted.py",
+      "size": 4579
+    },
+    {
+      "blobId": "00ffc223163d80b57d0c1b08b0973dcd862eb591",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/investigation.py",
+      "size": 3208
+    },
+    {
+      "blobId": "0e9938667a309543a487c9640d2165074ce4d963",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/merge_report.py",
+      "size": 7532
+    },
+    {
+      "blobId": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/model_reference.py",
+      "size": 170
+    },
+    {
+      "blobId": "33117c3344a4b2ca946964781574344738956daf",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/policy.py",
+      "size": 9051
+    },
+    {
+      "blobId": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/protocol.py",
+      "size": 6908
+    },
+    {
+      "blobId": "703428b00f9899e225fde19baa8185c5b794a547",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/scenarios.py",
+      "size": 12183
+    },
+    {
+      "blobId": "8e88359c3183a3a8416f01ae4f7f9ccd70af361e",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/serve_evaluate.py",
+      "size": 65123
+    },
+    {
+      "blobId": "1551a7a491ca0e46b4a732273bf8e952f331bfbe",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/training_diagnostic.py",
+      "size": 6471
+    },
+    {
+      "blobId": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/training_preflight.py",
+      "size": 22788
+    },
+    {
+      "blobId": "a99dba0e22ea3bb4d37e0fd72f5ed0c0b8741d7e",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpay/training_review_v2.py",
+      "size": 28417
+    },
+    {
+      "blobId": "84dc486d21d643e9b4e1c0cc772c2efd84cfd844",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/__init__.py",
+      "size": 88
+    },
+    {
+      "blobId": "71b11288cfcfe88ff6fe0e4673e61a140b47b2bb",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/data.py",
+      "size": 10227
+    },
+    {
+      "blobId": "5988760b0f3a5c81674431a8230ec3b16640c4c8",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/runtime.py",
+      "size": 14173
+    },
+    {
+      "blobId": "4f25bf0f1db9812efa304620752dae3fd5e1c1b0",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/competition/ledgerpe_evaluation/scoring.py",
+      "size": 3510
+    },
+    {
+      "blobId": "ff2e25d95af8c406b28ab140339a5ff6c005eb73",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/dev_cases.jsonl",
+      "size": 25294
+    },
+    {
+      "blobId": "01420d64e038a29cd2486787455e2d3e0d90578a",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/dev_fixtures.jsonl",
+      "size": 78706
+    },
+    {
+      "blobId": "9184e6060491f78f7adf510d3244a002369b7472",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/dev_pairs.json",
+      "size": 3311
+    },
+    {
+      "blobId": "778e40f06dedbf6ab0fa424cb8f7f626775ad031",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/evaluation_manifest.json",
+      "size": 21442
+    },
+    {
+      "blobId": "581e3bf9dd6ad083d01d2f7636a812dc6a4cb2cd",
+      "rfilename": "ledgerpe-v2-dev-inputs-final-r1/execution_protocol.json",
+      "size": 7392
+    },
+    {
+      "blobId": "1ce83d521a6656b6c6b7027a87ebba9c247c2fb8",
+      "lfs": {
+        "pointerSize": 131,
+        "sha256": "ac0faa2344c6932c993b8fd1cdf8dbe035f424537983b0b67861727863c3eafa",
+        "size": 130210
+      },
+      "rfilename": "ledgerpe-v2-evaluation-harness.zip",
+      "size": 130210
+    },
+    {
+      "blobId": "ebdd90f316c54ae49f0b197fd1f9bea2e2407557",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/__init__.py",
+      "size": 75
+    },
+    {
+      "blobId": "2b79e628a7803852b89a9fd0981235b4008f86e9",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/baseline.py",
+      "size": 11739
+    },
+    {
+      "blobId": "9842b8b2ff2085e4e0e0b9ee21b5302882c4c887",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/compositional.py",
+      "size": 14470
+    },
+    {
+      "blobId": "155b94c44204b5951095166f46aa6f3d10ceb078",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/compositional_freeze.py",
+      "size": 14537
+    },
+    {
+      "blobId": "26b42f4470ab02929ed4190b7ebfca107bb75371",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/datasets.py",
+      "size": 4899
+    },
+    {
+      "blobId": "5b620e904ed063d0a0d54bfdc2524574d01fdc7f",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/domain.py",
+      "size": 3401
+    },
+    {
+      "blobId": "9557dc3136ee9c72dc5ed3435644da225b4faf0d",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/evaluation.py",
+      "size": 12886
+    },
+    {
+      "blobId": "fe5bc83e78c5f2867a295388797373bd67880732",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/hosted.py",
+      "size": 4579
+    },
+    {
+      "blobId": "00ffc223163d80b57d0c1b08b0973dcd862eb591",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/investigation.py",
+      "size": 3208
+    },
+    {
+      "blobId": "0e9938667a309543a487c9640d2165074ce4d963",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/merge_report.py",
+      "size": 7532
+    },
+    {
+      "blobId": "56812e3655688b7f131e1f1d14299f12bb69d31b",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/model_reference.py",
+      "size": 170
+    },
+    {
+      "blobId": "33117c3344a4b2ca946964781574344738956daf",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/policy.py",
+      "size": 9051
+    },
+    {
+      "blobId": "4c3f92729b67fd2e112222ac7c6b591defbfcec8",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/protocol.py",
+      "size": 6908
+    },
+    {
+      "blobId": "703428b00f9899e225fde19baa8185c5b794a547",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/scenarios.py",
+      "size": 12183
+    },
+    {
+      "blobId": "8e88359c3183a3a8416f01ae4f7f9ccd70af361e",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/serve_evaluate.py",
+      "size": 65123
+    },
+    {
+      "blobId": "1551a7a491ca0e46b4a732273bf8e952f331bfbe",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/training_diagnostic.py",
+      "size": 6471
+    },
+    {
+      "blobId": "c17f531bfadeb2200ef83ee5eeaaf67813ce19d8",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/training_preflight.py",
+      "size": 22788
+    },
+    {
+      "blobId": "a99dba0e22ea3bb4d37e0fd72f5ed0c0b8741d7e",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpay/training_review_v2.py",
+      "size": 28417
+    },
+    {
+      "blobId": "84dc486d21d643e9b4e1c0cc772c2efd84cfd844",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/__init__.py",
+      "size": 88
+    },
+    {
+      "blobId": "71b11288cfcfe88ff6fe0e4673e61a140b47b2bb",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/data.py",
+      "size": 10227
+    },
+    {
+      "blobId": "5988760b0f3a5c81674431a8230ec3b16640c4c8",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/runtime.py",
+      "size": 14173
+    },
+    {
+      "blobId": "4f25bf0f1db9812efa304620752dae3fd5e1c1b0",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/competition/ledgerpe_evaluation/scoring.py",
+      "size": 3510
+    },
+    {
+      "blobId": "778e40f06dedbf6ab0fa424cb8f7f626775ad031",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/evaluation_manifest.json",
+      "size": 21442
+    },
+    {
+      "blobId": "581e3bf9dd6ad083d01d2f7636a812dc6a4cb2cd",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/execution_protocol.json",
+      "size": 7392
+    },
+    {
+      "blobId": "77eeb3a8b945c344ee24369d742d99f4b085c3a4",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/regression/manifest.json",
+      "size": 1116
+    },
+    {
+      "blobId": "d446b7ed08f134ed19b4176b7d2b61644e10512d",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/regression/questions.jsonl",
+      "size": 7875
+    },
+    {
+      "blobId": "2a48598f35e8dce3bc0577921e6c015d3588964d",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/test_cases.jsonl",
+      "size": 50030
+    },
+    {
+      "blobId": "b688084069973f51478f0d7902585e47667fd193",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/test_fixtures.jsonl",
+      "size": 299298
+    },
+    {
+      "blobId": "59dfa44d520e2dc3b1fb4a053c5717a77b092b8d",
+      "rfilename": "ledgerpe-v2-test-inputs-final-r1/test_pairs.json",
+      "size": 6587
+    },
+    {
+      "blobId": "3ca21f787f777268b17063fc3f56b24b21a80914",
+      "rfilename": "original-selection/selection-rule.json",
+      "size": 3058
+    },
+    {
+      "blobId": "9391cae31d5911a5f76567d916da50a8065405de",
+      "rfilename": "original-selection/selection.json",
+      "size": 6772
+    },
+    {
+      "blobId": "5249dca12d49ab6b6119fd16889a81d89b76dbc9",
+      "rfilename": "reproduce.py",
+      "size": 16738
+    },
+    {
+      "blobId": "7b3b66587582277442285932a5bf7d0f9973a0e7",
+      "rfilename": "retired-original-evaluation-manifest.json",
+      "size": 20140
+    },
+    {
+      "blobId": "5f31e2a2f3095b708f46fa10e015903f540470ae",
+      "rfilename": "retired-original-study-protocol.json",
+      "size": 5984
+    },
+    {
+      "blobId": "19bc5a1e7a7cd3667f130d18215830f49b04d346",
+      "rfilename": "uncertainty-plan.json",
+      "size": 926
+    }
+  ]
+}

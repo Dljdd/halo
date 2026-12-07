@@ -1,0 +1,26 @@
+{
+  "check": [
+    "python",
+    "/tmp/ledgerpe-v2-anonymous-verify.py",
+    "check",
+    "--download-root",
+    "/tmp/ledgerpe-v2-public-anonymous-r1",
+    "--source-repo",
+    "/workspace/halo-private",
+    "--submission-commit",
+    "d99136e82fcbd6606a4b44769d0f073fb8014651",
+    "--output",
+    "/tmp/ledgerpe-v2-public-clean-checks-r1"
+  ],
+  "download": [
+    "python",
+    "/tmp/ledgerpe-v2-anonymous-verify.py",
+    "download",
+    "--plan",
+    "/tmp/ledgerpe-v2-hf-evaluation-upload-snapshot-r2/plan.json",
+    "--revision",
+    "0ecfde79afd9721e87cb198973c8cbe320d940d1",
+    "--output",
+    "/tmp/ledgerpe-v2-public-anonymous-r1"
+  ]
+}
