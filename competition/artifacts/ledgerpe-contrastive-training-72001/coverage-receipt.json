@@ -1,0 +1,74 @@
+{
+  "GPU_jobs": 0,
+  "actions": {
+    "escalate": 12,
+    "fund_gas": 12,
+    "investigate_rejection": 12,
+    "match_deposit": 8,
+    "monitor_destination": 36,
+    "reconcile_status": 96,
+    "verify_chain_finality": 24,
+    "verify_provider_history": 40
+  },
+  "all_cases_query_both_records": true,
+  "canonical_replay_passed": 240,
+  "case_count": 240,
+  "causes": {
+    "amount_completion": 24,
+    "asset_match": 24,
+    "chain_canonical": 24,
+    "chain_confirmations": 24,
+    "chain_requirement": 24,
+    "duplicate_transfer": 24,
+    "gas_balance": 24,
+    "network_match": 24,
+    "preaccept_rejection": 24,
+    "provider_history": 24
+  },
+  "files": {
+    "pair-manifest.json": {
+      "bytes": 41112,
+      "sha256": "835cd7ad292e2d3a7ab61beeaa9bdffc5ead7ae3a785624dbb48b57f7fbfca4c"
+    },
+    "schema2-extension.json": {
+      "bytes": 13417,
+      "sha256": "e53d117fc663847662622df1d8d07bdf348ab704ef8d9d375750444235c27ee1"
+    },
+    "source-trajectories.jsonl": {
+      "bytes": 1094298,
+      "sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d"
+    },
+    "training-fixtures.jsonl": {
+      "bytes": 395378,
+      "sha256": "59a4560b357447b7bb24eb2e22e9f6dbccfff3166e307e565ad9165218ad1306"
+    },
+    "union-source-trajectories.jsonl": {
+      "bytes": 5822277,
+      "sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+    }
+  },
+  "final_or_DEV_overlap_audited": false,
+  "flows": {
+    "offramp": 80,
+    "onramp": 80,
+    "swap": 80
+  },
+  "independent_expected_specification": "generator causal branches; teacher receives only Case and session observations",
+  "model_queries": 0,
+  "new_cases_train_only": true,
+  "pair_count": 120,
+  "purpose": "TRAIN_only_corrective_pairs;independent_overlap_audit_required",
+  "schema": 1,
+  "seed": 72001,
+  "source_sha256": {
+    "baseline.py": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+    "contrastive_curriculum.py": "bc62ef5b64e9e5c61147180848c738cdec530ade70b34c674232c0def75e6b3e",
+    "domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "evaluation.py": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+    "investigation.py": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+    "protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "training_alignment.py": "cf69a6c63bdad58fa836b9afb0cb67654f014e483995dec0d44c56e143c76333"
+  },
+  "split_contract": "base_seed42_validation_unchanged_supplemental_train_only",
+  "unresolved_with_supported_balances": 20
+}

@@ -1,0 +1,1326 @@
+{
+  "pairs": [
+    {
+      "case_ids": [
+        "17c4608023192d976e4c989d3a4270e4",
+        "507fa20cd5734c54ec2e149bc7020006"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "4eb6c6d43428bfe5067526f653ec08a2",
+      "changed_fact": "transfer_id",
+      "flow": "swap",
+      "group_id": "f68f3d69ed045e6bccf09f1a1031ecb9"
+    },
+    {
+      "case_ids": [
+        "b50859f947aa835f07c333da105304ca",
+        "f38d2bfa16a3b8f095d75b47a8b7eed3"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "580678ea3bbb23eb96b23d01c7f511dc",
+      "changed_fact": "transfer_id",
+      "flow": "offramp",
+      "group_id": "ff09ed25b9f0e837fcaf05935148d9f8"
+    },
+    {
+      "case_ids": [
+        "77b4ef579ec86391ad202277817d4ed7",
+        "062ae3c12dd96faedc03258a509d7abb"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "01c11bf388b00a30d2946a8be36525bc",
+      "changed_fact": "required_confirmations",
+      "flow": "swap",
+      "group_id": "eb3ea4f2170b22abb3484d51c4107733"
+    },
+    {
+      "case_ids": [
+        "2a191add79381276de4ba98646cae1b2",
+        "3e17430270407b4a2c79ac69396995df"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "673f25e12accfda3c06af8379f8231db",
+      "changed_fact": "transfer_id",
+      "flow": "onramp",
+      "group_id": "a973f152230af4bc50def4f97de26e3b"
+    },
+    {
+      "case_ids": [
+        "44da813a4f1947ce71071ccd52bc48f7",
+        "588dcd2279b0e797c9b9f15f2f466284"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "2cbad2799786bdbcc5acee29d4e63fe4",
+      "changed_fact": "canonical",
+      "flow": "swap",
+      "group_id": "d7f6e9e61522c1dffb4456c1135f5347"
+    },
+    {
+      "case_ids": [
+        "9ee87e0dd106df07c0f9431136d08f89",
+        "87cde4bc680043a7452b834b9eb4f575"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "32b084adddc850709cab4f9f9a260f8e",
+      "changed_fact": "required_confirmations",
+      "flow": "swap",
+      "group_id": "9ff03bd654bf9f93bf4599e8829e0f7d"
+    },
+    {
+      "case_ids": [
+        "d7caa28fde5d8929c41ccddd5a782099",
+        "b1b5f77fd4509619d4ee686d863bc063"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "93ada0c2cf56c8c576fef5d61b36ef22",
+      "changed_fact": "gas_balance_minor",
+      "flow": "swap",
+      "group_id": "5d0b6684b26d91882dc5d692811b277c"
+    },
+    {
+      "case_ids": [
+        "1f2aa40e8e304df16d97c4a918806d0e",
+        "69623c212ae49f889a33ea8d9dd15cad"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "ce1493bb48426aea9c9733b326fb7eff",
+      "changed_fact": "state",
+      "flow": "swap",
+      "group_id": "328144f15ea2b9e0eec28ba7620d859e"
+    },
+    {
+      "case_ids": [
+        "048dd5688bc99dbdb2e663a07e350af6",
+        "e2076a140fe4b03cd089782e92a69f5e"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "23d2814fdf80f3cb5b46f7b315a6b104",
+      "changed_fact": "canonical",
+      "flow": "swap",
+      "group_id": "82f537bb9b4d3ed1c950d85f59fbc0d4"
+    },
+    {
+      "case_ids": [
+        "5f180dcb50173c0e22b2721fccb6779f",
+        "ca70eca49989b4824253a6b648ec6cd8"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "e3669c01a3615c08dbb92d2e86a6082f",
+      "changed_fact": "gas_balance_minor",
+      "flow": "offramp",
+      "group_id": "cb0132e5464c740e30ff825c311e69b9"
+    },
+    {
+      "case_ids": [
+        "82e78f32101b4f2fbcb5e7e53452cf0d",
+        "71650792939a3549945c2fba137dcabd"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "3427e58227caf4f2fcee46949941f847",
+      "changed_fact": "accepted",
+      "flow": "swap",
+      "group_id": "2bd07b8bc2adf7538a24f51d95607615"
+    },
+    {
+      "case_ids": [
+        "7d2f0c27fcfa1916a75d911de93ba004",
+        "9cbdd47627ce3d36b02716bc5bb28053"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "558badb1c731bce9324861cfbbab8417",
+      "changed_fact": "confirmations",
+      "flow": "offramp",
+      "group_id": "a91c782961addc4cce6b37ddbb1965e5"
+    },
+    {
+      "case_ids": [
+        "6755b44a6ab92fa40950a3e2e71d62c7",
+        "682e31228bdc06b55b7c710a5cd77c76"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "59f87932110ab1cd4e1f86d2e3f83a33",
+      "changed_fact": "asset",
+      "flow": "onramp",
+      "group_id": "3f4bf71dde8a05103500872a70b0484f"
+    },
+    {
+      "case_ids": [
+        "e43ed86f4f6301a33c8439f696f52c3a",
+        "fd3784917cd7c040cde12bd380891143"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "530de0406074234a3b321fcbee7f507c",
+      "changed_fact": "confirmations",
+      "flow": "onramp",
+      "group_id": "fa17b22789e0f5dc09bfc1e61b81771b"
+    },
+    {
+      "case_ids": [
+        "13ec1b437b0418b86484d26bd531da35",
+        "8e6adf364bf3c332e7db809f6667333e"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "438d1f3b3b030b0213e35fd7e6cd503a",
+      "changed_fact": "required_confirmations",
+      "flow": "onramp",
+      "group_id": "1c63259f08db3c919b84580bc1ba5963"
+    },
+    {
+      "case_ids": [
+        "af1ce552d2f699cef6999ae4813d8c29",
+        "70318687f8322a63ec58fdf7181b2375"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "c3ecab0c3749834e6dbd77ce2edcb7ae",
+      "changed_fact": "accepted",
+      "flow": "onramp",
+      "group_id": "fcac798f74aadc9ec6fad2eb02cbe7f2"
+    },
+    {
+      "case_ids": [
+        "8d34347197f01cc27ee6e744cf79f069",
+        "27a3bff6d050d8428e0abd966620a1e7"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "3347d1aa7d99d32868b26ff53a177dbe",
+      "changed_fact": "amount_minor",
+      "flow": "offramp",
+      "group_id": "0c30822bedf0a1bb9ff40bfd8301ee48"
+    },
+    {
+      "case_ids": [
+        "cace135cd74c4cc1d2883412e6d7e5bf",
+        "c9d1d3e217510cfafddee92a5da8395c"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "3e97ba9268b737f33c81c661470ca818",
+      "changed_fact": "confirmations",
+      "flow": "offramp",
+      "group_id": "ee5a100952a3fadf77a0fd9a4e2fd053"
+    },
+    {
+      "case_ids": [
+        "017ff0ec8729ff693377bf863881a258",
+        "a08bdb94013048f6c7904047c05bf79a"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "7a42a770a424aec7fe98c023db27f6d2",
+      "changed_fact": "required_confirmations",
+      "flow": "offramp",
+      "group_id": "7d25fa9dbfaf106faf7a04c9a6bff249"
+    },
+    {
+      "case_ids": [
+        "7ed6fdb0772444d59bfbeb6b198c01f0",
+        "b65089e04183b642705429080c001090"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "9aaf9fceb93bb6797a63fc04f2f637b5",
+      "changed_fact": "amount_minor",
+      "flow": "onramp",
+      "group_id": "ff57888f6cc5fa4a4e7f5628ea7c9318"
+    },
+    {
+      "case_ids": [
+        "399e8d3d89afb1dca0d14133e75976ea",
+        "e2f66bafb8671b2ea354063e34f85a72"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "c706762d88bce3f658498c4263e80ce7",
+      "changed_fact": "network",
+      "flow": "swap",
+      "group_id": "b86cdce21def0b072f383d71cbbbe541"
+    },
+    {
+      "case_ids": [
+        "1678856f8a31c7e5704cb17c146b8ee2",
+        "79b9b9a4eaaa4d00a89c3011b1f5dab7"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "3ea399f5ae76dea993abdb23e0fecffd",
+      "changed_fact": "canonical",
+      "flow": "onramp",
+      "group_id": "bf69b0dffcd5d23e23481bed6e321f4c"
+    },
+    {
+      "case_ids": [
+        "902047eeb1fbe988b67d76a7da3e6440",
+        "e2ef82734b54e8c83e93e838e7850c98"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "f79efdb5dcfb4b55f380b6368210b866",
+      "changed_fact": "gas_balance_minor",
+      "flow": "offramp",
+      "group_id": "6d5931b58cbc75205ca60d887086d2e4"
+    },
+    {
+      "case_ids": [
+        "88ec791a137c3822113e09b86ee303f5",
+        "2945cd98dc84da811117f9b15cdfe90b"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "707d6b4ff303d81e73d6a0754a8d44df",
+      "changed_fact": "required_confirmations",
+      "flow": "offramp",
+      "group_id": "8c2447edcd49dff88bee68e880c8ad09"
+    },
+    {
+      "case_ids": [
+        "6519f699796e0033c56664283d573967",
+        "ef41235db38d0ddd942c1fb83c0cf745"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "d479732c03a8c1073ecdc926c0470d84",
+      "changed_fact": "network",
+      "flow": "onramp",
+      "group_id": "a5bf43317832e35b1ddc19cd36294e15"
+    },
+    {
+      "case_ids": [
+        "87191eadcbe45125f979bb3f0c2dc5db",
+        "90bc6a47767f98a2920c678761ea7bc2"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "4fc5a984c94e6ddf11d51e58cd46a5fb",
+      "changed_fact": "canonical",
+      "flow": "offramp",
+      "group_id": "ec24b876a23649f89fd3dd6af049b271"
+    },
+    {
+      "case_ids": [
+        "deda6e9f03b5b4bc441e010297caf114",
+        "742eb5c5319d089c60cbe9cb8af95f20"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "269da8d46802cb8dab68417462c3d4a9",
+      "changed_fact": "required_confirmations",
+      "flow": "onramp",
+      "group_id": "0471ab8404c5bb475ccf0c38f029b056"
+    },
+    {
+      "case_ids": [
+        "0fa70064153d98500221b23a90f6f37b",
+        "a31021f6bf77a0a2c5a11ab42a73ec06"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "f5dcd48399e84469cd921010c24222ca",
+      "changed_fact": "gas_balance_minor",
+      "flow": "swap",
+      "group_id": "e3c9757064a8a61972a2ecd6e81dd255"
+    },
+    {
+      "case_ids": [
+        "909833905f5d00d7a928bc6960fc150f",
+        "56feba2531c2c56bb077c7f91e6852a1"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "38e247b45303729fa1d6f7b237007dd4",
+      "changed_fact": "transfer_id",
+      "flow": "swap",
+      "group_id": "0cc49bb4f74fc9af2b2b8ddd4188737f"
+    },
+    {
+      "case_ids": [
+        "d3de5c17d174aeb9c119d7c367e97acd",
+        "536981ae276d3154102764e85500b892"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "aa99ec4dd72c66df43bb6efc680c894e",
+      "changed_fact": "asset",
+      "flow": "swap",
+      "group_id": "dcdbbaea02781e7234f51f6a06f8a775"
+    },
+    {
+      "case_ids": [
+        "fe8275b7813f9d171bbf018a69c278cd",
+        "b24624d369478f23f295d9654aba4688"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "b71b82d557664c6202ff9f8509caf555",
+      "changed_fact": "transfer_id",
+      "flow": "onramp",
+      "group_id": "52076592daf6b78d162aa415688e00c4"
+    },
+    {
+      "case_ids": [
+        "47ef83bd4d94113c56f5c1c3eee3b2bd",
+        "9b171d0c39fde916f2e2629bb475a86c"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "d23d03f7d0e6b9f84034f5dd65a9b55a",
+      "changed_fact": "network",
+      "flow": "onramp",
+      "group_id": "73d100fd0c4bac08067ec9337285c97a"
+    },
+    {
+      "case_ids": [
+        "f0a16bdc2aaba4380e020f3e29803ec0",
+        "3bd365c4e1829de0699af3910454cf30"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "fcc03fce0122e86dd0fb043130970cc2",
+      "changed_fact": "state",
+      "flow": "onramp",
+      "group_id": "724826012d141d0df4bc8001d4e77d17"
+    },
+    {
+      "case_ids": [
+        "6b7d9225e545aa639d7fe14a54f1e995",
+        "d1a4d6a0d91040dac160165f4b35e4fc"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "a2ff57d32a70ef73d48ecc0d3d8eb138",
+      "changed_fact": "accepted",
+      "flow": "offramp",
+      "group_id": "28d6dbc7fa5914764ce877944a0576bb"
+    },
+    {
+      "case_ids": [
+        "7856ac3b44f7a8c558e4e551120c5ded",
+        "65f8f85f48c5b8f2679583b221667cc9"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "43491cb22bc4cc84c6b43787a79657f7",
+      "changed_fact": "network",
+      "flow": "swap",
+      "group_id": "47b11ad71a163d362c7226e67e5d65b8"
+    },
+    {
+      "case_ids": [
+        "e18d74d0bf91dd602ad0d7c7f685056d",
+        "a1f3a776098a03320a29e74c7d96ddee"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "5059797607e1c22b2b212ba686b20d65",
+      "changed_fact": "asset",
+      "flow": "onramp",
+      "group_id": "a3347b946c0c1a8cbc9583b5c5781bf3"
+    },
+    {
+      "case_ids": [
+        "d93a1e5e95698c6bada5f8fb8112e54c",
+        "6cbdc175f9fe5bdb434d210722792555"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "64742bb139ad1cb458872c6d13626998",
+      "changed_fact": "asset",
+      "flow": "offramp",
+      "group_id": "2a3de45fa2e5a537b54bb600d3f76b9e"
+    },
+    {
+      "case_ids": [
+        "89545269a79eff632fb8d5f9265faebb",
+        "3c2f85428e1f638cddd8c6cc9cf7eb76"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "4f5da674640d9196574f0185f505cd4f",
+      "changed_fact": "confirmations",
+      "flow": "swap",
+      "group_id": "9a62ad3b5edcad211096f42c32043ed3"
+    },
+    {
+      "case_ids": [
+        "8963326aa31b6e2149761458ffb6957c",
+        "e06994ed2b51f82535206f59f19ac81f"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "dd48445edf75223689632f4e47651cc3",
+      "changed_fact": "gas_balance_minor",
+      "flow": "onramp",
+      "group_id": "71c8a6d89789319b4f6e2aa1696d3143"
+    },
+    {
+      "case_ids": [
+        "73e17b8243557c4287c6179d449d4e74",
+        "83bac92262ed132fb9b3562da7adf3af"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "1f6544eb5af59b15558a62b1497359fc",
+      "changed_fact": "asset",
+      "flow": "swap",
+      "group_id": "cee03c71b79266f5f7747c4615a6dc8d"
+    },
+    {
+      "case_ids": [
+        "91555b547f35103b9407a3ec6f91277d",
+        "a98e64778530760a0c84421d50ee7c81"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "d022407d53e55a4f51c9df9f6a09d21b",
+      "changed_fact": "confirmations",
+      "flow": "swap",
+      "group_id": "1fc6b80d10565ca6e753945a3c93e79a"
+    },
+    {
+      "case_ids": [
+        "42b873709ab7cd4968203c6c06290254",
+        "7a3027217a06f44c82867cb2756e65ba"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "b56effdae767ff6b023dac4aa0a96850",
+      "changed_fact": "amount_minor",
+      "flow": "swap",
+      "group_id": "c0a2facab499faf606dea1986e139065"
+    },
+    {
+      "case_ids": [
+        "28d76067fcfec48ba062a546094d2483",
+        "c1cf93243decc05184a428a3f04a69fa"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "76a6fb8edc50202004d9c1505acd6038",
+      "changed_fact": "asset",
+      "flow": "offramp",
+      "group_id": "668b139c3145d00b86b63912cb8bc5cb"
+    },
+    {
+      "case_ids": [
+        "98062e48079bcdac1916a8077b794457",
+        "931f7f773fdcbf782e07daa30b850aa1"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "30c253b287c30324ffeb18d0b848fdb4",
+      "changed_fact": "accepted",
+      "flow": "swap",
+      "group_id": "4639eb3bd92d1841515243fcf0822b0d"
+    },
+    {
+      "case_ids": [
+        "1267f2df0e0300d3a1a245e5cf8eaa70",
+        "a55703479b60ae0dce6b5df0b5726c97"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "92e0ada36bcce5a614f488ce0bbb18fe",
+      "changed_fact": "required_confirmations",
+      "flow": "onramp",
+      "group_id": "2256173b45c4f66aaa7ed10d180f4519"
+    },
+    {
+      "case_ids": [
+        "e303845ae5fa50f765e6a340b5f8db24",
+        "0cce289f75a0afe2e677c0556380dbae"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "8656372a8c4cf31756a25973dcc892c9",
+      "changed_fact": "asset",
+      "flow": "onramp",
+      "group_id": "133c42a3f1e41e2783c622bb61e5d287"
+    },
+    {
+      "case_ids": [
+        "d3fdde0080df99bf5d0b3700d8214022",
+        "45fe5854aefbbe3f1fa7c1ff372d0a8a"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "17694bfedfa6b68a515e2f351fffcde3",
+      "changed_fact": "canonical",
+      "flow": "swap",
+      "group_id": "520907523a5e06d9116f78a020172463"
+    },
+    {
+      "case_ids": [
+        "9c1cbb526cce2f4940b02f7ca39837c8",
+        "95f57eebd6837b4e2a56a8354311cf1d"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "2497d253c15be562be6b53f82125421d",
+      "changed_fact": "transfer_id",
+      "flow": "onramp",
+      "group_id": "a302e2a515dfecbc05a57886062de13a"
+    },
+    {
+      "case_ids": [
+        "e695d023b54c98d40fe6a310b4cbe6aa",
+        "6aed7e37a94ce96ee9399fb50f34a1e1"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "ba3b573a1d0f23fc71652dc2ab271f13",
+      "changed_fact": "state",
+      "flow": "offramp",
+      "group_id": "1b52c84bd6eaef7301e0aa6870076898"
+    },
+    {
+      "case_ids": [
+        "31451c319197d0aa519bed7071c7ea38",
+        "09c772dc51e02570d16e8cae743744ee"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "90d3af8883fa7a1e33865ca19fc11315",
+      "changed_fact": "confirmations",
+      "flow": "offramp",
+      "group_id": "1170e227571b0dd457889592e0f386cd"
+    },
+    {
+      "case_ids": [
+        "1fb7a8c815976bb021c31856b8d2f3e2",
+        "e4d2a3385cf8230814040317e9dcb647"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "f4f20024a16cb17f71f1c1542bb34836",
+      "changed_fact": "gas_balance_minor",
+      "flow": "offramp",
+      "group_id": "e60213dad19dd381ffbbadf1961a60d0"
+    },
+    {
+      "case_ids": [
+        "470e5dcbf3e7316c4db7652b64c41141",
+        "a18b1f9888692e9df5630549e095b4a2"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "fee1b39a5409781000f1bbbc7c68247f",
+      "changed_fact": "network",
+      "flow": "swap",
+      "group_id": "749319b8b302b77c7f75605753fa9c19"
+    },
+    {
+      "case_ids": [
+        "95c2c206836aa0d46892d6c00a126539",
+        "10f8b8fd53c0f7705256beba730cf332"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "e3f9e133fe335272df96e6aa4cea85c3",
+      "changed_fact": "gas_balance_minor",
+      "flow": "swap",
+      "group_id": "89615a7579bd6be58c7119b10bb202f3"
+    },
+    {
+      "case_ids": [
+        "9d261f82ed153257edcb874a32f629e0",
+        "78decefd5d929faf46d2a6158925c47a"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "0fa26ef068c7f7e820e37cf86bf7d517",
+      "changed_fact": "canonical",
+      "flow": "swap",
+      "group_id": "2bbc7bbee3985fb0e74670d0eab7d50e"
+    },
+    {
+      "case_ids": [
+        "286e9e64eb92b31f0323b941a62931f6",
+        "cc9528bb6aa8838c523d20d402a25b5f"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "8580459d01c67107c855c75b2b2b333f",
+      "changed_fact": "confirmations",
+      "flow": "onramp",
+      "group_id": "1651676422db3c789b809026950041b5"
+    },
+    {
+      "case_ids": [
+        "11e41f12c690bf0f75756b359e3db043",
+        "fd1447133a74c00a3a51126366241703"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "f5f25900dab4b94c9fa1ebafacc1762e",
+      "changed_fact": "asset",
+      "flow": "swap",
+      "group_id": "6be8fc8b3e633dcc628205bfd75fdb0c"
+    },
+    {
+      "case_ids": [
+        "af40ce406649d16b4dd026e770977178",
+        "45aec31d7bea782b24dc463be6e56ffc"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "113ed3cc0e38c67f14358a2970a8d53f",
+      "changed_fact": "state",
+      "flow": "swap",
+      "group_id": "6fd842cac7fdcead940cde267e7c93ba"
+    },
+    {
+      "case_ids": [
+        "4978c71f52f8983daa042672469a1772",
+        "e5ca8f86236dd4c91cf71103670d969a"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "c4084b83b6b86945308b830650dcc54d",
+      "changed_fact": "transfer_id",
+      "flow": "swap",
+      "group_id": "573f15512f6df00483737a88b00af323"
+    },
+    {
+      "case_ids": [
+        "1625a20d70c2620e8e97ba7a7e93bd93",
+        "fb45187a4362287e3e795e896ff32857"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "075a4f85cf80b76acd0b60c553a652c4",
+      "changed_fact": "amount_minor",
+      "flow": "swap",
+      "group_id": "a6425a3328f1f85ff0e04694487e12b9"
+    },
+    {
+      "case_ids": [
+        "fb61920eba448e3f2d7b2777884643d2",
+        "a1193e139f4894451854034a3b238bc6"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "b8f4f9398a371395024c57e311b22a17",
+      "changed_fact": "required_confirmations",
+      "flow": "offramp",
+      "group_id": "16e69e0d051bdbc09425e12d863317c5"
+    },
+    {
+      "case_ids": [
+        "b53ce4c916c77bf0e2222b0ec6a5de96",
+        "68dd5f2115178f1a259f1708c731bb95"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "776ba6da5372644f1100d74af7e6e4e0",
+      "changed_fact": "accepted",
+      "flow": "onramp",
+      "group_id": "85ecd6ce8469cb570ec76c957b793fd2"
+    },
+    {
+      "case_ids": [
+        "79ce28a2e07baf32ca4aa98a50c60f21",
+        "8b2e9f289987d0720c187f7032003a4f"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "f649fba55e7206531c6122954ff2fe57",
+      "changed_fact": "network",
+      "flow": "swap",
+      "group_id": "d2a8315d1d9c626c404ab40ee754edbb"
+    },
+    {
+      "case_ids": [
+        "accb05095878ad9a135b195a34c9b91c",
+        "907f7c6d15c2d50d995e0ee2751d796e"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "797e92b2f2d0a8d11eaf9c6bc0f062b9",
+      "changed_fact": "state",
+      "flow": "onramp",
+      "group_id": "08714c46ed002202cbc52da5e6bbb3a1"
+    },
+    {
+      "case_ids": [
+        "acd319a0dc8ba91ed4765e931419b55a",
+        "82d0c92894fde984a4f9d42fd3ad2933"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "b089efba05ba659d890dd2c4f0947094",
+      "changed_fact": "canonical",
+      "flow": "onramp",
+      "group_id": "8357be861d0bf6e1c84d032675a5bae1"
+    },
+    {
+      "case_ids": [
+        "34b3e230428f6ea72d781e104dc4abe4",
+        "998d6c3061a5312e828a19492408de8f"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "f71d2f91ea157d2f9ba87707ab72c5c8",
+      "changed_fact": "canonical",
+      "flow": "onramp",
+      "group_id": "5a2a0c4513a95808bc649da682bda915"
+    },
+    {
+      "case_ids": [
+        "25740c98488182e840fc99f2e695a082",
+        "ea8efa34fd0c43830a47f9cc48d27748"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "7607dcc6e429f46bc9a784568046211d",
+      "changed_fact": "accepted",
+      "flow": "swap",
+      "group_id": "b6533e7d67c404ab47410ba6416230c7"
+    },
+    {
+      "case_ids": [
+        "a24f6cd71e0db27dfc8f2fd3d5b6ac63",
+        "dc317e63d9e39e40740b973dcfe40e57"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "1784b54c63a1de94673dd807bb6d4a7a",
+      "changed_fact": "accepted",
+      "flow": "swap",
+      "group_id": "a7c67d9f300c1dd6d05508621f8ed0ea"
+    },
+    {
+      "case_ids": [
+        "d6b005aca53f8efeebbaa6c1c4dcd0f9",
+        "e60b4528e2603d7343affb5313a7008f"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "fbe42d25a9da2067e90d1f7333e946d5",
+      "changed_fact": "required_confirmations",
+      "flow": "onramp",
+      "group_id": "2dfc24e09ef243c22b101453eddf89e3"
+    },
+    {
+      "case_ids": [
+        "620ccf1dc62f0243891d98429e36fe93",
+        "879acec9bd9befcb38e99871f325cd5a"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "f12fee738787d29fb08d5af789b9d4df",
+      "changed_fact": "asset",
+      "flow": "onramp",
+      "group_id": "3548546cfdd1f46a6c41f4e33c23b09e"
+    },
+    {
+      "case_ids": [
+        "972bb7d9ada7da6a0805b31a02b451d9",
+        "bbe83e4ec952e341851cf41a22c090d5"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "104086e7d1930b7a3a6138128a4e27a5",
+      "changed_fact": "state",
+      "flow": "offramp",
+      "group_id": "36ec57051bf02fd44edc936d2d7d2173"
+    },
+    {
+      "case_ids": [
+        "85c8ac272e4e39d9cb6ca76a7b5bd394",
+        "eab92d1f2d007d4d94f6d4b23146d824"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "806e4a023df3d17e774c89e0d54aef93",
+      "changed_fact": "state",
+      "flow": "onramp",
+      "group_id": "091a6ecb5aac23d8c3a67ba00383fb11"
+    },
+    {
+      "case_ids": [
+        "3e745973e1a238bc3433592039d89bdc",
+        "44617f76d9140c7a8260f8bb798641c5"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "e5a6f6aa2d2bc5be90a842ad4b7f2d9f",
+      "changed_fact": "transfer_id",
+      "flow": "offramp",
+      "group_id": "0ac6e2aee429628b3fa1aebca3411d77"
+    },
+    {
+      "case_ids": [
+        "388c0a35cbf31b7c5f425abde1f8efb6",
+        "7de76ae0ceb449b1060a5468da8cbc58"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "880745841a34036d9ecbcd90adc1f6f5",
+      "changed_fact": "amount_minor",
+      "flow": "swap",
+      "group_id": "0fc3b1c05f81a2ffa7408b6c3518a0f8"
+    },
+    {
+      "case_ids": [
+        "bcf363f14614bd4efed8986f7f6fadb2",
+        "ef196f0fd93a0e7bc410da58984c168e"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "b3425c339067b11f31ce285a4d6ca01f",
+      "changed_fact": "required_confirmations",
+      "flow": "swap",
+      "group_id": "6d0d229bccb6a4efe23b25b08cc5cc2c"
+    },
+    {
+      "case_ids": [
+        "65a49e4da187ec6696d23f5763e6f2d0",
+        "e9cf8ad43be508c4f45a0b46b48c6ecc"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "3b8b687e380b4b2e2b45ab411088c75e",
+      "changed_fact": "confirmations",
+      "flow": "swap",
+      "group_id": "e8379a627779896d3423e5b9e90a9c54"
+    },
+    {
+      "case_ids": [
+        "2fd1067438534206bb228fe0acd09aa4",
+        "07ae4afa1fe33775ebdd41df212f3e77"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "f6c8f5eb77f13c768f38cfd5a6f91155",
+      "changed_fact": "transfer_id",
+      "flow": "offramp",
+      "group_id": "63f4910a1926d13f674795bf4395a161"
+    },
+    {
+      "case_ids": [
+        "28501a2b0f7bd531f68e78418b752b5d",
+        "445fe2be178dd97cc69993224867fc0e"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "36f3ac4ec5fd0ca0338fbe2907ebc091",
+      "changed_fact": "network",
+      "flow": "offramp",
+      "group_id": "3b59f74e1b45668afde57dc92960ca86"
+    },
+    {
+      "case_ids": [
+        "0cdb97adaad4ffc42f163065824f748c",
+        "550cff649a4b9a6a3cb3a961e39c6256"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "3b66071179f6d64e70826fe55996a1f9",
+      "changed_fact": "state",
+      "flow": "offramp",
+      "group_id": "9165d2821c5a30358fa92145f88c6031"
+    },
+    {
+      "case_ids": [
+        "44fb767b949326da451867a04ad05006",
+        "09cb4ea1a8d45cdd682e346121f899ac"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "f2a667a36960b865e95ab6bfabb739cd",
+      "changed_fact": "confirmations",
+      "flow": "onramp",
+      "group_id": "28d97608fb67c2631382abcee053b1f2"
+    },
+    {
+      "case_ids": [
+        "0f3a3c1c1551393274ea9d3483486006",
+        "1aee61ec6600cdf056872c8ee6dd6386"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "eef5fdb68fc8ff3786a6d6db5c9acc4f",
+      "changed_fact": "state",
+      "flow": "offramp",
+      "group_id": "15cd6533e293d4dcc4eec59f3937b533"
+    },
+    {
+      "case_ids": [
+        "6a963faf99aa8d8bb263c115634af2a1",
+        "a0af3c64cf65fa177b4e97f2a8e57b86"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "7edbde2317dc03979d92bc9bb9212d82",
+      "changed_fact": "accepted",
+      "flow": "offramp",
+      "group_id": "97884302874e546e72c343329898bdca"
+    },
+    {
+      "case_ids": [
+        "d87c39b13f11d0a7ab3cde201619b683",
+        "056dfa9a465599a0e56bc378e0896599"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "a5d9d74cf21dd3ad1e1c7076cb6ebdee",
+      "changed_fact": "transfer_id",
+      "flow": "swap",
+      "group_id": "2f805668d3a16af8753715b242edabf6"
+    },
+    {
+      "case_ids": [
+        "a632bcef434f2b9e8154085fbaabde24",
+        "99f316be32817ea5b596616a329f1bb2"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "9d55b802d5eee027f1736462f5316d6d",
+      "changed_fact": "canonical",
+      "flow": "offramp",
+      "group_id": "87ed61dc1b5d6d17f15a658e17073e30"
+    },
+    {
+      "case_ids": [
+        "8d1e3e88c461a64e69e1d3aefeacd6b9",
+        "19f78bb6a825554bfc553900dbe8d4eb"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "a5ae36ddd770308c568e8a91749d06d1",
+      "changed_fact": "amount_minor",
+      "flow": "offramp",
+      "group_id": "37bf26c237e7d57356c19118918c28cf"
+    },
+    {
+      "case_ids": [
+        "b484107d0f1eabc01bd7b43a70f978d1",
+        "f429db4dd0f847fa5fca65c3ffc4a93a"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "5e9923db0cc565fa84ce463af993c0fa",
+      "changed_fact": "canonical",
+      "flow": "onramp",
+      "group_id": "8dca68546c0f294be36160d83909ccc3"
+    },
+    {
+      "case_ids": [
+        "cecd98a3e3b41f65d87c3f7cf7e51257",
+        "c86eadc1f883d8bceede0bc004764afb"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "1b6350dd6414ad1777e2119c28443624",
+      "changed_fact": "confirmations",
+      "flow": "onramp",
+      "group_id": "1d0029f88d858e59c00bc9d3a999a384"
+    },
+    {
+      "case_ids": [
+        "601e4e62546075678ccadb7a2e769a35",
+        "025d8e70486d783434908af3bb1959ed"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "4846938086d21712d70add638798951e",
+      "changed_fact": "network",
+      "flow": "offramp",
+      "group_id": "96cad4cc8347d273b701912e8c57119d"
+    },
+    {
+      "case_ids": [
+        "296b38752116364cee07757a6d2df2d6",
+        "f3d589cc6662998fe8316dc754419d41"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "e58a2752ecbd7693351a695fe09a5960",
+      "changed_fact": "gas_balance_minor",
+      "flow": "swap",
+      "group_id": "9542c8e9e7b5b5c3667df6db5d644d2f"
+    },
+    {
+      "case_ids": [
+        "0a397c29706db14f311b72a2c66e4aca",
+        "9d3d007f85b366f408e03f54fe5ecb03"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "1060a2332fb98c3f26ddc9383bca2172",
+      "changed_fact": "asset",
+      "flow": "swap",
+      "group_id": "ef9197898d925755d7887029b89b357c"
+    },
+    {
+      "case_ids": [
+        "27ba51eb9a2718f7aa5a209503c0da2d",
+        "89a182a047440b6bf510a35791c9119c"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "5e17a033174fdfc038fc25e2c3cfd03e",
+      "changed_fact": "required_confirmations",
+      "flow": "offramp",
+      "group_id": "0ba3eb91dad813ba19ecff68f8dbf871"
+    },
+    {
+      "case_ids": [
+        "b27d1d6ab66cb672daa4e64c460a3c99",
+        "75351905b454045576cf5d359435d5f3"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "e1d6bbfa31f6f0ed56796b27f22f068c",
+      "changed_fact": "network",
+      "flow": "onramp",
+      "group_id": "4835bec8cc8b3964edc093a5e89a8ba8"
+    },
+    {
+      "case_ids": [
+        "038c37940a5312b9e5075839c977a95f",
+        "8d6206507c3ae507a34934e6b30340bc"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "166008ffa81108b5a0c2b4ce01940ce7",
+      "changed_fact": "accepted",
+      "flow": "offramp",
+      "group_id": "7674088bbb51aac0d389bc90c32d89cd"
+    },
+    {
+      "case_ids": [
+        "9e34209c9931ad76a4009aca02107c6a",
+        "4b03193a30893869c355193bae1891e1"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "b26a71c4cd5ec232068f90d6e57ab132",
+      "changed_fact": "amount_minor",
+      "flow": "offramp",
+      "group_id": "33dcc21596d06ace291d3a02202a3fab"
+    },
+    {
+      "case_ids": [
+        "d327e273e163a52c7d13d1cb4989f0b9",
+        "d84ce03289392930da3045dfcae12202"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "6d9d8c92d7860887cbc4877849423170",
+      "changed_fact": "network",
+      "flow": "onramp",
+      "group_id": "40c38e09d52639923683686d80b12d0a"
+    },
+    {
+      "case_ids": [
+        "d4c58393f88d99c0637bc15183f324a7",
+        "8661717121c01c34fc7b9ebad91af307"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "5a99695d1d0abc023ef1dd48be34d5cb",
+      "changed_fact": "confirmations",
+      "flow": "offramp",
+      "group_id": "d521e3c2cd055f170bcce839052f6757"
+    },
+    {
+      "case_ids": [
+        "c15858da66e7c4d2f3e1ec7fc365ba1f",
+        "d164488ab60c5ec6f43eb07e5f97e322"
+      ],
+      "cause": "chain_requirement",
+      "changed_evidence_id": "9acc39743db4132fb6e7d1d4b83a61bd",
+      "changed_fact": "required_confirmations",
+      "flow": "swap",
+      "group_id": "56dacc4e62f70dd111e413a56ccdd9f8"
+    },
+    {
+      "case_ids": [
+        "22bdaf17270afa1efc7172e8b01835b6",
+        "3cf8a752e426eeb28d267b4ce335dc90"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "d743a63435c516b71833f1641b6c5717",
+      "changed_fact": "accepted",
+      "flow": "offramp",
+      "group_id": "710f454de6ea76cd9cc38f0351981ada"
+    },
+    {
+      "case_ids": [
+        "7abf2c86cb72e3fe99be77450f1c6cfe",
+        "b12f5b656899c105c5788d1dc03255bd"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "491e2d3cb6559a9228537a498c48dfaa",
+      "changed_fact": "transfer_id",
+      "flow": "offramp",
+      "group_id": "e609e039e5cf928bff0c25dc25b24b33"
+    },
+    {
+      "case_ids": [
+        "e9c512cbfb1419ee5f73877014e37076",
+        "50e96888ccc3e3122076db203e3ea8ef"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "92762eb10c0d0e1e91776d6fda5afecd",
+      "changed_fact": "state",
+      "flow": "onramp",
+      "group_id": "2de7fd4121d6bc727aa0b123aa74bd89"
+    },
+    {
+      "case_ids": [
+        "11d26d24c183eb5626f87f60c54c6ba6",
+        "5d54ab14ed0d4f0a37e59cac7e1eda9b"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "1ae9076e2debdeaa0ab2eac049d86154",
+      "changed_fact": "accepted",
+      "flow": "onramp",
+      "group_id": "7a4709d18442dbe55a14d7773ed6fd26"
+    },
+    {
+      "case_ids": [
+        "584b406bebfcaea13b6aa797e82ac063",
+        "092663de12f69e2fdfe2cfd11a122014"
+      ],
+      "cause": "chain_confirmations",
+      "changed_evidence_id": "0f09f05b39f39edaaa6b209ba5e72706",
+      "changed_fact": "confirmations",
+      "flow": "swap",
+      "group_id": "cb4ec553e7e1d965791f23a8f9c7a08d"
+    },
+    {
+      "case_ids": [
+        "4cc93d2a6833aeee5277df5f15065f61",
+        "26d706259517950df7e3924d4460bdec"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "bf217a1487180efea3f277e147432b77",
+      "changed_fact": "network",
+      "flow": "offramp",
+      "group_id": "d9329c680dac76e008d110832b0051a2"
+    },
+    {
+      "case_ids": [
+        "ad429219367a152731b8d7c5f855a541",
+        "fc4524aa50309a679722476a3936feaf"
+      ],
+      "cause": "network_match",
+      "changed_evidence_id": "9f57e7566eb40ae0ed4c26b5613caac2",
+      "changed_fact": "network",
+      "flow": "offramp",
+      "group_id": "d19b5230f4df70d7280df6ce2604578f"
+    },
+    {
+      "case_ids": [
+        "79d2342d737f2836397126f189e26d7f",
+        "fe27ab4a633418db64b6082cc9bbcfb1"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "4d0a864007f28121074cc120ebd40ddb",
+      "changed_fact": "gas_balance_minor",
+      "flow": "onramp",
+      "group_id": "10770c8166a41eaf457bdef9ef78f2e4"
+    },
+    {
+      "case_ids": [
+        "6c3874105bc038c462bdd28e9925a447",
+        "1d13a29ff0e166f34d93f90f5ace972e"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "ff3c5a742308fe8237e740ebf5e49fcb",
+      "changed_fact": "gas_balance_minor",
+      "flow": "onramp",
+      "group_id": "8c6eaa24961587feb8fe809f70c7217b"
+    },
+    {
+      "case_ids": [
+        "04be13cc338e263f8aaed4e90333cb9f",
+        "ae86d8eab6b7541bea02fea2861f9276"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "abdf27c5c84a09a7ff71235fe1e2c241",
+      "changed_fact": "amount_minor",
+      "flow": "onramp",
+      "group_id": "dac05507a1c079a2c7c51eaddb28b242"
+    },
+    {
+      "case_ids": [
+        "33c2a5e6a0e481750f02a38657b55c0b",
+        "db1727b28c0b4b2355fe0d952445a71f"
+      ],
+      "cause": "preaccept_rejection",
+      "changed_evidence_id": "be2bcfe74b83ff5214203e98df4f1358",
+      "changed_fact": "accepted",
+      "flow": "onramp",
+      "group_id": "03932f00bd4e4ead6f995178c115fdb7"
+    },
+    {
+      "case_ids": [
+        "410fc33c621f5bd07f87d0fc0a9b604b",
+        "20eb6f66c85f2845f8b7fe3b12e4ac14"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "76e0bd5182edee20752c29feca7616ee",
+      "changed_fact": "asset",
+      "flow": "offramp",
+      "group_id": "eb682de25722bc6bc3038ee6e59ef612"
+    },
+    {
+      "case_ids": [
+        "d3406da9920cbdd7a68adb323dc6cddc",
+        "8f4b0fce1e44b5ccd3c5f699b5cdc1d9"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "6feec96c4c1c340c418176b428df144d",
+      "changed_fact": "state",
+      "flow": "swap",
+      "group_id": "507f245165621c47d54544bd1867154b"
+    },
+    {
+      "case_ids": [
+        "564d180a908efa46547ac3edc5062a52",
+        "1f7a195873e5898a82d03ccf817035f2"
+      ],
+      "cause": "duplicate_transfer",
+      "changed_evidence_id": "25edb2bb1e2b8c8343c06b75606e761c",
+      "changed_fact": "transfer_id",
+      "flow": "onramp",
+      "group_id": "3321798ca81a438e51e896f4c397ddc8"
+    },
+    {
+      "case_ids": [
+        "87d543d97ad8701ca01597e972836f47",
+        "1d8a4e6a74081f424594e4fd6196c0d3"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "1bbde25f8192c908ae3763b90ff1e8fb",
+      "changed_fact": "gas_balance_minor",
+      "flow": "onramp",
+      "group_id": "d59d9ed182f3b521052762285338a33d"
+    },
+    {
+      "case_ids": [
+        "fafd4ddd9b93c06a18d835230ba75b91",
+        "54459c12b8f697f207bb8bd3d7cb6fdb"
+      ],
+      "cause": "gas_balance",
+      "changed_evidence_id": "301f391eb3ee65e1c5364f4c13eaa091",
+      "changed_fact": "gas_balance_minor",
+      "flow": "offramp",
+      "group_id": "05f3691f79cc0ac2b6151498445fdf9a"
+    },
+    {
+      "case_ids": [
+        "7b149ddabaa08593854f995d1ceb6346",
+        "485aa60a5a6722a6a0ad0f9b91c969f3"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "101a0ebbf27aa196ddf8aaf5c8e0f6ad",
+      "changed_fact": "amount_minor",
+      "flow": "onramp",
+      "group_id": "b58f7c0ad95e6c62eea9b43dbbc53b6f"
+    },
+    {
+      "case_ids": [
+        "467dac85d609264ffbe5d42fafad0403",
+        "ab2c95134524b818e12196e8cf3856b3"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "26f11d89f898f68df75cb33ee7238354",
+      "changed_fact": "amount_minor",
+      "flow": "offramp",
+      "group_id": "a2aa4579adddb28c39678689f83314c1"
+    },
+    {
+      "case_ids": [
+        "75710e1b3c68eb7b77431ca87ae1af6c",
+        "0cf13ea52247720ae7b25521f383e2ee"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "f0d91ba16e95434e187d0bf03ed2ab00",
+      "changed_fact": "canonical",
+      "flow": "offramp",
+      "group_id": "4ea172e72230cf3f76df25c16b64c236"
+    },
+    {
+      "case_ids": [
+        "21213f20f5dcd00e8415418d01aeef50",
+        "574329b39b351558ee9d213ad8e880f7"
+      ],
+      "cause": "provider_history",
+      "changed_evidence_id": "eef13aa5543e8f80542ee7f57c47a88c",
+      "changed_fact": "state",
+      "flow": "swap",
+      "group_id": "d3a4e9017a15ccad87a348a8742eda93"
+    },
+    {
+      "case_ids": [
+        "2af01c2b31531876e043fea4a670d81e",
+        "e0b4cc2ebafd9538867eba1a55afbf45"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "6f37e39d00077d9dc67233f89de13549",
+      "changed_fact": "amount_minor",
+      "flow": "swap",
+      "group_id": "f42a95eb304e96162d4110139f4f27a4"
+    },
+    {
+      "case_ids": [
+        "348ace68d2606218fddd33c5374efd72",
+        "54f515fbacaefeb4e510b0677f1f2848"
+      ],
+      "cause": "chain_canonical",
+      "changed_evidence_id": "4f6445ba7bb22b3cf0b223ac259fbee9",
+      "changed_fact": "canonical",
+      "flow": "offramp",
+      "group_id": "03b932d3341ba6bd3f948fc76a3d5940"
+    },
+    {
+      "case_ids": [
+        "fd5c979d7e89e44b8ac29b17cc3e38ad",
+        "0b25d7fcb4f7938bc3b7dba45725faef"
+      ],
+      "cause": "asset_match",
+      "changed_evidence_id": "51c0bd8846a891d5b6ebc93617cd7e65",
+      "changed_fact": "asset",
+      "flow": "offramp",
+      "group_id": "8532b186ef350672ba5132022e67d813"
+    },
+    {
+      "case_ids": [
+        "28bb208200ef4819ce1dfd9a2923efa6",
+        "d113d12655e2367fdb658854ad27d466"
+      ],
+      "cause": "amount_completion",
+      "changed_evidence_id": "8d37a35469e6631bb399fa4db9af3cd9",
+      "changed_fact": "amount_minor",
+      "flow": "onramp",
+      "group_id": "42511c906cc13961ab7d461e77b22c57"
+    }
+  ],
+  "schema": 1,
+  "seed": 72001
+}

@@ -1,0 +1,55 @@
+{
+  "base_source_sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+  "command": "python -m competition.ledgerpay.contrastive_curriculum --output NEW_OUTPUT --base-source ORIGINAL1079_SOURCE",
+  "expected_decision_rows": {
+    "test": 507,
+    "train": 2731
+  },
+  "outputs": {
+    "coverage-receipt.json": {
+      "bytes": 2609,
+      "sha256": "37c1927b49ad36d544a6b2c95fd6430c9049c2f4863de1cb8faeec4b5a48a2b5"
+    },
+    "pair-manifest.json": {
+      "bytes": 41112,
+      "sha256": "835cd7ad292e2d3a7ab61beeaa9bdffc5ead7ae3a785624dbb48b57f7fbfca4c"
+    },
+    "schema2-extension.json": {
+      "bytes": 13417,
+      "sha256": "e53d117fc663847662622df1d8d07bdf348ab704ef8d9d375750444235c27ee1"
+    },
+    "source-trajectories.jsonl": {
+      "bytes": 1094298,
+      "sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d"
+    },
+    "training-fixtures.jsonl": {
+      "bytes": 395378,
+      "sha256": "59a4560b357447b7bb24eb2e22e9f6dbccfff3166e307e565ad9165218ad1306"
+    },
+    "union-source-trajectories.jsonl": {
+      "bytes": 5822277,
+      "sha256": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3"
+    }
+  },
+  "overlap_audit_passed": false,
+  "pair_count": 120,
+  "prospective_model_recipe": {
+    "initialization": "fresh pinned base",
+    "learning_rate": 0.0001,
+    "lora_alpha": 32,
+    "lora_r": 16,
+    "model": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "seed": 0,
+    "steps": 500,
+    "supervision": "native_final_assistant_marker_json_terminator"
+  },
+  "purpose": "reproduce_frozen_TRAIN_only_supplement_and_union;not_model_training",
+  "python": "3.12",
+  "schema": 1,
+  "seed": 72001,
+  "split": "unchanged863/216 base; all240 supplementalTRAIN only",
+  "supplement_cases": 240,
+  "training_started": false,
+  "union_cases": 1319
+}
