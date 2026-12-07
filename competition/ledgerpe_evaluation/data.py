@@ -177,6 +177,7 @@ def verify_bundle(path: Path) -> dict:
         load_split(path, split)
     for entry in manifest["files"].values():
         _file(path.parent, entry)
+    load_canary(path)
     return {
         "schema": 1,
         "benchmark_id": BENCHMARK,
@@ -186,4 +187,61 @@ def verify_bundle(path: Path) -> dict:
         "inference_seeds": {name: list(value) for name, value in SEEDS.items()},
         "canary_question_count": manifest["canary_question_count"],
         "files": manifest["files"],
+    }
+
+
+def load_canary(path: Path) -> list[dict]:
+    """Load only the sealed project-heldout canary; never use it for candidate selection."""
+    manifest = _manifest(path)
+    raw = _file(path.parent, manifest["files"]["regression/questions.jsonl"])
+    provenance = _json(_file(path.parent, manifest["files"]["regression/manifest.json"]))
+    rows = [_json(line) for line in raw.splitlines() if line]
+    if len(rows) != 24 or provenance["question_count"] != 24 or provenance["questions_sha256"] != digest(raw):
+        raise ValueError("Canary count or provenance differs from the sealed questions")
+    if len({row["id"] for row in rows}) != 24:
+        raise ValueError("Canary identifiers must be unique")
+    for row in rows:
+        if (
+            set(row) != {"id", "question", "choices", "answer"}
+            or not isinstance(row["id"], str)
+            or not row["id"]
+            or not isinstance(row["question"], str)
+            or not row["question"].strip()
+            or not isinstance(row["choices"], list)
+            or len(row["choices"]) != 4
+            or any(not isinstance(choice, str) or not choice.strip() for choice in row["choices"])
+            or type(row["answer"]) is not int
+            or row["answer"] not in range(4)
+        ):
+            raise ValueError("Canary requires complete questions and zero-based integer answers")
+    return rows
+
+
+def verify_split_bundle(path: Path, split: str) -> dict:
+    """Validate one phase without opening the other phase's cases or gold."""
+    if split not in COUNTS:
+        raise ValueError("Split must be dev or test")
+    manifest = _manifest(path)
+    rows = load_split(path, split)
+    entry = manifest["splits"][split]
+    names = {entry["cases"]["name"], entry["fixtures"]["name"], "execution_protocol.json"}
+    canary_count = 0
+    if split == "test":
+        names.update({"test_pairs.json", "regression/questions.jsonl", "regression/manifest.json"})
+        canary_count = len(load_canary(path))
+    selected = {name: manifest["files"][name] for name in sorted(names)}
+    for descriptor in selected.values():
+        _file(path.parent, descriptor)
+    return {
+        "schema": 1,
+        "benchmark_id": BENCHMARK,
+        "verified": True,
+        "split": split,
+        "case_count": len(rows),
+        "inference_seeds": list(SEEDS[split]),
+        "manifest_sha256": digest(path.read_bytes()),
+        "canary_question_count": canary_count,
+        "selected_files": selected,
+        "files": selected,
+        "evaluation_contract": scenario_contract(rows),
     }
