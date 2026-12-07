@@ -1,0 +1,46 @@
+{
+  "SDK": {
+    "below65536": true,
+    "configured_credential_values_checked": 6,
+    "credential_values_not_captured": true,
+    "deserialized_without_any_project_module": true,
+    "network": "disabled",
+    "pickle_sha256": "2a2902a58057d01d6cf63a84d520f4a3bb4b24ef1fc6cb5b37175371a56c1e04",
+    "provider_jobs_created": 0,
+    "schema": 1,
+    "sdk": "1.7.0",
+    "serialized_worker_bytes": 25863,
+    "supplemental_GH_TOKEN_value_checked": true
+  },
+  "TEST_loader_never_called_for_missing_or_forged_selection": true,
+  "TEST_or_canary_read": false,
+  "base_commit": "d67f61e69636cb757334a5770b03dc7bfb2e4b46",
+  "credential_matches": 0,
+  "credential_values_scanned": 7,
+  "files": {
+    "competition/ledgerpe_evaluation/modal.py": "b45bd18276ae1f46528f0f574b9970570cbc4afe021cb46dfd42c3bd1e69d0e0",
+    "competition/ledgerpe_evaluation/runtime.py": "c28a06cc71a3caba6a99b9e77577b498d78e3015a826ac451c717d2f33c6c548",
+    "competition/ledgerpe_evaluation/staging.py": "f50bca314f89eb110c1e00cd565ba470319a9df088cc363cc967a88eaf92fc85",
+    "competition/ledgerpe_evaluation/tests/test_modal.py": "bb5a77faeea16acaee39953878524d576c6ac5c38f26d273e0b01ede32494db7",
+    "competition/ledgerpe_evaluation/tests/test_runtime.py": "ad2c3ce39175d67356d095627f998c65cce86fa6c3ea0ba998784724ed64478f",
+    "human-docs/ledgerpe-evaluation-v2.md": "45de599620e7c5fb751b21701b64a95d3884fa3e2accba04ecb62ffc96ea0575"
+  },
+  "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "model_or_provider_jobs": 0,
+  "money_correct_bounded_by_completed": true,
+  "old17_byte_exact": true,
+  "ordered_DEV_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+  "public_DEV_order_proof": {
+    "TEST_or_canary_read": false,
+    "case_count": 36,
+    "definition": "SHA256(json.dumps(ordered_ids,separators=(',',':')).encode()); no trailing newline",
+    "dev_cases_sha256": "7c5965ce2740181f6ef86b223331fc18241a3bdb76c933be8d220d73ce65dcc7",
+    "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+    "ordered_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+    "schema": 1
+  },
+  "required_money_cases": 36,
+  "schema": 1,
+  "status": "passed",
+  "unit_tests": 21
+}

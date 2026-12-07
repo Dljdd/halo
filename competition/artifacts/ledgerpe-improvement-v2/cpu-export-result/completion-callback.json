@@ -1,0 +1,8 @@
+{
+  "arithmetic_verified": true,
+  "numerical_forward_equivalence_established": false,
+  "path": "/ledgerpe-contrastive-500-v2-export-r1",
+  "serving_verified": false,
+  "structural_verified": true,
+  "volume": "ledgerpay-private-exports"
+}

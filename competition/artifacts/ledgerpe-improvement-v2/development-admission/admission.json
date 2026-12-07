@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-07T07:03:48.882620+00:00",
+  "state": "submitted_no_quality_results",
+  "run_name": "ledgerpe-prospective-dev-v2-r1",
+  "plan_sha256": "908a1f958329ce517f0ae2d7114a06385fb0842341f4131859c3ffa1bff7914f",
+  "candidate_provenance_sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8",
+  "current_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "phases": [
+    "base",
+    "current",
+    "candidate"
+  ],
+  "cases_per_model": 36,
+  "inference_seeds": [
+    83001
+  ],
+  "cash_limit_usd": 0,
+  "automatic_retries": 0,
+  "TEST_or_canary_read": false,
+  "source_independently_reviewed": true
+}

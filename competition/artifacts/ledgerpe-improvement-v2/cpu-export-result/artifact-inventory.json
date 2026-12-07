@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "files": {
+    "retrieval-preparation.json": {
+      "bytes": 1352,
+      "sha256": "b8dfb1c4ef2ad844e591604c7982901d88225e0f8225fa9baa4374345a650f43"
+    },
+    "arithmetic-audit.json.gz": {
+      "bytes": 60337,
+      "sha256": "19a02eb7c33de6e04ea3f909ef36179cceb272fdc05766477517b29345b8bc2b"
+    },
+    "checkpoint-metadata.json.gz": {
+      "bytes": 38895,
+      "sha256": "4f2ee444d7d198e390cdcded76728e8b2dc63bdce9d19e1c0709e2c659cecd16"
+    },
+    "pre-arithmetic-provenance.json.gz": {
+      "bytes": 118142,
+      "sha256": "a17ca663937a6091f66dbf753b9d39f8fb47b4d11c7353fbaeabec6fb3df1feb"
+    },
+    "provenance.json.gz": {
+      "bytes": 178635,
+      "sha256": "02f20ecc2a472e3e6eedfd645896a31fb4f463faf63a5047c3ecd63e370b2add"
+    },
+    "download-review.json": {
+      "bytes": 2171,
+      "sha256": "1b66d9cad4dfb27b4c5dab04fb5cbcca91c0dafab2486891c3109cc026472a7e"
+    },
+    "completion-callback.json": {
+      "bytes": 241,
+      "sha256": "d314ed6b8920d6a2fafaa81d9005d48d1ec7163b94c5d346e94a23622982a221"
+    },
+    "arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    "fetch_metadata.py": {
+      "bytes": 10650,
+      "sha256": "5ff454beaaefa9946acadfa45089a1fcdcc025d285533fc381a9337fce6667f5"
+    },
+    "merged/model.safetensors.index.json.gz": {
+      "bytes": 3668,
+      "sha256": "c35d8b33d68594344a8fbadd364dc88aa7dc006ba554e5a5dd7a246eaf626c89"
+    }
+  },
+  "seven_actual_values_scanned": true,
+  "contains_weights": false,
+  "success_worker_logs_not_persisted": true,
+  "provenance_sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+}

@@ -1,0 +1,49 @@
+{
+  "files": {
+    "competition/ledgerpe_evaluation/modal.py": {
+      "bytes": 30054,
+      "sha256": "b45bd18276ae1f46528f0f574b9970570cbc4afe021cb46dfd42c3bd1e69d0e0"
+    },
+    "competition/ledgerpe_evaluation/runtime.py": {
+      "bytes": 14173,
+      "sha256": "c28a06cc71a3caba6a99b9e77577b498d78e3015a826ac451c717d2f33c6c548"
+    },
+    "competition/ledgerpe_evaluation/staging.py": {
+      "bytes": 5709,
+      "sha256": "f50bca314f89eb110c1e00cd565ba470319a9df088cc363cc967a88eaf92fc85"
+    }
+  },
+  "limitations": [
+    "No actual serving or paid inference was performed in this review.",
+    "Normal runtime phase cleanup uses whole process groups; a hard outer timeout relies on single-use worker teardown for any orphan server."
+  ],
+  "reviewed_commit": "910e0dd388e5fa1fa589d7c5cffc7a5a0563ee47",
+  "schema": 1,
+  "scope": "independent exact-source closure of TEST opening and vacuous money selection findings",
+  "sdk_proof": {
+    "below65536": true,
+    "configured_credential_values_present": 0,
+    "deserialized_without_project_modules": true,
+    "limitation": "No configured credentials in proof container; does not replace release secret scan.",
+    "pickle_sha256": "2960b725b60ce16295fd8ed5c67293a96b42c4a788e56c5e737433370909b65f",
+    "sdk": "1.7.0",
+    "serialized_worker_bytes": 25848
+  },
+  "selection_guards": {
+    "correct_money_lte_completed": true,
+    "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+    "ordered_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+    "required_cases_per_model": 36,
+    "required_id_digest_equals_all_id_digest": true,
+    "selection_validated_before_TEST_loader": true
+  },
+  "status": "pass",
+  "test_result": {
+    "TEST_or_canary_data_read": false,
+    "model_calls": 0,
+    "network": "disabled",
+    "passed": 15,
+    "provider_calls": 0,
+    "runtime_modal_staging_tests": 15
+  }
+}

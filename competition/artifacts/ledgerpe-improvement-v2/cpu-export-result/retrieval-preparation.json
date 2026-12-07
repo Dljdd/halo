@@ -1,0 +1,44 @@
+{
+  "files": {
+    "/workspace/ledgerpay-metadata-tools/fetch_contrastive_export_metadata.py": {
+      "bytes": 10650,
+      "sha256": "5ff454beaaefa9946acadfa45089a1fcdcc025d285533fc381a9337fce6667f5"
+    },
+    "/workspace/ledgerpay-metadata-tools/test_fetch_contrastive_export_metadata.py": {
+      "bytes": 3472,
+      "sha256": "f8cff7eed2540af702d334295e85a12fd6be13acee9db3d80ebcb18a023014e1"
+    }
+  },
+  "model_calls": 0,
+  "notes": [
+    "Success export persists six core metadata/proof files; worker logs are optional and their absence is recorded.",
+    "Schema2 training review and all arithmetic sidecars validated before canonical success.",
+    "No weight filename is eligible for read_file."
+  ],
+  "optional_logs": 2,
+  "per_file_cap_bytes": 8388608,
+  "plan_sha256": "954d64aee54dea692cca6a559508d7bdd5954dab7bfab322a710cb46530f16ec",
+  "provider_calls": 0,
+  "required_files": 6,
+  "schema": 1,
+  "secret_scan": {
+    "configured_value_matches": 0,
+    "names_checked": [
+      "HF_TOKEN",
+      "MODAL_TOKEN_ID",
+      "MODAL_TOKEN_SECRET",
+      "MODAL_CREDIT_CODE",
+      "WHITECIRCLE_API_KEY",
+      "OPENROUTER_API_KEY",
+      "GH_TOKEN"
+    ]
+  },
+  "status": "prepared_offline_not_executed",
+  "tests": {
+    "passed": 7,
+    "ruff": "pass",
+    "stdlib_offline": 7,
+    "syntax": "pass"
+  },
+  "total_cap_bytes": 16777216
+}

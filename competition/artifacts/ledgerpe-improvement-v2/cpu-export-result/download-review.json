@@ -1,0 +1,57 @@
+{
+  "absence_note": "Success exports need not persist worker logs; no logs are invented",
+  "completion_callback_sha256": "d314ed6b8920d6a2fafaa81d9005d48d1ec7163b94c5d346e94a23622982a221",
+  "environment": "main",
+  "files": {
+    "arithmetic-audit.json": {
+      "bytes": 494211,
+      "sha256": "82a1b88168c4c003169fcb7643bf70d26d84f6d32060d124615e1bce12570d9a"
+    },
+    "arithmetic-source-preflight.json": {
+      "bytes": 973,
+      "sha256": "b96c24871d2fa9378655905ca6a52a5e75947d170833f6adc29ddb47430d70c2"
+    },
+    "checkpoint-metadata.json": {
+      "bytes": 258665,
+      "sha256": "4f75676d46148bebd0f84148ba3678afb28dbb8e736132d4fe1e852488bda33b"
+    },
+    "merged/model.safetensors.index.json": {
+      "bytes": 103158,
+      "sha256": "c4aee4b9887786115972d57a0ccd983e3a59d3a19db2efa1963e88ea51882433"
+    },
+    "pre-arithmetic-provenance.json": {
+      "bytes": 281797,
+      "sha256": "979860b61da2cda695937695deda86fd3195aa1e7bcb695b919fcde970af92e3"
+    },
+    "provenance.json": {
+      "bytes": 833105,
+      "sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8"
+    }
+  },
+  "metadata_validation_passed": true,
+  "model_weights_downloaded": false,
+  "optional_logs_absent": [
+    "train.log",
+    "arithmetic-audit.log"
+  ],
+  "optional_logs_present": [],
+  "plan_sha256": "954d64aee54dea692cca6a559508d7bdd5954dab7bfab322a710cb46530f16ec",
+  "required_files": [
+    "provenance.json",
+    "checkpoint-metadata.json",
+    "arithmetic-audit.json",
+    "arithmetic-source-preflight.json",
+    "pre-arithmetic-provenance.json",
+    "merged/model.safetensors.index.json"
+  ],
+  "reviewed_plan_file_sha256": "db907122fb24ccbb09d7b16d934545128a5cbb41024d5da3c8c01e63c06abfff",
+  "run": "/ledgerpe-contrastive-500-v2-export-r1",
+  "schema": 1,
+  "scope": "six required bounded export metadata files and at most two optional logs; no weight reads",
+  "steps": 500,
+  "total_bytes": 1971909,
+  "training_review_contract": "schema2-train-only-v1",
+  "training_review_source_sha256": "a7fd8f75b03560a3ff120b961ca9b00134eeede454f7fc83b6c29b0d7259e92b",
+  "volume_id": "vo-tafSBVnxUssquIv4PoawNB",
+  "workspace": "dylanmoraes1502"
+}
