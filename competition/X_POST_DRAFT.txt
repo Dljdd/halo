@@ -1,1 +1,1 @@
-LedgerPe investigations with Halo + Gemma: correct diagnoses rose 37→63/216 evaluations (72 synthetic cases ×3 seeds), but settlement grounding regressed. Method, results and limits: https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup #HaloCompetition
+LedgerPe with Halo + Gemma: task gains didn't make payments reliable. Fresh confirmation: 0/180 supported settlements in both models; trained completion regressed. Results + demo: https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup #HaloCompetition

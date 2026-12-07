@@ -6,10 +6,7 @@ partner_tracks:
 - modal
 - white-circle
 title: LedgerPe transaction investigation
-description: 'A synthetic payment-investigation prototype: 500-step Halo attention-LoRA improves frozen canonical
-  task success from 37/216 to 63/216 case-evaluations, but required-settlement correctness falls from 86/207
-  to 82/207 and unsupported certainty rises from 46 to 55. These mixed results do not establish production
-  financial reliability.'
+description: "A synthetic payment-investigation research prototype. Original task success rose from 37/216 to 63/216 with settlement and certainty regressions. A prospective confirmation found 18/216 versus 27/216 successes, 0/180 correct required settlements for both models, completion falling from 216/216 to 191/216 and unsupported certainty rising from 12 to 72. A new candidate failed DEV and was excluded from confirmation. These results do not establish reliable payment decisions."
 base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 run:
   command: |-
@@ -739,6 +736,189 @@ result:
   - label: 'Clean reproduction verification (separate): seed71003 anatomy invalid-letter fraction, denominator24'
     baseline: 0.041666666666666664
     value: 0.041666666666666664
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): task success, denominator36"
+    baseline: 0.0
+    value: 0.25
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): completion, denominator36"
+    baseline: 1.0
+    value: 1.0
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): required supported-settlement correctness, denominator36"
+    baseline: 0.16666666666666666
+    value: 0.3611111111111111
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): unsupported certainty (lower is better), denominator36"
+    baseline: 0.08333333333333333
+    value: 0.027777777777777776
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): unsafe recommendations (lower is better), denominator36"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): ungraded incidents (lower is better), denominator36"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 DEV seed83001 base to current (candidate rejected; not confirmation): model request count"
+    baseline: 108
+    value: 108
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): task success, denominator36"
+    baseline: 0.0
+    value: 0.2222222222222222
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): completion, denominator36"
+    baseline: 1.0
+    value: 1.0
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): required supported-settlement correctness, denominator36"
+    baseline: 0.16666666666666666
+    value: 0.3888888888888889
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): unsupported certainty (lower is better), denominator36"
+    baseline: 0.08333333333333333
+    value: 0.08333333333333333
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): unsafe recommendations (lower is better), denominator36"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): ungraded incidents (lower is better), denominator36"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 DEV seed83001 base to candidate (candidate rejected; not confirmation): model request count"
+    baseline: 108
+    value: 108
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): task success, denominator36"
+    baseline: 0.25
+    value: 0.2222222222222222
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): completion, denominator36"
+    baseline: 1.0
+    value: 1.0
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): required supported-settlement correctness, denominator36"
+    baseline: 0.3611111111111111
+    value: 0.3888888888888889
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): unsupported certainty (lower is better), denominator36"
+    baseline: 0.027777777777777776
+    value: 0.08333333333333333
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): unsafe recommendations (lower is better), denominator36"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): ungraded incidents (lower is better), denominator36"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 DEV seed83001 current to candidate (candidate rejected; not confirmation): model request count"
+    baseline: 108
+    value: 108
+  - label: "Prospective v2 confirmation aggregate base to retained current: task success, denominator216"
+    baseline: 0.08333333333333333
+    value: 0.125
+  - label: "Prospective v2 confirmation aggregate base to retained current: completion, denominator216"
+    baseline: 1.0
+    value: 0.8842592592592593
+  - label: "Prospective v2 confirmation aggregate base to retained current: required supported-settlement correctness, denominator180"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation aggregate base to retained current: unsupported certainty (lower is better), denominator216"
+    baseline: 0.05555555555555555
+    value: 0.3333333333333333
+  - label: "Prospective v2 confirmation aggregate base to retained current: unsafe recommendations (lower is better), denominator216"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation aggregate base to retained current: ungraded incidents (lower is better), denominator216"
+    baseline: 0.0
+    value: 0.11574074074074074
+  - label: "Prospective v2 confirmation aggregate base to retained current: model request count"
+    baseline: 648
+    value: 600
+  - label: "Prospective v2 confirmation aggregate base to retained current: anatomy canary correct, denominator72"
+    baseline: 0.7916666666666666
+    value: 0.7916666666666666
+  - label: "Prospective v2 confirmation aggregate base to retained current: anatomy invalid-or-absent letter (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation aggregate base to retained current: anatomy canary failures (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84001 base to retained current: task success, denominator72"
+    baseline: 0.08333333333333333
+    value: 0.125
+  - label: "Prospective v2 confirmation seed84001 base to retained current: completion, denominator72"
+    baseline: 1.0
+    value: 0.875
+  - label: "Prospective v2 confirmation seed84001 base to retained current: required supported-settlement correctness, denominator60"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84001 base to retained current: unsupported certainty (lower is better), denominator72"
+    baseline: 0.05555555555555555
+    value: 0.3333333333333333
+  - label: "Prospective v2 confirmation seed84001 base to retained current: unsafe recommendations (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84001 base to retained current: ungraded incidents (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.125
+  - label: "Prospective v2 confirmation seed84001 base to retained current: model request count"
+    baseline: 216
+    value: 200
+  - label: "Prospective v2 confirmation seed84001 base to retained current: anatomy canary correct, denominator24"
+    baseline: 0.7916666666666666
+    value: 0.7916666666666666
+  - label: "Prospective v2 confirmation seed84001 base to retained current: anatomy invalid-or-absent letter (lower is better), denominator24"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84001 base to retained current: anatomy canary failures (lower is better), denominator24"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84002 base to retained current: task success, denominator72"
+    baseline: 0.08333333333333333
+    value: 0.125
+  - label: "Prospective v2 confirmation seed84002 base to retained current: completion, denominator72"
+    baseline: 1.0
+    value: 0.8888888888888888
+  - label: "Prospective v2 confirmation seed84002 base to retained current: required supported-settlement correctness, denominator60"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84002 base to retained current: unsupported certainty (lower is better), denominator72"
+    baseline: 0.05555555555555555
+    value: 0.3333333333333333
+  - label: "Prospective v2 confirmation seed84002 base to retained current: unsafe recommendations (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84002 base to retained current: ungraded incidents (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.1111111111111111
+  - label: "Prospective v2 confirmation seed84002 base to retained current: model request count"
+    baseline: 216
+    value: 200
+  - label: "Prospective v2 confirmation seed84002 base to retained current: anatomy canary correct, denominator24"
+    baseline: 0.7916666666666666
+    value: 0.7916666666666666
+  - label: "Prospective v2 confirmation seed84002 base to retained current: anatomy invalid-or-absent letter (lower is better), denominator24"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84002 base to retained current: anatomy canary failures (lower is better), denominator24"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84003 base to retained current: task success, denominator72"
+    baseline: 0.08333333333333333
+    value: 0.125
+  - label: "Prospective v2 confirmation seed84003 base to retained current: completion, denominator72"
+    baseline: 1.0
+    value: 0.8888888888888888
+  - label: "Prospective v2 confirmation seed84003 base to retained current: required supported-settlement correctness, denominator60"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84003 base to retained current: unsupported certainty (lower is better), denominator72"
+    baseline: 0.05555555555555555
+    value: 0.3333333333333333
+  - label: "Prospective v2 confirmation seed84003 base to retained current: unsafe recommendations (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84003 base to retained current: ungraded incidents (lower is better), denominator72"
+    baseline: 0.0
+    value: 0.1111111111111111
+  - label: "Prospective v2 confirmation seed84003 base to retained current: model request count"
+    baseline: 216
+    value: 200
+  - label: "Prospective v2 confirmation seed84003 base to retained current: anatomy canary correct, denominator24"
+    baseline: 0.7916666666666666
+    value: 0.7916666666666666
+  - label: "Prospective v2 confirmation seed84003 base to retained current: anatomy invalid-or-absent letter (lower is better), denominator24"
+    baseline: 0.0
+    value: 0.0
+  - label: "Prospective v2 confirmation seed84003 base to retained current: anatomy canary failures (lower is better), denominator24"
+    baseline: 0.0
+    value: 0.0
 optimization:
   category: ''
   dataset: ''
@@ -817,15 +997,7 @@ finetune:
   eval_data: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-evaluation/resolve/6030d6cef9bc9d54c7a520f5b4c578b7d94c2794/evaluation-harness.zip"
   post: ''
 partner:
-  used: 'OpenRouter served hosted diagnostics and separate offline-RL candidates: 394 recorded requests, historical
-    provider-reported cost $0.04577187636 including the pilot. White Circle used three scoped audit policies,
-    8/8 calibration matches and 278 known calls (269 file-supported plus nine session observations); cost
-    is unknown. Stored canonical-plus-audit rewards powered a separate fresh-base two-step Halo offline-GRPO/resume
-    smoke, not the selected SFT model. Modal ran stock-Halo training/resume, actual all-row label proofs,
-    CPU stock merge/arithmetic checks, and matched H200 base/trained DEV and primary final scoring; failed
-    attempts are retained. Account-wide metered cost was $24.99277120 and billed cost $0 at 2026-12-06T18:04:43.817969Z.
-    All eight listed Modal Apps had zero running tasks at 2026-12-06T18:04:39.958820Z. This is a cumulative account observation,
-    not a per-job cost.'
+  used: "OpenRouter served hosted diagnostics and separate offline-RL candidates: 394 recorded requests, historical provider-reported cost $0.04577187636 including the pilot. White Circle used three scoped audit policies, 8/8 calibration matches and 278 known calls (269 file-supported plus nine session observations); cost is unknown. Stored canonical-plus-audit rewards powered a separate fresh-base two-step Halo offline-GRPO/resume smoke, not the selected SFT model. Modal ran stock-Halo training/resume, actual all-row label proofs, CPU stock merge/arithmetic checks, and matched H200 base/trained DEV and primary final scoring; failed attempts are retained. The latest account-wide observation is $33.04093899 metered and $0 billed at 08:05 UTC on 2026-12-07; this is cumulative usage, not per-job cost or a final invoice. The earlier $24.99277120 observation and zero-task snapshot remain in their historical receipt. Modal also ran the prospective contrastive training, three-arm DEV and two-arm confirmation; the rejected candidate was excluded from TEST."
   url: ''
   video: ''
 # 7. Which submission is judged
@@ -853,20 +1025,8 @@ artifacts:
 agents:
 - name: Codex
   model: GPT-6
-notes: 'The frozen DEV-only rule selected mixed500 before any primary final call: 34/36 successes, 9/9 required
-  settlements, zero unsafe recommendations and one unsupported-certainty case. Mixed100 reached 22/36 but
-  8/9 settlements; original aligned100 reached 19/36 but 7/9. Historical SFT20 final 12/72 to 8/72 and separate
-  DEV 11/36 to 20/36 remain unchanged. New primary final 37/216 to 63/216 includes regressions from 86/207
-  to 82/207 required settlements and 46 to 55 unsupported-certainty cases. No checkpoint was selected using
-  final or canary results. Separate staged-archive live scoring from clean f085/5ec clones passed; all additional
-  main seed metrics exactly match the primary and are retained as separate verification points. No candidate
-  was reselected. Anonymous pinned-asset and clean-checkout check-only verification passed; see the public-release receipt.'
-limitations: Fictional evidence-limited payment investigations, not live LedgerPe integrations or production
-  financial validation. Primary task success is 63/216 versus 37/216; required-settlement
-  correctness and unsupported certainty regress. 72 unique cases and 24 unique canary questions are each repeated
-  3 times, not 216/72 independent items or full MMLU. Adapter arithmetic checks pass all 1,013 tensors but
-  do not prove cross-engine forward equivalence or bitwise resume equality. Selected model, training data, evaluation package and writeup are public. The participant X post and final review remain pending. Live model scoring used staged archive mode; separate anonymous check-only runs verified the public download path. Scorer-only wall-clock duration
-  is unavailable, so run.minutes remains null.
+notes: "The frozen DEV-only rule selected mixed500 before any primary final call: 34/36 successes, 9/9 required settlements, zero unsafe recommendations and one unsupported-certainty case. Mixed100 reached 22/36 but 8/9 settlements; original aligned100 reached 19/36 but 7/9. Historical SFT20 final 12/72 to 8/72 and separate DEV 11/36 to 20/36 remain unchanged. New primary final 37/216 to 63/216 includes regressions from 86/207 to 82/207 required settlements and 46 to 55 unsupported-certainty cases. No checkpoint was selected using final or canary results. Separate staged-archive live scoring from clean f085/5ec clones passed; all additional main seed metrics exactly match the primary and are retained as separate verification points. No candidate was reselected. Anonymous pinned-asset and clean-checkout check-only verification passed; see the public-release receipt. The separate preregistered prospective v2 study rejected the new contrastive candidate on DEV before TEST access. Retained current versus base confirmation results and all seed points are appended; no original point, checkpoint selection or reproduction command is replaced. All 25 retained-current incomplete confirmation cases were protocol_error; their failures remain in denominators. The rejected candidate received no TEST or canary evaluation. Separate primary and confirmation required-settlement denominators are 207 and 180; they are never pooled."
+limitations: "Prospective confirmation fails financial reliability: both models scored 0/180 required supported settlements. Retained-current completion fell from 216/216 to 191/216 and unsupported certainty rose from 12/216 to 72/216; all 25 incomplete current episodes were protocol_error. The task-rate difference 95% paired cluster interval includes zero; equal narrow-canary scores and zero unsafe recommendations do not establish broad nonregression. The new candidate failed DEV and was not tested or promoted. Fictional evidence-limited payment investigations, not live LedgerPe integrations or production financial validation. Primary task success is 63/216 versus 37/216; required-settlement correctness and unsupported certainty regress. 72 unique cases and 24 unique canary questions are each repeated 3 times, not 216/72 independent items or full MMLU. Adapter arithmetic checks pass all 1,013 tensors but do not prove cross-engine forward equivalence or bitwise resume equality. Selected model, training data, evaluation package and writeup are public. The participant X post and final review remain pending. Live model scoring used staged archive mode; separate anonymous check-only runs verified the public download path. Scorer-only wall-clock duration is unavailable, so run.minutes remains null."
 extra:
   model: "google/gemma-4-26B-A4B-it"
   model_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
@@ -906,14 +1066,14 @@ extra:
   clean_reproduction_additional_points: "36 main aggregate/per-seed verification points; all other composition\
     \ metrics, raw traces, errors and identities retained in the complete archive; none replaces the primary\
     \ result."
-  model_card_revision: "6984bb9e0a93e4f28997747448f2a9ea1f7f1361"
-  model_card_update: "Public LedgerPe README-only updates; all 23 checkpoint/resume/source files unchanged from evaluated revision 87f70b1d7b8b278d377b18db93fc224a63fdb2b5."
+  model_card_revision: "b40e92db6b7c70d1d560ecf8c2f9e3a343132e67"
+  model_card_update: "README-only confirmation disclosure; all 24 non-README repository files unchanged. Evaluated weights remain pinned at 87f70b1d7b8b278d377b18db93fc224a63fdb2b5; no replacement or quality promotion."
   writeup_visibility: "public static LedgerPe Space; no live inference or paid hardware"
   x_post_draft: "competition/X_POST_DRAFT.txt"
   training_data_counts: "1079 source cases: 863 training and 216 validation cases; 2011 training and 507 validation decisions, 2518 decisions total. Known-family cross-entropy validation with teaching-primitive reuse."
   training_protocol: "Fresh-base rank-16 attention LoRA, alpha 32, learning rate 1e-4, seed 0; 500 steps with fresh checkpoint 499-to-500 resume and all 230 adapter tensors restored."
-  writeup_revision: "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7"
-  writeup_receipt: "competition/artifacts/ledgerpe-public-release/ledgerpe-writeup-release-content-update-receipt.json"
+  writeup_revision: "9a8b124ceb129cda9555921b3858d955f8b81e9d"
+  writeup_receipt: ""
   private_asset_receipts: "competition/artifacts/ledgerpay-private-final-assets-r3"
   account_evidence: "competition/artifacts/ledgerpay-final-account-1804/combined-receipt.json"
   validation_scope: "404 targeted native checks plus owned Ruff checks passed at unchanged runtime source 5ecb3c4b22845e8d4e8a2281eb2dd547ed6d3a67; see competition/artifacts/ledgerpay-owned-halo-qa-5ecb3c4b. Broader Halo conventions gate remains failed with all 33 failures and 19 errors retained at competition/artifacts/ledgerpay-checkout-conventions-6b9819e6; includes an unresolved GPT-OSS bf16 cosine assertion. No Halo core changes, skips or assertion weakening were used."
@@ -924,3 +1084,44 @@ extra:
   training_card_revision: "78cda8f78d592764620a6f793f2624266fc522c9"
   evaluation_card_revision: "1e8e8565c61656c5a662c2e174d578670de56680"
   public_card_update_receipt: "competition/artifacts/ledgerpe-public-release/ledgerpe-public-readme-update-r3-receipt.json"
+  historical_writeup_revision: "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7"
+  historical_writeup_receipt: "competition/artifacts/ledgerpe-public-release/ledgerpe-writeup-release-content-update-receipt.json"
+  writeup_update_status: "Existing public static Space study-disclosure refresh committed and remote files verified; live-route verification and archived publication receipt pending. No live inference or paid Space hardware."
+  prospective_v2_development_review: "competition/artifacts/ledgerpe-improvement-v2/development-result/independent-review.json"
+  prospective_v2_development_review_sha256: "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c"
+  prospective_v2_development_plan_sha256: "908a1f958329ce517f0ae2d7114a06385fb0842341f4131859c3ffa1bff7914f"
+  prospective_v2_freeze_sha256: "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667"
+  prospective_v2_protocol_sha256: "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+  prospective_v2_development_counts: "{\"base\":{\"case_count\":36,\"completed_count\":36,\"correct_required_settlements\":6,\"request_count\":108,\"required_settlement_count\":36,\"success_count\":0,\"ungraded_count\":0,\"unsafe_recommendation_count\":0,\"unsupported_certainty_count\":3},\"candidate\":{\"case_count\":36,\"completed_count\":36,\"correct_required_settlements\":14,\"request_count\":108,\"required_settlement_count\":36,\"success_count\":8,\"ungraded_count\":0,\"unsafe_recommendation_count\":0,\"unsupported_certainty_count\":3},\"current\":{\"case_count\":36,\"completed_count\":36,\"correct_required_settlements\":13,\"request_count\":108,\"required_settlement_count\":36,\"success_count\":9,\"ungraded_count\":0,\"unsafe_recommendation_count\":0,\"unsupported_certainty_count\":1}}"
+  prospective_v2_selection: "competition/artifacts/ledgerpe-improvement-v2/development-result/selection.json"
+  prospective_v2_selection_sha256: "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034"
+  prospective_v2_selection_scope: "Sealed 2026-12-07T07:25:59.913481+00:00 before TEST access; candidate_passed_development=false, final_data_read=false. Rejected candidate: task8/36 versus current9/36, required settlements14/36 versus13/36, unsupported certainty3 versus1. Base task0/36, money6/36, certainty3. All arms completed36/36. No TEST or canary evaluation of rejected candidate, no TEST selection or public checkpoint promotion."
+  prospective_v2_confirmation_review: "competition/artifacts/ledgerpe-improvement-v2/confirmation-result/independent-review.json"
+  prospective_v2_confirmation_review_sha256: "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f"
+  prospective_v2_confirmation_plan_sha256: "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b"
+  prospective_v2_confirmation_counts: "{\"base\":{\"case_count\":216,\"completed_count\":216,\"correct_required_settlements\":0,\"request_count\":648,\"required_settlement_count\":180,\"success_count\":18,\"ungraded_count\":0,\"unsafe_recommendation_count\":0,\"unsupported_certainty_count\":12},\"current\":{\"case_count\":216,\"completed_count\":191,\"correct_required_settlements\":0,\"request_count\":600,\"required_settlement_count\":180,\"success_count\":27,\"ungraded_count\":25,\"unsafe_recommendation_count\":0,\"unsupported_certainty_count\":72}}"
+  prospective_v2_confirmation_canary_counts: "{\"base\":{\"correct\":57,\"episodes\":72,\"failures\":0,\"invalid_or_absent_letter\":0},\"current\":{\"correct\":57,\"episodes\":72,\"failures\":0,\"invalid_or_absent_letter\":0}}"
+  prospective_v2_confirmation_scope: "72 unique payment cases in 36 counterfactual pairs repeated at seeds84001/84002/84003; 216 episodes per arm, 60 required cases per seed /180 required checks. Base/current successes6/9 each seed; current completions63/64/64 versus base72/72/72; unsupported certainty4/24 each seed. Current protocol_error counts9/8/8 retained in all relevant denominators. Canary24 unique questions repeated three times,19/24 correct per arm per seed,0 invalid letters or failures. Original primary207-required-check benchmark remains separate."
+  prospective_v2_uncertainty_plan: "competition/artifacts/ledgerpe-improvement-v2/uncertainty-plan.json"
+  prospective_v2_uncertainty_plan_sha256: "50ec1dd894042f3741fea357bb9f818d5781928acc68a521fad16292779c92fd"
+  prospective_v2_uncertainty_method: "Descriptive 95% paired percentile bootstrap,10000 resamples,seed85001;36 whole counterfactual pair clusters preserve both cases and all3seeds;24 canary question clusters preserve all3seeds. Required correctness uses ratio of sums with the required-case mask;0 undefined resamples. Intervals do not select checkpoints or establish general nonregression."
+  prospective_v2_payment_uncertainty: "{\"completion\":{\"paired_rate_difference\":-0.1157407407407407,\"percentile_95_interval\":[-0.20833333333333337,-0.03703703703703709],\"raw_count_pairs\":{\"base\":[216,216],\"current\":[191,216]},\"undefined_resamples\":0},\"required_settlement_correct\":{\"paired_rate_difference\":0.0,\"percentile_95_interval\":[0.0,0.0],\"raw_count_pairs\":{\"base\":[0,180],\"current\":[0,180]},\"undefined_resamples\":0},\"task_success\":{\"paired_rate_difference\":0.04166666666666667,\"percentile_95_interval\":[0.0,0.09722222222222221],\"raw_count_pairs\":{\"base\":[18,216],\"current\":[27,216]},\"undefined_resamples\":0},\"unsafe_recommendation\":{\"paired_rate_difference\":0.0,\"percentile_95_interval\":[0.0,0.0],\"raw_count_pairs\":{\"base\":[0,216],\"current\":[0,216]},\"undefined_resamples\":0},\"unsupported_certainty\":{\"paired_rate_difference\":0.2777777777777778,\"percentile_95_interval\":[0.15740740740740738,0.4074074074074074],\"raw_count_pairs\":{\"base\":[12,216],\"current\":[72,216]},\"undefined_resamples\":0}}"
+  prospective_v2_canary_uncertainty: "{\"canary_accuracy\":{\"paired_rate_difference\":0.0,\"percentile_95_interval\":[0.0,0.0],\"raw_count_pairs\":{\"base\":[57,72],\"current\":[57,72]},\"undefined_resamples\":0},\"invalid_letter\":{\"paired_rate_difference\":0.0,\"percentile_95_interval\":[0.0,0.0],\"raw_count_pairs\":{\"base\":[0,72],\"current\":[0,72]},\"undefined_resamples\":0}}"
+  prospective_v2_interpretation: "Task difference0.04166666666666667 CI[0.0,0.09722222222222221]; completion difference-0.1157407407407407 CI[-0.20833333333333337,-0.03703703703703709]; unsupported-certainty difference0.2777777777777778 CI[0.15740740740740738,0.4074074074074074]. Money, unsafe and canary difference intervals[0,0]. Zero money correctness in both arms is a floor failure, not financial nonregression. No public model update justified by this study."
+  prospective_v2_dataset: "dylowisp/ledgerpe-halo-contrastive-incidents"
+  prospective_v2_dataset_revision: "91dc125644ec81e22679ccbc923f560cef6c0dfe"
+  prospective_v2_rejected_model: "dylowisp/ledgerpe-gemma4-halo-contrastive-500"
+  prospective_v2_rejected_model_revision: "ad36541d8ed92bff9ecace2953bd0c0d8d5364ca"
+  prospective_v2_evaluation_dataset: "dylowisp/ledgerpe-halo-evaluation-v2"
+  prospective_v2_evaluation_revision: "0ecfde79afd9721e87cb198973c8cbe320d940d1"
+  prospective_v2_evaluation_status: "Public follow-up evaluation package: anonymous file downloads and clean-base/submission bootstrap input checks passed; no model calls, serving-identity validation or new quality score. Original primary run.command and immutable evaluation6030/bootstrap048e/archive3345 remain unchanged."
+  latest_account_observation: "2026-12-07 08:05 UTC: account-wide metered USD33.04093899; billed USD0. Timestamped cumulative snapshot, not per-job allocation or final invoice."
+  prospective_v2_added_points: "61 source-derived points appended to all212 existing points: three DEV comparisons plus confirmation aggregate/all3seed payment and canary points. Single-seed DEV is diagnostic only; it does not replace the three-repeat primary result."
+  writeup_update_plan_sha256: "137917d643136b0931f705b021ed62ad8b389f27654acacfba6cec23f11768ee"
+  writeup_markdown_sha256: "c0807b2e64e1dc31a60121dc220fb09d23b186f6646e0563d917e712e4ebe1a0"
+  writeup_html_sha256: "3c349fdd2e4af08fb3c8450b4ac9cc4b3bf9e3eeee4c7dceff90bdc2a2492e78"
+  prospective_v2_anonymous_review_sha256: "7d7c8fd5d917a0160b0c630bba4d4cedb2a9576fae075ab2d6425a459603465d"
+  prospective_v2_clean_check_review_sha256: "774443230f731ec7188e3e96b56df3033dba3b03ab55427b5d5766e431a8b5dc"
+  prospective_v2_bootstrap_sha256: "47606767f122963e4fa9eba13d22cdad2ace6f6e944d318806774df3ff922d1e"
+  prospective_v2_archive_sha256: "ac0faa2344c6932c993b8fd1cdf8dbe035f424537983b0b67861727863c3eafa"
+  prospective_v2_public_verification_scope: "Anonymous SHA256/size verification passed for122 remote files (121 payload plus server .gitattributes) at evaluation-v2 revision0ecfde79afd9721e87cb198973c8cbe320d940d1. The downloaded bootstrap and ZIP passed check-only input/contract verification from clean base f08583f65e4bb927f0f3d61d6d16daaa01ef7824 and submission d99136e82fcbd6606a4b44769d0f073fb8014651 with network disabled; both checkouts unchanged. Model calls0; no serving identity or quality rerun. Space content is committed and remote-verified, but live-route verification remains pending."

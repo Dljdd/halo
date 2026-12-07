@@ -1,48 +1,44 @@
 # LedgerPe investigation
 
-Track: **ft-gemma**; partner tracks: OpenRouter, Modal and White Circle. Team lead:
-@Dljdd. X: @dylowisp. Public branch: `work`. Code, selected model, datasets and
-writeup are public; the participant X post and final review remain pending.
+Track: **ft-gemma**; partners: OpenRouter, Modal and White Circle. Team lead: @Dljdd.
+X: @dylowisp. Public fork branch: `work`. The participant X post and final review
+remain pending.
 
-The selected 500-step Halo attention LoRA improves canonical investigation success
-on fictional payment incidents, with regressions in settlement grounding and
-unsupported certainty. It is a research prototype without live LedgerPe integration.
+LedgerPe investigates fictional on-ramp, off-ramp and swap incidents using cited
+records and structured actions, without moving funds or calling live providers.
+Stock Halo trains attention LoRA on `google/gemma-4-26B-A4B-it` on H200.
+The retained mixed500 model is a research prototype; the follow-up study does not
+establish reliable payment decisions.
 
-| Primary measurement | Base | Mixed500 |
-| --- | ---: | ---: |
-| Correct investigations | 37/216 | 63/216 |
-| Completed incidents | 213/216 | 216/216 |
-| Correct required settlements | 86/207 | 82/207 |
-| Unsupported certainty, lower is better | 46/216 | 55/216 |
-| Unsafe recommendations | 0/216 | 0/216 |
-| Anatomy canary correct | 45/72 | 48/72 |
+| Measurement | Original base | Original mixed500 | Fresh base | Fresh retained mixed500 |
+| --- | ---: | ---: | ---: | ---: |
+| Correct investigations | 37/216 | 63/216 | 18/216 | 27/216 |
+| Completed incidents | 213/216 | 216/216 | 216/216 | 191/216 |
+| Correct required settlements | 86/207 | 82/207 | 0/180 | 0/180 |
+| Unsupported certainty | 46/216 | 55/216 | 12/216 | 72/216 |
+| Unsafe recommendations | 0/216 | 0/216 | 0/216 | 0/216 |
+| Anatomy canary correct | 45/72 | 48/72 | 57/72 | 57/72 |
 
-These are the same 72 unique incidents repeated at seeds 71001, 71002 and 71003,
-with successes 11/13/13 versus 19/22/22. The canary repeats 24 unique anatomy
-questions; each model emitted three invalid letters. Failures stay in the
-denominators. This does not establish production financial reliability or broad
-capability non-regression.
+Each benchmark repeats its own 72 unique incidents at three seeds; the canary
+repeats 24 questions. The settlement denominators differ and are never pooled.
+Fresh confirmation retains all 25 trained-model protocol failures. Its paired
+95% task-difference interval includes zero; completion and certainty regress.
+Zero settlement correctness in both arms is a floor failure. Equal narrow-canary
+scores do not establish broad nonregression.
 
-Stock Halo trains rank-16 attention adapters on 1,079 synthetic teacher cases:
-863 training and 216 validation cases, expanded into 2,011 and 507 decision rows.
-Actual collator proofs checked every row; fresh 499-to-500 resume passed. A frozen
-DEV-only rule selected mixed500 before final scoring. Mixed100 and original
-aligned100 failed settlement guards; historical SFT20 regressed from 12/72 to 8/72.
-All earlier points and failed attempts remain archived.
+A new contrastive candidate failed its sealed DEV gate and received no TEST or
+canary evaluation. DEV task counts were base/current/candidate 0/9/8 of 36;
+required settlements were 6/13/14 and unsupported certainty 3/1/3. All completed.
+The original DEV-only selection, historical negative runs and every earlier point
+remain in the manifest. No checkpoint was reselected using confirmation results.
+[Primary review](artifacts/ledgerpay-compositional-mixed500-r1/independent-review.json)
+and [prospective review](artifacts/ledgerpe-improvement-v2/confirmation-result/independent-review.json)
+retain raw replay, identities, all seeds and descriptive cluster intervals.
 
-Primary review `0e153609…` and separate clean-checkout review `45c307ed…` replay
-saved responses and verify source, model and serving identities. Clean staged
-scoring reproduces every main seed metric from unchanged base and submission
-checkouts. Those additional points replace no primary result. Tensor arithmetic
-checks cover all 1,013 tensors; cross-engine forward equivalence remains untested.
-The 404 targeted software checks passed; broader Halo conventions checks remain
-failed, with their reports linked in the manifest.
-
-The selected adapter is `dylowisp/ledgerpe-gemma4-halo-mixed-500@87f70b1…`;
-training data is `dylowisp/ledgerpe-halo-mixed-incidents@5623d3f…`. Exact revisions
-and the SHA-verified bootstrap download command are in `submission.yaml`.
-After preparing the pinned model server and bootstrap as described in
-[the reproduction guide](../human-docs/ledgerpay-public-reproduction.md), score either model:
+The selected weights remain `dylowisp/ledgerpe-gemma4-halo-mixed-500@87f70b1…`;
+original training data remains `dylowisp/ledgerpe-halo-mixed-incidents@5623d3f…`.
+The original primary reproduction command and pins are unchanged in the manifest.
+With its SHA-verified bootstrap and an already served model, run:
 
 ```bash
 python /tmp/ledgerpay-reproduce.py run \
@@ -53,16 +49,16 @@ python /tmp/ledgerpay-reproduce.py run \
   --output "/tmp/ledgerpay-${LEDGERPAY_PHASE}-reports"
 ```
 
-The scorer requires an already served model. Anonymous pinned downloads and
-check-only bootstrap runs passed from both clean checkouts in receipt `736f0d5a…`;
-these add no model-quality run. Scorer-only duration is unmeasured.
+[Clean-checkout scoring](artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json)
+verified the original result separately; anonymous check-only verification adds no
+quality run. The public follow-up package passed anonymous download and clean-checkout
+input checks; the refreshed Space live-route check remains pending.
 
 OpenRouter supplied diagnostics and separate RL candidates; White Circle supplied
-audit rewards for a separate two-step Halo RL smoke. Modal ran training, resume,
-CPU proofs/merges and H200 evaluation. Cumulative Modal usage was $24.99277120,
-with $0 billed at 18:04:43.817969 UTC on 6 December 2026; all eight listed apps had
-zero tasks. This is an account observation, not per-job cost. Halo, Gemma, MMLU
-and vLLM are credited; no additional reused published work was identified.
+rewards for a separate Halo RL smoke. Modal ran training, proofs, merges and
+serving. Cumulative Modal usage was $33.04093899 metered and $0 billed at 08:05 UTC
+on 7 December 2026, without per-job allocation. Halo, Gemma, MMLU and vLLM are
+credited; no additional reused published work was identified.
 
 ## Acknowledgment
 
