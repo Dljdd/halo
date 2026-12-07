@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from competition.ledgerpay import training_alignment, training_export
-from competition.ledgerpay.tests.test_training_alignment import trajectory
+from competition.ledgerpay.tests import test_training_alignment
 
 
 class TrainingExportTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class TrainingExportTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.rows = [trajectory(f"source-{index}") for index in range(8)]
+        self.rows = [test_training_alignment.trajectory(f"source-{index}") for index in range(8)]
         self.source = "".join(json.dumps(row, sort_keys=True) + "\n" for row in self.rows).encode()
         self.digest = hashlib.sha256(self.source).hexdigest()
         self.assets = {}
@@ -70,6 +70,31 @@ class TrainingExportTests(unittest.TestCase):
                     json.dumps(original[case_id], sort_keys=True, separators=(",", ":")).encode()
                 ).hexdigest()
                 self.assertEqual(digest, expected)
+
+    def test_schema2_export_preserves_original_validation_and_rejects_hidden_partition_fields(self):
+        test_training_alignment.TrainOnlyPartitionTests.setUpClass()
+        fixture = test_training_alignment.TrainOnlyPartitionTests
+        extension = {
+            key: value
+            for key, value in fixture.contract.items()
+            if key not in {"schema", "split_seed", "validation_cases"}
+        }
+        digest = hashlib.sha256(fixture.source).hexdigest()
+        with self.metadata_fixture(), patch.object(training_alignment, "PARTITION_BASE_SHA256", fixture.base_sha256):
+            manifest, expanded, _template, _coverage = training_export.prepare_export(
+                fixture.source, digest, self.assets, 216, extension
+            )
+            original = training_alignment.case_splits(fixture.base, 216, 42)
+            self.assertEqual(manifest["schema"], 2)
+            self.assertEqual(manifest["train_only_groups"], extension["train_only_groups"])
+            self.assertEqual(
+                expanded["test"], [row for case in original["test"] for row in training_alignment.decision_rows(case)]
+            )
+            self.assertEqual(manifest["splits"]["train"]["case_count"], 1103)
+            with self.assertRaisesRegex(ValueError, "four schema2 fields"):
+                training_export.prepare_export(
+                    fixture.source, digest, self.assets, 216, {**extension, "test_answers": []}
+                )
 
     @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned Arrow export SDK")
     def test_real_arrow_export_preserves_source_and_refuses_overwrite(self):
