@@ -19,7 +19,7 @@ from competition.ledgerpay.reproduce import SOURCE_MODULES
 from competition.ledgerpay.serve_evaluate import verify_aligned_candidate
 from competition.ledgerpay.training_review_v2 import verify_candidate
 from competition.ledgerpe_evaluation.data import verify_split_bundle
-from competition.ledgerpe_evaluation.runtime import BUDGETS, STUDY_SHA256, verify_selection
+from competition.ledgerpe_evaluation.runtime import BUDGETS, MANIFEST_SHA256, STUDY_SHA256, verify_selection
 
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db"
 OLD_SOURCE_PINS = (
@@ -153,8 +153,13 @@ def build_plan(
             raise ValueError("Private Volume names must be explicit safe resource names")
     if split not in ("dev", "test"):
         raise ValueError("Select the prospective development or final split")
-    selected = verify_split_bundle(bundle / "evaluation_manifest.json", split)
-    if read_record(bundle / "evaluation_manifest.json").get("study_protocol_sha256") != STUDY_SHA256:
+    if split == "test" and selection_file is None:
+        raise ValueError("Final scoring requires a completed development selection seal")
+    manifest_file = bundle / "evaluation_manifest.json"
+    manifest_sha = file_sha(manifest_file)
+    if manifest_sha != MANIFEST_SHA256:
+        raise ValueError("Dataset must match the exact sealed prospective manifest")
+    if read_record(manifest_file).get("study_protocol_sha256") != STUDY_SHA256:
         raise ValueError("Dataset freeze must bind the preregistered study protocol")
     records = {"current": read_record(current_review), "candidate": read_record(candidate_review)}
     if verify_aligned_candidate(records["current"]) != 500 or verify_candidate(records["candidate"]) != 500:
@@ -190,12 +195,14 @@ def build_plan(
     if split == "test":
         if selection is None:
             raise ValueError("Final scoring requires a completed development selection seal")
-        if selection.get("dev_manifest_sha256") != selected["manifest_sha256"]:
+        if selection.get("dev_manifest_sha256") != manifest_sha:
             raise ValueError("Final data differs from the full freeze bound by development selection")
         if not verify_selection(selection, models, protocol_sha):
             phases = ["base", "current"]
     elif selection is not None:
         raise ValueError("Development must not consume a final selection receipt")
+    # Only a complete validated selection may precede opening confirmation fixtures.
+    selected = verify_split_bundle(manifest_file, split)
     billing = billing_evidence(billing_file, workspace)
     billing_provenance = read_record(billing_file.parent / billing["provenance_file"])
     admission(billing, billing_provenance)

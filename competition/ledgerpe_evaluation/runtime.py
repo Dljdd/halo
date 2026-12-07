@@ -24,6 +24,8 @@ from competition.ledgerpe_evaluation.data import load_canary, load_split, split_
 from competition.ledgerpe_evaluation.scoring import score_endpoint, write_report
 
 STUDY_SHA256 = "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+MANIFEST_SHA256 = "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667"
+DEV_CASE_IDS_SHA256 = "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900"
 BUDGETS = (("dev", 2550, 750, 2700), ("test", 5250, 1600, 5400))
 
 
@@ -71,6 +73,8 @@ def verify_selection(selection: dict, models: dict, protocol_sha256: str) -> boo
     for name in ("dev_manifest_sha256", "dev_runtime_plan_sha256", "independent_review_sha256"):
         if not isinstance(selection[name], str) or not re.fullmatch("[0-9a-f]{64}", selection[name]):
             raise ValueError("Selection must bind full development and independent-review identities")
+    if selection["dev_manifest_sha256"] != MANIFEST_SHA256:
+        raise ValueError("Selection must bind the exact sealed development/confirmation manifest")
     rows = selection["metrics"]
     if not isinstance(rows, dict) or set(rows) != {"base", "current", "candidate"}:
         raise ValueError("Selection requires all three same-job model results")
@@ -95,10 +99,14 @@ def verify_selection(selection: dict, models: dict, protocol_sha256: str) -> boo
             raise ValueError("Selection counts must be bounded integers")
         if (
             row["cases"] != 36
+            or row["required_cases"] != 36
             or row["successes"] > row["completed"]
             or row["correct_required_settlements"] > row["required_cases"]
+            or row["correct_required_settlements"] > row["completed"]
         ):
             raise ValueError("Selection counts exceed their denominators")
+        if row["case_ids_sha256"] != DEV_CASE_IDS_SHA256 or row["required_case_ids_sha256"] != DEV_CASE_IDS_SHA256:
+            raise ValueError("Selection must bind the exact sealed ordered 36 required-money cases")
         for key in ("case_ids_sha256", "required_case_ids_sha256"):
             if not isinstance(row[key], str) or not re.fullmatch("[0-9a-f]{64}", row[key]):
                 raise ValueError("Selection must bind the exact development case sets")
@@ -138,6 +146,8 @@ def verify_plan(plan: dict, expected: str) -> None:
     for role in ("current", "candidate"):
         if plan.get("models", {}).get(role, {}).get("served_alias") != "ledgerpe-" + role:
             raise ValueError("Use distinct fixed serving aliases for current and candidate models")
+    if plan.get("dataset_verification", {}).get("manifest_sha256") != MANIFEST_SHA256:
+        raise ValueError("Runtime requires the exact sealed prospective dataset manifest")
     phases = plan.get("phases")
     if phases not in (["base", "current", "candidate"], ["base", "current"]):
         raise ValueError("Use the fixed base/current/candidate order")

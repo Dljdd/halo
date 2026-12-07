@@ -9,7 +9,7 @@ from pathlib import Path
 
 from competition.ledgerpe_evaluation.data import verify_split_bundle
 from competition.ledgerpe_evaluation.modal import NEW_FILES, OLD_SOURCE_PINS, input_inventory, read_record
-from competition.ledgerpe_evaluation.runtime import STUDY_SHA256, verify_plan, verify_selection
+from competition.ledgerpe_evaluation.runtime import MANIFEST_SHA256, STUDY_SHA256, verify_plan, verify_selection
 
 
 def stage_inputs(
@@ -31,6 +31,8 @@ def stage_inputs(
         raise ValueError("Development staging cannot consume final selection inputs")
     if source.is_symlink() or not source.is_dir():
         raise ValueError("Custodian inputs must be a regular local directory")
+    if hashlib.sha256((source / "evaluation_manifest.json").read_bytes()).hexdigest() != MANIFEST_SHA256:
+        raise ValueError("Stage only the exact sealed prospective manifest")
     manifest = read_record(source / "evaluation_manifest.json")
     if manifest.get("study_protocol_sha256") != STUDY_SHA256:
         raise ValueError("Frozen data must bind the current preregistered study protocol")

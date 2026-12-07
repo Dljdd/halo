@@ -74,6 +74,9 @@ balance, spend-limit setting or expiry.
 The selection receipt binds the amended study, both export identities, complete
 three-model development plan, full dataset manifest and independent review. It
 records the same development and required-settlement case sets for all models.
+All 36 development cases require money balances. Both ordered case-ID hashes
+must match the sealed DEV list, and correct-balance cases cannot exceed completed
+cases.
 Inclusion of the study candidate in confirmation requires higher task success
 than current, completion and required
 settlement counts at least both references, unsupported certainty no higher than

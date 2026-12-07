@@ -11,6 +11,8 @@ from unittest.mock import patch
 from competition.ledgerpay.domain import Case, Disposition, Expected, Flow, Leg, NextAction, Scenario
 from competition.ledgerpe_evaluation.data import scenario_contract
 from competition.ledgerpe_evaluation.runtime import (
+    DEV_CASE_IDS_SHA256,
+    MANIFEST_SHA256,
     STUDY_SHA256,
     run,
     verify_input_files,
@@ -32,12 +34,12 @@ def selection_fixture():
         "cases": 36,
         "successes": 11,
         "completed": 36,
-        "required_cases": 9,
-        "correct_required_settlements": 9,
+        "required_cases": 36,
+        "correct_required_settlements": 36,
         "unsupported_certainty": 10,
         "unsafe_recommendations": 0,
-        "case_ids_sha256": "a" * 64,
-        "required_case_ids_sha256": "b" * 64,
+        "case_ids_sha256": DEV_CASE_IDS_SHA256,
+        "required_case_ids_sha256": DEV_CASE_IDS_SHA256,
     }
     rows = {name: copy.deepcopy(row) for name in ("base", "current", "candidate")}
     rows["current"].update(successes=30, unsupported_certainty=3)
@@ -51,7 +53,7 @@ def selection_fixture():
         "candidate_passed_development": True,
         "current_export_provenance_sha256": "c" * 64,
         "candidate_export_provenance_sha256": "d" * 64,
-        "dev_manifest_sha256": "f" * 64,
+        "dev_manifest_sha256": MANIFEST_SHA256,
         "dev_runtime_plan_sha256": "1" * 64,
         "independent_review_sha256": "2" * 64,
         "all_identities_verified": True,
@@ -62,7 +64,7 @@ def selection_fixture():
 
 class RuntimeTests(unittest.TestCase):
     def test_money_or_certainty_regression_prevents_promotion(self):
-        for key, value in (("correct_required_settlements", 8), ("unsupported_certainty", 4)):
+        for key, value in (("correct_required_settlements", 35), ("unsupported_certainty", 4)):
             receipt, models = selection_fixture()
             receipt["metrics"]["candidate"][key] = value
             with self.assertRaisesRegex(ValueError, "numeric guards"):
@@ -85,6 +87,19 @@ class RuntimeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_selection(receipt, models, STUDY_SHA256)
 
+    def test_selection_rejects_zero_money_arbitrary_equal_hashes_and_impossible_completion(self):
+        for mode in ("zero_money", "arbitrary_equal_ids", "money_exceeds_completed"):
+            receipt, models = selection_fixture()
+            for row in receipt["metrics"].values():
+                if mode == "zero_money":
+                    row.update(required_cases=0, correct_required_settlements=0)
+                elif mode == "arbitrary_equal_ids":
+                    row.update(case_ids_sha256="9" * 64, required_case_ids_sha256="9" * 64)
+                else:
+                    row.update(completed=35, correct_required_settlements=36)
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                verify_selection(receipt, models, STUDY_SHA256)
+
     def test_sequential_model_order_and_rejected_candidate_final_isolation(self):
         for split, promoted in (("dev", True), ("test", True), ("test", False)):
             with self.subTest(split=split, promoted=promoted), tempfile.TemporaryDirectory() as directory:
@@ -94,13 +109,13 @@ class RuntimeTests(unittest.TestCase):
                 cases = tuple(fixture(str(index)) for index in range(36 if split == "dev" else 72))
                 contract = scenario_contract(cases)
                 seeds = [83001] if split == "dev" else [84001, 84002, 84003]
-                data = {"manifest_sha256": "f" * 64, "inference_seeds": seeds}
+                data = {"manifest_sha256": MANIFEST_SHA256, "inference_seeds": seeds}
                 selection, models = selection_fixture()
                 for role in models:
                     models[role]["run_name"] = role
                     models[role]["served_alias"] = "ledgerpe-" + role
                 if not promoted:
-                    selection["metrics"]["candidate"]["correct_required_settlements"] = 8
+                    selection["metrics"]["candidate"]["correct_required_settlements"] = 35
                     selection["candidate_passed_development"] = False
                 phases = ["base", "current", "candidate"] if split == "dev" or promoted else ["base", "current"]
                 plan = {
