@@ -1,0 +1,62 @@
+{
+  "TEST_data_read_after_selection_seal": true,
+  "billing_admission": "pass",
+  "canary_evaluations_per_model": 72,
+  "canary_unique_questions": 24,
+  "candidate_passed_development": false,
+  "current_export_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+  "free_volume_storage_headroom_gib": 693,
+  "frozen_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "inference_seeds": [
+    84001,
+    84002,
+    84003
+  ],
+  "inventory_files": 29,
+  "limitations": [
+    "This verifies the prospective execution plan and local input integrity, not actual model serving or result quality.",
+    "Billing validation relies on recorded participant cash-limit confirmation and reviewed snapshot; this audit made no provider calls."
+  ],
+  "model_calls": 0,
+  "net_spend_limit_usd": 0,
+  "original17_source_pins_match": true,
+  "payment_cases_per_model": 72,
+  "payment_evaluations_per_model": 216,
+  "pending_usage_reserve_usd": 60,
+  "phases": [
+    "base",
+    "current"
+  ],
+  "plan_file_sha256": "8d5f9eef5ee38a422202fa8eff28912793c7bf79a48944f4f7fb8ba1cf669c43",
+  "plan_sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+  "planning_credit_envelope_usd": 40,
+  "protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+  "provider_calls": 0,
+  "resources": {
+    "buffer_containers": 0,
+    "cpu": [
+      8.0,
+      8.0
+    ],
+    "ephemeral_disk": 524288,
+    "gpu": "H200",
+    "include_source": false,
+    "max_containers": 1,
+    "memory": [
+      131072,
+      131072
+    ],
+    "min_containers": 0,
+    "retries": 0,
+    "scaledown_window": 2,
+    "serialized": true,
+    "single_use_containers": true,
+    "startup_timeout": 600,
+    "timeout": 5400
+  },
+  "reviewed_at_utc": "2026-12-07T07:29:53.929386+00:00",
+  "schema": 1,
+  "selection_sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034",
+  "status": "pass",
+  "verification_method": "Docker python3.12-slim --network none; actual verify_plan, verify_selection, verify_input_files, verify_split_bundle, split_contract, load_split/load_canary, admission; all original17source hashes independently compared"
+}

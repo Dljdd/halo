@@ -1,0 +1,231 @@
+{
+  "status": "passed",
+  "scope": "actual_recorded_development_UI_check_not_new_model_quality",
+  "recorded_sha256": "27579e34eb8627b5bde9a770709de16ca34880dadbfb66c63bb0817a04348cb3",
+  "dev_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "independent_review_sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c",
+  "source_sha256": {
+    "index.html": "3fc504340aae44692d067d836858dbcd3a959e77c4f0606796c9b9a09d18d54d",
+    "examples.js": "9efa636c1b590d086e30445fef74b35127c906048c39c2c3ab7dca2e3611b69c",
+    "recorded.js": "27579e34eb8627b5bde9a770709de16ca34880dadbfb66c63bb0817a04348cb3",
+    "recorded-ui.js": "e359cd6b752c57a5d0f275f31e27d54b552457a5489850570a2b07aaec9f9268",
+    "recorded.css": "79e700641223f262730cee583b80609d8c3320eb05078cce420066198d5c154f"
+  },
+  "no_model_or_provider_calls": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "flow_role_combinations": 9,
+      "no_external_requests": true,
+      "no_page_errors": true,
+      "no_http_errors": true
+    },
+    {
+      "width": 390,
+      "flow_role_combinations": 9,
+      "no_external_requests": true,
+      "no_page_errors": true,
+      "no_http_errors": true
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "flow": "onramp",
+      "role": "base",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "onramp",
+      "role": "current",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "onramp",
+      "role": "candidate",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "offramp",
+      "role": "base",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "offramp",
+      "role": "current",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "offramp",
+      "role": "candidate",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "swap",
+      "role": "base",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "swap",
+      "role": "current",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 1440,
+      "flow": "swap",
+      "role": "candidate",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "onramp",
+      "role": "base",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "onramp",
+      "role": "current",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "onramp",
+      "role": "candidate",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "offramp",
+      "role": "base",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "offramp",
+      "role": "current",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "offramp",
+      "role": "candidate",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "swap",
+      "role": "base",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "swap",
+      "role": "current",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "flow": "swap",
+      "role": "candidate",
+      "turns": 3,
+      "raw_responses_preserved": true,
+      "canonical_audit_preserved": true,
+      "observed_citation_links_only": true,
+      "model_claims_unmodified": true,
+      "keyboard": true
+    }
+  ]
+}

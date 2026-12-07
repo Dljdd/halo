@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-07T07:38:37.499840+00:00",
+  "state": "submitted_no_confirmation_results",
+  "plan_sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+  "selection_sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034",
+  "phases": [
+    "base",
+    "current"
+  ],
+  "candidate_excluded_by_development": true,
+  "case_count_per_model": 216,
+  "unique_cases": 72,
+  "inference_seeds": [
+    84001,
+    84002,
+    84003
+  ],
+  "unique_canary_questions": 24,
+  "cash_limit_usd": 0,
+  "automatic_retries": 0
+}

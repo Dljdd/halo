@@ -1,0 +1,426 @@
+{
+  "dry_run": true,
+  "plan": {
+    "backend_source_sha256": "b45bd18276ae1f46528f0f574b9970570cbc4afe021cb46dfd42c3bd1e69d0e0",
+    "base_inventory": {
+      "chat_template.jinja": {
+        "bytes": 18683,
+        "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+      },
+      "config.json": {
+        "bytes": 3815,
+        "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 49907246508,
+        "sha256": "1127684971bbca40465435a5cad69d67ad603bf5e61c6dfd5561fae4a3bcfdb3"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 1704763408,
+        "sha256": "aab47033e1e8a492ef8e581efae1cf36478d0433567e7729b3c1728bc8970db7"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 103196,
+        "sha256": "907826a6e46ff454272bd6db1fee629d5531a2303be22986d825a0871d7dc7a7"
+      },
+      "tokenizer.json": {
+        "bytes": 32169626,
+        "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+      },
+      "tokenizer_config.json": {
+        "bytes": 3082,
+        "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+      }
+    },
+    "base_review_file": "/workspace/competition/artifacts/ledgerpay-evaluation20-r4/integrity/base-hf-integrity.json",
+    "base_review_sha256": "a9e9fe27379c104f6d0be0e58fa09d9903706427fc509c26866b00397045b8cc",
+    "benchmark_id": "ledgerpe-prospective-v2",
+    "billing_file": "/local/ledgerpe-v2-billing-20261207T072510Z/billing-evidence.json",
+    "billing_provenance": {
+      "billing_fields_sha256": "72bb457b7c2450fcf294800085f56d7d20e9de8c00250ea853db6744a200bfa2",
+      "collector": {
+        "file": "collector.py",
+        "sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d"
+      },
+      "credit_accounting_period_start_utc": "2026-12-01 00:00:00+00:00",
+      "ledger": {
+        "file": "storage-ledger.json",
+        "sha256": "7385cf56211bfe4f07e24f17c1a44b5af63f332bb87e60f63adf9fc715473a23"
+      },
+      "method": "participant_confirmed_limits_plus_modal_api_usage",
+      "observed_at_utc": "2026-12-07T07:25:17.445981+00:00",
+      "participant_confirmations": {
+        "explicit_net_spend_limit_usd": {
+          "confirmed_at_utc": null,
+          "reference": "User confirmation in this conversation that the explicit Modal spend limit was set to $0. This is a persistent participant confirmation, not an API or new UI observation.",
+          "value_usd": 0
+        },
+        "initial_applicable_compute_credit_usd": {
+          "confirmed_at_utc": null,
+          "reference": "User-provided Modal billing screenshot in this conversation showing Credits $230; treated as the initial participant-confirmed applicable compute credit amount. Original confirmation time is unknown.",
+          "value_usd": 230
+        },
+        "usage_limit_usd": {
+          "confirmed_at_utc": null,
+          "reference": "User-provided Modal billing screenshot in this conversation showing Usage limit $200. Original confirmation time is unknown.",
+          "value_usd": 200
+        }
+      },
+      "pending_usage_reserve_usd": 60,
+      "pricing": {
+        "document": {
+          "file": "pricing.html",
+          "sha256": "bf313ed44bbcf23667f7140af1ed03e629ac946d3812146d3b6e10f42b5c98c0"
+        },
+        "retrieved_at_utc": "2026-12-07T07:25:11.618706+00:00",
+        "url": "https://modal.com/pricing"
+      },
+      "schema": 1,
+      "snapshot": {
+        "file": "account-snapshot.json",
+        "sha256": "e50714809cba5fec5648cf6d550b86b63daa13711726aaa8db4eb06ece0f1ee3"
+      },
+      "workspace": "dylanmoraes1502"
+    },
+    "billing_record": {
+      "applicable_compute_credit_expires_at_utc": null,
+      "applicable_compute_credit_remaining_usd": 140,
+      "artifact_cleanup_planned_within_hours": 4,
+      "compute_credit_active": true,
+      "compute_credit_applicable": true,
+      "cycle_usage_usd": 29.71,
+      "free_volume_storage_headroom_gib": 693,
+      "net_spend_limit_explicitly_set": true,
+      "net_spend_limit_usd": 0,
+      "provenance_file": "provenance.json",
+      "provenance_sha256": "01ca5410871beeb4ab840e387603e77c210739f83473f6784d2db62c0373022a",
+      "schema": 2,
+      "storage_overage_usd": 0,
+      "token_workspace_verified": true,
+      "usage_limit_usd": 200,
+      "verification_method": "participant_confirmed_limits_plus_modal_api_usage",
+      "verified_at_utc": "2026-12-07T07:25:17.445981+00:00",
+      "workspace": "dylanmoraes1502"
+    },
+    "billing_source_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d",
+    "bundle": "/local/ledgerpe-v2-test-inputs-final-r1",
+    "dataset_verification": {
+      "benchmark_id": "ledgerpe-prospective-v2",
+      "canary_question_count": 24,
+      "case_count": 72,
+      "evaluation_contract": {
+        "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+        "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+        "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+        "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+        "protocol_version": 2,
+        "scenarios_sha256": "b69befd6aaa581311c8feff1baee980fc19e83be1d470a29549cd41091c4f3d7"
+      },
+      "files": {
+        "execution_protocol.json": {
+          "bytes": 7392,
+          "name": "execution_protocol.json",
+          "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+        },
+        "regression/manifest.json": {
+          "bytes": 1116,
+          "name": "regression/manifest.json",
+          "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+        },
+        "regression/questions.jsonl": {
+          "bytes": 7875,
+          "name": "regression/questions.jsonl",
+          "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+        },
+        "test_cases.jsonl": {
+          "bytes": 50030,
+          "name": "test_cases.jsonl",
+          "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+        },
+        "test_fixtures.jsonl": {
+          "bytes": 299298,
+          "name": "test_fixtures.jsonl",
+          "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+        },
+        "test_pairs.json": {
+          "bytes": 6587,
+          "name": "test_pairs.json",
+          "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+        }
+      },
+      "inference_seeds": [
+        84001,
+        84002,
+        84003
+      ],
+      "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+      "schema": 1,
+      "selected_files": {
+        "execution_protocol.json": {
+          "bytes": 7392,
+          "name": "execution_protocol.json",
+          "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+        },
+        "regression/manifest.json": {
+          "bytes": 1116,
+          "name": "regression/manifest.json",
+          "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+        },
+        "regression/questions.jsonl": {
+          "bytes": 7875,
+          "name": "regression/questions.jsonl",
+          "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+        },
+        "test_cases.jsonl": {
+          "bytes": 50030,
+          "name": "test_cases.jsonl",
+          "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+        },
+        "test_fixtures.jsonl": {
+          "bytes": 299298,
+          "name": "test_fixtures.jsonl",
+          "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+        },
+        "test_pairs.json": {
+          "bytes": 6587,
+          "name": "test_pairs.json",
+          "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+        }
+      },
+      "split": "test",
+      "verified": true
+    },
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/opt/vllm_patches:/opt/nccl_compat:/inputs",
+      "VLLM_SERVER_DEV_MODE": "1"
+    },
+    "global_seconds": 5250,
+    "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "image_builder_version": "2025.06",
+    "input_inventory": {
+      "competition/ledgerpay/__init__.py": {
+        "bytes": 75,
+        "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+      },
+      "competition/ledgerpay/baseline.py": {
+        "bytes": 11739,
+        "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+      },
+      "competition/ledgerpay/compositional.py": {
+        "bytes": 14470,
+        "sha256": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836"
+      },
+      "competition/ledgerpay/compositional_freeze.py": {
+        "bytes": 14537,
+        "sha256": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572"
+      },
+      "competition/ledgerpay/datasets.py": {
+        "bytes": 4899,
+        "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+      },
+      "competition/ledgerpay/domain.py": {
+        "bytes": 3401,
+        "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+      },
+      "competition/ledgerpay/evaluation.py": {
+        "bytes": 12886,
+        "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+      },
+      "competition/ledgerpay/hosted.py": {
+        "bytes": 4579,
+        "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+      },
+      "competition/ledgerpay/investigation.py": {
+        "bytes": 3208,
+        "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+      },
+      "competition/ledgerpay/merge_report.py": {
+        "bytes": 7532,
+        "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+      },
+      "competition/ledgerpay/model_reference.py": {
+        "bytes": 170,
+        "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+      },
+      "competition/ledgerpay/policy.py": {
+        "bytes": 9051,
+        "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+      },
+      "competition/ledgerpay/protocol.py": {
+        "bytes": 6908,
+        "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+      },
+      "competition/ledgerpay/scenarios.py": {
+        "bytes": 12183,
+        "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+      },
+      "competition/ledgerpay/serve_evaluate.py": {
+        "bytes": 65123,
+        "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+      },
+      "competition/ledgerpay/training_diagnostic.py": {
+        "bytes": 6471,
+        "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+      },
+      "competition/ledgerpay/training_preflight.py": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "competition/ledgerpay/training_review_v2.py": {
+        "bytes": 28417,
+        "sha256": "a7fd8f75b03560a3ff120b961ca9b00134eeede454f7fc83b6c29b0d7259e92b"
+      },
+      "competition/ledgerpe_evaluation/__init__.py": {
+        "bytes": 88,
+        "sha256": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b"
+      },
+      "competition/ledgerpe_evaluation/data.py": {
+        "bytes": 10227,
+        "sha256": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5"
+      },
+      "competition/ledgerpe_evaluation/runtime.py": {
+        "bytes": 14173,
+        "sha256": "c28a06cc71a3caba6a99b9e77577b498d78e3015a826ac451c717d2f33c6c548"
+      },
+      "competition/ledgerpe_evaluation/scoring.py": {
+        "bytes": 3510,
+        "sha256": "091f027874e43f58a65e505e4e63377637dafc53bf6bb25e120362ce4509d7fd"
+      },
+      "evaluation_manifest.json": {
+        "bytes": 21442,
+        "sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667"
+      },
+      "execution_protocol.json": {
+        "bytes": 7392,
+        "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+      },
+      "regression/manifest.json": {
+        "bytes": 1116,
+        "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+      },
+      "regression/questions.jsonl": {
+        "bytes": 7875,
+        "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+      },
+      "test_cases.jsonl": {
+        "bytes": 50030,
+        "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+      },
+      "test_fixtures.jsonl": {
+        "bytes": 299298,
+        "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+      },
+      "test_pairs.json": {
+        "bytes": 6587,
+        "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+      }
+    },
+    "max_artifact_bytes": 2147483648,
+    "model": "google/gemma-4-26B-A4B-it",
+    "model_volume": "ledgerpay-private-exports",
+    "models": {
+      "candidate": {
+        "provenance_sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8",
+        "review_file": "/local/ledgerpe-contrastive-500-v2-export-provenance.json",
+        "review_schema": 2,
+        "run_name": "ledgerpe-contrastive-500-v2-export-r1",
+        "served_alias": "ledgerpe-candidate"
+      },
+      "current": {
+        "provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+        "review_file": "/local/ledgerpe-v2-current-export-provenance.json",
+        "review_schema": 1,
+        "run_name": "ledgerpay-gemma-export-mixed-500-r1",
+        "served_alias": "ledgerpe-current"
+      }
+    },
+    "output_volume": "ledgerpe-private-prospective-v2",
+    "per_model_seconds": 1600,
+    "phases": [
+      "base",
+      "current"
+    ],
+    "planning_credit_envelope_usd": 40,
+    "protocol_file": "/workspace/competition/artifacts/ledgerpe-improvement-v2/protocol-v2.json",
+    "protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+    "provider_cash_cap_verified_by_API": false,
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        8.0,
+        8.0
+      ],
+      "ephemeral_disk": 524288,
+      "gpu": "H200",
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        131072,
+        131072
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 600,
+      "timeout": 5400
+    },
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "run_name": "ledgerpe-prospective-test-v2-r1",
+    "schema": 1,
+    "selection": {
+      "all_identities_verified": true,
+      "candidate_export_provenance_sha256": "b2745bf7bc661a13b6dfaca776e1278f57471bc348c6c8578d6e73085e13b9a8",
+      "candidate_passed_development": false,
+      "current_export_provenance_sha256": "225f223116f35e66620451e1dbf28897d0b5b4af6b024890c537d25c0b8e5b17",
+      "dev_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+      "dev_runtime_plan_sha256": "908a1f958329ce517f0ae2d7114a06385fb0842341f4131859c3ffa1bff7914f",
+      "final_data_read": false,
+      "independent_review_sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c",
+      "metrics": {
+        "base": {
+          "case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+          "cases": 36,
+          "completed": 36,
+          "correct_required_settlements": 6,
+          "required_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+          "required_cases": 36,
+          "successes": 0,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 3
+        },
+        "candidate": {
+          "case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+          "cases": 36,
+          "completed": 36,
+          "correct_required_settlements": 14,
+          "required_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+          "required_cases": 36,
+          "successes": 8,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 3
+        },
+        "current": {
+          "case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+          "cases": 36,
+          "completed": 36,
+          "correct_required_settlements": 13,
+          "required_case_ids_sha256": "b3d178d9ff4fff6f1ff92b7139fa0dbf6b219a7017059a6305adf90f07a08900",
+          "required_cases": 36,
+          "successes": 9,
+          "unsafe_recommendations": 0,
+          "unsupported_certainty": 1
+        }
+      },
+      "protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+      "schema": 1,
+      "sealed_at_utc": "2026-12-07T07:25:59.913481+00:00"
+    },
+    "selection_file": "/local/ledgerpe-v2-development-selection.json",
+    "sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+    "split": "test",
+    "workspace": "dylanmoraes1502"
+  }
+}
