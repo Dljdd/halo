@@ -1,0 +1,74 @@
+{
+  "files": {
+    "WRITEUP.md": {
+      "bytes": 25218,
+      "sha256": "c0807b2e64e1dc31a60121dc220fb09d23b186f6646e0563d917e712e4ebe1a0"
+    },
+    "demo/examples.js": {
+      "bytes": 15960,
+      "sha256": "9efa636c1b590d086e30445fef74b35127c906048c39c2c3ab7dca2e3611b69c"
+    },
+    "demo/index.html": {
+      "bytes": 24350,
+      "sha256": "3fc504340aae44692d067d836858dbcd3a959e77c4f0606796c9b9a09d18d54d"
+    },
+    "demo/recorded-ui.js": {
+      "bytes": 12633,
+      "sha256": "8a3ece16b73743255d9b0ad932bda2fb78c35af4cdc85c2ceae5c535d88b7b75"
+    },
+    "demo/recorded.css": {
+      "bytes": 2663,
+      "sha256": "79e700641223f262730cee583b80609d8c3320eb05078cce420066198d5c154f"
+    },
+    "demo/recorded.js": {
+      "bytes": 191867,
+      "sha256": "27579e34eb8627b5bde9a770709de16ca34880dadbfb66c63bb0817a04348cb3"
+    },
+    "index.html": {
+      "bytes": 41622,
+      "sha256": "3c349fdd2e4af08fb3c8450b4ac9cc4b3bf9e3eeee4c7dceff90bdc2a2492e78"
+    }
+  },
+  "parent_commit": "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7",
+  "preserved_files": {
+    ".gitattributes": {
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    "README.md": {
+      "bytes": 742,
+      "sha256": "d28782eb97ad6d38997b4e3f84d2816f87ac55566701546930bd55452b7e0222"
+    },
+    "style.css": {
+      "bytes": 388,
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    }
+  },
+  "prior_replaced_files": {
+    "index.html": {
+      "bytes": 31311,
+      "sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95"
+    }
+  },
+  "private": false,
+  "publication_authorized": true,
+  "purpose": "approved_existing_space_writeup_and_recorded_demo_update",
+  "receipts": {
+    "actual_replay_browser_check": {
+      "bytes": 6391,
+      "sha256": "4850b931441cc27bb59899d5813ad8daaed46e3e3297cc4a16c4f7cec9e558b3"
+    },
+    "dev_independent_review": {
+      "bytes": 5520,
+      "sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c"
+    },
+    "writeup_review": {
+      "bytes": 6554,
+      "sha256": "f8d1e55049e3e1c99c73882e3200a725e36572c4476e827809395bb5bc669ba1"
+    }
+  },
+  "repository": "dylowisp/ledgerpe-halo-writeup",
+  "schema": 1,
+  "sdk": "static",
+  "updater_sha256": "8cd18641f6121c256abe246347c81c36f434cb84813df7fffce590bfbe42565a"
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/ledgerpe-verify-live-space-r2.py", line 8, in <module>
+    assert raw==p.read_bytes(),name+' deployed bytes differ'
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: demo/index.html deployed bytes differ

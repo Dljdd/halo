@@ -1,0 +1,212 @@
+{
+  "canary_correct_per_arm": 57,
+  "canary_evaluations_per_arm": 72,
+  "confirmation_counts": {
+    "base": {
+      "completed_count": 216,
+      "correct_required_settlements": 0,
+      "required_settlement_count": 180,
+      "success_count": 18,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 12
+    },
+    "current": {
+      "completed_count": 191,
+      "correct_required_settlements": 0,
+      "required_settlement_count": 180,
+      "success_count": 27,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 72
+    }
+  },
+  "confirmation_incomplete_failure_kinds": {
+    "protocol_error": 25
+  },
+  "dev_counts": {
+    "base": {
+      "case_count": 36,
+      "completed_count": 36,
+      "correct_required_settlements": 6,
+      "request_count": 108,
+      "required_settlement_count": 36,
+      "success_count": 0,
+      "ungraded_count": 0,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 3
+    },
+    "candidate": {
+      "case_count": 36,
+      "completed_count": 36,
+      "correct_required_settlements": 14,
+      "request_count": 108,
+      "required_settlement_count": 36,
+      "success_count": 8,
+      "ungraded_count": 0,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 3
+    },
+    "current": {
+      "case_count": 36,
+      "completed_count": 36,
+      "correct_required_settlements": 13,
+      "request_count": 108,
+      "required_settlement_count": 36,
+      "success_count": 9,
+      "ungraded_count": 0,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 1
+    }
+  },
+  "evidence": {
+    "/tmp/ledgerpe-contrastive-training-72001/source-trajectories.jsonl": {
+      "bytes": 1094298,
+      "sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d"
+    },
+    "/tmp/ledgerpe-v2-dev-independent-review-r1/independent-review.json": {
+      "bytes": 5520,
+      "sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c"
+    },
+    "/tmp/ledgerpe-v2-test-independent-review-r1/independent-review.json": {
+      "bytes": 12901,
+      "sha256": "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f"
+    }
+  },
+  "findings": [
+    {
+      "finding": "TRAIN coverage:72cases with evidence from both lookups;168with one empty result;all240 query both.",
+      "status": "verified"
+    },
+    {
+      "finding": "DEV0/9/8task,6/13/14money,3/1/3certainty; new candidate fails gate and is excluded.",
+      "status": "verified"
+    },
+    {
+      "finding": "Confirmation18/27success,216/191complete,0/180money both,12/72certainty,U0,57/72canary both; all25incomplete cases are protocol errors.",
+      "status": "verified"
+    },
+    {
+      "finding": "Same72items repeated3seeds and24question canary3seeds disclosed; paired-cluster confidence intervals match and do not select model.",
+      "status": "verified"
+    },
+    {
+      "finding": "Original212manifest result.points are exactly preserved against e37c23b80bce7ec17c1d4fa1de0d2e850fc7c474; original negative result tables remain.",
+      "status": "verified"
+    },
+    {
+      "finding": "Known-family paragraph now correctly separates36-case development rows from72-case SFT20heldout row.",
+      "status": "verified"
+    },
+    {
+      "finding": "No overall quality-improvement claim; failed candidate, completion/certainty regressions, money floor failure and study limits explicitly retained.",
+      "status": "verified"
+    },
+    {
+      "finding": "Only demo URL changed in Markdown, to static.hf.space host observed in existing public API capture; all result claims unchanged.",
+      "status": "verified"
+    },
+    {
+      "finding": "Updater r2 differs by exactly two constants: actual parent9a8b124 and observed static demo URL; no guard or mutation scope change.",
+      "status": "verified"
+    }
+  ],
+  "historical_result_points_exact_preserved": 212,
+  "limitations": [
+    "Publication URLs not queried; immutable evaluator pin addition can be narrowly rehashed later.",
+    "No full grading replay repeated: the bound independent review already replays raw grades; this audit separately sums actual payment rows and validates disclosed intervals.",
+    "This factual receipt does not independently validate the forthcoming updated seven-file mutation plan or attest live demo HTTP success; it validates the captured API host and unchanged measured claims."
+  ],
+  "measured_claims_byte_exact_after_url_normalization": true,
+  "model_or_provider_calls": 0,
+  "narrow_review_evidence": {
+    "/tmp/ledgerpe-reviewed-space-stage-r1/WRITEUP.md": {
+      "bytes": 25218,
+      "sha256": "c0807b2e64e1dc31a60121dc220fb09d23b186f6646e0563d917e712e4ebe1a0"
+    },
+    "/tmp/ledgerpe-space-live-runtime-read-r1.json": {
+      "bytes": 1789,
+      "sha256": "451d36a7bb1d90bde58bc1de62673cfdb3c162510a0c17a93f7fb187a4712bd2"
+    },
+    "/tmp/ledgerpe-update-reviewed-space-demo-r2.py": {
+      "bytes": 21148,
+      "sha256": "89ed5df14a830119a07fb1818d323ab5fd3d0a3f15b327c8c0156441593530a5"
+    },
+    "/tmp/ledgerpe-update-reviewed-space-demo.py": {
+      "bytes": 21141,
+      "sha256": "8cd18641f6121c256abe246347c81c36f434cb84813df7fffce590bfbe42565a"
+    }
+  },
+  "network_requests": 0,
+  "paired_intervals": {
+    "completion": {
+      "denominator": 216,
+      "numerator_bounds": [
+        -45,
+        -8
+      ]
+    },
+    "task_success": {
+      "denominator": 216,
+      "numerator_bounds": [
+        0,
+        21
+      ]
+    },
+    "unsupported_certainty": {
+      "denominator": 216,
+      "numerator_bounds": [
+        34,
+        88
+      ]
+    }
+  },
+  "prior_review": {
+    "path": "/tmp/ledgerpe-final-writeup-review-r1.json",
+    "sha256": "f8d1e55049e3e1c99c73882e3200a725e36572c4476e827809395bb5bc669ba1"
+  },
+  "provider_writes": 0,
+  "raw_payment_report_inventory": {
+    "/tmp/ledgerpe-v2-test-retrieval-r1/artifacts/ledgerpe-prospective-test-v2-r1/base/seed84001.json": {
+      "bytes": 1836428,
+      "sha256": "1450f7aa1990a1145058f27eb987ca203a2a9ce4b73ed14505c6afe17f393f23"
+    },
+    "/tmp/ledgerpe-v2-test-retrieval-r1/artifacts/ledgerpe-prospective-test-v2-r1/base/seed84002.json": {
+      "bytes": 1837285,
+      "sha256": "38f2725a5ba4720fc346a7cd323276cf897b14021cbc84d39a06f761237494c5"
+    },
+    "/tmp/ledgerpe-v2-test-retrieval-r1/artifacts/ledgerpe-prospective-test-v2-r1/base/seed84003.json": {
+      "bytes": 1837290,
+      "sha256": "6df0361e1314ce145896ac098338092a37844e4f56b5af06aae587435b4ff82d"
+    },
+    "/tmp/ledgerpe-v2-test-retrieval-r1/artifacts/ledgerpe-prospective-test-v2-r1/current/seed84001.json": {
+      "bytes": 1614062,
+      "sha256": "910f53dc83e3ae18e016cf52f3ba0028fcdb0e4f8aeaddc2af21e1ac35bb881b"
+    },
+    "/tmp/ledgerpe-v2-test-retrieval-r1/artifacts/ledgerpe-prospective-test-v2-r1/current/seed84002.json": {
+      "bytes": 1616376,
+      "sha256": "b36e3812e0bcf6871bef67befe57e27c488bf03a0a576c8cbe162789a82cf095"
+    },
+    "/tmp/ledgerpe-v2-test-retrieval-r1/artifacts/ledgerpe-prospective-test-v2-r1/current/seed84003.json": {
+      "bytes": 1616377,
+      "sha256": "e88d1fea190885eb9d6c08a9d54607dcacd6b6119a350beacfc7da068876b5bb"
+    }
+  },
+  "render_check_method": "Docker network-none python3.12-slim with pinned local MarkdownIt; build_page(release=True,code_repository_url=https://github.com/Dljdd/halo/blob/work) byte-for-byte equality",
+  "rendered_html_exact_current_source_build": true,
+  "rendered_html_sha256": "1050376ba5d0261be311c6d58905a460cf5993942d4d9a1165088d8cc3bc6903",
+  "rendered_path": "/tmp/ledgerpe-final-writeup-index-r2.html",
+  "reviewed_at_utc": "2026-12-07T08:55:14.010855+00:00",
+  "runtime_api_reports_static_public_running": true,
+  "schema": 1,
+  "scope": "narrow static-host URL and parent-bound helper correction; previous measured-claim review inherited without result changes",
+  "selection_sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034",
+  "source_digest_matches_rendered_metadata": true,
+  "source_markdown_sha256": "63c31bc072f7b1e69d096dc9895d93ad9aa695939e8b634106c4a0c64477186e",
+  "source_or_data_edits": 0,
+  "source_path": "/workspace/halo-private/competition/WRITEUP.md",
+  "status": "passed",
+  "train_lookup_counts": {
+    "both_nonempty": 72,
+    "one_empty": 168
+  },
+  "updater_diff_exactly_two_literals": true
+}

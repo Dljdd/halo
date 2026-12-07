@@ -1,0 +1,83 @@
+{
+  "_id": "6b153dcdf07353569ac0a321",
+  "id": "dylowisp/ledgerpe-halo-writeup",
+  "sdk": "static",
+  "likes": 0,
+  "tags": [
+    "static",
+    "region:us"
+  ],
+  "private": false,
+  "author": "dylowisp",
+  "sha": "9a8b124ceb129cda9555921b3858d955f8b81e9d",
+  "lastModified": "2026-12-07T08:51:46.000Z",
+  "cardData": {
+    "title": "LedgerPe competition writeup",
+    "sdk": "static",
+    "app_file": "index.html"
+  },
+  "subdomain": "dylowisp-ledgerpe-halo-writeup",
+  "gated": false,
+  "disabled": false,
+  "host": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space",
+  "models": [
+    "dylowisp/ledgerpay-gemma4-halo-mixed-100",
+    "dylowisp/ledgerpe-gemma4-halo-contrastive-500",
+    "dylowisp/ledgerpe-gemma4-halo-mixed-500",
+    "google/gemma-4-26B-A4B-it"
+  ],
+  "datasets": [
+    "cais/mmlu",
+    "dylowisp/ledgerpe-halo-contrastive-incidents",
+    "dylowisp/ledgerpe-halo-evaluation",
+    "dylowisp/ledgerpe-halo-evaluation-v2",
+    "dylowisp/ledgerpe-halo-mixed-incidents"
+  ],
+  "region": "us",
+  "visibility": "public",
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "WRITEUP.md"
+    },
+    {
+      "rfilename": "demo/examples.js"
+    },
+    {
+      "rfilename": "demo/index.html"
+    },
+    {
+      "rfilename": "demo/recorded-ui.js"
+    },
+    {
+      "rfilename": "demo/recorded.css"
+    },
+    {
+      "rfilename": "demo/recorded.js"
+    },
+    {
+      "rfilename": "index.html"
+    },
+    {
+      "rfilename": "style.css"
+    }
+  ],
+  "createdAt": "2026-12-06T10:49:49.000Z",
+  "usedStorage": 0,
+  "runtime": {
+    "stage": "RUNNING",
+    "hardware": {
+      "current": null,
+      "requested": null
+    },
+    "replicas": {
+      "requested": 1,
+      "current": 1
+    }
+  }
+}

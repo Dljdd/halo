@@ -1,0 +1,9 @@
+# Public writeup and recorded demo
+
+The first seven-file content update committed and verified all authored repository bytes at `9a8b124ceb129cda9555921b3858d955f8b81e9d`. Its guessed application host returned 404. Anonymous public API metadata identified the actual static host, `https://dylowisp-ledgerpe-halo-writeup.static.hf.space`. A second reviewed content update changed only the writeup's demo URL and rendered HTML, retaining all measured claims and the five demo assets. It committed and verified at `9f1095b5748edcfc78da76ccb103671a9c8dd0dd`.
+
+Both append-only intents, original plans, source reviews and the failed local checks are retained. The initial local validation failure was a changed review receipt pin; no provider operation occurred during that check. No repository settings, hardware, visibility, credentials or README configuration changed.
+
+Anonymous deployed downloads verify all seven authored contents. Hugging Face inserts exactly two hosting snippets into HTML: a public creator-variable script and social metadata. The recorded comparison removes only those exact insertions and requires every remaining authored byte to match. JavaScript, CSS and Markdown match raw bytes. Raw HTML byte equivalence is explicitly false. The earlier strict raw-body comparison failure is preserved.
+
+The deployed demo also passed a desktop/mobile smoke check that opens recorded mode and replays the retained model's first on-ramp trace. That browser check ignores this Cloud proxy's CA error and makes no TLS security claim; separate normal HTTPS downloads verified the content. It sends no model or payment requests. The complete 18-combination local actual-data UI audit is in `../demo-replay/r2/`. Neither check establishes model quality. The application replays recorded DEV data and keeps failed answers unchanged.

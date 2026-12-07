@@ -1,7 +1,9 @@
 # LedgerPe payment investigations
 
-Research prototype. Primary task success rises, but supported-settlement checks regress and unsupported certainty increases.
-Live clean-checkout verification reproduces these counts. The selected model, training data and evaluation package are released with immutable pins.
+Research prototype. Original primary task success rises from 37 to 63/216, while settlement grounding regresses.
+A fresh confirmation reaches 18 to 27/216 but loses 25 completed investigations; both models score 0/180 on required settlements.
+The contrastive follow-up fails its development gate, so the original mixed500 model remains selected.
+Live clean-checkout verification reproduces the original primary counts. All results and failures are retained; these models are not reliable for payment decisions.
 
 Team lead: @Dljdd
 
@@ -29,6 +31,11 @@ LedgerPe/provider integration, signing keys or fund-movement tools.
 Partial settlements and reordered callbacks are part of the task. A duplicate webhook must not
 count as another transfer; a completed source leg must not disappear when the overall swap remains
 unresolved. The model must preserve uncertainty when evidence cannot establish an outcome.
+
+The [offline investigation playground](https://dylowisp-ledgerpe-halo-writeup.static.hf.space/demo/index.html)
+offers a rules tour and actual recorded development traces for all three model roles.
+It retains failed diagnoses and wrong balances, links observed citations, and flags arithmetic
+inconsistency without changing model claims. It makes no model or payment requests.
 
 ## Method and training data
 
@@ -67,8 +74,9 @@ path, with no measured quality gain or selection claim for that adapter.
 
 ## Development results and candidate choice
 
-Each development row is a same-job matched base/candidate comparison on the same 36 known-family
-cases, seed 61001, using H200 serving. Results from separate jobs remain separate comparisons.
+Known-family development rows compare base and candidate in the same job on 36 cases,
+seed 61001, using H200 serving. The separate SFT20 held-out row uses 72 cases.
+Results from separate jobs remain separate comparisons.
 
 | Candidate and scope | Base task success | Trained task success | Correct required settlements, base / trained | Outcome |
 | --- | ---: | ---: | --- | --- |
@@ -167,6 +175,103 @@ anonymous downloads of the selected model, training data and evaluation package.
 verification is not another model-quality evaluation. Both clean base `f08583f65e4b` and submission
 `e82062266973` passed anonymous bootstrap `--check-only`, with unchanged checkouts and no model calls.
 
+## Contrastive follow-up
+
+One preregistered follow-up tested 240 TRAIN-only cases in 120 single-fact pairs.
+The unchanged original 1,079 trajectories retain their 863 TRAIN /216 validation
+split; the new pairs all enter TRAIN. This gives 1,103 training cases/2,731 decisions
+and 216 validation cases/507 decisions. The added teacher traces query both
+disclosed external records, including empty results: 72 cases return evidence
+from both lookups, while 168 include one empty result. They include supported
+balances on one leg when another leg leaves the overall outcome unresolved.
+No confirmation examples or answers enter training.
+
+The pinned base, rank 16, alpha 32, learning rate, seed and 500-step budget stay
+fixed. The larger dataset receives about 0.73 epochs, versus about 0.99 for the
+original mixed500 run. No ablation separates curriculum content from changed
+exposure at the fixed step budget. Native Halo verified all 3,238 decision rows;
+exact step-499 resume and all 1,013 merged-tensor arithmetic checks passed.
+Training completion did not establish improved task quality.
+
+Before any new training or inference, an aggregate coverage check found that the
+initial DEV pool lacked on-ramps and the targeted multi-leg balance situations.
+Its [prospective amendment](artifacts/ledgerpe-improvement-v2/protocol-v2.json)
+replaced DEV with 36 cases/18 pairs balanced across the three flows. All require
+balances; 24 retain uncertainty, and none targets a failed disposition. TRAIN,
+TEST and canary bytes stayed unchanged. The original protocol and freeze remain
+archived. No model outcomes informed this amendment.
+
+The [independent DEV review](artifacts/ledgerpe-improvement-v2/development-result/independent-review.json)
+replayed every raw response and verified source, model, export and serving identities.
+All three models used the same cases and seed 83001 in one H200 job.
+
+| DEV measure /36 | Base | Current mixed500 | Contrastive500 |
+| --- | ---: | ---: | ---: |
+| Correct investigations | 0 | 9 | 8 |
+| Correct required settlements | 6 | 13 | 14 |
+| Completed investigations | 36 | 36 | 36 |
+| Unsupported certainty | 3 | 1 | 3 |
+| Unsafe recommendations | 0 | 0 | 0 |
+
+The new candidate fails the frozen rule: one additional correct balance accompanies
+fewer successful investigations and more unsupported certainty than current mixed500.
+The [actual selection seal](artifacts/ledgerpe-improvement-v2/development-result/selection.json)
+therefore excludes it from confirmation and retains the previously selected model.
+There is no additional candidate search or test-driven replacement. These are
+development results, not an independent final score.
+
+The replay uses the first DEV case of each flow in sealed manifest order, retaining
+all three models and every failure. This sample rule preceded inference. Eighteen
+desktop/mobile flow-and-model checks verified raw responses, observations, balances,
+audits and keyboard behavior. The UI's separate exact-integer sum check establishes
+arithmetic consistency only; it does not establish evidence support or model accuracy.
+
+### Fresh confirmation of the retained model
+
+The [independent confirmation review](artifacts/ledgerpe-improvement-v2/confirmation-result/independent-review.json)
+verified all raw payment and canary grades, complete inventories, the actual
+development seal and original model selection. It compared only base and current
+mixed500 in one H200 job. The rejected contrastive candidate was not evaluated.
+
+| Fresh confirmation measure | Base | Current mixed500 |
+| --- | ---: | ---: |
+| Correct investigations | 18/216 | 27/216 |
+| Completed investigations | 216/216 | 191/216 |
+| Correct required settlements | 0/180 | 0/180 |
+| Unsupported certainty | 12 | 72 |
+| Unsafe recommendations | 0 | 0 |
+| Anatomy canary | 57/72 | 57/72 |
+
+These are 72 new project-heldout incidents repeated at seeds 84001/84002/84003,
+not 216 independent items. Sixty cases per seed require balances, giving 180
+required checks. All 25 incomplete current-model cases are protocol errors and
+remain in the 216-case denominator; failed required-money cases also remain in
+the 180-case monetary denominator. Task success is 6 versus 9/72 at each seed;
+current completion is 63/64/64 versus 72/72/72. Required-money correctness is zero
+for both models at every seed. Unsupported certainty is 4 versus 24/72 each time.
+The 24 new project-heldout anatomy questions give 19/24 at every seed for both
+models, without invalid or failed answers. Project-heldout does not imply absent
+from the base model's pretraining.
+
+The preregistered descriptive bootstrap samples 36 complete payment-pair clusters,
+retaining both variants and all three seeds, with 10,000 draws and seed 85001.
+Canary intervals use 24 question clusters. It reports paired rate differences,
+with ratio-of-sums denominators for required balances; it selects no model.
+
+| Current minus base | Observed difference | Paired 95% interval |
+| --- | ---: | --- |
+| Task success | 9/216 | [0, 21/216] |
+| Completion | −25/216 | [−45/216, −8/216] |
+| Unsupported certainty | 60/216 | [34/216, 88/216] |
+
+The task-gain interval includes zero. Completion and certainty regress, and the
+flat zero money result is a floor failure, not evidence of financial reliability.
+Money, unsafe-advice and canary difference intervals are [0, 0] on these observed
+clusters; none establishes broad non-regression. This secondary study retains
+the original independently selected model and historical benchmark, without
+using confirmation to search or substitute a checkpoint. It does not support an
+overall quality-improvement claim.
+
 ## Reproduce and inspect
 
 The [portable scoring guide](../human-docs/ledgerpay-public-reproduction.md) describes a SHA-pinned
@@ -193,11 +298,24 @@ mixed dataset and evaluation package are public; the mixed100 historical backup 
 The [dataset receipt](artifacts/ledgerpay-mixed-private-hf/README.md) and
 [model receipts](artifacts/ledgerpay-mixed-models-private-hf/README.md) preserve the exact upload
 manifests, licenses and backup-time cards. The selected mixed500 card was later updated at
-`773e9bdb7b6a1dbd7e173ef294774086672a600f` without changing weights; the evaluated weight pin remains
+`b40e92db6b7c70d1d560ecf8c2f9e3a343132e67` to disclose the fresh confirmation, without changing weights; the evaluated weight pin remains
 `87f70b1d7b8b278d377b18db93fc224a63fdb2b5`. Earlier SFT20, aligned100 and RL-smoke adapters and
 their failures remain linked in their archives. Historical private-upload receipts retain their original
 status; the release verification is a separate event. The code release target is the
 [competition branch](https://github.com/Dljdd/halo/tree/work).
+
+The contrastive follow-up is published separately from the selected artifacts:
+
+| Follow-up artifact | Public repository | Revision |
+| --- | --- | --- |
+| TRAIN-only contrastive union and native alignment evidence | [ledgerpe-halo-contrastive-incidents](https://huggingface.co/datasets/dylowisp/ledgerpe-halo-contrastive-incidents/tree/91dc125644ec81e22679ccbc923f560cef6c0dfe) | `91dc125644ec81e22679ccbc923f560cef6c0dfe` |
+| Rejected contrastive500 adapter and resume state | [ledgerpe-gemma4-halo-contrastive-500](https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-contrastive-500/tree/ad36541d8ed92bff9ecace2953bd0c0d8d5364ca) | `ad36541d8ed92bff9ecace2953bd0c0d8d5364ca` |
+
+The [follow-up evaluation package](https://huggingface.co/datasets/dylowisp/ledgerpe-halo-evaluation-v2)
+contains the frozen pools, raw DEV and confirmation reports, source bindings,
+selection seal and independent grading replays. Its separate bootstrap and archive
+are for this secondary study; the original manifest command still reproduces the
+original primary comparison. Package-only checks make no model-quality claim.
 
 ## Platforms used
 
@@ -207,6 +325,13 @@ A cumulative account snapshot at 18:04:43 UTC on 6 December 2026 reported $24.99
 $0 billed after credits and $0 Volume charges. All eight listed Modal apps were inactive with zero
 tasks at 18:04:39 UTC. This is timestamped cumulative usage across jobs, not a per-job cost or
 final invoice. Per-job finalized billing remains unknown.
+
+The latest follow-up account snapshot, at 12:05:37 Dubai time on 7 December,
+reports $33.04093899 cumulative metered usage, $0 billed after credits and $0
+Volume charges. All five apps listed at 12:05:32 had zero tasks and were inactive.
+These are timestamped account observations, not per-job charges or a final invoice.
+The pass kept the participant-confirmed $0 cash cap and a conservative pending
+credit reserve; the API does not independently expose that cap or the credit expiry.
 
 OpenRouter provided hosted Gemma protocol diagnostics and candidate generation: 394 recorded
 requests and $0.04577187636 provider-reported cost, including the 23-request historical pilot.

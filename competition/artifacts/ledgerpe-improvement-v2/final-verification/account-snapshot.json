@@ -1,0 +1,2086 @@
+{
+  "all_environments_listed": true,
+  "all_volume_entries_listed": true,
+  "billing_summary": {
+    "adjustments": {
+      "Credits": "-31.42000000",
+      "Free Storage": "-0E-8",
+      "Network Egress Allowance": "-1.62093899",
+      "Plan Cost": "0E-8",
+      "Reservation Adjustment": "-0E-8"
+    },
+    "billed_cost": "0E-8",
+    "end": "2027-01-01 00:00:00+00:00",
+    "metered_cost": "33.04093899",
+    "metered_cost_breakdown": {
+      "Ephemeral Apps": "31.41535524",
+      "LLM Tokens": "0E-8",
+      "Network Egress": "1.62093899",
+      "Volumes": "0E-8"
+    },
+    "start": "2026-12-01 00:00:00+00:00"
+  },
+  "checked_at_utc": "2026-12-07T08:05:37.345781+00:00",
+  "collector_sha256": "43e28b7fb75072f592be130c25fbc8209671b88eefec11b692c7dda8814d285d",
+  "credit_expiry_checked": false,
+  "environment_count": 1,
+  "expected_workspace": "dylanmoraes1502",
+  "jobs_started": false,
+  "modal_version": "1.7.0",
+  "purpose": "read_only_account_readiness",
+  "schema": 1,
+  "spend_limit_api_checked": false,
+  "volume_count": 9,
+  "volumes": [
+    {
+      "entries": [
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/base",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/candidate",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/current",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/modal-provenance.json",
+          "size": 16320,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/summary.json",
+          "size": 1978,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/modal-provenance.json",
+          "size": 20651,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/summary.json",
+          "size": 3733,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/base/base-model-inventory.json",
+          "size": 1311,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/base/seed83001.json",
+          "size": 693939,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/base/server-base.log",
+          "size": 38795,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/base/serving-identity-base.json",
+          "size": 38806,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/candidate/model-copy.json",
+          "size": 873661,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/candidate/seed83001.json",
+          "size": 658891,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/candidate/server-base.log",
+          "size": 37063,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/candidate/serving-identity-base.json",
+          "size": 38824,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/current/model-copy.json",
+          "size": 812009,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/current/seed83001.json",
+          "size": 657041,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/current/server-base.log",
+          "size": 37762,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-dev-v2-r1/current/serving-identity-base.json",
+          "size": 38816,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/base-model-inventory.json",
+          "size": 1312,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/canary-seed84001.json",
+          "size": 31811,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/canary-seed84002.json",
+          "size": 31814,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/canary-seed84003.json",
+          "size": 31817,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/seed84001.json",
+          "size": 1836428,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/seed84002.json",
+          "size": 1837285,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/seed84003.json",
+          "size": 1837290,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/server-base.log",
+          "size": 97925,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/base/serving-identity-base.json",
+          "size": 38823,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/canary-seed84001.json",
+          "size": 31149,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/canary-seed84002.json",
+          "size": 31154,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/canary-seed84003.json",
+          "size": 31152,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/model-copy.json",
+          "size": 812010,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/seed84001.json",
+          "size": 1614062,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/seed84002.json",
+          "size": 1616376,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/seed84003.json",
+          "size": 1616377,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/server-base.log",
+          "size": 89254,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-prospective-test-v2-r1/current/serving-identity-base.json",
+          "size": 38837,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-CEt0TmOSa0QJRgXcpyYnw0",
+      "name": "ledgerpe-private-prospective-v2"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base-model-inventory.json",
+          "size": 1345,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base-receipt.json",
+          "size": 5451,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base.stderr",
+          "size": 0,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/bootstrap-base.stdout",
+          "size": 5451,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained-receipt.json",
+          "size": 5458,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained.stderr",
+          "size": 0,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/bootstrap-trained.stdout",
+          "size": 5458,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/reviewed-plan.json",
+          "size": 11525,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/server-base.log",
+          "size": 92895,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/server-trained.log",
+          "size": 80622,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/serving-identity-base.json",
+          "size": 38791,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/serving-identity-trained.json",
+          "size": 38940,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/trained",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/verification-summary.json",
+          "size": 884128,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/worker-provenance.json",
+          "size": 15506,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/base-model-inventory.json",
+          "size": 1325,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/base-regression.json",
+          "size": 106953,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/base-seed71001.json",
+          "size": 1396884,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/base-seed71002.json",
+          "size": 1396765,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/base-seed71003.json",
+          "size": 1396778,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/comparison.json",
+          "size": 1380,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/modal-provenance.json",
+          "size": 14410,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/server-base.log",
+          "size": 92627,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/server-trained.log",
+          "size": 80727,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/serving-identity-base.json",
+          "size": 38969,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/serving-identity-trained.json",
+          "size": 39039,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/summary.json",
+          "size": 863263,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/trained-regression.json",
+          "size": 105235,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/trained-seed71001.json",
+          "size": 1119662,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/trained-seed71002.json",
+          "size": 1122101,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-compositional-mixed500-r1/trained-seed71003.json",
+          "size": 1122138,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base/model-regression.json",
+          "size": 106947,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71001.json",
+          "size": 1396919,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71002.json",
+          "size": 1396807,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base/model-seed71003.json",
+          "size": 1396812,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/base/summary.json",
+          "size": 15101,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/trained/model-regression.json",
+          "size": 105220,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71001.json",
+          "size": 1119706,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71002.json",
+          "size": 1122139,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/trained/model-seed71003.json",
+          "size": 1122178,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-clean-reproduction-mixed500-r1/trained/summary.json",
+          "size": 15091,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-uOKweGlbPRSGVADDw10uyy",
+      "name": "ledgerpay-private-final-reports"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-gemma-mixed-100",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/alignment-manifest.json",
+          "size": 169389,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/alignment-proof.json",
+          "size": 4598,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/metadata.json",
+          "size": 9815,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/modal-plan.json",
+          "size": 6386,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/resume.log",
+          "size": 165399,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/smoke.yaml",
+          "size": 1439,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/train.log",
+          "size": 469317,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/alignment-manifest.json",
+          "size": 169389,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/alignment-proof.json",
+          "size": 4598,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/metadata.json",
+          "size": 9816,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/modal-plan.json",
+          "size": 6386,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/resume.log",
+          "size": 167325,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/smoke.yaml",
+          "size": 1440,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/train.log",
+          "size": 948224,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/alignment-manifest.json",
+          "size": 222898,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/alignment-proof.json",
+          "size": 4599,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/metadata.json",
+          "size": 10003,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/modal-plan.json",
+          "size": 6558,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/resume.log",
+          "size": 166959,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/smoke.yaml",
+          "size": 1442,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/train.log",
+          "size": 945600,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/README.md",
+          "size": 5223,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/adapter_model.safetensors",
+          "size": 23013024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/optimizer.pt",
+          "size": 46115595,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/rng_state.pth",
+          "size": 14581,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/scheduler.pt",
+          "size": 1465,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/tokenizer_config.json",
+          "size": 3730,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-100/checkpoint-100/trainer_state.json",
+          "size": 57622,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/README.md",
+          "size": 5223,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/adapter_model.safetensors",
+          "size": 23013024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/optimizer.pt",
+          "size": 46115851,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/rng_state.pth",
+          "size": 14581,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/scheduler.pt",
+          "size": 1465,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/tokenizer_config.json",
+          "size": 3730,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-mixed-500/checkpoint-500/trainer_state.json",
+          "size": 258067,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/README.md",
+          "size": 5223,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/adapter_model.safetensors",
+          "size": 23013024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/optimizer.pt",
+          "size": 46115851,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/rng_state.pth",
+          "size": 14581,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/scheduler.pt",
+          "size": 1465,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/tokenizer_config.json",
+          "size": 3730,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2/checkpoint-500/trainer_state.json",
+          "size": 258665,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-lClPLgm6HK87Jz3ogjajRx",
+      "name": "ledgerpay-private-mixed-aligned"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-gemma-aligned-100",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/alignment-manifest.json",
+          "size": 75786,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/alignment-proof.json",
+          "size": 4593,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/metadata.json",
+          "size": 9812,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/modal-plan.json",
+          "size": 6016,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/resume.log",
+          "size": 154471,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/smoke.yaml",
+          "size": 1441,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/train.log",
+          "size": 374016,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/README.md",
+          "size": 5223,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/adapter_model.safetensors",
+          "size": 23013024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/optimizer.pt",
+          "size": 46115595,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/rng_state.pth",
+          "size": 14581,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/scheduler.pt",
+          "size": 1465,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/tokenizer_config.json",
+          "size": 3730,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-aligned-100/checkpoint-100/trainer_state.json",
+          "size": 57593,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-ajkRzIKHmyH9iHrbCLlo8u",
+      "name": "ledgerpay-private-aligned"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-development-aligned100-r3",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-development-sft20-01",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/base-model-inventory.json",
+          "size": 1325,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/base-seed61001.json",
+          "size": 644970,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/comparison.json",
+          "size": 300,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/modal-provenance.json",
+          "size": 12614,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/server-base.log",
+          "size": 38106,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/server-trained.log",
+          "size": 37741,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/serving-identity-base.json",
+          "size": 39042,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/serving-identity-trained.json",
+          "size": 39112,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/summary.json",
+          "size": 744923,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-aligned100-r3/trained-seed61001.json",
+          "size": 605580,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/base-model-inventory.json",
+          "size": 1323,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/base-seed61001.json",
+          "size": 644967,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/comparison.json",
+          "size": 300,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/modal-provenance.json",
+          "size": 12584,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/server-base.log",
+          "size": 37940,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/server-trained.log",
+          "size": 35838,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/serving-identity-base.json",
+          "size": 38965,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/serving-identity-trained.json",
+          "size": 39027,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/summary.json",
+          "size": 850524,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed100-r1/trained-seed61001.json",
+          "size": 499052,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/base-model-inventory.json",
+          "size": 1323,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/base-seed61001.json",
+          "size": 645469,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/comparison.json",
+          "size": 300,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/modal-provenance.json",
+          "size": 12584,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/server-base.log",
+          "size": 38035,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/server-trained.log",
+          "size": 35631,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/serving-identity-base.json",
+          "size": 39038,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/serving-identity-trained.json",
+          "size": 39100,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/summary.json",
+          "size": 850477,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-mixed500-r1/trained-seed61001.json",
+          "size": 499458,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/base-model-inventory.json",
+          "size": 1320,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/base-seed61001.json",
+          "size": 644974,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/comparison.json",
+          "size": 300,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/modal-provenance.json",
+          "size": 11717,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/server-base.log",
+          "size": 38267,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/server-trained.log",
+          "size": 35610,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/serving-identity-base.json",
+          "size": 38959,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/serving-identity-trained.json",
+          "size": 39009,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/summary.json",
+          "size": 17274,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-development-sft20-01/trained-seed61001.json",
+          "size": 486005,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-UzIpLnW5fCmekraq5Gfwq2",
+      "name": "ledgerpay-private-development"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/metadata.json",
+          "size": 2399,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/modal-plan.json",
+          "size": 3805,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/resume.log",
+          "size": 140770,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/smoke.yaml",
+          "size": 1382,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/train.log",
+          "size": 147455,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/README.md",
+          "size": 5232,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/adapter_model.safetensors",
+          "size": 23013024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/chat_template.jinja",
+          "size": 18683,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/optimizer.pt",
+          "size": 46115595,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/rng_state.pth",
+          "size": 14581,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/scheduler.pt",
+          "size": 1465,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/tokenizer_config.json",
+          "size": 3730,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-rl-smoke-01/checkpoint-2/trainer_state.json",
+          "size": 8127,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-dYNa5hSqjhOr1GGjZW60qF",
+      "name": "ledgerpay-private-rl-smoke"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-evaluation-20-r2-failure-artifacts",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r3-failure-artifacts",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r2-failure-artifacts/metadata.json",
+          "size": 100,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r2-failure-artifacts/train.log",
+          "size": 811,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r3-failure-artifacts/metadata.json",
+          "size": 100,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r3-failure-artifacts/server-base.log",
+          "size": 25860,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r3-failure-artifacts/serving-identity-base.json",
+          "size": 1146,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r3-failure-artifacts/summary.json",
+          "size": 17983,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r3-failure-artifacts/train.log",
+          "size": 1852,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/base-model-inventory.json",
+          "size": 1316,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/base-regression.json",
+          "size": 106798,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/base-seed101.json",
+          "size": 430187,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/base-seed202.json",
+          "size": 431421,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/base-seed303.json",
+          "size": 430507,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/comparison.json",
+          "size": 97,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/modal-provenance.json",
+          "size": 12611,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/server-base.log",
+          "size": 52487,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/server-trained.log",
+          "size": 48817,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/serving-identity-base.json",
+          "size": 39024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/serving-identity-trained.json",
+          "size": 39058,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/summary.json",
+          "size": 18190,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/trained-regression.json",
+          "size": 105047,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/trained-seed101.json",
+          "size": 353253,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/trained-seed202.json",
+          "size": 335947,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-evaluation-20-r4/trained-seed303.json",
+          "size": 339508,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-Ry2346mjCs2AwJTM2RYgwE",
+      "name": "ledgerpay-private-evaluation"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-gemma-export-20-failure-artifacts",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-20-failure-artifacts/metadata.json",
+          "size": 92,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-audit.json",
+          "size": 341,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-audit.log",
+          "size": 663,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-failure-inventory.json",
+          "size": 541,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/arithmetic-source-preflight.json",
+          "size": 973,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/metadata.json",
+          "size": 171,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/pre-arithmetic-provenance.json",
+          "size": 121300,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r2-failure-artifacts/train.log",
+          "size": 16612,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/arithmetic-audit.json",
+          "size": 494242,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/arithmetic-source-preflight.json",
+          "size": 973,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/checkpoint-metadata.json",
+          "size": 57593,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/pre-arithmetic-provenance.json",
+          "size": 121300,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/provenance.json",
+          "size": 672639,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/arithmetic-audit.json",
+          "size": 494247,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/arithmetic-source-preflight.json",
+          "size": 973,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/checkpoint-metadata.json",
+          "size": 57622,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/pre-arithmetic-provenance.json",
+          "size": 222102,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/provenance.json",
+          "size": 773446,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/arithmetic-audit.json",
+          "size": 494205,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/arithmetic-source-preflight.json",
+          "size": 973,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/checkpoint-metadata.json",
+          "size": 258067,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/pre-arithmetic-provenance.json",
+          "size": 222097,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/provenance.json",
+          "size": 773399,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/arithmetic-audit.json",
+          "size": 494211,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/arithmetic-source-preflight.json",
+          "size": 973,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/checkpoint-metadata.json",
+          "size": 258665,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/pre-arithmetic-provenance.json",
+          "size": 281797,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/provenance.json",
+          "size": 833105,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/.gitattributes",
+          "size": 1708,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/README.md",
+          "size": 27992,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/config.json",
+          "size": 3815,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/generation_config.json",
+          "size": 208,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00001-of-00011.safetensors",
+          "size": 4739268972,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00002-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00003-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00004-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00005-of-00011.safetensors",
+          "size": 4884578518,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00006-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00007-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00008-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00009-of-00011.safetensors",
+          "size": 4876969070,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00010-of-00011.safetensors",
+          "size": 4884578470,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model-00011-of-00011.safetensors",
+          "size": 3964601754,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/model.safetensors.index.json",
+          "size": 103158,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/original_adapter_config",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/tokenizer_config.json",
+          "size": 3729,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/.gitattributes",
+          "size": 1708,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/README.md",
+          "size": 27992,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/config.json",
+          "size": 3815,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/generation_config.json",
+          "size": 208,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00001-of-00011.safetensors",
+          "size": 4739268972,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00002-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00003-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00004-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00005-of-00011.safetensors",
+          "size": 4884578518,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00006-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00007-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00008-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00009-of-00011.safetensors",
+          "size": 4876969070,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00010-of-00011.safetensors",
+          "size": 4884578470,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model-00011-of-00011.safetensors",
+          "size": 3964601754,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/model.safetensors.index.json",
+          "size": 103158,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/original_adapter_config",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/tokenizer_config.json",
+          "size": 3729,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/.gitattributes",
+          "size": 1708,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/README.md",
+          "size": 27992,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/config.json",
+          "size": 3815,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/generation_config.json",
+          "size": 208,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00001-of-00011.safetensors",
+          "size": 4739268972,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00002-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00003-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00004-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00005-of-00011.safetensors",
+          "size": 4884578518,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00006-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00007-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00008-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00009-of-00011.safetensors",
+          "size": 4876969070,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00010-of-00011.safetensors",
+          "size": 4884578470,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model-00011-of-00011.safetensors",
+          "size": 3964601754,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/model.safetensors.index.json",
+          "size": 103158,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/original_adapter_config",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/tokenizer_config.json",
+          "size": 3729,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/.gitattributes",
+          "size": 1708,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/README.md",
+          "size": 27992,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/chat_template.jinja",
+          "size": 18808,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/config.json",
+          "size": 3815,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/generation_config.json",
+          "size": 208,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00001-of-00011.safetensors",
+          "size": 4739268972,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00002-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00003-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00004-of-00011.safetensors",
+          "size": 4876969118,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00005-of-00011.safetensors",
+          "size": 4884578518,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00006-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00007-of-00011.safetensors",
+          "size": 4884578534,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00008-of-00011.safetensors",
+          "size": 4369458206,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00009-of-00011.safetensors",
+          "size": 4876969070,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00010-of-00011.safetensors",
+          "size": 4884578470,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model-00011-of-00011.safetensors",
+          "size": 3964601754,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/model.safetensors.index.json",
+          "size": 103158,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/original_adapter_config",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/tokenizer_config.json",
+          "size": 3729,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-aligned-100-r3/merged/original_adapter_config/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-100-r1/merged/original_adapter_config/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-export-mixed-500-r1/merged/original_adapter_config/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpe-contrastive-500-v2-export-r1/merged/original_adapter_config/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-tafSBVnxUssquIv4PoawNB",
+      "name": "ledgerpay-private-exports"
+    },
+    {
+      "entries": [
+        {
+          "path": "ledgerpay-gemma-sft-20",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20",
+          "size": 0,
+          "type": 2
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/metadata.json",
+          "size": 2577,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/modal-plan.json",
+          "size": 4029,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/resume.log",
+          "size": 166548,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/smoke.yaml",
+          "size": 1280,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/train.log",
+          "size": 198542,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/README.md",
+          "size": 5223,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/adapter_config.json",
+          "size": 7742,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/adapter_model.safetensors",
+          "size": 23013024,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/chat_template.jinja",
+          "size": 18683,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/optimizer.pt",
+          "size": 46115595,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/processor_config.json",
+          "size": 1689,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/rng_state.pth",
+          "size": 14581,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/scheduler.pt",
+          "size": 1465,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/tokenizer.json",
+          "size": 32169626,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/tokenizer_config.json",
+          "size": 3730,
+          "type": 1
+        },
+        {
+          "path": "ledgerpay-gemma-sft-20/checkpoint-20/trainer_state.json",
+          "size": 12038,
+          "type": 1
+        }
+      ],
+      "environment": "main",
+      "id": "vo-WoHuxDJ737Z6E7PGJg6WM9",
+      "name": "ledgerpay-private-smoke"
+    }
+  ],
+  "workspace": "dylanmoraes1502",
+  "workspace_matches_expected": true
+}

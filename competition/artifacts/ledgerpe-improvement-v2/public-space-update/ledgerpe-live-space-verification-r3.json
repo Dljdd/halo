@@ -1,0 +1,86 @@
+{
+  "all_seven_authored_contents_verified": true,
+  "anonymous": true,
+  "auth_header": false,
+  "checked_at_utc": "2026-12-07T08:58:13.564644+00:00",
+  "demo_url": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space/demo/index.html",
+  "files": {
+    "WRITEUP.md": {
+      "authored_bytes": 25225,
+      "authored_content_exact": true,
+      "authored_sha256": "63c31bc072f7b1e69d096dc9895d93ad9aa695939e8b634106c4a0c64477186e",
+      "hosting_injections_removed_for_comparison": [],
+      "live_bytes": 25225,
+      "live_sha256": "63c31bc072f7b1e69d096dc9895d93ad9aa695939e8b634106c4a0c64477186e",
+      "status": 200
+    },
+    "demo/examples.js": {
+      "authored_bytes": 15960,
+      "authored_content_exact": true,
+      "authored_sha256": "9efa636c1b590d086e30445fef74b35127c906048c39c2c3ab7dca2e3611b69c",
+      "hosting_injections_removed_for_comparison": [],
+      "live_bytes": 15960,
+      "live_sha256": "9efa636c1b590d086e30445fef74b35127c906048c39c2c3ab7dca2e3611b69c",
+      "status": 200
+    },
+    "demo/index.html": {
+      "authored_bytes": 24350,
+      "authored_content_exact": true,
+      "authored_sha256": "3fc504340aae44692d067d836858dbcd3a959e77c4f0606796c9b9a09d18d54d",
+      "hosting_injections_removed_for_comparison": [
+        "HF creator variable",
+        "HF social metadata"
+      ],
+      "live_bytes": 24841,
+      "live_sha256": "d6f6c3a1000439c408acf00eefd664039646a21e293cac0557afbf532679bc03",
+      "status": 200
+    },
+    "demo/recorded-ui.js": {
+      "authored_bytes": 12633,
+      "authored_content_exact": true,
+      "authored_sha256": "8a3ece16b73743255d9b0ad932bda2fb78c35af4cdc85c2ceae5c535d88b7b75",
+      "hosting_injections_removed_for_comparison": [],
+      "live_bytes": 12633,
+      "live_sha256": "8a3ece16b73743255d9b0ad932bda2fb78c35af4cdc85c2ceae5c535d88b7b75",
+      "status": 200
+    },
+    "demo/recorded.css": {
+      "authored_bytes": 2663,
+      "authored_content_exact": true,
+      "authored_sha256": "79e700641223f262730cee583b80609d8c3320eb05078cce420066198d5c154f",
+      "hosting_injections_removed_for_comparison": [],
+      "live_bytes": 2663,
+      "live_sha256": "79e700641223f262730cee583b80609d8c3320eb05078cce420066198d5c154f",
+      "status": 200
+    },
+    "demo/recorded.js": {
+      "authored_bytes": 191867,
+      "authored_content_exact": true,
+      "authored_sha256": "27579e34eb8627b5bde9a770709de16ca34880dadbfb66c63bb0817a04348cb3",
+      "hosting_injections_removed_for_comparison": [],
+      "live_bytes": 191867,
+      "live_sha256": "27579e34eb8627b5bde9a770709de16ca34880dadbfb66c63bb0817a04348cb3",
+      "status": 200
+    },
+    "index.html": {
+      "authored_bytes": 41629,
+      "authored_content_exact": true,
+      "authored_sha256": "1050376ba5d0261be311c6d58905a460cf5993942d4d9a1165088d8cc3bc6903",
+      "hosting_injections_removed_for_comparison": [
+        "HF creator variable",
+        "HF social metadata"
+      ],
+      "live_bytes": 42120,
+      "live_sha256": "ae2efd4057539e9a896951f4270e3fda2b41e895f0acc2aeb9799cad044abbdd",
+      "status": 200
+    }
+  },
+  "html_difference": "Only the two exact observed HF hosting insertions; authored HTML matches after removing those insertions. JS/CSS/Markdown exact raw bytes.",
+  "html_raw_byte_equivalence": false,
+  "model_calls": 0,
+  "provider_mutations": false,
+  "schema": 1,
+  "space_revision": "9f1095b5748edcfc78da76ccb103671a9c8dd0dd",
+  "status": "passed",
+  "url": "https://dylowisp-ledgerpe-halo-writeup.static.hf.space/"
+}

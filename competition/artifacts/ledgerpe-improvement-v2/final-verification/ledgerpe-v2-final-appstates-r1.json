@@ -1,0 +1,52 @@
+{
+  "all_listed_apps_inactive": true,
+  "apps": [
+    {
+      "description": "ledgerpe-v2-ledgerpe-prospective-test-v2-r1",
+      "environment": "main",
+      "id": "ap-U4aVrtrLKRjVGbbz7Arhjs",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpe-v2-ledgerpe-prospective-dev-v2-r1",
+      "environment": "main",
+      "id": "ap-JmxO7QnLarfrAzSx6uEsob",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-export-ledgerpe-contrastive-500-v2-export-r1",
+      "environment": "main",
+      "id": "ap-GHEZYmVNDbYqEfScjNQCOe",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpay-smoke-ledgerpe-contrastive-500-v2",
+      "environment": "main",
+      "id": "ap-9A2mbPhxDEjUQ6MpxTKzUd",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    },
+    {
+      "description": "ledgerpe-contrastive-v2-native-proof",
+      "environment": "main",
+      "id": "ap-OgleMnvZzmQdb6X6rgT7kx",
+      "inactive": true,
+      "running_tasks": 0,
+      "state": 5
+    }
+  ],
+  "checked_at_utc": "2026-12-07T08:05:32.364459+00:00",
+  "collector_sha256": "b23e4805a46ef055beca54011e35fde7eb3f7bceda3518ad236739ba48010940",
+  "jobs_started": false,
+  "mutations_performed": false,
+  "purpose": "read_only_cumulative_final_account_app_states",
+  "schema": 1,
+  "workspace": "dylanmoraes1502"
+}

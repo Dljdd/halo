@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "repository": "dylowisp/ledgerpe-halo-writeup",
+  "revision": "682721d9bdabff2d2dd9cac2c9fbaf7078aa47b7",
+  "sdk": "static",
+  "private": false,
+  "files": {
+    ".gitattributes": {
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    "README.md": {
+      "bytes": 742,
+      "sha256": "d28782eb97ad6d38997b4e3f84d2816f87ac55566701546930bd55452b7e0222"
+    },
+    "index.html": {
+      "bytes": 31311,
+      "sha256": "4ec049b7f9119743c812d7e6709734bad8c76b76f02887fe1489300101155d95"
+    },
+    "style.css": {
+      "bytes": 388,
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    }
+  },
+  "authenticated": false,
+  "mutations": false
+}

@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "files": {
+    "README.md": {
+      "bytes": 1837,
+      "sha256": "a10d1de46db84fd9dcb8194df7b5b88c4e0f8fceecdb46f7100d7e9fb44510d7"
+    },
+    "ledgerpe-final-writeup-review-r1.json": {
+      "bytes": 6554,
+      "sha256": "f8d1e55049e3e1c99c73882e3200a725e36572c4476e827809395bb5bc669ba1"
+    },
+    "ledgerpe-final-writeup-review-r2.json": {
+      "bytes": 8356,
+      "sha256": "e4c4bb11dc4f0e81904de8f38113c333cc5d9f30a38edfc4d024c6c5d3347fde"
+    },
+    "ledgerpe-live-demo-browser-check-r1.json": {
+      "bytes": 2013,
+      "sha256": "459d0fcd9f28d67677be68551d8175854ee28da4f45925a5e5cce8b3a834c600"
+    },
+    "ledgerpe-live-demo-check.cjs": {
+      "bytes": 1894,
+      "sha256": "483841edf2fc0f32099fbf3e0ab4d751b599d2936b8c6ad58fa7ff222df11048"
+    },
+    "ledgerpe-live-space-verification-r1.stderr": {
+      "bytes": 1423,
+      "sha256": "dd206306e44274b87dc23b2f581b2b3a0bffbdb186263a1a5c9bd0868bdc1e0b"
+    },
+    "ledgerpe-live-space-verification-r2.stderr": {
+      "bytes": 249,
+      "sha256": "b3a23ceb55b2db447940787e038063d8157d48b20eb7c572046742123eebe114"
+    },
+    "ledgerpe-live-space-verification-r3.json": {
+      "bytes": 3505,
+      "sha256": "49ba08aa8a8863d35f31da595c5ecaeb112d7b33ba25ba7b88982f2c3917bcb3"
+    },
+    "ledgerpe-reviewed-space-hostfix-publication-r1.stdout": {
+      "bytes": 504,
+      "sha256": "45d9665318bb80e0972ebb0b1366c2ffd6312f236913f012e4ef3cbf5933fb11"
+    },
+    "ledgerpe-reviewed-space-local-r1.stderr": {
+      "bytes": 106,
+      "sha256": "73ea1814048c250506a4d6bee3946b9dde70f48b664930152c3975be313c4f41"
+    },
+    "ledgerpe-reviewed-space-local-r2.stdout": {
+      "bytes": 401,
+      "sha256": "2bb2e7bd62a794024e2ac95383d14ae778c52e395bcdb83a4095a434b2aa4abe"
+    },
+    "ledgerpe-reviewed-space-local-r3.stdout": {
+      "bytes": 408,
+      "sha256": "f86792a989b4087fbda47fd9a63ec2bbf788e2c070a946ba7f73ced68f67809b"
+    },
+    "ledgerpe-reviewed-space-plan-r1.json": {
+      "bytes": 2369,
+      "sha256": "8811313c6e9d85d5f63ee066af1dbdbc4c21e91a9359416bfce68f8162132aed"
+    },
+    "ledgerpe-reviewed-space-plan-r2.json": {
+      "bytes": 2369,
+      "sha256": "137917d643136b0931f705b021ed62ad8b389f27654acacfba6cec23f11768ee"
+    },
+    "ledgerpe-reviewed-space-plan-r3.json": {
+      "bytes": 3194,
+      "sha256": "a21510058d550ca5426ec598d9cc2320ee05ac3626304c0f6617382d1a8d0e1c"
+    },
+    "ledgerpe-reviewed-space-publication-r1.stdout": {
+      "bytes": 497,
+      "sha256": "e5c051f6f278e2c920bebe8886a8b8fab153a1a1342580ebfbaf770129f1e54d"
+    },
+    "ledgerpe-space-live-runtime-read-r1.json": {
+      "bytes": 1789,
+      "sha256": "451d36a7bb1d90bde58bc1de62673cfdb3c162510a0c17a93f7fb187a4712bd2"
+    },
+    "ledgerpe-space-static-host-fix-r1-intent.jsonl": {
+      "bytes": 2365,
+      "sha256": "a2b81cbab0cf3a27c28bad186d0b70700c5000c17e17abfaa470f27912be3f98"
+    },
+    "ledgerpe-space-update-r1-intent.jsonl": {
+      "bytes": 2351,
+      "sha256": "9f7fcafc5cfc0ef7ae74a8ba0a3313c7c1704a1d685a67c0386278b66ee6eb74"
+    },
+    "ledgerpe-update-reviewed-space-demo-r2.py": {
+      "bytes": 21148,
+      "sha256": "89ed5df14a830119a07fb1818d323ab5fd3d0a3f15b327c8c0156441593530a5"
+    },
+    "ledgerpe-update-reviewed-space-demo.py": {
+      "bytes": 21141,
+      "sha256": "8cd18641f6121c256abe246347c81c36f434cb84813df7fffce590bfbe42565a"
+    },
+    "ledgerpe-v2-space-parent-inventory-r1.json": {
+      "bytes": 755,
+      "sha256": "e3ac91d764e91c07948773ad9e7e683b819fcfb04db844798f221419906fe73c"
+    },
+    "ledgerpe-verify-live-space-r2.py": {
+      "bytes": 1059,
+      "sha256": "6c6e5e4c6cf5c73ae824acd282c6d97e16ea1af28c3b4807dab1d3f43568bef6"
+    },
+    "ledgerpe-verify-live-space-r3.py": {
+      "bytes": 2339,
+      "sha256": "85ecd4bff293edc826c7694814da634ad11177a6852629e8bfd88f3f98d96817"
+    },
+    "ledgerpe-verify-live-space.py": {
+      "bytes": 1052,
+      "sha256": "0a32164f9e1a6f3cb704ec3d7f07355a06ba0688c7a50bf738c88ad4a6dd49c9"
+    }
+  },
+  "model_calls": 0,
+  "content_updates": 2,
+  "settings_changes": 0
+}

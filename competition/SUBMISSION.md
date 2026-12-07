@@ -52,7 +52,8 @@ python /tmp/ledgerpay-reproduce.py run \
 [Clean-checkout scoring](artifacts/ledgerpay-clean-reproduction-mixed500-r1/independent-review.json)
 verified the original result separately; anonymous check-only verification adds no
 quality run. The public follow-up package passed anonymous download and clean-checkout
-input checks; the refreshed Space live-route check remains pending.
+input checks. The public writeup and recorded demo passed anonymous live-route
+content verification and desktop/mobile UI smoke checks.
 
 OpenRouter supplied diagnostics and separate RL candidates; White Circle supplied
 rewards for a separate Halo RL smoke. Modal ran training, proofs, merges and
