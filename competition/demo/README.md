@@ -26,3 +26,50 @@ node competition/demo/test_demo.cjs
 ```
 
 All amounts use integer asset minor units. Assets, networks and identifiers are fictional. The demo supplies no token precision, exchange-rate conversion or production policy.
+
+## Optional recorded development replay
+
+The rules tour remains the default. `recorded.js` currently contains `null`, so
+the recorded-model mode is hidden. No actual saved model outputs are bundled by
+this change. Synthetic browser fixtures are written only under `/tmp` for tests.
+
+After an actual three-arm DEV run finishes and passes independent review, the
+custodian can generate a separate data file. The builder requires the explicitly
+pinned review receipt, matching manifest/plan, report hashes and serving/weight
+copy metadata. It replays every DEV response through the unchanged protocol,
+session and canonical scorer before selecting examples. The fixed sample rule
+is the first DEV case in each flow in sealed manifest order, retaining all base,
+current and candidate outcomes, including failures. It never opens TEST/canary
+payloads or makes a model request.
+
+```sh
+python -m competition.demo.build_recorded \
+  --evaluation-manifest /tmp/DEV-BUNDLE/evaluation_manifest.json \
+  --reports /tmp/COMPLETED-DEV-REPORTS \
+  --independent-review /tmp/REVIEW/independent-review.json \
+  --review-sha256 EXPLICIT_REVIEW_SHA256 --plan /tmp/REVIEWED-PLAN.json \
+  --output /tmp/reviewed-recorded.js
+```
+
+Review the generated file before replacing the `recorded.js` placeholder. The
+view labels these as recorded development outcomes, not a live model,
+production integration or independent test. It shows exact requests/responses,
+actual lookup observations, unmodified canonical audit fields and lossless
+decimal model-reported balances. Malformed/transport/budget failures remain
+visible. Only observed citations link to evidence; unseen citations stay marked
+unverified. No model-supplied string becomes HTML or a DOM selector.
+
+Offline synthetic checks:
+
+```sh
+python -m unittest competition.demo.test_recorded -v
+mkdir -p /tmp/ledgerpe-recorded-check
+python -m competition.demo.test_recorded --write-synthetic-browser-fixture
+mv /tmp/ledgerpe-recorded-synthetic.js /tmp/ledgerpe-recorded-check/
+node competition/demo/test_recorded.cjs
+```
+
+The browser tests mark their synthetic fixture explicitly. They check desktop,
+mobile, keyboard, hidden-by-default mode, all model roles, preserved failures,
+exact large integers, inert hostile text, citation behavior and zero external
+requests. The scripts reuse the existing Playwright/Chromium installation.
