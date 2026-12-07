@@ -1,0 +1,6 @@
+{
+  "status": "client_preflight_failed_before_app_creation",
+  "reason": "Unsupported Modal config workspace key; replaced with the existing Workspace.from_context/hydrate/name API.",
+  "provider_allocations": 0,
+  "native_proof_executed": false
+}

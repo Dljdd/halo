@@ -1,0 +1,60 @@
+{
+  "plan": {
+    "GPU_jobs": 0,
+    "billing_evidence_sha256": "c4ec5d0fdc2e6f4c7eddc3be7b5bc41bc719cd02bcdc23bcfc60c6b33a0eda83",
+    "billing_verified_at_utc": "2026-12-07T06:05:25.334281+00:00",
+    "builder_version": "2025.06",
+    "bundle_sha256": "c8b179f4e081c57ea87401f29049d10964242a3a604921eb33a5bf0b18a85559",
+    "controller_sha256": "5d6014366df7b6c0e4c97064dc08a6492a85da1449739db252a6fd770635453d",
+    "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "input_inventory": {
+      "bundle/aligned-dataset/dataset_dict.json": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362",
+      "bundle/aligned-dataset/test/data-00000-of-00001.arrow": "d92341af6aa4860bc990a52fbe985d95bbb6f6190a730343a44686b0e75491a7",
+      "bundle/aligned-dataset/test/dataset_info.json": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+      "bundle/aligned-dataset/test/state.json": "ce9f0028b0709783b3317b592cdbde5f3e00fd79f56cfd1b39107afd76ab8c71",
+      "bundle/aligned-dataset/train/data-00000-of-00002.arrow": "f9880ab119366911d0d494453d97a358b474983191f8f77e00d733f489ce0e6b",
+      "bundle/aligned-dataset/train/data-00001-of-00002.arrow": "4a952bff8d731793faa62d84b84f0254e7cd99ab1870ff6296bb6ba064b4a76d",
+      "bundle/aligned-dataset/train/dataset_info.json": "8523e060969019731802feabdface24810f715515fae634d17e76bd4508bf847",
+      "bundle/aligned-dataset/train/state.json": "8bd581df360937dd593a6f09f0ed4a11f5b736c877b05936cd2d5c81cce27b91",
+      "bundle/alignment-manifest.json": "362b1ad88b29cd4ee98ee222abf54319cd30206f967c54c5b1ebba1d25259c18",
+      "bundle/competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+      "bundle/competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+      "bundle/competition/ledgerpay/model_reference.py": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e",
+      "bundle/competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+      "bundle/competition/ledgerpay/run_smoke.py": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a",
+      "bundle/competition/ledgerpay/training_alignment.py": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e",
+      "bundle/competition/ledgerpay/training_preflight.py": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b",
+      "bundle/gemma-aligned.jinja": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+      "bundle/gemma-smoke.yaml": "3491be5ed527bf7b29b3e640e68e18e8887469eeea40c2ac70c15b619d26493e",
+      "bundle/source-trajectories.jsonl": "7b3f44905d0ac24b226edf9ab64ddfa5729940f5608ffc33340776ce64eaa5f3",
+      "check.py": "ac508f48cb18217ce50d218781a0ddc83a338d2a3b730a847e01b38fea619053"
+    },
+    "purpose": "native_all_row_CPU_proof_before_GPU_training",
+    "resources": {
+      "buffer_containers": 0,
+      "cpu": [
+        4.0,
+        4.0
+      ],
+      "gpu": null,
+      "include_source": false,
+      "max_containers": 1,
+      "memory": [
+        16384,
+        16384
+      ],
+      "min_containers": 0,
+      "retries": 0,
+      "scaledown_window": 2,
+      "serialized": true,
+      "single_use_containers": true,
+      "startup_timeout": 300,
+      "timeout": 600
+    },
+    "schema": 1,
+    "weights_loaded": false,
+    "worker_sha256": "4749c18925370301c920514afb2438cd181378167ac379bfe07e07ffb09a721d",
+    "workspace": "dylanmoraes1502"
+  },
+  "plan_sha256": "e90b29539b92f7ac80b7851a04c0492814d589fcb95cc8fd2e30cb3622450549"
+}

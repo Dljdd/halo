@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "native_rows": 3238,
+  "split_row_counts": {
+    "train": 2731,
+    "test": 507
+  },
+  "GPU_jobs": 0,
+  "weights_loaded": false,
+  "previous_attempts": [
+    {
+      "name": "r2",
+      "kind": "unsupported client-config key, stopped before provider app creation"
+    },
+    {
+      "name": "r3",
+      "kind": "execution recipe included two safety fields absent from the runner input format; stopped before collator or weights"
+    }
+  ],
+  "r4_fix": "Exporter removes only explicitly false normalized safety fields, refuses true/unknown fields, and validates the complete runner plan locally before publishing data. Controller likewise preflights the full runner plan before allocation.",
+  "all_training_source_cases_unchanged": true,
+  "model_quality_measurement": false
+}

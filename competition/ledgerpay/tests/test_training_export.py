@@ -102,13 +102,23 @@ class TrainingExportTests(unittest.TestCase):
         source.write_bytes(self.source)
         output = self.root / "bundle"
         package = Path(training_alignment.__file__).parent
+        recipe = self.root / "executed-recipe.yaml"
+        recipe.write_text(
+            json.dumps(
+                {
+                    **json.loads((package / "gemma-sft-aligned.yaml").read_text()),
+                    "push_to_hub": False,
+                    "trust_remote_code": False,
+                }
+            )
+        )
         with self.metadata_fixture():
             receipt = training_export.export_alignment_bundle(
                 source,
                 self.digest,
                 output,
                 self.assets,
-                package / "gemma-sft-aligned.yaml",
+                recipe,
                 package,
                 validation_cases=2,
             )
@@ -133,10 +143,26 @@ class TrainingExportTests(unittest.TestCase):
         self.assertEqual(config["max_steps"], 100)
         self.assertIsNone(config["test_size"])
         self.assertNotIn("use_cpu", config)
+        self.assertNotIn("push_to_hub", config)
+        self.assertNotIn("trust_remote_code", config)
         self.assertNotIn("training-fixtures.jsonl", receipt["files"])
         self.assertEqual(
             {path.name for path in (output / "competition/ledgerpay").iterdir()}, set(training_export.CODE_FILES)
         )
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned Arrow export SDK")
+    def test_rejects_unsafe_or_unknown_recipe_fields_before_output(self):
+        source, recipe = self.root / "source.jsonl", self.root / "recipe.yaml"
+        source.write_bytes(self.source)
+        package = Path(training_alignment.__file__).parent
+        original = json.loads((package / "gemma-sft-aligned.yaml").read_text())
+        for change in ({"push_to_hub": True}, {"trust_remote_code": True}, {"unreviewed_flag": False}):
+            with self.subTest(change=change), self.metadata_fixture(), self.assertRaises(ValueError):
+                recipe.write_text(json.dumps({**original, **change}))
+                training_export.export_alignment_bundle(
+                    source, self.digest, self.root / "rejected", self.assets, recipe, package, validation_cases=2
+                )
+            self.assertFalse((self.root / "rejected").exists())
 
 
 if __name__ == "__main__":

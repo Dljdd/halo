@@ -1,0 +1,16 @@
+{
+  "GPU_jobs": 0,
+  "elapsed_seconds": 5.938945768,
+  "finished_at_utc": "2026-12-07T06:02:25.787975+00:00",
+  "modal_app_id": "ap-KSnIEcTVdjTlpIk5gamjZL",
+  "native_failure_diagnostics": null,
+  "plan_sha256": "273d12141cc15dadaa84a6f55b263d7e9ad2d6b6295c544025c28e367a196d5b",
+  "proof": null,
+  "returncode": 1,
+  "started_at_utc": "2026-12-07T05:57:04.961882+00:00",
+  "status": "failed",
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/proof/check.py\", line 10, in <module>\n    plan = build_plan(bundle, Path('/tmp'), 'ledgerpe-contrastive-500-v2', Path('/workspace'),\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/proof/bundle/competition/ledgerpay/run_smoke.py\", line 205, in build_plan\n    raise ValueError(\"Smoke config must be the complete candidate recipe serialized as JSON in a .yaml file\")\nValueError: Smoke config must be the complete candidate recipe serialized as JSON in a .yaml file\n",
+  "stdout_tail": "",
+  "timed_out": false,
+  "weights_loaded": false
+}

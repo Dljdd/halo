@@ -13,6 +13,7 @@ from pathlib import Path
 
 from competition.ledgerpay.domain import NextAction
 from competition.ledgerpay.model_reference import MODEL, REVISION
+from competition.ledgerpay.run_smoke import ALIGNED_CONFIG_KEYS, build_plan
 from competition.ledgerpay.training_alignment import (
     PRISTINE_TEMPLATE_SHA256,
     aligned_case_splits,
@@ -140,6 +141,9 @@ def export_alignment_bundle(
         source, source_sha256, tokenizer_paths, validation_cases, partition_extension
     )
     recipe = json.loads(recipe_path.read_text())
+    for name in ("push_to_hub", "trust_remote_code"):
+        if name in recipe and recipe.pop(name) is not False:
+            raise ValueError("Export recipes cannot enable Hub uploads or remote model code")
     recipe.update(
         dataset=["/inputs/aligned-dataset"],
         chat_template="/inputs/gemma-aligned.jinja",
@@ -153,6 +157,8 @@ def export_alignment_bundle(
         eval_steps=10,
         report_to="none",
     )
+    if set(recipe) != ALIGNED_CONFIG_KEYS:
+        raise ValueError("Export recipe does not match the complete aligned runner input contract")
     for name in CODE_FILES:
         path = helpers / name
         if path.is_symlink() or not path.is_file():
@@ -176,6 +182,9 @@ def export_alignment_bundle(
         actual_manifest, actual_rows = aligned_dataset_inputs(stage / "aligned-dataset")
         if actual_manifest != manifest or actual_rows != expected:
             raise ValueError("Saved Arrow data differs from the reconstructed source decisions")
+        build_plan(
+            stage, Path(temporary), "ledgerpe-export-check", helpers.parents[1], steps=500, method="sft-aligned"
+        )
         if source_path.read_bytes() != source:
             raise ValueError("Visible source changed during export")
         files = {
