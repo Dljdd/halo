@@ -9,7 +9,6 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-from competition.ledgerpay.baseline import investigate
 from competition.ledgerpay.datasets import benchmark_scenarios
 from competition.ledgerpay.evaluation import score_investigation
 from competition.ledgerpay.investigation import InvestigationSession
@@ -17,7 +16,8 @@ from competition.ledgerpay.protocol import PROTOCOL_VERSION, build_conversation
 from competition.ledgerpe_evaluation.audit import compare, compare_file
 from competition.ledgerpe_evaluation.cases import build_pairs
 from competition.ledgerpe_evaluation.data import COUNTS, SEEDS, digest, scenario_contract, verify_bundle
-from competition.ledgerpe_evaluation.reference import witness
+from competition.ledgerpe_evaluation.development import build_development_pairs, development_witness
+from competition.ledgerpe_evaluation.reference import derive, witness
 
 OLD_MODULES = (
     "__init__",
@@ -38,7 +38,7 @@ OLD_MODULES = (
     "compositional_freeze",
     "merge_report",
 )
-STUDY_PROTOCOL_SHA = "61fb468baa5a9002870172638eb94fbea511407a5c6073936a02235362b5aae0"
+STUDY_PROTOCOL_SHA = "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
 
 
 def _lines(rows):
@@ -117,11 +117,15 @@ def freeze(args):
     test = [row for pair in pairs for row in pair.cases]
     random.Random(args.test_seed ^ 0xA19).shuffle(test)
     test = tuple(test)
-    dev = tuple(benchmark_scenarios("train", args.dev_seed, 36))
+    dev_pairs = build_development_pairs(args.dev_seed)
+    dev = [row for pair in dev_pairs for row in pair.cases]
+    random.Random(args.dev_seed ^ 0xB27).shuffle(dev)
+    dev = tuple(dev)
+    _pair_integrity(dev_pairs)
     pair_proof = _pair_integrity(pairs)
     passes = {}
     for split, rows in (("dev", dev), ("test", test)):
-        results = [(investigate if split == "dev" else witness)(InvestigationSession(row)) for row in rows]
+        results = [(development_witness if split == "dev" else witness)(InvestigationSession(row)) for row in rows]
         scores = [score_investigation(row, result) for row, result in zip(rows, results, strict=True)]
         if not all(score.task_success and score.lookup_count <= 2 for score in scores):
             raise ValueError("Independent witness cannot satisfy the unchanged grader")
@@ -150,6 +154,32 @@ def freeze(args):
     if not all(item["passed"] for entries in overlap.values() for item in entries):
         raise ValueError("Prospective inputs overlap a supplied earlier source")
     train_pairs = _train_pair_audit(args.train_pairs, args.train_source, args.train_fixtures)
+    material = 0
+    for row in dev:
+        first_only_fails = []
+        for lookup in row.case.visible_records:
+            session = InvestigationSession(row)
+            observation = session.lookup(lookup)
+            partial = session.finish(derive(session.case, observation.evidence).diagnosis)
+            first_only_fails.append(not score_investigation(row, partial).task_success)
+        material += all(first_only_fails)
+    development_coverage = {
+        "flows": dict(Counter(row.case.flow for row in dev)),
+        "dispositions": dict(Counter(row.expected.disposition for row in dev)),
+        "multiple_required_leg_balance_cases": sum(len(row.expected.settlements) > 1 for row in dev),
+        "unresolved_with_supported_balance_cases": sum(
+            row.expected.disposition == "unresolved" and bool(row.expected.settlements) for row in dev
+        ),
+        "second_material_lookup_required_cases": material,
+        "pair_groups": len(dev_pairs),
+    }
+    if (
+        set(development_coverage["flows"].values()) != {12}
+        or development_coverage["multiple_required_leg_balance_cases"] < 12
+        or development_coverage["unresolved_with_supported_balance_cases"] < 12
+        or material < 12
+    ):
+        raise ValueError("Amended development coverage is insufficient")
     contents = {}
     for split, rows in (("dev", dev), ("test", test)):
         contents[f"{split}_cases.jsonl"] = _lines({"case": asdict(row.case)} for row in rows)
@@ -167,9 +197,43 @@ def freeze(args):
         )
         + "\n"
     ).encode()
+    contents["dev_pairs.json"] = (
+        json.dumps(
+            {
+                "schema": 1,
+                "pairs": [
+                    {"group_id": pair.group_id, "case_ids": [row.case.case_id for row in pair.cases]}
+                    for pair in dev_pairs
+                ],
+            },
+            sort_keys=True,
+            indent=2,
+        )
+        + "\n"
+    ).encode()
     contents["execution_protocol.json"] = protocol
     for name in ("questions.jsonl", "manifest.json"):
         contents[f"regression/{name}"] = (args.canary / name).read_bytes()
+    original_manifest = args.preserve / "evaluation_manifest.json"
+    if digest(original_manifest.read_bytes()) != "1c3e68616ca88d5d541e8c17b367825a4cdb764d1b695599001fa938f9467860":
+        raise ValueError("Original retired freeze identity differs")
+    preserved_names = (
+        "test_cases.jsonl",
+        "test_fixtures.jsonl",
+        "test_pairs.json",
+        "regression/questions.jsonl",
+        "regression/manifest.json",
+    )
+    for name in preserved_names:
+        if contents[name] != (args.preserve / name).read_bytes():
+            raise ValueError("Amending DEV changed protected TEST or canary bytes")
+    preservation = {
+        "retired_original_manifest_sha256": digest(original_manifest.read_bytes()),
+        "protected_files_unchanged": list(preserved_names),
+        "model_outcomes_used": False,
+        "training_or_hyperparameters_changed": False,
+        "amendment_reason": "Aggregate DEV coverage gap before any model or training call",
+    }
     source_root = Path(__file__).parents[2]
     runtime_names = [f"competition/ledgerpay/{name}.py" for name in OLD_MODULES] + [
         "competition/ledgerpe_evaluation/__init__.py",
@@ -191,6 +255,9 @@ def freeze(args):
         "generation_seeds": {"test": args.test_seed, "dev": args.dev_seed},
         "case_counts": dict(COUNTS),
         "canary_question_count": 24,
+        "development_pair_count": 18,
+        "development_coverage": development_coverage,
+        "prospective_amendment": preservation,
         "runtime_source_sha256": runtime_sources,
         "generation_source_sha256": generation_sources,
         "test_source_sha256": test_sources,
@@ -230,6 +297,8 @@ def freeze(args):
         "stratum_counts": {"count": 6, "cases_per_stratum": 12},
         "flow_counts_test": dict(Counter(row.case.flow for row in test)),
         "canary_unique_questions": 24,
+        "development_coverage": development_coverage,
+        "prospective_amendment": preservation,
         "witness_proof": passes,
         "overlap": overlap,
         "supplemental_training_pair_proof": train_pairs,
@@ -252,6 +321,7 @@ def main():
     parser.add_argument("--dev-seed", type=int, required=True)
     parser.add_argument("--study-protocol", type=Path, required=True)
     parser.add_argument("--canary", type=Path, required=True)
+    parser.add_argument("--preserve", type=Path, required=True)
     parser.add_argument("--prior", type=Path, action="append", default=[])
     parser.add_argument("--train-pairs", type=Path, required=True)
     parser.add_argument("--train-source", type=Path, required=True)

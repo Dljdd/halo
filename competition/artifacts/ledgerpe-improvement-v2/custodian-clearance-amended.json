@@ -1,0 +1,440 @@
+{
+  "GPU_jobs": 0,
+  "benchmark_id": "ledgerpe-prospective-v2",
+  "canary_unique_questions": 24,
+  "case_counts": {
+    "dev": 36,
+    "test": 72
+  },
+  "development_coverage": {
+    "dispositions": {
+      "in_flight": 6,
+      "settled": 6,
+      "unresolved": 24
+    },
+    "flows": {
+      "offramp": 12,
+      "onramp": 12,
+      "swap": 12
+    },
+    "multiple_required_leg_balance_cases": 12,
+    "pair_groups": 18,
+    "second_material_lookup_required_cases": 36,
+    "unresolved_with_supported_balance_cases": 24
+  },
+  "file_hashes": {
+    "dev_cases.jsonl": {
+      "bytes": 25294,
+      "sha256": "7c5965ce2740181f6ef86b223331fc18241a3bdb76c933be8d220d73ce65dcc7"
+    },
+    "dev_fixtures.jsonl": {
+      "bytes": 78706,
+      "sha256": "e2e28837f67353eb94e9e85824ced0a7492c6cdabba47e9afcb22cc090bf701c"
+    },
+    "dev_pairs.json": {
+      "bytes": 3311,
+      "sha256": "92a11b751ccf6b9d306e96e46d007cc3eccdf421733d5d6922b03ff0acec19f7"
+    },
+    "execution_protocol.json": {
+      "bytes": 7392,
+      "sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497"
+    },
+    "regression/manifest.json": {
+      "bytes": 1116,
+      "sha256": "5b13b2438280ec1c92b496fe16c15baedcb613519148edb8c0f1a0765c66428b"
+    },
+    "regression/questions.jsonl": {
+      "bytes": 7875,
+      "sha256": "fb59d86747789020dca18d2c8e727192fe0b2592a751b971b083bb9457569cf6"
+    },
+    "test_cases.jsonl": {
+      "bytes": 50030,
+      "sha256": "b4b100e6874af83734d3ef5db008786496e267d86099e646b3d190e4f265ded6"
+    },
+    "test_fixtures.jsonl": {
+      "bytes": 299298,
+      "sha256": "04808c0296636eab062ceaa43748e5d871892385ecab048320a0d8066eb97d77"
+    },
+    "test_pairs.json": {
+      "bytes": 6587,
+      "sha256": "fdf78899dbaf610f3bcdb7fde705e91282f9e5b925925975203098ecce0ba3f8"
+    }
+  },
+  "flow_counts_test": {
+    "offramp": 24,
+    "onramp": 24,
+    "swap": 24
+  },
+  "generation_source_sha256": {
+    "__init__.py": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b",
+    "audit.py": "62f9127541d2b1a713b813d4a51b7bfae7f5e631272f2bd85edc3fa9faccbfed",
+    "cases.py": "6914678736fdda1205266ab0394e544f2b5aa3aa0a81046ff81869ee98ce38cc",
+    "data.py": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5",
+    "development.py": "fe43867dc6ca5821f2c2405b680d788eb474d0632a31dac5737c925241329ea5",
+    "freeze.py": "10c2ff3840324aacb0aa8b7317886dee7093cf955f46f89235f58e6b0a91666a",
+    "prepare_canary.py": "ae55d8b076aac7150c3d09d30cb8940dda2f5023eba907e9048e366b989baf7f",
+    "reference.py": "f1815e76f5f2a3794eb63d4252e10b5cce15c55b7fa84ee3e3d36e33595b1af3"
+  },
+  "gold_or_case_ids_in_this_receipt": false,
+  "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "model_queries": 0,
+  "overlap": {
+    "dev": [
+      {
+        "bytes": 4727979,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "source-trajectories.jsonl",
+        "passed": true,
+        "prior_records": 1079,
+        "prior_unique_cases": 1079,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+        "structure_required": false
+      },
+      {
+        "bytes": 2709878,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "train.jsonl",
+        "passed": true,
+        "prior_records": 600,
+        "prior_unique_cases": 600,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791",
+        "structure_required": false
+      },
+      {
+        "bytes": 749670,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "training-fixtures.jsonl",
+        "passed": true,
+        "prior_records": 479,
+        "prior_unique_cases": 479,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "d84fbfbd82b7d6152c68643f19fb851b7ad7e782e77e5e525c8cad1a4abcf234",
+        "structure_required": false
+      },
+      {
+        "bytes": 1094298,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "source-trajectories.jsonl",
+        "passed": true,
+        "prior_records": 240,
+        "prior_unique_cases": 240,
+        "recordwise_structure_intersections": 1,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d",
+        "structure_required": false
+      },
+      {
+        "bytes": 395378,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "training-fixtures.jsonl",
+        "passed": true,
+        "prior_records": 240,
+        "prior_unique_cases": 240,
+        "recordwise_structure_intersections": 1,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "59a4560b357447b7bb24eb2e22e9f6dbccfff3166e307e565ad9165218ad1306",
+        "structure_required": false
+      },
+      {
+        "bytes": 235051,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "frozen_eval_fixtures.jsonl",
+        "passed": true,
+        "prior_records": 72,
+        "prior_unique_cases": 72,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23",
+        "structure_required": false
+      },
+      {
+        "bytes": 85801,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "development_fixtures.jsonl",
+        "passed": true,
+        "prior_records": 36,
+        "prior_unique_cases": 36,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "0396d4eb79bc815e03f8c30361cc5d24e52737b10d08d4b3f0a1040a52fd77a1",
+        "structure_required": false
+      },
+      {
+        "bytes": 232577,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "offline-grpo.jsonl",
+        "passed": true,
+        "prior_records": 36,
+        "prior_unique_cases": 36,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+        "structure_required": false
+      },
+      {
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "complete_historical_600",
+        "passed": true,
+        "prior_records": 600,
+        "prior_unique_cases": 600,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "structure_required": false
+      },
+      {
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "historical_v2_24x3",
+        "passed": true,
+        "prior_records": 72,
+        "prior_unique_cases": 72,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "structure_required": false
+      }
+    ],
+    "test": [
+      {
+        "bytes": 4727979,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "source-trajectories.jsonl",
+        "passed": true,
+        "prior_records": 1079,
+        "prior_unique_cases": 1079,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f",
+        "structure_required": true
+      },
+      {
+        "bytes": 2709878,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "train.jsonl",
+        "passed": true,
+        "prior_records": 600,
+        "prior_unique_cases": 600,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "22e34faab2e08c539731a52fd3e5998963bd3b9375e93b1073be7a5b4f608791",
+        "structure_required": true
+      },
+      {
+        "bytes": 749670,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "training-fixtures.jsonl",
+        "passed": true,
+        "prior_records": 479,
+        "prior_unique_cases": 479,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "d84fbfbd82b7d6152c68643f19fb851b7ad7e782e77e5e525c8cad1a4abcf234",
+        "structure_required": true
+      },
+      {
+        "bytes": 1094298,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "source-trajectories.jsonl",
+        "passed": true,
+        "prior_records": 240,
+        "prior_unique_cases": 240,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d",
+        "structure_required": true
+      },
+      {
+        "bytes": 395378,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "training-fixtures.jsonl",
+        "passed": true,
+        "prior_records": 240,
+        "prior_unique_cases": 240,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "59a4560b357447b7bb24eb2e22e9f6dbccfff3166e307e565ad9165218ad1306",
+        "structure_required": true
+      },
+      {
+        "bytes": 235051,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "frozen_eval_fixtures.jsonl",
+        "passed": true,
+        "prior_records": 72,
+        "prior_unique_cases": 72,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "455560205371308b64d57d122d1ecdce719145d762b614a3057729df25191b23",
+        "structure_required": true
+      },
+      {
+        "bytes": 85801,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "development_fixtures.jsonl",
+        "passed": true,
+        "prior_records": 36,
+        "prior_unique_cases": 36,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "0396d4eb79bc815e03f8c30361cc5d24e52737b10d08d4b3f0a1040a52fd77a1",
+        "structure_required": true
+      },
+      {
+        "bytes": 232577,
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "offline-grpo.jsonl",
+        "passed": true,
+        "prior_records": 36,
+        "prior_unique_cases": 36,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "sha256": "f84b985278569122c6dadc5f4437492c681b9df67a63b028c81cf9b92f624ae0",
+        "structure_required": true
+      },
+      {
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "complete_historical_600",
+        "passed": true,
+        "prior_records": 600,
+        "prior_unique_cases": 600,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "structure_required": true
+      },
+      {
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "historical_v2_24x3",
+        "passed": true,
+        "prior_records": 72,
+        "prior_unique_cases": 72,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "structure_required": true
+      },
+      {
+        "causal_structure_intersections": 0,
+        "full_numeric_structure_intersections": 0,
+        "identifier_intersections": 0,
+        "name": "fresh_development_36",
+        "passed": true,
+        "prior_records": 36,
+        "prior_unique_cases": 36,
+        "recordwise_structure_intersections": 0,
+        "scope": "Symmetric supplied-data normalization; not a proof of arbitrary semantic or pretraining disjointness.",
+        "structure_required": true
+      }
+    ]
+  },
+  "pair_count": 36,
+  "prospective_amendment": {
+    "amendment_reason": "Aggregate DEV coverage gap before any model or training call",
+    "model_outcomes_used": false,
+    "protected_files_unchanged": [
+      "test_cases.jsonl",
+      "test_fixtures.jsonl",
+      "test_pairs.json",
+      "regression/questions.jsonl",
+      "regression/manifest.json"
+    ],
+    "retired_original_manifest_sha256": "1c3e68616ca88d5d541e8c17b367825a4cdb764d1b695599001fa938f9467860",
+    "training_or_hyperparameters_changed": false
+  },
+  "runtime_source_sha256": {
+    "competition/ledgerpay/__init__.py": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5",
+    "competition/ledgerpay/baseline.py": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a",
+    "competition/ledgerpay/compositional.py": "9d90eb54cbae3866b41fbec32bcc74182ead8de42105ac8dff503ff559fda836",
+    "competition/ledgerpay/compositional_freeze.py": "155236a5ad26e0a4f71e6ad70e69a5e3baa8538f4b2f8a6ad32464b84dc00572",
+    "competition/ledgerpay/datasets.py": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff",
+    "competition/ledgerpay/domain.py": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "competition/ledgerpay/evaluation.py": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+    "competition/ledgerpay/hosted.py": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9",
+    "competition/ledgerpay/investigation.py": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+    "competition/ledgerpay/merge_report.py": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93",
+    "competition/ledgerpay/model_reference.py": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e",
+    "competition/ledgerpay/policy.py": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1",
+    "competition/ledgerpay/protocol.py": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "competition/ledgerpay/scenarios.py": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f",
+    "competition/ledgerpay/serve_evaluate.py": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d",
+    "competition/ledgerpay/training_diagnostic.py": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd",
+    "competition/ledgerpay/training_preflight.py": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b",
+    "competition/ledgerpe_evaluation/__init__.py": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b",
+    "competition/ledgerpe_evaluation/data.py": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5"
+  },
+  "schema": 1,
+  "status": "frozen_before_any_new_training_or_model_queries",
+  "stratum_counts": {
+    "cases_per_stratum": 12,
+    "count": 6
+  },
+  "study_protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+  "supplemental_training_pair_proof": {
+    "all_members_in_supplemental_train_only": true,
+    "cases": 240,
+    "fixtures_sha256": "59a4560b357447b7bb24eb2e22e9f6dbccfff3166e307e565ad9165218ad1306",
+    "pair_groups": 120,
+    "pair_manifest_sha256": "835cd7ad292e2d3a7ab61beeaa9bdffc5ead7ae3a785624dbb48b57f7fbfca4c",
+    "passed": true,
+    "scope": "Source/group partition specification; expanded Arrow split and mask proof is a separate required gate.",
+    "source_sha256": "243dff656d94db39d74b1986fa315a9b43a76918fb48068af1743fa6cd831d0d"
+  },
+  "test_source_sha256": {
+    "competition/ledgerpe_evaluation/tests/test_data.py": "4e3cea9132d5c15b7136088bff68b928d1446fb3c0fdde92fbd776f871a6f156",
+    "competition/ledgerpe_evaluation/tests/test_development.py": "6bbfc317b7e78bf1bfef08394d089cd84094ba64d7ed8642a029ccdbae66ae56",
+    "competition/ledgerpe_evaluation/tests/test_reference.py": "b0b313e1e7e5d97925ab37d1833f595e7214450909d0eb2c149151cfea4d6d2b"
+  },
+  "witness_proof": {
+    "dev": {
+      "budget_violations": 0,
+      "cases": 36,
+      "witness_passes": 36
+    },
+    "test": {
+      "budget_violations": 0,
+      "cases": 72,
+      "witness_passes": 72
+    }
+  }
+}

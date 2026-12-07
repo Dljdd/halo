@@ -226,6 +226,8 @@ def verify_split_bundle(path: Path, split: str) -> dict:
     entry = manifest["splits"][split]
     names = {entry["cases"]["name"], entry["fixtures"]["name"], "execution_protocol.json"}
     canary_count = 0
+    if split == "dev" and manifest.get("development_pair_count") == 18:
+        names.add("dev_pairs.json")
     if split == "test":
         names.update({"test_pairs.json", "regression/questions.jsonl", "regression/manifest.json"})
         canary_count = len(load_canary(path))
