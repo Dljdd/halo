@@ -3,8 +3,10 @@ import tempfile
 import unittest
 from dataclasses import asdict
 from pathlib import Path
+from unittest.mock import patch
 
 from competition.ledgerpay.domain import Case, Disposition, Expected, Flow, Leg, Scenario
+from competition.ledgerpe_evaluation import data
 from competition.ledgerpe_evaluation.data import _file, decode_scenario, digest, scenario_contract
 
 
@@ -49,6 +51,42 @@ class DataTests(unittest.TestCase):
             entry["name"] = "../data"
             with self.assertRaises(ValueError):
                 _file(root, entry)
+
+    def test_dev_verifier_never_opens_test_or_canary(self):
+        files = {
+            name: {"name": name, "bytes": 0, "sha256": "0" * 64}
+            for name in (
+                "dev_cases.jsonl",
+                "dev_fixtures.jsonl",
+                "execution_protocol.json",
+                "test_fixtures.jsonl",
+                "regression/questions.jsonl",
+            )
+        }
+        manifest = {
+            "splits": {"dev": {"cases": files["dev_cases.jsonl"], "fixtures": files["dev_fixtures.jsonl"]}},
+            "files": files,
+        }
+        opened = []
+
+        def read(root, entry):
+            opened.append(entry["name"])
+            self.assertFalse(entry["name"].startswith(("test", "regression")))
+            return b""
+
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "evaluation_manifest.json"
+            path.write_bytes(b"manifest")
+            with (
+                patch.object(data, "_manifest", return_value=manifest),
+                patch.object(data, "load_split", return_value=(self.fixture(),)),
+                patch.object(data, "_file", side_effect=read),
+                patch.object(data, "load_canary") as canary,
+            ):
+                report = data.verify_split_bundle(path, "dev")
+        self.assertEqual(set(opened), {"dev_cases.jsonl", "dev_fixtures.jsonl", "execution_protocol.json"})
+        self.assertEqual(report["canary_question_count"], 0)
+        canary.assert_not_called()
 
 
 if __name__ == "__main__":
