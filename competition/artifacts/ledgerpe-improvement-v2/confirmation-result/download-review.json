@@ -1,0 +1,145 @@
+{
+  "actual_callback_sha256": "3b7644fa6490d84845060ec5c8b1ff915965f23806dc25c904245adb757c74ef",
+  "canonical_grades_reviewed": false,
+  "comparison_complete": true,
+  "failure_evidence_sha256": null,
+  "metadata_review": {
+    "both_ready_and_stopped": true,
+    "canary_generations_per_model": 72,
+    "canonical_grades_reviewed": false,
+    "model_quality_validated": false,
+    "payment_episodes_per_model": 216,
+    "runtime_complete": true
+  },
+  "mode": "complete",
+  "model_calls": 0,
+  "plan_sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+  "provider_mutations": false,
+  "retrieval_finished_at_utc": "2026-12-07T08:02:47.404509+00:00",
+  "retrieval_source_sha256": "929cc4d556863bc9381a8f8ed3119f5e7befc4a69cfe19c965c1c508b90d6e4f",
+  "retrieval_started_at_utc": "2026-12-07T08:02:29.598486+00:00",
+  "reviewed_plan_file_sha256": "8d5f9eef5ee38a422202fa8eff28912793c7bf79a48944f4f7fb8ba1cf669c43",
+  "schema": 1,
+  "selection_review": {
+    "candidate_selected": false,
+    "final_data_read_at_seal": false,
+    "sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034"
+  },
+  "source_file_sha256": {
+    "actual-callback.json": "3b7644fa6490d84845060ec5c8b1ff915965f23806dc25c904245adb757c74ef",
+    "development-selection.json": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034",
+    "reviewed-plan.json": "8d5f9eef5ee38a422202fa8eff28912793c7bf79a48944f4f7fb8ba1cf669c43"
+  },
+  "status": "complete_artifacts_integrity_verified",
+  "trees": {
+    "ledgerpe-prospective-test-v2-r1": {
+      "files": {
+        "base/base-model-inventory.json": {
+          "bytes": 1312,
+          "remote_expected_hash_verified": true,
+          "sha256": "8a7197fad770899c06de82534cd5f585e7043feb29216d8e1310d1a6ce2a9099"
+        },
+        "base/canary-seed84001.json": {
+          "bytes": 31811,
+          "remote_expected_hash_verified": true,
+          "sha256": "dc067f742b2e736e67cb8440c0caf93f2c58cd1fd9814f99bc6891df748bce7f"
+        },
+        "base/canary-seed84002.json": {
+          "bytes": 31814,
+          "remote_expected_hash_verified": true,
+          "sha256": "bd9f4686bee099a60ebae9877d53b35f610674afdbb881c048a0c10413e22e7e"
+        },
+        "base/canary-seed84003.json": {
+          "bytes": 31817,
+          "remote_expected_hash_verified": true,
+          "sha256": "1b61ccf7723717bfbd648c3105228a66f685cf80b718f5176531184965445210"
+        },
+        "base/seed84001.json": {
+          "bytes": 1836428,
+          "remote_expected_hash_verified": true,
+          "sha256": "1450f7aa1990a1145058f27eb987ca203a2a9ce4b73ed14505c6afe17f393f23"
+        },
+        "base/seed84002.json": {
+          "bytes": 1837285,
+          "remote_expected_hash_verified": true,
+          "sha256": "38f2725a5ba4720fc346a7cd323276cf897b14021cbc84d39a06f761237494c5"
+        },
+        "base/seed84003.json": {
+          "bytes": 1837290,
+          "remote_expected_hash_verified": true,
+          "sha256": "6df0361e1314ce145896ac098338092a37844e4f56b5af06aae587435b4ff82d"
+        },
+        "base/server-base.log": {
+          "bytes": 97925,
+          "remote_expected_hash_verified": true,
+          "sha256": "20b8dd603aea47ac16a529b63fc04fcd2b43edd34fcbc70d4dd435fb6fb15925"
+        },
+        "base/serving-identity-base.json": {
+          "bytes": 38823,
+          "remote_expected_hash_verified": true,
+          "sha256": "9a990f8766aaa20997fd34bc4ce6c3d3adbc23066e4bc19fa506dca2c2357f68"
+        },
+        "current/canary-seed84001.json": {
+          "bytes": 31149,
+          "remote_expected_hash_verified": true,
+          "sha256": "f5f55c373cba216f1317fec2ae382567fb0312eac4167f2db4b4679f2f0ffc73"
+        },
+        "current/canary-seed84002.json": {
+          "bytes": 31154,
+          "remote_expected_hash_verified": true,
+          "sha256": "1717fb880c5cc0c9e2fa18dc7f3bf6df8c62f09a1a34ff3d00f4e7c2b2bd0cc3"
+        },
+        "current/canary-seed84003.json": {
+          "bytes": 31152,
+          "remote_expected_hash_verified": true,
+          "sha256": "691090daff38f53f324f94e4978bb4d38596c828ce11619d38b9beee237f7154"
+        },
+        "current/model-copy.json": {
+          "bytes": 812010,
+          "remote_expected_hash_verified": true,
+          "sha256": "a87dcd586c96a5c4e153a807734d7ca2372a1b69783ec4bb26f925ab784025b8"
+        },
+        "current/seed84001.json": {
+          "bytes": 1614062,
+          "remote_expected_hash_verified": true,
+          "sha256": "910f53dc83e3ae18e016cf52f3ba0028fcdb0e4f8aeaddc2af21e1ac35bb881b"
+        },
+        "current/seed84002.json": {
+          "bytes": 1616376,
+          "remote_expected_hash_verified": true,
+          "sha256": "b36e3812e0bcf6871bef67befe57e27c488bf03a0a576c8cbe162789a82cf095"
+        },
+        "current/seed84003.json": {
+          "bytes": 1616377,
+          "remote_expected_hash_verified": true,
+          "sha256": "e88d1fea190885eb9d6c08a9d54607dcacd6b6119a350beacfc7da068876b5bb"
+        },
+        "current/server-base.log": {
+          "bytes": 89254,
+          "remote_expected_hash_verified": true,
+          "sha256": "cbb9069177dbd4f4f9ce70dc72bd242ab049c2d2b60aff15bfcf22a79f3e15a7"
+        },
+        "current/serving-identity-base.json": {
+          "bytes": 38837,
+          "remote_expected_hash_verified": true,
+          "sha256": "fd2be41feb168e7cb5972185461ad53d554d9ad99ebd5a45f468b53f9598dc74"
+        },
+        "modal-provenance.json": {
+          "bytes": 20651,
+          "remote_expected_hash_verified": false,
+          "sha256": "d91aaf8ce1a695c9b6ba3abf2255f6b1a30f513a45126f529c6f41affd930ec2"
+        },
+        "summary.json": {
+          "bytes": 3733,
+          "remote_expected_hash_verified": true,
+          "sha256": "ff85f6e1ff3e838bdf72c857c508608d9747d8240aba1aa1f2d6852df566101c"
+        }
+      },
+      "remote_tree_complete": true,
+      "whole_remote_plan_verified": true
+    }
+  },
+  "volume_id": "vo-CEt0TmOSa0QJRgXcpyYnw0",
+  "volume_name": "ledgerpe-private-prospective-v2",
+  "workspace": "dylanmoraes1502"
+}

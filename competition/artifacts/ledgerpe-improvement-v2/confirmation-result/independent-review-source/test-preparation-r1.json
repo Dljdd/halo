@@ -1,0 +1,33 @@
+{
+  "API_calls": 0,
+  "actual_TEST_outcome_reports_read": false,
+  "actual_selection_independently_validated_before_TEST_access": true,
+  "authorized_phases": [
+    "base",
+    "current"
+  ],
+  "candidate_in_confirmation": false,
+  "dev_review_sha256": "808e138a0ab6b42b11ad2be723f68a296ecb96b10362fd2549c1d784e2505f9c",
+  "model_calls": 0,
+  "new_synthetic_tests_sha256": "14ed0f2f12bade8e5779aceb782a5d1497f1de77a650fee662c02dd4f0b00af6",
+  "new_test_extension_sha256": "5d77c08673bea23af5f01061278f1840c8121c12ccba3cb84cfb5c5287ca8f98",
+  "original_DEV_reviewer_sha256": "4d06276fed949b98551a780b60831545780668179ff9ce78ea90531e66e749e1",
+  "original_public_model_reselected": false,
+  "prepared_at_utc": "2026-12-07T07:35:13.100361+00:00",
+  "purpose": "separately_authorized_after_seal_TEST_reviewer_preparation_not_model_result",
+  "root_data_or_source_files_modified": false,
+  "ruff": "passed",
+  "schema": 1,
+  "sealed_TEST_metadata_validated_after_authorization": {
+    "canary_unique_questions": 24,
+    "case_count": 72,
+    "inference_seed_count": 3,
+    "pair_clusters": 36,
+    "required_cases_per_seed": 60
+  },
+  "selection_sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034",
+  "synthetic_tests_passed": 11,
+  "uncertainty_plan_sha256": "50ec1dd894042f3741fea357bb9f818d5781928acc68a521fad16292779c92fd",
+  "unchanged_core_sha256": "e292098e156331d784cd0030574e8fd451fb28c8dedc0725d4ae245fe6a0dd30",
+  "unchanged_uncertainty_source_sha256": "1fbae5775825f2383dcca7d69301023323648178814e6c43703597303dbe80fd"
+}

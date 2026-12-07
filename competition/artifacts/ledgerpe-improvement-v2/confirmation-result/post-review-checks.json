@@ -1,0 +1,54 @@
+{
+  "all_payment_case_masks_rechecked": true,
+  "bootstrap_no_undefined_resamples": true,
+  "credential_scan": "passed;values not printed",
+  "data_modified": false,
+  "failure_breakdown": {
+    "base": {
+      "points": [
+        {
+          "failure_kinds": {},
+          "seed": 84001
+        },
+        {
+          "failure_kinds": {},
+          "seed": 84002
+        },
+        {
+          "failure_kinds": {},
+          "seed": 84003
+        }
+      ],
+      "total_failure_kinds": {}
+    },
+    "current": {
+      "points": [
+        {
+          "failure_kinds": {
+            "protocol_error": 9
+          },
+          "seed": 84001
+        },
+        {
+          "failure_kinds": {
+            "protocol_error": 8
+          },
+          "seed": 84002
+        },
+        {
+          "failure_kinds": {
+            "protocol_error": 8
+          },
+          "seed": 84003
+        }
+      ],
+      "total_failure_kinds": {
+        "protocol_error": 25
+      }
+    }
+  },
+  "model_or_API_calls": 0,
+  "review_sha256": "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f",
+  "schema": 1,
+  "source_unchanged": true
+}

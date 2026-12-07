@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "files": {
+    "independent-review.json": {
+      "bytes": 12901,
+      "sha256": "f3cf99e4ecf027e84e93cfe7837e2e59182152364c7d61850f38b666857ff08f"
+    },
+    "post-review-checks.json": {
+      "bytes": 1135,
+      "sha256": "5fb7947f6e9605cdf858de5997e383f66f3bec533ed54b645edd14496d8d370f"
+    },
+    "retriever-preparation.json": {
+      "bytes": 1948,
+      "sha256": "8ac5b4f5cb710ce85e33b5043003128bd1a1b191a171a16e00809106ae999afa"
+    },
+    "retrieve.py": {
+      "bytes": 19641,
+      "sha256": "929cc4d556863bc9381a8f8ed3119f5e7befc4a69cfe19c965c1c508b90d6e4f"
+    },
+    "download-review.json": {
+      "bytes": 6042,
+      "sha256": "1962f914c8bc14556abb6c0e579f4062d55189c6120f0f3e2e23d011d4b69e8e"
+    },
+    "reports/modal-provenance.json": {
+      "bytes": 20651,
+      "sha256": "d91aaf8ce1a695c9b6ba3abf2255f6b1a30f513a45126f529c6f41affd930ec2"
+    },
+    "reports/summary.json": {
+      "bytes": 3733,
+      "sha256": "ff85f6e1ff3e838bdf72c857c508608d9747d8240aba1aa1f2d6852df566101c"
+    },
+    "independent-review-source/review_test.py": {
+      "bytes": 20142,
+      "sha256": "5d77c08673bea23af5f01061278f1840c8121c12ccba3cb84cfb5c5287ca8f98"
+    },
+    "independent-review-source/test-preparation-r1.json": {
+      "bytes": 1552,
+      "sha256": "2ef8bb48a45b204fbad3f4172d0b1d8e54baece47b5fefa48fa56da4a0962327"
+    },
+    "independent-review-source/TEST-REVIEW.md": {
+      "bytes": 3480,
+      "sha256": "2a800031712fe98d8a83531664c25bd52dc272fac13a543b97e008793411ddf8"
+    },
+    "reports/current/seed84001.json.gz": {
+      "bytes": 100011,
+      "sha256": "74e0104925bba7a37068a2f682c46f8dcddf7ca9eb0d0812979425ba195081b2"
+    },
+    "reports/current/serving-identity-base.json": {
+      "bytes": 38837,
+      "sha256": "fd2be41feb168e7cb5972185461ad53d554d9ad99ebd5a45f468b53f9598dc74"
+    },
+    "reports/current/seed84002.json.gz": {
+      "bytes": 100471,
+      "sha256": "44faa58fc11565c79cb5ae02edc9dfb81dc786585252371ad2bae3b7a37c0502"
+    },
+    "reports/current/canary-seed84002.json": {
+      "bytes": 31154,
+      "sha256": "1717fb880c5cc0c9e2fa18dc7f3bf6df8c62f09a1a34ff3d00f4e7c2b2bd0cc3"
+    },
+    "reports/current/canary-seed84003.json": {
+      "bytes": 31152,
+      "sha256": "691090daff38f53f324f94e4978bb4d38596c828ce11619d38b9beee237f7154"
+    },
+    "reports/current/seed84003.json.gz": {
+      "bytes": 100477,
+      "sha256": "532c9b9250eaec17c3ef393430c9c4e60781c43dfb620ad1db6d79a4389cd181"
+    },
+    "reports/current/server-base.log.gz": {
+      "bytes": 11578,
+      "sha256": "f5134e1da9601fd6a9d226294d6e5495ba98029d5c6b9c55321bf83f0b88257e"
+    },
+    "reports/current/model-copy.json.gz": {
+      "bytes": 153918,
+      "sha256": "8fc094dc303e7bfe3b40c761c8f01b0338d5c817a2a192291b95ab4d23260613"
+    },
+    "reports/current/canary-seed84001.json": {
+      "bytes": 31149,
+      "sha256": "f5f55c373cba216f1317fec2ae382567fb0312eac4167f2db4b4679f2f0ffc73"
+    },
+    "reports/base/seed84001.json.gz": {
+      "bytes": 124690,
+      "sha256": "130e7717d2357a9a72c288c07db2bc8899afa1a0b62722e7823a2e3256331fe9"
+    },
+    "reports/base/serving-identity-base.json": {
+      "bytes": 38823,
+      "sha256": "9a990f8766aaa20997fd34bc4ce6c3d3adbc23066e4bc19fa506dca2c2357f68"
+    },
+    "reports/base/seed84002.json.gz": {
+      "bytes": 124926,
+      "sha256": "70a25462cefc42f6ac4d62d194da3ebf6007bb24c9c8d232f2efafb39c62b46a"
+    },
+    "reports/base/canary-seed84002.json": {
+      "bytes": 31814,
+      "sha256": "bd9f4686bee099a60ebae9877d53b35f610674afdbb881c048a0c10413e22e7e"
+    },
+    "reports/base/canary-seed84003.json": {
+      "bytes": 31817,
+      "sha256": "1b61ccf7723717bfbd648c3105228a66f685cf80b718f5176531184965445210"
+    },
+    "reports/base/base-model-inventory.json": {
+      "bytes": 1312,
+      "sha256": "8a7197fad770899c06de82534cd5f585e7043feb29216d8e1310d1a6ce2a9099"
+    },
+    "reports/base/seed84003.json.gz": {
+      "bytes": 124901,
+      "sha256": "f740cb1c11f24dbd9a5c09755f2ab5cea87f01d52a470964a835b151595beee0"
+    },
+    "reports/base/server-base.log.gz": {
+      "bytes": 12102,
+      "sha256": "e749167f0a2271334d5f968d2de55484d4ab3af0f552e39b088754c58d2b2e8a"
+    },
+    "reports/base/canary-seed84001.json": {
+      "bytes": 31811,
+      "sha256": "dc067f742b2e736e67cb8440c0caf93f2c58cd1fd9814f99bc6891df748bce7f"
+    }
+  },
+  "actual_values_scanned": 7,
+  "matches": 0,
+  "candidate_confirmation_evaluated": false,
+  "all_failures_retained": true
+}

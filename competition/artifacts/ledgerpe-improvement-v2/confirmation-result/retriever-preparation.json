@@ -1,0 +1,65 @@
+{
+  "canary_generations_per_model": 72,
+  "canary_reports": 6,
+  "canonical_grades_reviewed": false,
+  "checked_at_utc": "2026-12-07T07:33:34.088760+00:00",
+  "credential_scan": {
+    "explicit_configured_names": [
+      "MODAL_TOKEN_ID",
+      "MODAL_TOKEN_SECRET",
+      "MODAL_CREDIT_CODE",
+      "OPENROUTER_API_KEY",
+      "WHITECIRCLE_API_KEY",
+      "HF_TOKEN"
+    ],
+    "matches": 0,
+    "present_configured_count": 6,
+    "supplemental_GH_TOKEN_present": true
+  },
+  "episodes_per_model": 216,
+  "fresh_fixture_gold_or_canary_data_read": false,
+  "model_calls": 0,
+  "offline_sdk_contract": {
+    "network": "none",
+    "provider_calls": 0,
+    "read_only_api_signatures_verified": true,
+    "version": "1.7.0"
+  },
+  "offline_tests": {
+    "fake_volume_only": true,
+    "network": "none",
+    "passed": 10
+  },
+  "output_volume": "ledgerpe-private-prospective-v2",
+  "payment_reports": 6,
+  "phases": [
+    "base",
+    "current"
+  ],
+  "plan_sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+  "planned_complete_files": 20,
+  "provider_calls": 0,
+  "provider_mutations": false,
+  "reviewed_plan_file_sha256": "8d5f9eef5ee38a422202fa8eff28912793c7bf79a48944f4f7fb8ba1cf669c43",
+  "run_name": "ledgerpe-prospective-test-v2-r1",
+  "schema": 1,
+  "selection_review": {
+    "candidate_selected": false,
+    "final_data_read_at_seal": false,
+    "sha256": "d8582236a53fd45133198c811246f667c02dd8a55ec3b3072b7bcd822ea82034"
+  },
+  "source_files": {
+    "ledgerpe-v2-test-retrieve-sdk-proof.py": {
+      "bytes": 636,
+      "sha256": "407f224296baa933865277a3454abcb627c79a53de7fdf8055c5e2843a0e42ec"
+    },
+    "ledgerpe-v2-test-retrieve.py": {
+      "bytes": 19641,
+      "sha256": "929cc4d556863bc9381a8f8ed3119f5e7befc4a69cfe19c965c1c508b90d6e4f"
+    },
+    "test_ledgerpe_v2_test_retrieve.py": {
+      "bytes": 11556,
+      "sha256": "f8d15664376a9be72663f1b367e7b1f09149d9c69fd952bad164a63d797ba93c"
+    }
+  }
+}

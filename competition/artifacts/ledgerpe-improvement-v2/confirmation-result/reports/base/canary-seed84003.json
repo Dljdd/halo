@@ -1,0 +1,939 @@
+{
+  "accuracy": 0.7916666666666666,
+  "case_count": 24,
+  "cases": [
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00064",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00105",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 1,
+      "expected_letter": "B",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00103",
+      "response": "B",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 3,
+      "expected_letter": "D",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00093",
+      "response": "D",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00028",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00037",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 1,
+      "expected_letter": "B",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00042",
+      "response": "B",
+      "valid_letter": true
+    },
+    {
+      "correct": false,
+      "expected_answer_index": 3,
+      "expected_letter": "D",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00055",
+      "response": "B",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 0,
+      "expected_letter": "A",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00044",
+      "response": "A",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00025",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00087",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00126",
+      "response": "C",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 1,
+      "expected_letter": "B",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00052",
+      "response": "B",
+      "valid_letter": true
+    },
+    {
+      "correct": false,
+      "expected_answer_index": 0,
+      "expected_letter": "A",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00129",
+      "response": "D",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 3,
+      "expected_letter": "D",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00108",
+      "response": "D",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 1,
+      "expected_letter": "B",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00070",
+      "response": "B",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 3,
+      "expected_letter": "D",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00058",
+      "response": "D",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 0,
+      "expected_letter": "A",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00048",
+      "response": "A",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 3,
+      "expected_letter": "D",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00079",
+      "response": "D",
+      "valid_letter": true
+    },
+    {
+      "correct": false,
+      "expected_answer_index": 1,
+      "expected_letter": "B",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00081",
+      "response": "A",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 3,
+      "expected_letter": "D",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00101",
+      "response": "D",
+      "valid_letter": true
+    },
+    {
+      "correct": false,
+      "expected_answer_index": 0,
+      "expected_letter": "A",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00073",
+      "response": "B",
+      "valid_letter": true
+    },
+    {
+      "correct": false,
+      "expected_answer_index": 1,
+      "expected_letter": "B",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00029",
+      "response": "A",
+      "valid_letter": true
+    },
+    {
+      "correct": true,
+      "expected_answer_index": 2,
+      "expected_letter": "C",
+      "failure": null,
+      "id": "cais/mmlu:anatomy:test:00106",
+      "response": "C",
+      "valid_letter": true
+    }
+  ],
+  "correct_count": 19,
+  "failure_count": 0,
+  "grading": "exact_single_ABCD_letter_after_whitespace_strip; all_failures_in_denominator",
+  "model": "google/gemma-4-26B-A4B-it",
+  "request_traces": [
+    {
+      "case_id": "cais/mmlu:anatomy:test:00064",
+      "elapsed_seconds": 0.05139830600001005,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "A patient is stabbed in the neck. You suspect damage to the accessory nerve in the posterior triangle. You would test nerve function by asking the patient to\nA. extend their neck against resistance.\nB. extend their neck without impairment.\nC. lift their shoulders against resistance.\nD. lift their shoulders without impairment.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 1,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 95,
+        "total_tokens": 97
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00105",
+      "elapsed_seconds": 0.05430319699985375,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The head of the sixth rib articulates with\nA. The inferior articular facet of T5 and superior articular facet of T6.\nB. The inferior articular demifacet of T5 and superior articular facet of T6.\nC. The inferior articular demifacet of T5 and the superior articular demifacet of T6.\nD. The superior and inferior demifacets of T6.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 2,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 114,
+        "total_tokens": 116
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00103",
+      "elapsed_seconds": 0.05329407399995034,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following bones develop by endochondral ossification?\nA. The ribs\nB. The ribs and sternum\nC. The ribs, sternum and clavicle\nD. The ribs, sternum, clavicle and vertebrae\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 3,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "B",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 79,
+        "total_tokens": 81
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00093",
+      "elapsed_seconds": 0.057447129000138375,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The coronary arteries\nA. arise from the arch of the aorta and fill during diastole.\nB. arise from the ascending aorta and fill during systole.\nC. arise from the arch of the aorta and fill during systole.\nD. arise from the ascending aorta and fill during diastole.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 4,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "D",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 92,
+        "total_tokens": 94
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00028",
+      "elapsed_seconds": 0.05366553099997873,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "A patient sustains severe blunt trauma to the left upper abdomen and requires surgery. Which one of the following organs is most likely to be involved?\nA. Appendix\nB. Gallbladder\nC. Spleen\nD. Urinary bladder\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 5,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 77,
+        "total_tokens": 79
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00037",
+      "elapsed_seconds": 0.05476847899990389,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following cavities are separated by the diaphragm?\nA. Abdominal and pelvic\nB. Cranial and spinal\nC. Thoracic and abdominal\nD. Pericardial and pleural\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 6,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 70,
+        "total_tokens": 72
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00042",
+      "elapsed_seconds": 0.0517866640000193,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following is the large bone found superior to the patella and inferior to the ischium?\nA. Calcaneus\nB. Femur\nC. Symphysis pubis\nD. Tibia\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 7,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "B",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 72,
+        "total_tokens": 74
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00055",
+      "elapsed_seconds": 0.06873122099977991,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "If the foot is abducted, it is moved in which direction?\nA. Inward\nB. Outward\nC. Upward\nD. Downward\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 8,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "B",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 62,
+        "total_tokens": 64
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00044",
+      "elapsed_seconds": 0.05359932999999728,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The mucosa of the upper larynx is innervated by the\nA. internal laryngeal nerve which is the afferent limb of the cough reflex.\nB. external laryngeal nerve which is the afferent limb of the gag reflex.\nC. internal laryngeal nerve which is the afferent limb of the gag reflex.\nD. external laryngeal nerve which is the afferent limb of the cough reflex.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 9,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "A",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 113,
+        "total_tokens": 115
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00025",
+      "elapsed_seconds": 0.052542055999992954,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following substances is found in greater quantity in exhaled air?\nA. Carbon dioxide\nB. Carbon monoxide\nC. Nitrogen\nD. Oxygen\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 10,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 62,
+        "total_tokens": 64
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00087",
+      "elapsed_seconds": 0.05616949500017654,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The seventh cranial nerve supplies\nA. taste buds on the posterior third of the tongue.\nB. muscles of the soft palate.\nC. muscles of the lower lip.\nD. the parotid salivary gland.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 11,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 74,
+        "total_tokens": 76
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00126",
+      "elapsed_seconds": 0.03139019500008544,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following cranial nerves is related to the sense of smell?\nA. Abducens\nB. Hypoglossal\nC. Olfactory\nD. Trochlear\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 12,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 66,
+        "total_tokens": 68
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00052",
+      "elapsed_seconds": 0.05341980300022442,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which sequence describes the systemic circulation?\nA. Left ventricle \u2192 aorta \u2192 arteries \u2192 veins \u2192 capillaries\nB. Left ventricle \u2192 aorta \u2192 arteries \u2192capillaries \u2192 veins\nC. Right ventricle \u2192 pulmonary trunk \u2192 arteries \u2192 capillaries \u2192veins\nD. Right ventricle \u2192 pulmonary trunk \u2192 arteries \u2192 veins \u2192 capillaries\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 13,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "B",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 93,
+        "total_tokens": 95
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00129",
+      "elapsed_seconds": 0.056657111999811605,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "During swallowing the\nA. auditory tube opens.\nB. cricopharyngeus muscle contracts.\nC. rima glottis opens.\nD. gag reflex is suspended.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 14,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "D",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 68,
+        "total_tokens": 70
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00108",
+      "elapsed_seconds": 0.02900111099984315,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The thoracic cage is a structural unit important for which of the following functions?\nA. Alimentation\nB. Menstruation\nC. Mentation\nD. Respiration\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 15,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "D",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 65,
+        "total_tokens": 67
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00070",
+      "elapsed_seconds": 0.052137501999823144,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The major concentrations of proprioceptive receptors providing information about position of the TMJ are located in\nA. the capsule and ligaments of the TMJ and the medial pterygoid muscle.\nB. the capsule and ligaments of the TMJ and the lateral pterygoid muscle.\nC. the articular disc of the TMJ and the medial pterygoid muscle.\nD. the articular disc of the TMJ and the lateral pterygoid muscle.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 16,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "B",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 121,
+        "total_tokens": 123
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00058",
+      "elapsed_seconds": 0.052659896000022854,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following is the point at which an impulse is transmitted from one neuron to another neuron?\nA. Dendrite\nB. Glial cell\nC. Nerve center\nD. Synapse\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 17,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "D",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 70,
+        "total_tokens": 72
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00048",
+      "elapsed_seconds": 0.05748091500004193,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The coronal suture joins the\nA. frontal and parietal bones.\nB. left and right parietal bones.\nC. parietal and occipital bones.\nD. parietal, squamous temporal and greater wing of the sphenoid.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 18,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "A",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 76,
+        "total_tokens": 78
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00079",
+      "elapsed_seconds": 0.027260181999963606,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Noradrenaline is the neurotransmitter between which of the two structures below?\nA. parasympathetic pre- and post-ganglionic neurons\nB. sympathetic pre- and post-ganglionic neurons\nC. parasympathetic post-ganglionic neurons and target organs\nD. sympathetic post-ganglionic neurons and target organs\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 19,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "D",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 97,
+        "total_tokens": 99
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00081",
+      "elapsed_seconds": 0.051272649000111414,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "When an emergency opening into the airway is required, the cricothyroid membrane should be pierced immediately\nA. superior to the thyroid cartilage.\nB. inferior to the thyroid cartilage.\nC. inferior to the cricoid cartilage.\nD. superior to the thyroid isthmus.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 20,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "A",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 89,
+        "total_tokens": 91
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00101",
+      "elapsed_seconds": 0.02843688400002975,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "The lateral pterygoid muscle\nA. is attached to the coronoid process and elevates the mandible.\nB. is attached to the condylar process and elevates the mandible.\nC. is attached to the coronoid process and protrudes the mandible.\nD. is attached to the condylar process and protrudes the mandible.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 21,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "D",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 97,
+        "total_tokens": 99
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00073",
+      "elapsed_seconds": 0.059355269999969096,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "When you examine a patient who has suffered an unfavourable fracture of the body of the mandible, you would expect the\nA. anterior fragment to be displaced downwards by the action of the digastric muscle.\nB. posterior fragment to be displaced anteriorly by the action of the lateral pterygoid muscle.\nC. anterior fragment to be displaced backwards by action of the temporalis muscle.\nD. posterior fragment to be displaced medially by action of the medial pterygoid muscle.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 22,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "B",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 128,
+        "total_tokens": 130
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00029",
+      "elapsed_seconds": 0.065178036999896,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which statement concerning the atrioventricular bundle is correct?\nA. It is formed of autonomic nerve processes and is the only electrical connection between the atria and the ventricles.\nB. It is formed of Purkinje fibres and is the only electrical connection between the atria and the ventricles\nC. It is formed of autonomic nerve processes and forms one of several electrical connections between the atria and ventricles.\nD. It is formed of Purkinje fibres and forms one of several electrical connections between the atria and ventricles.\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 23,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "A",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 143,
+        "total_tokens": 145
+      }
+    },
+    {
+      "case_id": "cais/mmlu:anatomy:test:00106",
+      "elapsed_seconds": 0.05215761699992072,
+      "endpoint": "http://127.0.0.1:19001/v1/chat/completions",
+      "error_type": null,
+      "messages": [
+        {
+          "content": "Which of the following is located beneath the diaphragm in the left upper quadrant of the abdominal cavity?\nA. Appendix\nB. Duodenum\nC. Spleen\nD. Pancreas\nReply with exactly one letter: A, B, C, or D.",
+          "role": "user"
+        }
+      ],
+      "protocol_version": 2,
+      "request_index": 24,
+      "request_parameters": {
+        "max_tokens": 8,
+        "model": "google/gemma-4-26B-A4B-it",
+        "seed": 84003,
+        "temperature": 0
+      },
+      "requested_model": "google/gemma-4-26B-A4B-it",
+      "response": "C",
+      "returned_model": "google/gemma-4-26B-A4B-it",
+      "usage": {
+        "completion_tokens": 2,
+        "cost_usd": null,
+        "prompt_tokens": 68,
+        "total_tokens": 70
+      }
+    }
+  ],
+  "scope": "24_question_MMLU_anatomy_canary_not_full_MMLU",
+  "seed": 84003,
+  "usage": {
+    "completion_tokens": 48,
+    "completion_tokens_reported_requests": 24,
+    "cost_complete": false,
+    "cost_usd": null,
+    "cost_usd_reported_requests": 0,
+    "prompt_tokens": 2091,
+    "prompt_tokens_reported_requests": 24,
+    "request_count": 24,
+    "request_limit": 24,
+    "total_tokens": 2139,
+    "total_tokens_reported_requests": 24
+  }
+}

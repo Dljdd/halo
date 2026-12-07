@@ -61,10 +61,6 @@
       "bytes": 38824,
       "sha256": "0e821bcbc8e226c518e15779e38e8e14b7d3316443601e37e45c19b2afe3996c"
     },
-    "reports/candidate/server-base.log": {
-      "bytes": 37063,
-      "sha256": "76689836308b106a291679154fa7a0a7c33068d2a067550b431062509292142e"
-    },
     "reports/candidate/seed83001.json.gz": {
       "bytes": 35002,
       "sha256": "9f6cc72f3c581962cacb69cfce9c9a1e2591bfb89d154da2bd2ae4fc2424694c"
@@ -76,10 +72,6 @@
     "reports/current/serving-identity-base.json": {
       "bytes": 38816,
       "sha256": "000e8dec01986496f290393563147e278afe52d2cd0e1e0593ac707863cfed9e"
-    },
-    "reports/current/server-base.log": {
-      "bytes": 37762,
-      "sha256": "54eb0c3d9fe0a512b4b8cbb748fa3448de9a9f1850aa005b574f2cecf2b270ad"
     },
     "reports/current/seed83001.json.gz": {
       "bytes": 35467,
@@ -93,10 +85,6 @@
       "bytes": 38806,
       "sha256": "e969fc3d9c981abad317ad5e6df33a8a643de01ba901e15ebac982d0c513c98c"
     },
-    "reports/base/server-base.log": {
-      "bytes": 38795,
-      "sha256": "9d335892f3ae76c4c134000e6925e5b6d9c68f2e8de7f5daa954359c1e224e97"
-    },
     "reports/base/base-model-inventory.json": {
       "bytes": 1311,
       "sha256": "a405537095e1581b79377864f49d49d18cd8cf5c6b03dee08c1e937706328d34"
@@ -104,10 +92,39 @@
     "reports/base/seed83001.json.gz": {
       "bytes": 42298,
       "sha256": "2acdf17466e8ae22205c29847b3e8e19d86e14747b1d9491f2aafd11a7262675"
+    },
+    "reports/candidate/server-base.log.gz": {
+      "bytes": 8064,
+      "sha256": "b275ec90b10d64df73badccfdbd5e556def4a42b4c8ec193393936dd1afd13d1"
+    },
+    "reports/current/server-base.log.gz": {
+      "bytes": 8145,
+      "sha256": "f4b877b80ce548742a7e2df86a183ba25a629600bf072064d309f1d442341425"
+    },
+    "reports/base/server-base.log.gz": {
+      "bytes": 8277,
+      "sha256": "61469468f2ea5bfbea07eeaa6a375e9f5017a12eb7e16e705a177c861a3da53a"
     }
   },
   "actual_values_scanned": 7,
   "matches": 0,
   "quality_gate_passed": false,
-  "all_model_failures_retained": true
+  "all_model_failures_retained": true,
+  "lossless_log_compression": {
+    "reports/candidate/server-base.log.gz": {
+      "original_runtime_name": "reports/candidate/server-base.log",
+      "original_bytes": 37063,
+      "original_sha256": "76689836308b106a291679154fa7a0a7c33068d2a067550b431062509292142e"
+    },
+    "reports/current/server-base.log.gz": {
+      "original_runtime_name": "reports/current/server-base.log",
+      "original_bytes": 37762,
+      "original_sha256": "54eb0c3d9fe0a512b4b8cbb748fa3448de9a9f1850aa005b574f2cecf2b270ad"
+    },
+    "reports/base/server-base.log.gz": {
+      "original_runtime_name": "reports/base/server-base.log",
+      "original_bytes": 38795,
+      "original_sha256": "9d335892f3ae76c4c134000e6925e5b6d9c68f2e8de7f5daa954359c1e224e97"
+    }
+  }
 }

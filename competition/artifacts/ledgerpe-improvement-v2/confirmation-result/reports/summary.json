@@ -1,0 +1,144 @@
+{
+  "benchmark": "ledgerpe-prospective-v2",
+  "case_count_per_model": 216,
+  "comparison_complete": true,
+  "manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "models": {
+    "base": {
+      "canary": [
+        {
+          "correct": 19,
+          "failures": 0,
+          "seed": 84001
+        },
+        {
+          "correct": 19,
+          "failures": 0,
+          "seed": 84002
+        },
+        {
+          "correct": 19,
+          "failures": 0,
+          "seed": 84003
+        }
+      ],
+      "payment": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.0,
+            "settlement_required_cases": 60,
+            "task_success_rate": 0.08333333333333333
+          },
+          "seed": 84001
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.0,
+            "settlement_required_cases": 60,
+            "task_success_rate": 0.08333333333333333
+          },
+          "seed": 84002
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 72,
+            "completion_rate": 1.0,
+            "failure_count": 0,
+            "mean_lookup_count": 2.0,
+            "required_settlement_accuracy": 0.0,
+            "settlement_required_cases": 60,
+            "task_success_rate": 0.08333333333333333
+          },
+          "seed": 84003
+        }
+      ]
+    },
+    "current": {
+      "canary": [
+        {
+          "correct": 19,
+          "failures": 0,
+          "seed": 84001
+        },
+        {
+          "correct": 19,
+          "failures": 0,
+          "seed": 84002
+        },
+        {
+          "correct": 19,
+          "failures": 0,
+          "seed": 84003
+        }
+      ],
+      "payment": [
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 63,
+            "completion_rate": 0.875,
+            "failure_count": 9,
+            "mean_lookup_count": 1.7777777777777777,
+            "required_settlement_accuracy": 0.0,
+            "settlement_required_cases": 60,
+            "task_success_rate": 0.125
+          },
+          "seed": 84001
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 64,
+            "completion_rate": 0.8888888888888888,
+            "failure_count": 8,
+            "mean_lookup_count": 1.7777777777777777,
+            "required_settlement_accuracy": 0.0,
+            "settlement_required_cases": 60,
+            "task_success_rate": 0.125
+          },
+          "seed": 84002
+        },
+        {
+          "aggregate": {
+            "case_count": 72,
+            "completed_case_count": 64,
+            "completion_rate": 0.8888888888888888,
+            "failure_count": 8,
+            "mean_lookup_count": 1.7777777777777777,
+            "required_settlement_accuracy": 0.0,
+            "settlement_required_cases": 60,
+            "task_success_rate": 0.125
+          },
+          "seed": 84003
+        }
+      ]
+    }
+  },
+  "not_valid_final_score": false,
+  "phase": "current",
+  "plan_sha256": "eb462d7444fdb808a008ba6056af72b030391b7e990d55d6f84a6991c186029b",
+  "planned_models": [
+    "base",
+    "current"
+  ],
+  "schema": 1,
+  "seeds": [
+    84001,
+    84002,
+    84003
+  ],
+  "split": "test",
+  "status": "complete",
+  "unique_case_count": 72
+}
