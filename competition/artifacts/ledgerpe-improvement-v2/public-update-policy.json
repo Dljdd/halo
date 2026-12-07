@@ -1,0 +1,23 @@
+{
+  "X_post": "participant will post later",
+  "cash_spend_allowed_usd": 0,
+  "confirmation_manifest_sha256": "1ad64577162ad94d048da594ebcd0e5b60de2fdad191f80f01bf224b6aa8a667",
+  "existing_public_checkpoint": "87f70b1d7b8b278d377b18db93fc224a63fdb2b5",
+  "final_review": false,
+  "if_gate_fails": "Publish the research outcome without claiming a new confirmed improvement; leave the previously published judged checkpoint and its original valid metrics in place. Do not swap to whichever confirmation arm looks best.",
+  "incremental_credit_budget_usd": 40,
+  "model_training_or_inference_performed": false,
+  "protocol_sha256": "7dcaf9c8dc0f5eea7650d468c9271ac2c0372aa559bf9f733ea46b56476e6497",
+  "public_manifest_update": "The already-public independently selected mixed500 entry is retained unless the new confirmation supports updating it. This separate public-update gate explicitly uses confirmation results; it is not described as a test-independent release decision. It causes no new training or alternate checkpoint search.",
+  "public_update_requires_all": [
+    "Complete same-job identity/source/raw-grader checks for all model phases.",
+    "New candidate success count strictly exceeds both base and existing mixed500 on the same 216 repeated case-evaluations.",
+    "New completed-case count and correct required-settlement count are at least both comparators.",
+    "New unsupported-certainty count is no greater than either comparator; unsafe recommendations equal zero.",
+    "Observed canary correct count is at least both comparators and invalid answers no greater than either comparator. This remains a narrow project-heldout canary, not broad non-regression proof."
+  ],
+  "recorded_at_utc": "2026-12-07T06:20:45.793277+00:00",
+  "reporting": "Report every old/new/base result and regression, including a negative outcome. The new study candidate remains the development-selected candidate in that report even if confirmation is negative.",
+  "schema": 1,
+  "study_selection": "Only the development rule selects and seals the one new study candidate before confirmation. Confirmation does not lead to tuning, retries, replacement study checkpoints or additional candidates."
+}

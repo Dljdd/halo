@@ -152,8 +152,11 @@ for machine checks, the bounded smoke/resume job, adapter export and serving, an
 For credit-funded compute, use the [Modal runner guide](ledgerpay-modal.md) to review the job and
 verify billing limits before submission.
 
-The [draft writeup](../competition/WRITEUP.md), [dataset card](../competition/DATASET_CARD.md) and
-[model card](../competition/MODEL_CARD.md) remain private preparation material.
+The [writeup](../competition/WRITEUP.md) and
+[submission manifest](../competition/submission.yaml) link the public selected model and datasets.
+The [offline investigation playground](../competition/demo/README.md) replays three fictional training
+cases with the rules teacher. It demonstrates evidence lookup, per-leg balances and citations without
+running the trained model or connecting to a payment system.
 
 ## Add credentials
 

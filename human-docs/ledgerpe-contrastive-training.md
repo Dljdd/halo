@@ -50,7 +50,7 @@ train-only group membership; it does not silently change the original split.
 The old source has disclosed teaching-primitive reuse, so case-disjoint validation
 still does not establish structural generalization. A custodian must independently
 audit the new source against reserved test and development data without sharing
-those examples or answers. Fresh development selection must precede model calls.
+those examples or answers. Freeze development data and selection rules before model calls.
 The exported receipt is explicitly unaudited until that external check passes.
 
 The prospective experiment keeps the pinned Gemma base, native aligned completion
