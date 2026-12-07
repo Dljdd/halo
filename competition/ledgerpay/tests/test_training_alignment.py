@@ -1,4 +1,5 @@
 import hashlib
+import importlib.util
 import json
 import os
 import subprocess
@@ -223,6 +224,162 @@ class TrainingAlignmentTests(unittest.TestCase):
         with patch.object(alignment, "PRISTINE_TEMPLATE_SHA256", hashlib.sha256(source.encode()).hexdigest()):
             result = alignment.aligned_chat_template(source)
         self.assertEqual(result, "prefix\n" + alignment._ALIGNED_BLOCK + "\nsuffix")
+
+
+class TrainOnlyPartitionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.base = [trajectory(f"base-{index}") for index in range(1079)]
+        cls.extra = [trajectory(f"extra-{index}") for index in range(240)]
+        cls.base_bytes = b"".join((json.dumps(row) + "\n").encode() for row in cls.base)
+        cls.source = cls.base_bytes + b"".join((json.dumps(row) + "\n").encode() for row in cls.extra)
+        cls.base_sha256 = hashlib.sha256(cls.base_bytes).hexdigest()
+        cls.contract = {
+            "schema": 2,
+            "split_seed": 42,
+            "validation_cases": 216,
+            "base_case_count": 1079,
+            "base_source_sha256": cls.base_sha256,
+            "split_contract": alignment.TRAIN_ONLY_SPLIT_CONTRACT,
+            "train_only_groups": {
+                f"pair-{index // 2}": [f"extra-{index}", f"extra-{index + 1}"] for index in range(0, 240, 2)
+            },
+        }
+
+    def partition(self, source=None, manifest=None):
+        with patch.object(alignment, "PARTITION_BASE_SHA256", self.base_sha256):
+            return alignment.aligned_case_splits(
+                self.source if source is None else source, self.contract if manifest is None else manifest
+            )
+
+    def test_original_schema1_and_validation_order_remain_unchanged(self):
+        original = alignment.case_splits(self.base, 216, 42)
+        self.assertEqual(
+            alignment.aligned_case_splits(self.base_bytes, {"schema": 1, "split_seed": 42, "validation_cases": 216}),
+            original,
+        )
+        splits = self.partition()
+        self.assertEqual(splits["test"], original["test"])
+        self.assertEqual(splits["train"], original["train"] + self.extra)
+        self.assertEqual((len(splits["train"]), len(splits["test"])), (1103, 216))
+        self.assertFalse(
+            {alignment.trajectory_case_id(row) for row in splits["train"]}
+            & {alignment.trajectory_case_id(row) for row in splits["test"]}
+        )
+        reordered_mapping = deepcopy(self.contract)
+        reordered_mapping["train_only_groups"] = dict(reversed(list(self.contract["train_only_groups"].items())))
+        self.assertEqual(self.partition(manifest=reordered_mapping), splits)
+        self.assertTrue(all(set(row) == {"prompt"} for rows in splits.values() for row in rows))
+
+    def test_rejects_changed_prefix_split_contract_and_incomplete_or_overlapping_groups(self):
+        changes = (
+            ("schema", True),
+            ("base_case_count", True),
+            ("base_case_count", 1078),
+            ("base_source_sha256", "0" * 64),
+            ("split_seed", True),
+            ("split_seed", 43),
+            ("validation_cases", 215),
+            ("split_contract", "reshuffle_everything"),
+        )
+        for key, value in changes:
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                self.partition(manifest={**self.contract, key: value})
+        for change in ("missing", "singleton", "base", "duplicate", "reverse", "nonadjacent", "typed"):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                manifest = deepcopy(self.contract)
+                groups = manifest["train_only_groups"]
+                if change == "missing":
+                    del groups["pair-0"]
+                elif change == "singleton":
+                    groups["pair-0"].pop()
+                elif change == "base":
+                    groups["pair-0"][0] = "base-0"
+                elif change == "duplicate":
+                    groups["pair-0"][0] = "extra-2"
+                elif change == "reverse":
+                    groups["pair-0"].reverse()
+                elif change == "nonadjacent":
+                    groups["pair-0"][1], groups["pair-1"][0] = groups["pair-1"][0], groups["pair-0"][1]
+                else:
+                    groups["pair-0"] = [False, "extra-1"]
+                self.partition(manifest=manifest)
+        for source in (self.source.replace(b"base-0", b"base-X", 1), self.source.rsplit(b"\n", 2)[0] + b"\n"):
+            with self.assertRaises(ValueError):
+                self.partition(source=source)
+        duplicate = self.base_bytes + b"".join(
+            (json.dumps(row) + "\n").encode() for row in [self.base[0], *self.extra[1:]]
+        )
+        with self.assertRaises(ValueError):
+            self.partition(source=duplicate)
+
+    @unittest.skipUnless(importlib.util.find_spec("datasets"), "Requires optional pinned Arrow export SDK")
+    def test_real_arrow_loader_reconstructs_all_rows_and_rejects_repartitioning_or_reordering(self):
+        from datasets import Dataset, DatasetDict  # noqa: PLC0415 -- optional pinned Arrow fixture backend
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "source-trajectories.jsonl").write_bytes(self.source)
+            (root / "gemma-aligned.jinja").write_text("fixture template")
+            cases = self.partition()
+            expected = {
+                name: [decision for row in rows for decision in alignment.decision_rows(row)]
+                for name, rows in cases.items()
+            }
+            manifest = {
+                **self.contract,
+                "model": alignment.MODEL,
+                "revision": alignment.REVISION,
+                "datasets_version": "5.0.1",
+                "source_sha256": hashlib.sha256(self.source).hexdigest(),
+                "template_sha256": hashlib.sha256(b"fixture template").hexdigest(),
+                "pristine_template_sha256": alignment.PRISTINE_TEMPLATE_SHA256,
+                "tokenizer_files": {
+                    "tokenizer.json": "0" * 64,
+                    "tokenizer_config.json": "1" * 64,
+                    "chat_template.jinja": alignment.PRISTINE_TEMPLATE_SHA256,
+                },
+                "splits": {
+                    name: {
+                        "case_ids": [alignment.trajectory_case_id(row) for row in rows],
+                        "case_count": len(rows),
+                        "row_count": len(expected[name]),
+                        "source_row_sha256": {
+                            alignment.trajectory_case_id(row): alignment._digest(row) for row in rows
+                        },
+                    }
+                    for name, rows in cases.items()
+                },
+            }
+            manifest_path = root / "alignment-manifest.json"
+            manifest_path.write_text(json.dumps(manifest, sort_keys=True))
+            dataset_path = root / "aligned-dataset"
+            DatasetDict({name: Dataset.from_list(rows) for name, rows in expected.items()}).save_to_disk(dataset_path)
+            with patch.object(alignment, "PARTITION_BASE_SHA256", self.base_sha256):
+                loaded_manifest, loaded_rows = alignment.aligned_dataset_inputs(dataset_path)
+                self.assertEqual((loaded_manifest, loaded_rows), (manifest, expected))
+                for mutation in ("order", "partition", "extra_key", "missing_schema", "row_hash"):
+                    with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                        changed = deepcopy(manifest)
+                        if mutation == "order":
+                            changed["splits"]["train"]["case_ids"].reverse()
+                        elif mutation == "partition":
+                            changed["splits"]["test"]["case_ids"][0] = "extra-0"
+                        elif mutation == "extra_key":
+                            changed["unreviewed"] = True
+                        elif mutation == "missing_schema":
+                            del changed["schema"]
+                        else:
+                            changed["splits"]["train"]["source_row_sha256"]["extra-0"] = "0" * 64
+                        manifest_path.write_text(json.dumps(changed))
+                        alignment.aligned_dataset_inputs(dataset_path)
+                manifest_path.write_text(json.dumps(manifest))
+                expected["train"].reverse()
+                DatasetDict({name: Dataset.from_list(rows) for name, rows in expected.items()}).save_to_disk(
+                    dataset_path
+                )
+                with self.assertRaisesRegex(ValueError, "Arrow rows or order"):
+                    alignment.aligned_dataset_inputs(dataset_path)
 
 
 if __name__ == "__main__":

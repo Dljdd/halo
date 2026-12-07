@@ -23,6 +23,9 @@ PRISTINE_TEMPLATE_SHA256 = "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d7
 ASSISTANT_PREFIX = "<|turn>model\n<|channel>thought\n<channel|>"
 SUPERVISION_CONTRACT = "native_final_assistant_marker_json_terminator"
 PROOF_TIMEOUT_SECONDS = 180
+PARTITION_BASE_CASES = 1079
+PARTITION_BASE_SHA256 = "7df4aae8f91e326529654456611e1a657a04bbbd9ce5204edece44b4ff1c236f"
+TRAIN_ONLY_SPLIT_CONTRACT = "base_seed42_validation_unchanged_supplemental_train_only"
 _THINKING_BLOCK = """    {%- if thinking_text and thinking_gate -%}
         {{- '<|channel>thought\\n' + thinking_text + '\\n<channel|>' -}}
     {%- endif -%}"""
@@ -116,6 +119,57 @@ def case_splits(trajectories: list[dict], validation_cases: int, seed: int = 42)
         "train": [deepcopy(cases[case_id]) for case_id in ordered[validation_cases:]],
         "test": [deepcopy(cases[case_id]) for case_id in ordered[:validation_cases]],
     }
+
+
+def aligned_case_splits(source: bytes, manifest: dict) -> dict[str, list[dict]]:
+    """Reconstruct the unchanged base split and append declared paired TRAIN-only cases in source order."""
+    lines = source.splitlines(keepends=True)
+    trajectories = [json.loads(line) for line in lines]
+    if type(manifest.get("schema")) is not int or manifest["schema"] not in (1, 2):
+        raise ValueError("Unsupported aligned partition schema")
+    if manifest["schema"] == 1:
+        return case_splits(trajectories, manifest["validation_cases"], manifest["split_seed"])
+    if (
+        type(manifest.get("base_case_count")) is not int
+        or manifest["base_case_count"] != PARTITION_BASE_CASES
+        or manifest.get("base_source_sha256") != PARTITION_BASE_SHA256
+        or hashlib.sha256(b"".join(lines[:PARTITION_BASE_CASES])).hexdigest() != PARTITION_BASE_SHA256
+        or type(manifest.get("split_seed")) is not int
+        or manifest["split_seed"] != 42
+        or type(manifest.get("validation_cases")) is not int
+        or manifest["validation_cases"] != 216
+        or manifest.get("split_contract") != TRAIN_ONLY_SPLIT_CONTRACT
+    ):
+        raise ValueError("TRAIN-only extension requires the exact original 1079-case source and seed42 split")
+    base, supplemental = trajectories[:PARTITION_BASE_CASES], trajectories[PARTITION_BASE_CASES:]
+    groups = manifest.get("train_only_groups")
+    if not isinstance(groups, dict) or len(groups) != 120 or len(supplemental) != 240:
+        raise ValueError("TRAIN-only extension requires exactly 120 complete two-case groups")
+    members = []
+    for group_id, identifiers in groups.items():
+        if (
+            not isinstance(group_id, str)
+            or not group_id
+            or not isinstance(identifiers, list)
+            or len(identifiers) != 2
+            or any(not isinstance(identifier, str) or not identifier for identifier in identifiers)
+        ):
+            raise ValueError("TRAIN-only groups must declare two ordered case IDs under a nonempty group ID")
+        members.extend(identifiers)
+    base_ids = {trajectory_case_id(row) for row in base}
+    extra_ids = [trajectory_case_id(row) for row in supplemental]
+    if (
+        len(set(members)) != 240
+        or len(set(extra_ids)) != 240
+        or set(members) != set(extra_ids)
+        or base_ids & set(extra_ids)
+        or {tuple(identifiers) for identifiers in groups.values()}
+        != {tuple(extra_ids[index : index + 2]) for index in range(0, 240, 2)}
+    ):
+        raise ValueError("TRAIN-only groups must cover disjoint supplemental cases in adjacent source order")
+    splits = case_splits(base, 216, 42)
+    splits["train"].extend(deepcopy(supplemental))
+    return splits
 
 
 def decision_rows(trajectory: dict) -> list[dict]:
@@ -257,11 +311,12 @@ def aligned_dataset_inputs(path: Path) -> tuple[dict, dict[str, list[dict]]]:
         "tokenizer_files",
         "splits",
     }
+    extension_keys = {"base_case_count", "base_source_sha256", "train_only_groups", "split_contract"}
     if (
         not isinstance(manifest, dict)
-        or set(manifest) != keys
-        or type(manifest["schema"]) is not int
-        or manifest["schema"] != 1
+        or type(manifest.get("schema")) is not int
+        or manifest["schema"] not in (1, 2)
+        or set(manifest) != keys | (extension_keys if manifest["schema"] == 2 else set())
         or manifest["model"] != MODEL
         or manifest["revision"] != REVISION
         or manifest["datasets_version"] != "5.0.1"
@@ -287,8 +342,7 @@ def aligned_dataset_inputs(path: Path) -> tuple[dict, dict[str, list[dict]]]:
         or hashlib.sha256(template.read_bytes()).hexdigest() != manifest["template_sha256"]
     ):
         raise ValueError("Aligned source or template differs from its reviewed manifest")
-    trajectories = [json.loads(line) for line in source.read_text().splitlines()]
-    splits = case_splits(trajectories, manifest["validation_cases"], manifest["split_seed"])
+    splits = aligned_case_splits(source.read_bytes(), manifest)
     expected = {name: [decision for row in rows for decision in decision_rows(row)] for name, rows in splits.items()}
     declarations = {}
     for name, rows in splits.items():
