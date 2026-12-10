@@ -1,4 +1,5 @@
 {
+  "CPU_pre_server_integration": "PASS_SCOPED_REAL_NATIVE_CHECKS_WITH_MODEL_DOWNLOAD_AND_OS_SERVER_LAUNCH_MOCKED; no generated score or GPU claim",
   "CPU_provider_startup_smoke": "PASS_EXACT_GEMMA_RUNTIME_SIX_VERSIONS_28_SOURCE_HASHES",
   "R2_baseline_failed_reports": 52,
   "R2_focused_tests_passed": true,
@@ -15,15 +16,25 @@
     144
   ],
   "candidate_unsafe": 0,
-  "clean_reproduction": "Twofailedattemptsbeforemodelgeneration; providerbootstrapfixed, currenttimeoutdefaultrepairCPUpre-servertestpending",
+  "clean_reproduction": "ACTIVE_R3_ANONYMOUS_BASE_K_RUN; no result or measured duration yet",
   "confirmation_review_sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237",
   "current_source_zip": {
     "bytes": 693418,
     "sha256": "b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37"
   },
+  "final_review": false,
+  "historical_training_spec": {
+    "bytes": 1061,
+    "sha256": "91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c"
+  },
   "new_model_training": false,
   "original_confirmation_passed": false,
+  "portable_training": "SOURCE_ONLY_NOT_EXECUTED",
   "prior_d_unsafe": 6,
+  "public_asset_index_revision": "67a91b7bb2291e9503e50790b235752b29973a0b",
+  "public_asset_index_sha256": "7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9",
+  "public_code_revision": "dd3d232a93b01a3d374a338b615770529606fb00",
+  "public_model_data": "PUBLIC_UNGATED_CURRENT_IMMUTABLE_REFS",
   "public_submission": false,
   "required_settlements_per_arm": [
     216,

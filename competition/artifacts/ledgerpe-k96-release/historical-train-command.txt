@@ -1,0 +1,1 @@
+python -B /tmp/ledgerpe-k-runtime/actor.py --spec /tmp/ledgerpe-k-runtime/spec-train.json --spec-sha256 91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c

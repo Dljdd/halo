@@ -1,0 +1,62 @@
+python3 - <<'PY'
+import hashlib
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+code_repo = 'dylowisp/ledgerpe-halo-k-evaluation'
+code_revision = 'dd3d232a93b01a3d374a338b615770529606fb00'
+bootstrap_sha256 = '9503f6a0eabf36cd22e3cee821c7498efbbf3c46a3641bc5b376f68b16f668fd'
+bundle_sha256 = 'b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37'
+assets_repo = 'dylowisp/ledgerpe-halo-k-evaluation'
+assets_revision = '67a91b7bb2291e9503e50790b235752b29973a0b'
+assets_sha256 = '7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9'
+for repo in (code_repo, assets_repo):
+    if not isinstance(repo, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', repo):
+        raise ValueError('Actual public dataset IDs required')
+for revision in (code_revision, assets_revision):
+    if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise ValueError('Actual immutable public revisions required')
+for sha in (bootstrap_sha256, bundle_sha256, assets_sha256):
+    if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{64}', sha):
+        raise ValueError('Actual immutable SHA256 pins required')
+def allowed(url):
+    value = urlsplit(url)
+    host = value.hostname or ''
+    if not (value.scheme == 'https' and value.username is None and value.password is None and value.port in (None, 443)
+            and not value.fragment and (host == 'huggingface.co' or host.endswith('.huggingface.co') or host.endswith('.hf.co'))):
+        raise ValueError('Only Hugging Face HTTPS allowed')
+class Redirects(HTTPRedirectHandler):
+    count = 0
+    def redirect_request(self, request, response, code, message, headers, newurl):
+        allowed(newurl)
+        self.count += 1
+        if self.count > 6:
+            raise ValueError('Too many redirects')
+        return super().redirect_request(request, response, code, message, headers, newurl)
+url = f'https://huggingface.co/datasets/{code_repo}/resolve/{code_revision}/bootstrap.py'
+allowed(url)
+with build_opener(Redirects()).open(Request(url, headers={'Accept-Encoding': 'identity'}), timeout=30) as response:
+    allowed(response.geturl())
+    raw = response.read(128 * 1024 + 1)
+if len(raw) > 128 * 1024 or hashlib.sha256(raw).hexdigest() != bootstrap_sha256:
+    raise ValueError('Pinned bootstrap bytes differ')
+directory = Path(tempfile.mkdtemp(prefix='ledgerpe-entry-', dir='/scratch'))
+for parent in (Path.cwd(), *Path.cwd().parents):
+    if (parent / '.git').exists() and directory.is_relative_to(parent):
+        raise ValueError('Outputs must be outside checkout')
+script = directory / 'bootstrap.py'
+script.write_bytes(raw)
+print(f'Ledgerpe bootstrap and reports: {directory}', flush=True)
+os.execv(sys.executable, [sys.executable, '-B', str(script),
+    '--code-repo', code_repo, '--code-revision', code_revision,
+    '--bundle', 'ledgerpe-source.zip', '--bundle-sha256', bundle_sha256,
+    '--assets-repo', assets_repo, '--assets-revision', assets_revision,
+    '--assets-name', 'release-assets.json', '--assets-sha256', assets_sha256,
+    '--work-dir', str(directory / 'bootstrap'), '--inputs', str(directory / 'inputs'),
+    '--training-work-dir', str(directory / 'training'), '--execute', 'train'])
+PY

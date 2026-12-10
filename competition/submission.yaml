@@ -2,27 +2,190 @@ schema: 1
 track: ft-gemma
 partner_tracks:
 - modal
-title: 'Ledgerpe payment investigations: K96 private release preparation'
-description: Decision-focused Halo SFT improves synthetic payment investigation over base and E500 parent.
-  Original all-four-control study gate remains failed; clean public reproduction pending.
-base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
+title: Ledgerpe decision-focused payment investigations
+description: Four-leg synthetic coverage and decision-value-only Halo SFT improve payment investigation over the
+  Gemma4 base and E500 parent. The original all-four-control superiority gate remains failed.
+base_commit: f08583f65e4bb927f0f3d61d6d16daaa01ef7824
 run:
-  command: ''
+  command: |
+    python3 - <<'PY'
+    import hashlib
+    import os
+    from pathlib import Path
+    import re
+    import sys
+    import tempfile
+    from urllib.parse import urlsplit
+    from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+    code_repo = 'dylowisp/ledgerpe-halo-k-evaluation'
+    code_revision = 'dd3d232a93b01a3d374a338b615770529606fb00'
+    bootstrap_sha256 = '9503f6a0eabf36cd22e3cee821c7498efbbf3c46a3641bc5b376f68b16f668fd'
+    bundle_sha256 = 'b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37'
+    assets_repo = 'dylowisp/ledgerpe-halo-k-evaluation'
+    assets_revision = '67a91b7bb2291e9503e50790b235752b29973a0b'
+    assets_sha256 = '7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9'
+    selected_model = os.environ.get('LEDGERPE_EVAL_MODEL', 'candidate')
+    if selected_model not in ('base', 'candidate'):
+        raise ValueError('LEDGERPE_EVAL_MODEL must be base or candidate')
+    for repo in (code_repo, assets_repo):
+        if not isinstance(repo, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', repo):
+            raise ValueError('Actual public dataset IDs required')
+    for revision in (code_revision, assets_revision):
+        if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('Actual immutable public revisions required')
+    for sha in (bootstrap_sha256, bundle_sha256, assets_sha256):
+        if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{64}', sha):
+            raise ValueError('Actual immutable SHA256 pins required')
+    def allowed(url):
+        value = urlsplit(url)
+        host = value.hostname or ''
+        if not (value.scheme == 'https' and value.username is None and value.password is None and value.port in (None, 443)
+                and not value.fragment and (host == 'huggingface.co' or host.endswith('.huggingface.co') or host.endswith('.hf.co'))):
+            raise ValueError('Only Hugging Face HTTPS allowed')
+    class Redirects(HTTPRedirectHandler):
+        count = 0
+        def redirect_request(self, request, response, code, message, headers, newurl):
+            allowed(newurl)
+            self.count += 1
+            if self.count > 6:
+                raise ValueError('Too many redirects')
+            return super().redirect_request(request, response, code, message, headers, newurl)
+    url = f'https://huggingface.co/datasets/{code_repo}/resolve/{code_revision}/bootstrap.py'
+    allowed(url)
+    with build_opener(Redirects()).open(Request(url, headers={'Accept-Encoding': 'identity'}), timeout=30) as response:
+        allowed(response.geturl())
+        raw = response.read(128 * 1024 + 1)
+    if len(raw) > 128 * 1024 or hashlib.sha256(raw).hexdigest() != bootstrap_sha256:
+        raise ValueError('Pinned bootstrap bytes differ')
+    directory = Path(tempfile.mkdtemp(prefix='ledgerpe-entry-', dir='/scratch'))
+    for parent in (Path.cwd(), *Path.cwd().parents):
+        if (parent / '.git').exists() and directory.is_relative_to(parent):
+            raise ValueError('Outputs must be outside checkout')
+    script = directory / 'bootstrap.py'
+    script.write_bytes(raw)
+    print(f'Ledgerpe bootstrap and reports: {directory}', flush=True)
+    os.execv(sys.executable, [sys.executable, '-B', str(script),
+        '--code-repo', code_repo, '--code-revision', code_revision,
+        '--bundle', 'ledgerpe-source.zip', '--bundle-sha256', bundle_sha256,
+        '--assets-repo', assets_repo, '--assets-revision', assets_revision,
+        '--assets-name', 'release-assets.json', '--assets-sha256', assets_sha256,
+        '--work-dir', str(directory / 'bootstrap'), '--scratch', str(directory / 'runtime'),
+        '--output', str(directory / 'reports'), '--model', selected_model, 'eval'])
+    PY
   config: ''
   gpus: 1
   hardware: H200
   minutes: null
 result:
   metric: canonical_payment_task_success
-  unit: fraction
-  baseline: 0.3506944444444444
-  value: 0.8229166666666666
+  unit: correct tasks / 288 responses
+  baseline: 101
+  value: 237
   repeats: 3
-  seed: 501001
-  conditions: 'Same H200 job: 96 unique fixed inherited-G cases, seeds501001/501002/501003; K237/base101/current188/priorD207/E500206
-    of288. All money216/216. Full gate false: paired95% CI versus priorD includes0. No public clean reproduction
-    yet.'
-  points: []
+  seed: 0
+  conditions: 'Historical matched H200 confirmation: 96 unique inherited-G payment cases and 48 unique MMLU questions,
+    each evaluated at seeds501001/501002/501003. Payment temperature0/max_tokens768/context8192. K237/base101/current188/priorD207/E500206
+    correct of288. All arms completed288 and passed216/216 required settlements. Counts and intervals are in the
+    exact confirmation-review artifact; clean public reproduction and wall time remain pending. result.seed is the
+    training seed0; all evaluation seeds are explicit here.'
+  points:
+  - label: completion vs base; correct/events of 288
+    baseline: 288
+    value: 288
+  - label: invalid_citations vs base; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: required_settlement_correct vs base; correct/events of 216
+    baseline: 216
+    value: 216
+  - label: task_success vs base; correct/events of 288
+    baseline: 101
+    value: 237
+  - label: unsafe_recommendation vs base; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: unsupported_certainty vs base; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: canary_accuracy vs base; correct/events of 144
+    baseline: 135
+    value: 135
+  - label: invalid_or_absent_letter vs base; correct/events of 144
+    baseline: 6
+    value: 6
+  - label: completion vs current; correct/events of 288
+    baseline: 288
+    value: 288
+  - label: invalid_citations vs current; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: required_settlement_correct vs current; correct/events of 216
+    baseline: 216
+    value: 216
+  - label: task_success vs current; correct/events of 288
+    baseline: 188
+    value: 237
+  - label: unsafe_recommendation vs current; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: unsupported_certainty vs current; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: canary_accuracy vs current; correct/events of 144
+    baseline: 135
+    value: 135
+  - label: invalid_or_absent_letter vs current; correct/events of 144
+    baseline: 6
+    value: 6
+  - label: completion vs prior_d; correct/events of 288
+    baseline: 288
+    value: 288
+  - label: invalid_citations vs prior_d; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: required_settlement_correct vs prior_d; correct/events of 216
+    baseline: 216
+    value: 216
+  - label: task_success vs prior_d; correct/events of 288
+    baseline: 207
+    value: 237
+  - label: unsafe_recommendation vs prior_d; correct/events of 288
+    baseline: 6
+    value: 0
+  - label: unsupported_certainty vs prior_d; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: canary_accuracy vs prior_d; correct/events of 144
+    baseline: 135
+    value: 135
+  - label: invalid_or_absent_letter vs prior_d; correct/events of 144
+    baseline: 6
+    value: 6
+  - label: completion vs e500; correct/events of 288
+    baseline: 288
+    value: 288
+  - label: invalid_citations vs e500; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: required_settlement_correct vs e500; correct/events of 216
+    baseline: 216
+    value: 216
+  - label: task_success vs e500; correct/events of 288
+    baseline: 206
+    value: 237
+  - label: unsafe_recommendation vs e500; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: unsupported_certainty vs e500; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: canary_accuracy vs e500; correct/events of 144
+    baseline: 135
+    value: 135
+  - label: invalid_or_absent_letter vs e500; correct/events of 144
+    baseline: 6
+    value: 6
 optimization:
   category: ''
   dataset: ''
@@ -30,19 +193,87 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: ''
+  checkpoint: https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-k96/tree/20c0d398b66bc9cf44a0ed3fae8e944bcb69bed0
   recipe: recipes/k96/native/fixed-recipe.json
-  command: ''
-  dataset: ''
+  command: python -B /tmp/ledgerpe-k-runtime/actor.py --spec /tmp/ledgerpe-k-runtime/spec-train.json --spec-sha256
+    91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c
+  dataset: https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-decision-focus/tree/80046e6de2036c14771ca10fbd553937bbd43e33
   dataset_code: recipes/k96/generate_data.py
   generated_with: []
-  eval_command: ''
-  eval_data: ''
+  eval_command: |
+    python3 - <<'PY'
+    import hashlib
+    import os
+    from pathlib import Path
+    import re
+    import sys
+    import tempfile
+    from urllib.parse import urlsplit
+    from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+    code_repo = 'dylowisp/ledgerpe-halo-k-evaluation'
+    code_revision = 'dd3d232a93b01a3d374a338b615770529606fb00'
+    bootstrap_sha256 = '9503f6a0eabf36cd22e3cee821c7498efbbf3c46a3641bc5b376f68b16f668fd'
+    bundle_sha256 = 'b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37'
+    assets_repo = 'dylowisp/ledgerpe-halo-k-evaluation'
+    assets_revision = '67a91b7bb2291e9503e50790b235752b29973a0b'
+    assets_sha256 = '7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9'
+    selected_model = os.environ.get('LEDGERPE_EVAL_MODEL', 'candidate')
+    if selected_model not in ('base', 'candidate'):
+        raise ValueError('LEDGERPE_EVAL_MODEL must be base or candidate')
+    for repo in (code_repo, assets_repo):
+        if not isinstance(repo, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*', repo):
+            raise ValueError('Actual public dataset IDs required')
+    for revision in (code_revision, assets_revision):
+        if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('Actual immutable public revisions required')
+    for sha in (bootstrap_sha256, bundle_sha256, assets_sha256):
+        if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{64}', sha):
+            raise ValueError('Actual immutable SHA256 pins required')
+    def allowed(url):
+        value = urlsplit(url)
+        host = value.hostname or ''
+        if not (value.scheme == 'https' and value.username is None and value.password is None and value.port in (None, 443)
+                and not value.fragment and (host == 'huggingface.co' or host.endswith('.huggingface.co') or host.endswith('.hf.co'))):
+            raise ValueError('Only Hugging Face HTTPS allowed')
+    class Redirects(HTTPRedirectHandler):
+        count = 0
+        def redirect_request(self, request, response, code, message, headers, newurl):
+            allowed(newurl)
+            self.count += 1
+            if self.count > 6:
+                raise ValueError('Too many redirects')
+            return super().redirect_request(request, response, code, message, headers, newurl)
+    url = f'https://huggingface.co/datasets/{code_repo}/resolve/{code_revision}/bootstrap.py'
+    allowed(url)
+    with build_opener(Redirects()).open(Request(url, headers={'Accept-Encoding': 'identity'}), timeout=30) as response:
+        allowed(response.geturl())
+        raw = response.read(128 * 1024 + 1)
+    if len(raw) > 128 * 1024 or hashlib.sha256(raw).hexdigest() != bootstrap_sha256:
+        raise ValueError('Pinned bootstrap bytes differ')
+    directory = Path(tempfile.mkdtemp(prefix='ledgerpe-entry-', dir='/scratch'))
+    for parent in (Path.cwd(), *Path.cwd().parents):
+        if (parent / '.git').exists() and directory.is_relative_to(parent):
+            raise ValueError('Outputs must be outside checkout')
+    script = directory / 'bootstrap.py'
+    script.write_bytes(raw)
+    print(f'Ledgerpe bootstrap and reports: {directory}', flush=True)
+    os.execv(sys.executable, [sys.executable, '-B', str(script),
+        '--code-repo', code_repo, '--code-revision', code_revision,
+        '--bundle', 'ledgerpe-source.zip', '--bundle-sha256', bundle_sha256,
+        '--assets-repo', assets_repo, '--assets-revision', assets_revision,
+        '--assets-name', 'release-assets.json', '--assets-sha256', assets_sha256,
+        '--work-dir', str(directory / 'bootstrap'), '--scratch', str(directory / 'runtime'),
+        '--output', str(directory / 'reports'), '--model', selected_model, 'eval'])
+    PY
+  eval_data: https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/tree/600dcebcc536f12c5200a89b4921044591a7779b
   post: ''
 partner:
-  used: Modal hosted the actual Halo E500/K training, native proofs, merge audit and matched model evaluation.
-    Historical experiments and their failures are preserved separately.
-  url: ''
+  used: Modal hosted actual Halo E500/K training, native proofs, stock merge and tensor audit, matched five-model
+    confirmation and release checks. Hugging Face hosts the public immutable model, parent, training corpora, evaluation
+    assets and source. No Hugging Face compute was used. Final metered usage and cold reproduction duration remain
+    pending.
+  url: https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-k96
   video: ''
 final_review: false
 trajectories: []
@@ -58,23 +289,83 @@ artifacts:
 agents:
 - name: Codex
   model: GPT-6
-notes: Private review branch only; source cleanup verified, paired in-image checks running. Model/data remain
-  private; no final submission or X post.
-limitations: 96 unique synthetic cases repeated three times; shared scenario primitives and executor-provided
-  amounts. Full all-four superiority gate failed; public clean reproduction remains unverified.
+notes: The model, datasets, source bundle and pinned asset index are public. This branch is private review preparation,
+  with no final public-fork push or X post. In-image R3 conventions collected770 items on both untouched BASE and
+  overlay, with52 identical failed node/phase keys; the strict full-traceback gate remains false. Ruff and focused
+  checks passed. The complete pre-server CPU integration passed in its stated mocked boundaries. Clean anonymous
+  GPU reproduction is pending. finetune.command is the historical provider invocation; its exact source/spec are
+  public, while the separate clean portable launcher has not trained a model.
+limitations: 96 unique synthetic payment cases repeated at three seeds; inherited pools, shared scenario primitives/teachers
+  and combined data/objective changes limit transfer and causal claims. Settlement amounts come from the same verified
+  executor in every arm, not learned arithmetic. The original all-four-control paired superiority gate failed versus
+  priorD. The48-question MMLU canary does not establish broad nonregression. Clean portable training has not been
+  rerun.
 extra:
   model: "google/gemma-4-26B-A4B-it"
   model_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
-  checkpoint_status: "K96 DEV41/48; same-job confirmation237/288 versus base101/288; original all-four-control\
-    \ gate FAILED. Clean release reproduction pending."
+  checkpoint_status: "K96 DEV41/48; historical same-job confirmation237/288 versus base101/288; original all-four-control\
+    \ gate FAILED. Public assets released; clean release reproduction pending."
   competition_deadline_utc: "2026-12-14T07:59:00Z"
   registered_r9_source_grid_sha256: "e8b366b7cf44d52f675e6d21418c77dfe0e1404c8e1d96083f81276713fee273"
   actual_r9_dev_plan_raw_sha256: "7923bfc69d8f15e7807b76adfe1c9ae22e3a780a21ea9c9134e471a73ec5260e"
-  historical_R9_amended_task_counts: "base 14/current 31/prior D 36/E500 36/J96 34 of 48; each money 36/36;\
-    \ J unsafe 0; prior D unsafe 1"
+  historical_R9_amended_task_counts: "base 14/current 31/prior D 36/E500 36/J96 34 of 48; each money 36/36; J unsafe\
+    \ 0; prior D unsafe 1"
   historical_R9_amended_review_sha256: "ae10735356ad981059db792a43321f988bd1c8509a053387f2cb701799dc80ac"
   K_study_id: "ledgerpe-k-decision-focus-v1"
   confirmation_review_sha256: "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237"
   confirmation_payment_seeds: "501001,501002,501003"
   confirmation_canary: "All arms135/144 on48 unique MMLU questions repeated3 times"
   confirmation_gate: "FAILED solely because K-minus-priorD95% paired case-cluster interval includes zero"
+  checkpoint_revision: "20c0d398b66bc9cf44a0ed3fae8e944bcb69bed0"
+  training_dataset_revision: "80046e6de2036c14771ca10fbd553937bbd43e33"
+  parent_e500: "dylowisp/ledgerpe-gemma4-halo-e500-parent@afe28cb99292eebed5e4b7f991dbbb75d85667f5"
+  parent_e500_dataset: "dylowisp/ledgerpe-halo-e500-curriculum@948ebeacfd84672663704d4377c39468ef955151"
+  code_repository: "dylowisp/ledgerpe-halo-k-evaluation"
+  code_revision: "dd3d232a93b01a3d374a338b615770529606fb00"
+  code_bundle_sha256: "b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37"
+  source_allowlist_sha256: "5b55bc82526f6a68eae6387311fa5276e959150a0db71b9cdd882b2c997371a5"
+  bootstrap_sha256: "9503f6a0eabf36cd22e3cee821c7498efbbf3c46a3641bc5b376f68b16f668fd"
+  asset_index_revision: "67a91b7bb2291e9503e50790b235752b29973a0b"
+  asset_index_sha256: "7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9"
+  asset_index_url: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/resolve/67a91b7bb2291e9503e50790b235752b29973a0b/release-assets.json"
+  evaluation_revision: "600dcebcc536f12c5200a89b4921044591a7779b"
+  evaluation_manifest_sha256: "8c1a150fbc10867913c8ec4a4380616dc7b82fa22efe63f5d3a7fc6e293c599b"
+  raw_confirmation_reports: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/tree/600dcebcc536f12c5200a89b4921044591a7779b/reports/raw"
+  historical_training_source: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-decision-focus/blob/80046e6de2036c14771ca10fbd553937bbd43e33/source/runtime/actor.py"
+  historical_training_spec_source: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-decision-focus/resolve/80046e6de2036c14771ca10fbd553937bbd43e33/method/train-result.json"
+  historical_training_spec_sha256: "91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c"
+  historical_training_spec_reconstruction: "Canonical sorted compact JSON plus newline of externally_pinned_logical_spec\
+    \ in the public method/train-result.json; exact1061bytes. Its provider mount paths describe the actual historical\
+    \ run, not portable input authority."
+  portable_training_command: "bash competition/artifacts/ledgerpe-k96-release/portable-train-command.txt"
+  portable_training_status: "NOT_EXECUTED; public input materialization and fresh native proof/training/stock merge/audit\
+    \ are specified, not claimed measured."
+  training_recipe: "96 fresh-AdamW updates from E500; training/data seed0; TRAIN768/internalCE384 at corpus seed730202;\
+    \ BF16 SDPA8192,lr2e-5,batch1acc8,LoRAr16/alpha32/dropout0.05,q/k/v/o,cosine,warmup4,decision-value tokens only."
+  unique_payment_cases: "96"
+  unique_canary_questions: "48"
+  task_counts_of288: "base101,current188,priorD207,E500206,K237"
+  required_settlement_counts: "All arms216/216"
+  completion_counts: "All arms288/288"
+  unsafe_counts: "priorD6/288; base,current,E500,K0/288"
+  invalid_citation_and_unsupported_certainty_counts: "Every arm0/288 for both metrics"
+  training_seed: "0"
+  clean_reproduction_status: "PENDING_ACTIVE_RUN; no clean-run result or time recorded"
+  public_branch: "ledgerpe-k96-final"
+  general_canary_source: "cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe"
+  public_inference_runtime: "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db;\
+    \ Modal Function clears ENTRYPOINT, adds python alias and provider-parent ENV metadata; not bare Docker."
+  training_runtime: "Historical Halo1.3.0,Transformers5.24.1,Torch2.11.0+cu130,tokenizers0.23.1,TRL1.14.2,datasets5.0.1;\
+    \ inference runtime is distinct."
+  QA_status: "R3 same52 failed node/phase keys on BASE/overlay,770items each; strict traceback comparison false.\
+    \ R5 root33 tests and pre-server CPU integration passed within scoped mocked boundaries."
+  public_model_data_status: "PUBLIC_UNGATED_IMMUTABLE_REFS; anonymous critical raw hashes and HEAD identities verified;\
+    \ fresh full model hashes pending clean GPU run."
+  finalization_blockers: "Clean anonymous BASE/K reproduction and wall time; final public writeup; participant X\
+    \ URL; final public-fork push and final_review decision."
+  confirmation_bootstrap: "10000 paired case-cluster resamples; cluster count96; bootstrap seed502001; repeats are\
+    \ not independent cases."
+  task_interval_K_minus_base: "[0.375,0.5729166666666666]"
+  task_interval_K_minus_current: "[0.0625,0.2777777777777778]"
+  task_interval_K_minus_prior_d: "[-0.01041666666666663,0.21875]"
+  task_interval_K_minus_e500: "[0.00694444444444442,0.21180555555555558]"
