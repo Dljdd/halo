@@ -1,0 +1,99 @@
+{
+  "E500_HF_refs": "ACTUAL_PRIVATE_REVISION_AUTHENTICATED_READBACK_NOT_PUBLIC",
+  "GPU_or_model_calls_by_source_reviewer": 0,
+  "NEXT_status": "THREE_TEST_ONLY_FIXES_AFTER_PAIRED_R2_AWAITING_RECHECK",
+  "R8_actual_native_CPU_proof": "PASSED_UNDER_MODAL_SANDBOX_ENTRYPOINT_OVERRIDE_NOT_BARE_IMAGE",
+  "actual_cold_wall_time": "NOT_MEASURED",
+  "actual_component": {
+    "bytes": 23601,
+    "sha256": "0264b9e7f2a32d89220b3f478cb654d838529fecf48bc01e073cf7dbb7ecebd1"
+  },
+  "actual_envelope": {
+    "bytes": 91468,
+    "sha256": "1ed87131bddc2e7775a2ba99ec3d56fca0502e8da4f2d504ec932bb676e1bf2b"
+  },
+  "actual_first_in_image_quality": {
+    "conventions": "770 collected; serial timeout at400.285sec; baseline attribution not established",
+    "ruff_findings": 111,
+    "source_zip_sha256": "cb01df985ea2e4e94cf39f6420ec5d0682a39e18158e0221538b383a0c66e698",
+    "status": "COMPLETED_WITH_FAILURES",
+    "superseded_by_new_execution": false
+  },
+  "actual_paired_R2": {
+    "added_failure_causes": "Two test modules grew sys.path; one temporary synthetic fixture path misidentified as repository reference. Removed redundant bootstrap, used Path composition for temporary fixture; recheck pending.",
+    "all_commands_completed": true,
+    "all_pass": false,
+    "baseline_convention_reports_failed": 52,
+    "focused_checks_passed": true,
+    "overlay_convention_reports_failed": 55,
+    "ruff_findings": 0,
+    "source_zip_sha256": "73d09270598ae923917113517d16ff18a167f25976a5aba94e476979b5c87baf"
+  },
+  "base_overlay_compatibility": {
+    "bytes": 976,
+    "sha256": "9ea4bc7a7ec37348326e0767b45bf1b7b183f364a10fa274214fbec7173a39fd"
+  },
+  "both_native_validators_and_all_other_server_ASTs_exact": true,
+  "clean_GPU_model_server_reproduction": "PENDING",
+  "current_original_scientific_source_count": 34,
+  "current_original_scientific_sources_unchanged": 33,
+  "current_public_phase_authorization": "PRIVATE_STAGING_ONLY_NO_PUBLIC_WRITES",
+  "e500_frozen_source_files_verified": 26,
+  "held_metadata_erratum": {
+    "bytes": 1128,
+    "sha256": "75ed635166fcf066b80ffcf2a1569f0f54640f70c9bb179c45aad6be494498cb"
+  },
+  "held_unsafe_counts": {
+    "base": 0,
+    "candidate_k": 0,
+    "current": 0,
+    "e500": 0,
+    "prior_d": 6
+  },
+  "help_checks": {
+    "unchanged_frozen_one_model_evaluator_in_this_host": "PASS_IN_CACHED_SDK_CONTAINER; actual R1 Halo-image help also passed for previous source version",
+    "wrapper_bootstrap_materializer_K_E500": "PASS_MODEL_FREE"
+  },
+  "historical_original42_byte_identical": true,
+  "historical_original_inventory_byte_identical": true,
+  "hugging_face_owner": "dylowisp",
+  "k_portable_source": "48-entry local allowlist; equivalent import/style changes explicitly audited against historical scientific AST and exact corpus output; historical actual training preserved separately",
+  "limited_claim_scope": "Measured BASE and E500 parent improvement; all four controls and original failure retained",
+  "official_eval": "ONE selected BASE|candidate model,96payment/full48canary,three prescribed seeds; optional compare separate",
+  "only_server_AST_delta": "_wire_value",
+  "participant_identity": "@Dljdd",
+  "portable_hygiene": "Full baseline-config Ruff clean in isolated tooling; model-free root32/K11/native23 pass; K four generated files byte-identical at original seed. Paired actual-image check remains pending.",
+  "private_evaluation_review": {
+    "bytes": 8471,
+    "sha256": "65c7fe537ddf768e5f394da496f14331a8334a6c8b4daf8f0915974be8fecb9f"
+  },
+  "private_exact96_plus48_payloads_staged": true,
+  "private_frozen_manifest": {
+    "name": "public-eval.json",
+    "sha256": "8c1a150fbc10867913c8ec4a4380616dc7b82fa22efe63f5d3a7fc6e293c599b"
+  },
+  "protected_payload_scope": "Only Root exact approved4file map privately copied and original decoder replayed; no payload in source",
+  "provider_calls_by_source_reviewer": 0,
+  "public_writes_by_source_reviewer": 0,
+  "python_sources_compiled_without_execution": 113,
+  "remaining": [
+    "Actual anonymous public assets/visibility and immutable readback in authorized public phase",
+    "Actual clean BASE/submission one-model GPU scoring",
+    "Measured cold command wall time and official final submission metadata/state"
+  ],
+  "root_method_document": "LEDGERPE.md",
+  "schema": 1,
+  "scientific_confirmation_passed": false,
+  "server_amendment": {
+    "bytes": 58133,
+    "sha256": "dd03ff86ccbd88acd74c999979aa7d3d36357948c9bc24626a871a4ac1c71609"
+  },
+  "status": "PRIVATE_REVIEW_PACKET_AND_SOURCE_PREPARED_NOT_PUBLICLY_RELEASED",
+  "tests": {
+    "k_source_mask_tests": 11,
+    "observer_and_historical_native_contract": "PASS_STDLIB_SOURCE_ONLY_23_CHECKS",
+    "root_admission_bootstrap_single_model_wire_tests": 32
+  },
+  "weights_raw_corpora_or_protected_fixtures_in_source": false,
+  "x_handle": "@dylowisp"
+}

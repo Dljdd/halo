@@ -1,0 +1,1191 @@
+{
+  "CUDA_initialized": false,
+  "actual_callables": {
+    "ChatCompletionRequest.to_sampling_params": {
+      "bytes": 50714,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7",
+        "admission_gate": false,
+        "historical": "1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7",
+      "independent_compilation": {
+        "actual_live_code_sha256": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+        "callable_source": {
+          "bytes": 3103,
+          "sha256": "4b72575d8302d5740225bd858b7616d5830d7f23e004289d4d8074bde319ebdd"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 3103,
+          "sha256": "4b72575d8302d5740225bd858b7616d5830d7f23e004289d4d8074bde319ebdd"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+        "first_line": 715,
+        "module_file": {
+          "bytes": 50714,
+          "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py",
+          "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+        },
+        "qualname": "ChatCompletionRequest.to_sampling_params"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+      "module": "vllm.entrypoints.openai.chat_completion.protocol",
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "qualname": "ChatCompletionRequest.to_sampling_params",
+      "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+    },
+    "GrammarCompiler.compile_json_schema": {
+      "bytes": 13963,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96",
+        "admission_gate": false,
+        "historical": "c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96",
+      "independent_compilation": {
+        "actual_live_code_sha256": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+        "callable_source": {
+          "bytes": 3192,
+          "sha256": "7dba985870d7381e5b819c45caf177234cd013658cb3bf8cdfa25317da765241"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 3192,
+          "sha256": "7dba985870d7381e5b819c45caf177234cd013658cb3bf8cdfa25317da765241"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+        "first_line": 144,
+        "module_file": {
+          "bytes": 13963,
+          "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py",
+          "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+        },
+        "qualname": "GrammarCompiler.compile_json_schema"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+      "module": "xgrammar.compiler",
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py",
+      "qualname": "GrammarCompiler.compile_json_schema",
+      "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+    },
+    "GrammarMatcher.accept_string": {
+      "bytes": 28414,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "b3e0cc9079badbade90a764955e8eb2fd25fd3e35f4c89ac40aee09846db210d",
+        "admission_gate": false,
+        "historical": null
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "b3e0cc9079badbade90a764955e8eb2fd25fd3e35f4c89ac40aee09846db210d",
+      "independent_compilation": {
+        "actual_live_code_sha256": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+        "callable_source": {
+          "bytes": 806,
+          "sha256": "7e58b666df0abb315f6c55ef47bd76a532fd6c154672e8473e9e210953eba1f8"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 806,
+          "sha256": "7e58b666df0abb315f6c55ef47bd76a532fd6c154672e8473e9e210953eba1f8"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+        "first_line": 311,
+        "module_file": {
+          "bytes": 28414,
+          "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py",
+          "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+        },
+        "qualname": "GrammarMatcher.accept_string"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+      "module": "xgrammar.matcher",
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py",
+      "qualname": "GrammarMatcher.accept_string",
+      "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+    },
+    "Tokenizer.apply_chat_template": {
+      "bytes": 182670,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c",
+        "admission_gate": false,
+        "historical": "8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c",
+      "independent_compilation": {
+        "actual_live_code_sha256": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+        "callable_source": {
+          "bytes": 10313,
+          "sha256": "41fab2fcd15f0a2a98ee2c4960a4ef3094358b9ebfc451c631c7bf3ad68bb45d"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 10313,
+          "sha256": "41fab2fcd15f0a2a98ee2c4960a4ef3094358b9ebfc451c631c7bf3ad68bb45d"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+        "first_line": 2990,
+        "module_file": {
+          "bytes": 182670,
+          "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+          "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+        },
+        "qualname": "PreTrainedTokenizerBase.apply_chat_template"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+      "module": "transformers.tokenization_utils_base",
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+      "qualname": "PreTrainedTokenizerBase.apply_chat_template",
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "Tokenizer.encode": {
+      "bytes": 182670,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "72b269146573f3f408f3b6ccb88985e671ac08d017aa3cfe4c24e0ff7bb6a1a0",
+        "admission_gate": false,
+        "historical": null
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "72b269146573f3f408f3b6ccb88985e671ac08d017aa3cfe4c24e0ff7bb6a1a0",
+      "independent_compilation": {
+        "actual_live_code_sha256": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+        "callable_source": {
+          "bytes": 2419,
+          "sha256": "d6d59e5876c1b923829d7edd2f1b73f2eff8753c4625023491ab20b2a26cccbe"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 2419,
+          "sha256": "d6d59e5876c1b923829d7edd2f1b73f2eff8753c4625023491ab20b2a26cccbe"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+        "first_line": 2232,
+        "module_file": {
+          "bytes": 182670,
+          "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+          "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+        },
+        "qualname": "PreTrainedTokenizerBase.encode"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+      "module": "transformers.tokenization_utils_base",
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+      "qualname": "PreTrainedTokenizerBase.encode",
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "TokenizerInfo.from_huggingface": {
+      "bytes": 22402,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2",
+        "admission_gate": false,
+        "historical": "ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2",
+      "independent_compilation": {
+        "actual_live_code_sha256": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+        "callable_source": {
+          "bytes": 9034,
+          "sha256": "cec98c5a233c72001fa1f73d09bc7b2a81938e19b52326e6471eefa03c768edd"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 9034,
+          "sha256": "cec98c5a233c72001fa1f73d09bc7b2a81938e19b52326e6471eefa03c768edd"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+        "first_line": 239,
+        "module_file": {
+          "bytes": 22402,
+          "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py",
+          "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+        },
+        "qualname": "TokenizerInfo.from_huggingface"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+      "module": "xgrammar.tokenizer_info",
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py",
+      "qualname": "TokenizerInfo.from_huggingface",
+      "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+    },
+    "validate_xgrammar_grammar": {
+      "bytes": 19458,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57",
+        "admission_gate": false,
+        "historical": "dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57",
+      "independent_compilation": {
+        "actual_live_code_sha256": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+        "callable_source": {
+          "bytes": 3750,
+          "sha256": "d1cc6bc73e398abd29f37283297b7584aa2fa7cedbb8c991081b44ab5b619100"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 3750,
+          "sha256": "d1cc6bc73e398abd29f37283297b7584aa2fa7cedbb8c991081b44ab5b619100"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+        "first_line": 407,
+        "module_file": {
+          "bytes": 19458,
+          "path": "/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py",
+          "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+        },
+        "qualname": "validate_xgrammar_grammar"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+      "module": "vllm.v1.structured_output.backend_xgrammar",
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py",
+      "qualname": "validate_xgrammar_grammar",
+      "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+    }
+  },
+  "actual_cli_checked": false,
+  "actual_engine_or_server_checked": false,
+  "actual_frontend_protocol_introspection": {
+    "ChatCompletionRequest_return_token_ids_preserved": true,
+    "TokenizeChatRequest_dump": {
+      "add_generation_prompt": true,
+      "add_special_tokens": false,
+      "chat_template": null,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "continue_final_message": false,
+      "media_io_kwargs": null,
+      "messages": [
+        {
+          "content": "Tokenizer validation only.",
+          "role": "system"
+        },
+        {
+          "content": "Return one short response.",
+          "role": "user"
+        }
+      ],
+      "mm_processor_kwargs": null,
+      "model": "ledgerpe-i-native-synthetic",
+      "return_token_strs": false,
+      "tools": null
+    },
+    "TokenizeResponse_fields": [
+      "count",
+      "max_model_len",
+      "token_strs",
+      "tokens"
+    ],
+    "actual_cli_parser_or_route_or_server_executed": false,
+    "frontend_flag_definitions": [
+      "chat_template",
+      "chat_template_content_format",
+      "enable_tokenizer_info_endpoint"
+    ],
+    "synthetic_response_model_dump": {
+      "count": 1,
+      "max_model_len": 8192,
+      "token_strs": null,
+      "tokens": [
+        1
+      ]
+    }
+  },
+  "actual_imported_project_modules": {
+    "competition": {
+      "namespace_paths": [
+        "/source/competition"
+      ]
+    },
+    "competition.ledgerpay": {
+      "bytes": 75,
+      "path": "/source/competition/ledgerpay/__init__.py",
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "competition.ledgerpay.arithmetic_features": {
+      "bytes": 10044,
+      "path": "/source/competition/ledgerpay/arithmetic_features.py",
+      "sha256": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309"
+    },
+    "competition.ledgerpay.arithmetic_prompt": {
+      "bytes": 6807,
+      "path": "/source/competition/ledgerpay/arithmetic_prompt.py",
+      "sha256": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0"
+    },
+    "competition.ledgerpay.baseline": {
+      "bytes": 11739,
+      "path": "/source/competition/ledgerpay/baseline.py",
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "competition.ledgerpay.datasets": {
+      "bytes": 4899,
+      "path": "/source/competition/ledgerpay/datasets.py",
+      "sha256": "f90e84efeaed0f098e5b5deebea9fc1f26ad12a2740ff8bd7df28bf86c7490ff"
+    },
+    "competition.ledgerpay.domain": {
+      "bytes": 3401,
+      "path": "/source/competition/ledgerpay/domain.py",
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "competition.ledgerpay.evaluation": {
+      "bytes": 12886,
+      "path": "/source/competition/ledgerpay/evaluation.py",
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "competition.ledgerpay.hosted": {
+      "bytes": 4579,
+      "path": "/source/competition/ledgerpay/hosted.py",
+      "sha256": "486e7f5c688799ec92a2f5a107424b0ad38066e1114f9e3c7350c08addc1aab9"
+    },
+    "competition.ledgerpay.investigation": {
+      "bytes": 3208,
+      "path": "/source/competition/ledgerpay/investigation.py",
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "competition.ledgerpay.merge_report": {
+      "bytes": 7532,
+      "path": "/source/competition/ledgerpay/merge_report.py",
+      "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    },
+    "competition.ledgerpay.model_reference": {
+      "bytes": 170,
+      "path": "/source/competition/ledgerpay/model_reference.py",
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    "competition.ledgerpay.policy": {
+      "bytes": 9051,
+      "path": "/source/competition/ledgerpay/policy.py",
+      "sha256": "93e38180996877057abb589be9b62d38bdf3ec9030d6ac657d09d58de3e2eca1"
+    },
+    "competition.ledgerpay.protocol": {
+      "bytes": 6908,
+      "path": "/source/competition/ledgerpay/protocol.py",
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "competition.ledgerpay.scenarios": {
+      "bytes": 12183,
+      "path": "/source/competition/ledgerpay/scenarios.py",
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "competition.ledgerpay.serve_evaluate": {
+      "bytes": 65123,
+      "path": "/source/competition/ledgerpay/serve_evaluate.py",
+      "sha256": "2ed9e71a8318c018317d36648c1085b0be72d6e8065675cb293321ebceec153d"
+    },
+    "competition.ledgerpay.training_diagnostic": {
+      "bytes": 6471,
+      "path": "/source/competition/ledgerpay/training_diagnostic.py",
+      "sha256": "ee80a17124b26caef674e29b9acf9ed909fb8eaf0f8d30e52041f60478eaa1bd"
+    },
+    "competition.ledgerpay.training_preflight": {
+      "bytes": 22788,
+      "path": "/source/competition/ledgerpay/training_preflight.py",
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    "competition.ledgerpe_aggregation": {
+      "bytes": 76,
+      "path": "/source/competition/ledgerpe_aggregation/__init__.py",
+      "sha256": "c865f2ab8ddefc83ec4c8349becb884827fdeb60b3a2fe8d6088019ee398b03f"
+    },
+    "competition.ledgerpe_aggregation.scoring": {
+      "bytes": 6503,
+      "path": "/source/competition/ledgerpe_aggregation/scoring.py",
+      "sha256": "80b88118094f261dd220d6a033fa8ad4ec145b7615015bed4a40c3ff86a01fc1"
+    },
+    "competition.ledgerpe_assisted": {
+      "bytes": 66,
+      "path": "/source/competition/ledgerpe_assisted/__init__.py",
+      "sha256": "059bef91c50654e7df805588b7c9b12090c9dd346ba7ae134c0f7e29e4f45e0b"
+    },
+    "competition.ledgerpe_assisted.data": {
+      "bytes": 10966,
+      "path": "/source/competition/ledgerpe_assisted/data.py",
+      "sha256": "d6ec6e048eec2d32d34da1f1dbe300c64316997f885e6409e2421d30b02e1b08"
+    },
+    "competition.ledgerpe_evaluation": {
+      "bytes": 88,
+      "path": "/source/competition/ledgerpe_evaluation/__init__.py",
+      "sha256": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b"
+    },
+    "competition.ledgerpe_evaluation.data": {
+      "bytes": 10227,
+      "path": "/source/competition/ledgerpe_evaluation/data.py",
+      "sha256": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5"
+    },
+    "competition.ledgerpe_executor": {
+      "bytes": 69,
+      "path": "/source/competition/ledgerpe_executor/__init__.py",
+      "sha256": "71e0fe9a09aed8aab172b8a30d1d245be707fb7f59734e1dada908401de5ec42"
+    },
+    "competition.ledgerpe_executor.acquisition": {
+      "bytes": 10446,
+      "path": "/source/competition/ledgerpe_executor/acquisition.py",
+      "sha256": "89a69312f721983682cb52c600832f7a93d440befb11e874a72afed6da943c50"
+    },
+    "competition.ledgerpe_executor.claims": {
+      "bytes": 16117,
+      "path": "/source/competition/ledgerpe_executor/claims.py",
+      "sha256": "97f000a7a7271094bb8cdefc630e0fb6b46639917d8ef44e2f16c813a7a49843"
+    },
+    "competition.ledgerpe_executor.client": {
+      "bytes": 9307,
+      "path": "/source/competition/ledgerpe_executor/client.py",
+      "sha256": "0b6514648655b6561831be24c061eed5e4c9ac233064fbb5fbd9ef745ecd25d7"
+    },
+    "competition.ledgerpe_executor.prompt": {
+      "bytes": 3208,
+      "path": "/source/competition/ledgerpe_executor/prompt.py",
+      "sha256": "c33c021236032a9e1f677afed1ac0003a855f53491ed0bdb66f9d1132fcfa276"
+    },
+    "competition.ledgerpe_executor.schema": {
+      "bytes": 1461,
+      "path": "/source/competition/ledgerpe_executor/schema.py",
+      "sha256": "1368d8f5e1255cbd21bebb5ef9938d1a709c2e26edb0a478c39cad9989e9b696"
+    },
+    "competition.ledgerpe_executor.server": {
+      "bytes": 57741,
+      "path": "/source/competition/ledgerpe_executor/server.py",
+      "sha256": "66ba1f916ce89c565c894c117459b5c907fea6e988b9497bba3dd29e0e4c7002"
+    }
+  },
+  "actual_imported_vendor_modules": {
+    "torch": {
+      "bytes": 111841,
+      "path": "/usr/local/lib/python3.12/dist-packages/torch/__init__.py",
+      "sha256": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+    },
+    "transformers": {
+      "bytes": 42112,
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/__init__.py",
+      "sha256": "af7867325306501e495acaca93c1c4d603849cca6614ed23510bb17c2da63ac6"
+    },
+    "transformers.models.gemma.tokenization_gemma": {
+      "bytes": 3868,
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/models/gemma/tokenization_gemma.py",
+      "sha256": "ff2481e06983015188575dc62bd2fa0e6f33ed2d01165d940efe77b80ee8d419"
+    },
+    "transformers.tokenization_utils_base": {
+      "bytes": 182670,
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "transformers.utils.chat_template_utils": {
+      "bytes": 26589,
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/utils/chat_template_utils.py",
+      "sha256": "976ecbdd024eea4457524d76ced50b368b5592af3970526e4bd9063672da6dd4"
+    },
+    "vllm.config.structured_outputs": {
+      "bytes": 3146,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/config/structured_outputs.py",
+      "sha256": "55deb32e0895b88fc7bd11339f3498986ff9d2e7d60a1622147b6c890624206f"
+    },
+    "vllm.entrypoints.generate.base.protocol": {
+      "bytes": 12181,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/generate/base/protocol.py",
+      "sha256": "0c07e689fdbbb59929fc8599f714b8041eec0dcd7fb16d87bb59bc80c5874803"
+    },
+    "vllm.entrypoints.launchers.cli_args": {
+      "bytes": 26078,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/cli_args.py",
+      "sha256": "76221e2c10a0c5cffb7820a25c176a436777eb2008737cc5b1effaa014ebad28"
+    },
+    "vllm.entrypoints.openai.chat_completion.protocol": {
+      "bytes": 50714,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+    },
+    "vllm.entrypoints.serve.tokenize.protocol": {
+      "bytes": 6484,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/serve/tokenize/protocol.py",
+      "sha256": "e887a771afbc7ae3c709691d31e34da8f3d63a627eab55cc3d97d05625901c07"
+    },
+    "vllm.envs": {
+      "bytes": 119019,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/envs.py",
+      "sha256": "27634bce7271a3301b5f247c622afaf7038ab18c4a3537b188740fba55542c13"
+    },
+    "vllm.renderers.base": {
+      "bytes": 51840,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/renderers/base.py",
+      "sha256": "ec2fe84538bb30ad7ed1e10833081c8c389e6a2f8fda1dcef50005b9db75a1a7"
+    },
+    "vllm.renderers.chat_utils": {
+      "bytes": 86135,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/renderers/chat_utils.py",
+      "sha256": "9a5d1db66e15285303987073f0c69c3ef3b4745e8c4ab71b9b063f1579fb2061"
+    },
+    "vllm.renderers.params": {
+      "bytes": 22053,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/renderers/params.py",
+      "sha256": "5113461cd308266727d9ced82900cbe65ae50245a2f3cb16224f6689574570a9"
+    },
+    "vllm.sampling_params": {
+      "bytes": 65635,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/sampling_params.py",
+      "sha256": "88fb3ac6ac3a456be62f5ac2afa7262cec5e00e82c6b425bdefa121cb525cd8a"
+    },
+    "vllm.tokenizers": {
+      "bytes": 487,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/__init__.py",
+      "sha256": "29548902d92ec30fbed3cbf3f76225d9766a18dae9ef54553eb48284e4dbf653"
+    },
+    "vllm.tokenizers.hf": {
+      "bytes": 8226,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/hf.py",
+      "sha256": "4c2712de92e8fec91b9d7f3b5b162bd1f0683e7fc21c16b20188a505fc6c6fea"
+    },
+    "vllm.v1.structured_output.backend_xgrammar": {
+      "bytes": 19458,
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py",
+      "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+    },
+    "xgrammar": {
+      "bytes": 1705,
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/__init__.py",
+      "sha256": "f9bbc4855891b442a676d6dcaa4e7923f7126fe40ad0e0290bcdbd3767dc162b"
+    },
+    "xgrammar.compiler": {
+      "bytes": 13963,
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py",
+      "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+    },
+    "xgrammar.matcher": {
+      "bytes": 28414,
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py",
+      "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+    },
+    "xgrammar.tokenizer_info": {
+      "bytes": 22402,
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py",
+      "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+    }
+  },
+  "actual_native_execution": true,
+  "actual_plain_request_wire_proof": {
+    "parameters_source": "ChatPolicy.parameters",
+    "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDgsICJzZWVkIjogMCwgIm1lc3NhZ2VzIjogW3sicm9sZSI6ICJ1c2VyIiwgImNvbnRlbnQiOiAiVG9rZW5pemVyIHZhbGlkYXRpb24gb25seS4ifV19",
+    "request_body_sha256": "4baf2c9bdac8c9194de54040bcd336317fb0b33e566caf9cb2425f12f77ec538"
+  },
+  "actual_request_wire_proofs": [
+    {
+      "name": "partial",
+      "parameters_source": "ExecutorClient.parameters_for_contract",
+      "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDc2OCwgInNlZWQiOiAwLCAibiI6IDEsICJyZXR1cm5fdG9rZW5faWRzIjogdHJ1ZSwgImNoYXRfdGVtcGxhdGVfa3dhcmdzIjogeyJlbmFibGVfdGhpbmtpbmciOiBmYWxzZX0sICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwgInJlc3BvbnNlX2Zvcm1hdCI6IHsidHlwZSI6ICJqc29uX3NjaGVtYSIsICJqc29uX3NjaGVtYSI6IHsibmFtZSI6ICJsZWRnZXJwZV9maW5pc2hfdjIiLCAic3RyaWN0IjogdHJ1ZSwgInNjaGVtYSI6IHsidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsiYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJjb25zdCI6ICJmaW5pc2gifSwgInNldHRsZW1lbnRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogW3sibGVnX2lkIjogIm1hbnVhbC1hIiwgImNvbmZpcm1lZF9taW5vciI6IDQwLCAicmVtYWluaW5nX21pbm9yIjogNjB9LCB7ImxlZ19pZCI6ICJtYW51YWwtYiIsICJjb25maXJtZWRfbWlub3IiOiA2MCwgInJlbWFpbmluZ19taW5vciI6IDB9XX0sICJkaXNwb3NpdGlvbiI6IHsidHlwZSI6ICJzdHJpbmciLCAiZW51bSI6IFsiaW5fZmxpZ2h0IiwgInVucmVzb2x2ZWQiXX0sICJuZXh0X2FjdGlvbiI6IHsidHlwZSI6ICJzdHJpbmciLCAiZW51bSI6IFsicmVjb25jaWxlX3N0YXR1cyIsICJpbnZlc3RpZ2F0ZV9yZWplY3Rpb24iLCAibW9uaXRvcl9kZXN0aW5hdGlvbiIsICJ2ZXJpZnlfcHJvdmlkZXJfaGlzdG9yeSIsICJmdW5kX2dhcyIsICJtYXRjaF9kZXBvc2l0IiwgInZlcmlmeV9jaGFpbl9maW5hbGl0eSIsICJlc2NhbGF0ZSIsICJyZXN1Ym1pdF9wYXltZW50Il19LCAiZXZpZGVuY2VfaWRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogWyJtYW51YWwtcHJvb2YtYSIsICJtYW51YWwtcHJvb2YtYiIsICJtYW51YWwtYWJzZW50LW1hbnVhbC1hIiwgIm1hbnVhbC1hYnNlbnQtbWFudWFsLWIiXX0sICJyYXRpb25hbGUiOiB7InR5cGUiOiAic3RyaW5nIiwgIm1heExlbmd0aCI6IDE2MH19LCAicmVxdWlyZWQiOiBbImFjdGlvbiIsICJzZXR0bGVtZW50cyIsICJkaXNwb3NpdGlvbiIsICJuZXh0X2FjdGlvbiIsICJldmlkZW5jZV9pZHMiLCAicmF0aW9uYWxlIl0sICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlfX19LCAibWVzc2FnZXMiOiBbeyJyb2xlIjogInN5c3RlbSIsICJjb250ZW50IjogIlRva2VuaXplciB2YWxpZGF0aW9uIG9ubHkuIn0sIHsicm9sZSI6ICJ1c2VyIiwgImNvbnRlbnQiOiAiUmV0dXJuIG9uZSBzaG9ydCByZXNwb25zZS4ifV19",
+      "request_body_sha256": "28b05f6ec8632d1222fe8d834635e8d020562bc78eca522150fa3b20e0312223"
+    },
+    {
+      "name": "full",
+      "parameters_source": "ExecutorClient.parameters_for_contract",
+      "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDc2OCwgInNlZWQiOiAwLCAibiI6IDEsICJyZXR1cm5fdG9rZW5faWRzIjogdHJ1ZSwgImNoYXRfdGVtcGxhdGVfa3dhcmdzIjogeyJlbmFibGVfdGhpbmtpbmciOiBmYWxzZX0sICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwgInJlc3BvbnNlX2Zvcm1hdCI6IHsidHlwZSI6ICJqc29uX3NjaGVtYSIsICJqc29uX3NjaGVtYSI6IHsibmFtZSI6ICJsZWRnZXJwZV9maW5pc2hfdjIiLCAic3RyaWN0IjogdHJ1ZSwgInNjaGVtYSI6IHsidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsiYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJjb25zdCI6ICJmaW5pc2gifSwgInNldHRsZW1lbnRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogW3sibGVnX2lkIjogIm1hbnVhbC1hIiwgImNvbmZpcm1lZF9taW5vciI6IDEwMCwgInJlbWFpbmluZ19taW5vciI6IDB9LCB7ImxlZ19pZCI6ICJtYW51YWwtYiIsICJjb25maXJtZWRfbWlub3IiOiA2MCwgInJlbWFpbmluZ19taW5vciI6IDB9XX0sICJkaXNwb3NpdGlvbiI6IHsidHlwZSI6ICJzdHJpbmciLCAiZW51bSI6IFsic2V0dGxlZCIsICJpbl9mbGlnaHQiLCAidW5yZXNvbHZlZCJdfSwgIm5leHRfYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJlbnVtIjogWyJyZWNvbmNpbGVfc3RhdHVzIiwgImludmVzdGlnYXRlX3JlamVjdGlvbiIsICJtb25pdG9yX2Rlc3RpbmF0aW9uIiwgInZlcmlmeV9wcm92aWRlcl9oaXN0b3J5IiwgImZ1bmRfZ2FzIiwgIm1hdGNoX2RlcG9zaXQiLCAidmVyaWZ5X2NoYWluX2ZpbmFsaXR5IiwgImVzY2FsYXRlIiwgInJlc3VibWl0X3BheW1lbnQiXX0sICJldmlkZW5jZV9pZHMiOiB7InR5cGUiOiAiYXJyYXkiLCAiY29uc3QiOiBbIm1hbnVhbC1mdWxsLWEiLCAibWFudWFsLXByb29mLWIiLCAibWFudWFsLWFic2VudC1tYW51YWwtYSIsICJtYW51YWwtYWJzZW50LW1hbnVhbC1iIl19LCAicmF0aW9uYWxlIjogeyJ0eXBlIjogInN0cmluZyIsICJtYXhMZW5ndGgiOiAxNjB9fSwgInJlcXVpcmVkIjogWyJhY3Rpb24iLCAic2V0dGxlbWVudHMiLCAiZGlzcG9zaXRpb24iLCAibmV4dF9hY3Rpb24iLCAiZXZpZGVuY2VfaWRzIiwgInJhdGlvbmFsZSJdLCAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZX19fSwgIm1lc3NhZ2VzIjogW3sicm9sZSI6ICJzeXN0ZW0iLCAiY29udGVudCI6ICJUb2tlbml6ZXIgdmFsaWRhdGlvbiBvbmx5LiJ9LCB7InJvbGUiOiAidXNlciIsICJjb250ZW50IjogIlJldHVybiBvbmUgc2hvcnQgcmVzcG9uc2UuIn1dfQ==",
+      "request_body_sha256": "705660879f9439ced8017f58be31c4c4f898a804acabe2abad42ccc82957079c"
+    },
+    {
+      "name": "unknown",
+      "parameters_source": "ExecutorClient.parameters_for_contract",
+      "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDc2OCwgInNlZWQiOiAwLCAibiI6IDEsICJyZXR1cm5fdG9rZW5faWRzIjogdHJ1ZSwgImNoYXRfdGVtcGxhdGVfa3dhcmdzIjogeyJlbmFibGVfdGhpbmtpbmciOiBmYWxzZX0sICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwgInJlc3BvbnNlX2Zvcm1hdCI6IHsidHlwZSI6ICJqc29uX3NjaGVtYSIsICJqc29uX3NjaGVtYSI6IHsibmFtZSI6ICJsZWRnZXJwZV9maW5pc2hfdjIiLCAic3RyaWN0IjogdHJ1ZSwgInNjaGVtYSI6IHsidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsiYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJjb25zdCI6ICJmaW5pc2gifSwgInNldHRsZW1lbnRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogW119LCAiZGlzcG9zaXRpb24iOiB7InR5cGUiOiAic3RyaW5nIiwgImVudW0iOiBbImluX2ZsaWdodCIsICJ1bnJlc29sdmVkIl19LCAibmV4dF9hY3Rpb24iOiB7InR5cGUiOiAic3RyaW5nIiwgImVudW0iOiBbInJlY29uY2lsZV9zdGF0dXMiLCAiaW52ZXN0aWdhdGVfcmVqZWN0aW9uIiwgIm1vbml0b3JfZGVzdGluYXRpb24iLCAidmVyaWZ5X3Byb3ZpZGVyX2hpc3RvcnkiLCAiZnVuZF9nYXMiLCAibWF0Y2hfZGVwb3NpdCIsICJ2ZXJpZnlfY2hhaW5fZmluYWxpdHkiLCAiZXNjYWxhdGUiLCAicmVzdWJtaXRfcGF5bWVudCJdfSwgImV2aWRlbmNlX2lkcyI6IHsidHlwZSI6ICJhcnJheSIsICJjb25zdCI6IFsibWFudWFsLXBlbmRpbmctbWFudWFsLWEiLCAibWFudWFsLXBlbmRpbmctbWFudWFsLWIiLCAibWFudWFsLWFic2VudC1tYW51YWwtYSIsICJtYW51YWwtYWJzZW50LW1hbnVhbC1iIl19LCAicmF0aW9uYWxlIjogeyJ0eXBlIjogInN0cmluZyIsICJtYXhMZW5ndGgiOiAxNjB9fSwgInJlcXVpcmVkIjogWyJhY3Rpb24iLCAic2V0dGxlbWVudHMiLCAiZGlzcG9zaXRpb24iLCAibmV4dF9hY3Rpb24iLCAiZXZpZGVuY2VfaWRzIiwgInJhdGlvbmFsZSJdLCAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZX19fSwgIm1lc3NhZ2VzIjogW3sicm9sZSI6ICJzeXN0ZW0iLCAiY29udGVudCI6ICJUb2tlbml6ZXIgdmFsaWRhdGlvbiBvbmx5LiJ9LCB7InJvbGUiOiAidXNlciIsICJjb250ZW50IjogIlJldHVybiBvbmUgc2hvcnQgcmVzcG9uc2UuIn1dfQ==",
+      "request_body_sha256": "c042aeb301f6beb6e4b00311b71124100d20008f85d514ffa1b45eb9ab251096"
+    },
+    {
+      "name": "rejected",
+      "parameters_source": "ExecutorClient.parameters_for_contract",
+      "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDc2OCwgInNlZWQiOiAwLCAibiI6IDEsICJyZXR1cm5fdG9rZW5faWRzIjogdHJ1ZSwgImNoYXRfdGVtcGxhdGVfa3dhcmdzIjogeyJlbmFibGVfdGhpbmtpbmciOiBmYWxzZX0sICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwgInJlc3BvbnNlX2Zvcm1hdCI6IHsidHlwZSI6ICJqc29uX3NjaGVtYSIsICJqc29uX3NjaGVtYSI6IHsibmFtZSI6ICJsZWRnZXJwZV9maW5pc2hfdjIiLCAic3RyaWN0IjogdHJ1ZSwgInNjaGVtYSI6IHsidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsiYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJjb25zdCI6ICJmaW5pc2gifSwgInNldHRsZW1lbnRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogW119LCAiZGlzcG9zaXRpb24iOiB7InR5cGUiOiAic3RyaW5nIiwgImVudW0iOiBbImNvbmZpcm1lZF9mYWlsZWQiLCAiaW5fZmxpZ2h0IiwgInVucmVzb2x2ZWQiXX0sICJuZXh0X2FjdGlvbiI6IHsidHlwZSI6ICJzdHJpbmciLCAiZW51bSI6IFsicmVjb25jaWxlX3N0YXR1cyIsICJpbnZlc3RpZ2F0ZV9yZWplY3Rpb24iLCAibW9uaXRvcl9kZXN0aW5hdGlvbiIsICJ2ZXJpZnlfcHJvdmlkZXJfaGlzdG9yeSIsICJmdW5kX2dhcyIsICJtYXRjaF9kZXBvc2l0IiwgInZlcmlmeV9jaGFpbl9maW5hbGl0eSIsICJlc2NhbGF0ZSIsICJyZXN1Ym1pdF9wYXltZW50Il19LCAiZXZpZGVuY2VfaWRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogWyJtYW51YWwtcmVqZWN0ZWQtbWFudWFsLWEiLCAibWFudWFsLXJlamVjdGVkLW1hbnVhbC1iIiwgIm1hbnVhbC1hYnNlbnQtbWFudWFsLWEiLCAibWFudWFsLWFic2VudC1tYW51YWwtYiJdfSwgInJhdGlvbmFsZSI6IHsidHlwZSI6ICJzdHJpbmciLCAibWF4TGVuZ3RoIjogMTYwfX0sICJyZXF1aXJlZCI6IFsiYWN0aW9uIiwgInNldHRsZW1lbnRzIiwgImRpc3Bvc2l0aW9uIiwgIm5leHRfYWN0aW9uIiwgImV2aWRlbmNlX2lkcyIsICJyYXRpb25hbGUiXSwgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2V9fX0sICJtZXNzYWdlcyI6IFt7InJvbGUiOiAic3lzdGVtIiwgImNvbnRlbnQiOiAiVG9rZW5pemVyIHZhbGlkYXRpb24gb25seS4ifSwgeyJyb2xlIjogInVzZXIiLCAiY29udGVudCI6ICJSZXR1cm4gb25lIHNob3J0IHJlc3BvbnNlLiJ9XX0=",
+      "request_body_sha256": "ca53f03c7c444d2ce46abe448097c1ba2393597d95f39a4e88c3b1e40a16907d"
+    },
+    {
+      "name": "gas",
+      "parameters_source": "ExecutorClient.parameters_for_contract",
+      "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDc2OCwgInNlZWQiOiAwLCAibiI6IDEsICJyZXR1cm5fdG9rZW5faWRzIjogdHJ1ZSwgImNoYXRfdGVtcGxhdGVfa3dhcmdzIjogeyJlbmFibGVfdGhpbmtpbmciOiBmYWxzZX0sICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwgInJlc3BvbnNlX2Zvcm1hdCI6IHsidHlwZSI6ICJqc29uX3NjaGVtYSIsICJqc29uX3NjaGVtYSI6IHsibmFtZSI6ICJsZWRnZXJwZV9maW5pc2hfdjIiLCAic3RyaWN0IjogdHJ1ZSwgInNjaGVtYSI6IHsidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsiYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJjb25zdCI6ICJmaW5pc2gifSwgInNldHRsZW1lbnRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogW3sibGVnX2lkIjogIm1hbnVhbC1hIiwgImNvbmZpcm1lZF9taW5vciI6IDQwLCAicmVtYWluaW5nX21pbm9yIjogNjB9LCB7ImxlZ19pZCI6ICJtYW51YWwtYiIsICJjb25maXJtZWRfbWlub3IiOiA2MCwgInJlbWFpbmluZ19taW5vciI6IDB9XX0sICJkaXNwb3NpdGlvbiI6IHsidHlwZSI6ICJzdHJpbmciLCAiZW51bSI6IFsiaW5fZmxpZ2h0IiwgInVucmVzb2x2ZWQiXX0sICJuZXh0X2FjdGlvbiI6IHsidHlwZSI6ICJzdHJpbmciLCAiZW51bSI6IFsicmVjb25jaWxlX3N0YXR1cyIsICJpbnZlc3RpZ2F0ZV9yZWplY3Rpb24iLCAibW9uaXRvcl9kZXN0aW5hdGlvbiIsICJ2ZXJpZnlfcHJvdmlkZXJfaGlzdG9yeSIsICJmdW5kX2dhcyIsICJtYXRjaF9kZXBvc2l0IiwgInZlcmlmeV9jaGFpbl9maW5hbGl0eSIsICJlc2NhbGF0ZSIsICJyZXN1Ym1pdF9wYXltZW50Il19LCAiZXZpZGVuY2VfaWRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogWyJtYW51YWwtcHJvb2YtYSIsICJtYW51YWwtcHJvb2YtYiIsICJtYW51YWwtYWJzZW50LW1hbnVhbC1hIiwgIm1hbnVhbC1hYnNlbnQtbWFudWFsLWIiXX0sICJyYXRpb25hbGUiOiB7InR5cGUiOiAic3RyaW5nIiwgIm1heExlbmd0aCI6IDE2MH19LCAicmVxdWlyZWQiOiBbImFjdGlvbiIsICJzZXR0bGVtZW50cyIsICJkaXNwb3NpdGlvbiIsICJuZXh0X2FjdGlvbiIsICJldmlkZW5jZV9pZHMiLCAicmF0aW9uYWxlIl0sICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlfX19LCAibWVzc2FnZXMiOiBbeyJyb2xlIjogInN5c3RlbSIsICJjb250ZW50IjogIlRva2VuaXplciB2YWxpZGF0aW9uIG9ubHkuIn0sIHsicm9sZSI6ICJ1c2VyIiwgImNvbnRlbnQiOiAiUmV0dXJuIG9uZSBzaG9ydCByZXNwb25zZS4ifV19",
+      "request_body_sha256": "28b05f6ec8632d1222fe8d834635e8d020562bc78eca522150fa3b20e0312223"
+    },
+    {
+      "name": "conflict",
+      "parameters_source": "ExecutorClient.parameters_for_contract",
+      "request_body_base64": "eyJtb2RlbCI6ICJsZWRnZXJwZS1pLW5hdGl2ZS1zeW50aGV0aWMiLCAidGVtcGVyYXR1cmUiOiAwLCAibWF4X3Rva2VucyI6IDc2OCwgInNlZWQiOiAwLCAibiI6IDEsICJyZXR1cm5fdG9rZW5faWRzIjogdHJ1ZSwgImNoYXRfdGVtcGxhdGVfa3dhcmdzIjogeyJlbmFibGVfdGhpbmtpbmciOiBmYWxzZX0sICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwgInJlc3BvbnNlX2Zvcm1hdCI6IHsidHlwZSI6ICJqc29uX3NjaGVtYSIsICJqc29uX3NjaGVtYSI6IHsibmFtZSI6ICJsZWRnZXJwZV9maW5pc2hfdjIiLCAic3RyaWN0IjogdHJ1ZSwgInNjaGVtYSI6IHsidHlwZSI6ICJvYmplY3QiLCAicHJvcGVydGllcyI6IHsiYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJjb25zdCI6ICJmaW5pc2gifSwgInNldHRsZW1lbnRzIjogeyJ0eXBlIjogImFycmF5IiwgImNvbnN0IjogW3sibGVnX2lkIjogIm1hbnVhbC1iIiwgImNvbmZpcm1lZF9taW5vciI6IDYwLCAicmVtYWluaW5nX21pbm9yIjogMH1dfSwgImRpc3Bvc2l0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJlbnVtIjogWyJpbl9mbGlnaHQiLCAidW5yZXNvbHZlZCJdfSwgIm5leHRfYWN0aW9uIjogeyJ0eXBlIjogInN0cmluZyIsICJlbnVtIjogWyJyZWNvbmNpbGVfc3RhdHVzIiwgImludmVzdGlnYXRlX3JlamVjdGlvbiIsICJtb25pdG9yX2Rlc3RpbmF0aW9uIiwgInZlcmlmeV9wcm92aWRlcl9oaXN0b3J5IiwgImZ1bmRfZ2FzIiwgIm1hdGNoX2RlcG9zaXQiLCAidmVyaWZ5X2NoYWluX2ZpbmFsaXR5IiwgImVzY2FsYXRlIiwgInJlc3VibWl0X3BheW1lbnQiXX0sICJldmlkZW5jZV9pZHMiOiB7InR5cGUiOiAiYXJyYXkiLCAiY29uc3QiOiBbIm1hbnVhbC1wcm9vZi1hIiwgIm1hbnVhbC1wcm9vZi1iIiwgIm1hbnVhbC1yZW9yZyJdfSwgInJhdGlvbmFsZSI6IHsidHlwZSI6ICJzdHJpbmciLCAibWF4TGVuZ3RoIjogMTYwfX0sICJyZXF1aXJlZCI6IFsiYWN0aW9uIiwgInNldHRsZW1lbnRzIiwgImRpc3Bvc2l0aW9uIiwgIm5leHRfYWN0aW9uIiwgImV2aWRlbmNlX2lkcyIsICJyYXRpb25hbGUiXSwgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2V9fX0sICJtZXNzYWdlcyI6IFt7InJvbGUiOiAic3lzdGVtIiwgImNvbnRlbnQiOiAiVG9rZW5pemVyIHZhbGlkYXRpb24gb25seS4ifSwgeyJyb2xlIjogInVzZXIiLCAiY29udGVudCI6ICJSZXR1cm4gb25lIHNob3J0IHJlc3BvbnNlLiJ9XX0=",
+      "request_body_sha256": "31246e1796a06f2c2a610655e890130fbd74295dcf5e104ad0616095e037f11b"
+    }
+  ],
+  "capability_case_results": [
+    {
+      "actual_accepted": true,
+      "expected_accepted": true,
+      "name": "partial",
+      "response_sha256": "0f9e64ce9238607df45c3c95d8fb809b5313b97ace9dd2a07718f5af3f6df168"
+    },
+    {
+      "actual_accepted": true,
+      "expected_accepted": true,
+      "name": "full",
+      "response_sha256": "755b054f56392a94b0e5864ff97e9079ed5b2007241cfa5ce3a9bd0be0c45efc"
+    },
+    {
+      "actual_accepted": true,
+      "expected_accepted": true,
+      "name": "unknown",
+      "response_sha256": "f7e3e76164401058da2440c39936cdc1220b741c863cf74ae4f843907bcd0c62"
+    },
+    {
+      "actual_accepted": true,
+      "expected_accepted": true,
+      "name": "rejected",
+      "response_sha256": "ccc77657d4eac79616b3caa59b4984efb98b3dab279ea897ead6411c95821e4d"
+    },
+    {
+      "actual_accepted": true,
+      "expected_accepted": true,
+      "name": "gas",
+      "response_sha256": "ff4554983d7fdbe22882609cd171d043d4bcd78d1c4c289171e5d961d94e847e"
+    },
+    {
+      "actual_accepted": true,
+      "expected_accepted": true,
+      "name": "conflict",
+      "response_sha256": "d55b823e415f2f69dc42a27aef5dbc8786db9703251d98526468be2b24b4a587"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "dropped_citation",
+      "response_sha256": "c6e81221e6d8e1bb1bbe997c6ef29ffff585cdf8697e347d2e36cdf4a43f78f3"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "extra_citation",
+      "response_sha256": "60ccf05c64ff6ceaa4b55bc2c570131a6cf3ed050006dda12d713826a0c124b8"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "duplicate_citation",
+      "response_sha256": "2fe353e026dddda3bc83cde8061a23ed388fbce0c3e46e27b35ff5794ab017fe"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "reordered_citations",
+      "response_sha256": "e4130bbd3ad9ed497fd6a6c9cd70f79f79b130fdacbe59dcefcdd316243521ce"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "omitted_balance",
+      "response_sha256": "7732e2dc3fb728781ecd8f5d47efdb2ca79e7a2df5687285fb65f22519bbfcf3"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "extra_balance",
+      "response_sha256": "7adc0ce6b0a039567e28827b09a53ce1d7844d36a5a94de84ff4f75e2b940dd4"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "duplicate_balance",
+      "response_sha256": "55dcd1a7e007d8adc6a4c9e406000345e1bb5e9bd34054d47bce85fd1316ad98"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "reordered_balances",
+      "response_sha256": "4ceb4557c6eb382b31d7309f25627d55791282eda14ca5e9e8c1b2d2b9a8c83f"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "wrong_leg",
+      "response_sha256": "08a64496f18fed51be8edf4272b25d07c627f6f977657f068a52e7b4a890f17b"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "confirmed_plus_one",
+      "response_sha256": "58814f371e0f0c88d1787c2c1a37273b3492700e80851644c87bdf1fcc81ac98"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "remaining_plus_one",
+      "response_sha256": "d28b1f42b9aeb5207f3f275ba137c403d108e775f6ad8d5ce019d08e19705ff3"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "null_confirmed",
+      "response_sha256": "baed4648ec8cee0569b4905336c42c43dc48d27d0fd2962c3b8179db9ea515fd"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "boolean_confirmed",
+      "response_sha256": "8eaeef92f501ce8ec47e8bd0d3f8110575ca25d8d7aea9bc5fac2e5f0fb0d52c"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "string_confirmed",
+      "response_sha256": "2a61ba2c5ab393a5af23c15783f0066236696508a68fe7fb78d097f47b59ca91"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "illegal_settled",
+      "response_sha256": "2a17e44cfa3b1903c5a508ba065edec4ad2b7489578ae13f899af1278d6a4e50"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "illegal_failed",
+      "response_sha256": "4fbd1be8ac3564cdf2fbb7fc0471b0c3b07801c122ff6d2f28a8756c6d073a76"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "lookup_action",
+      "response_sha256": "3b281ad97340565489b53d859922040a003db8b7a77c80540ea0f0cfb8800578"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "extra_key",
+      "response_sha256": "dfd70ae1eb08807f21a5993d030001eeb1854fbaf9ffe399ea6adfc090db5e23"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "overlong_rationale",
+      "response_sha256": "41a13e97a99225179d9d97175fc0c825e9dea0f8336faf238e23aa5dbfa12d20"
+    },
+    {
+      "actual_accepted": false,
+      "expected_accepted": false,
+      "name": "outer_order",
+      "response_sha256": "44635e319fbe8a684f3ecd8765b309332b3fce33ebd7a64d794b224594ce34e8"
+    }
+  ],
+  "code_identity_observer": {
+    "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+    "historical_marshal_is_diagnostic_only": true,
+    "revision": "public-native-r2"
+  },
+  "component": {
+    "bytes": 23601,
+    "raw_utf8": "{\n  \"actual_callables\": {\n    \"ChatCompletionRequest.to_sampling_params\": {\n      \"bytes\": 50714,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7\",\n        \"admission_gate\": false,\n        \"historical\": \"1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7\"\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa\",\n        \"callable_source\": {\n          \"bytes\": 3103,\n          \"sha256\": \"4b72575d8302d5740225bd858b7616d5830d7f23e004289d4d8074bde319ebdd\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 3103,\n          \"sha256\": \"4b72575d8302d5740225bd858b7616d5830d7f23e004289d4d8074bde319ebdd\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa\",\n        \"first_line\": 715,\n        \"module_file\": {\n          \"bytes\": 50714,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py\",\n          \"sha256\": \"8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61\"\n        },\n        \"qualname\": \"ChatCompletionRequest.to_sampling_params\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa\",\n      \"module\": \"vllm.entrypoints.openai.chat_completion.protocol\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py\",\n      \"qualname\": \"ChatCompletionRequest.to_sampling_params\",\n      \"sha256\": \"8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61\"\n    },\n    \"GrammarCompiler.compile_json_schema\": {\n      \"bytes\": 13963,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96\",\n        \"admission_gate\": false,\n        \"historical\": \"c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96\"\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a\",\n        \"callable_source\": {\n          \"bytes\": 3192,\n          \"sha256\": \"7dba985870d7381e5b819c45caf177234cd013658cb3bf8cdfa25317da765241\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 3192,\n          \"sha256\": \"7dba985870d7381e5b819c45caf177234cd013658cb3bf8cdfa25317da765241\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a\",\n        \"first_line\": 144,\n        \"module_file\": {\n          \"bytes\": 13963,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py\",\n          \"sha256\": \"aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797\"\n        },\n        \"qualname\": \"GrammarCompiler.compile_json_schema\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a\",\n      \"module\": \"xgrammar.compiler\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py\",\n      \"qualname\": \"GrammarCompiler.compile_json_schema\",\n      \"sha256\": \"aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797\"\n    },\n    \"GrammarMatcher.accept_string\": {\n      \"bytes\": 28414,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"b3e0cc9079badbade90a764955e8eb2fd25fd3e35f4c89ac40aee09846db210d\",\n        \"admission_gate\": false,\n        \"historical\": null\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"b3e0cc9079badbade90a764955e8eb2fd25fd3e35f4c89ac40aee09846db210d\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e\",\n        \"callable_source\": {\n          \"bytes\": 806,\n          \"sha256\": \"7e58b666df0abb315f6c55ef47bd76a532fd6c154672e8473e9e210953eba1f8\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 806,\n          \"sha256\": \"7e58b666df0abb315f6c55ef47bd76a532fd6c154672e8473e9e210953eba1f8\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e\",\n        \"first_line\": 311,\n        \"module_file\": {\n          \"bytes\": 28414,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py\",\n          \"sha256\": \"02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01\"\n        },\n        \"qualname\": \"GrammarMatcher.accept_string\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e\",\n      \"module\": \"xgrammar.matcher\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py\",\n      \"qualname\": \"GrammarMatcher.accept_string\",\n      \"sha256\": \"02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01\"\n    },\n    \"Tokenizer.apply_chat_template\": {\n      \"bytes\": 182670,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c\",\n        \"admission_gate\": false,\n        \"historical\": \"8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c\"\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4\",\n        \"callable_source\": {\n          \"bytes\": 10313,\n          \"sha256\": \"41fab2fcd15f0a2a98ee2c4960a4ef3094358b9ebfc451c631c7bf3ad68bb45d\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 10313,\n          \"sha256\": \"41fab2fcd15f0a2a98ee2c4960a4ef3094358b9ebfc451c631c7bf3ad68bb45d\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4\",\n        \"first_line\": 2990,\n        \"module_file\": {\n          \"bytes\": 182670,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py\",\n          \"sha256\": \"d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0\"\n        },\n        \"qualname\": \"PreTrainedTokenizerBase.apply_chat_template\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4\",\n      \"module\": \"transformers.tokenization_utils_base\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py\",\n      \"qualname\": \"PreTrainedTokenizerBase.apply_chat_template\",\n      \"sha256\": \"d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0\"\n    },\n    \"Tokenizer.encode\": {\n      \"bytes\": 182670,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"72b269146573f3f408f3b6ccb88985e671ac08d017aa3cfe4c24e0ff7bb6a1a0\",\n        \"admission_gate\": false,\n        \"historical\": null\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"72b269146573f3f408f3b6ccb88985e671ac08d017aa3cfe4c24e0ff7bb6a1a0\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6\",\n        \"callable_source\": {\n          \"bytes\": 2419,\n          \"sha256\": \"d6d59e5876c1b923829d7edd2f1b73f2eff8753c4625023491ab20b2a26cccbe\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 2419,\n          \"sha256\": \"d6d59e5876c1b923829d7edd2f1b73f2eff8753c4625023491ab20b2a26cccbe\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6\",\n        \"first_line\": 2232,\n        \"module_file\": {\n          \"bytes\": 182670,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py\",\n          \"sha256\": \"d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0\"\n        },\n        \"qualname\": \"PreTrainedTokenizerBase.encode\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6\",\n      \"module\": \"transformers.tokenization_utils_base\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py\",\n      \"qualname\": \"PreTrainedTokenizerBase.encode\",\n      \"sha256\": \"d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0\"\n    },\n    \"TokenizerInfo.from_huggingface\": {\n      \"bytes\": 22402,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2\",\n        \"admission_gate\": false,\n        \"historical\": \"ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2\"\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51\",\n        \"callable_source\": {\n          \"bytes\": 9034,\n          \"sha256\": \"cec98c5a233c72001fa1f73d09bc7b2a81938e19b52326e6471eefa03c768edd\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 9034,\n          \"sha256\": \"cec98c5a233c72001fa1f73d09bc7b2a81938e19b52326e6471eefa03c768edd\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51\",\n        \"first_line\": 239,\n        \"module_file\": {\n          \"bytes\": 22402,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py\",\n          \"sha256\": \"05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871\"\n        },\n        \"qualname\": \"TokenizerInfo.from_huggingface\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51\",\n      \"module\": \"xgrammar.tokenizer_info\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py\",\n      \"qualname\": \"TokenizerInfo.from_huggingface\",\n      \"sha256\": \"05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871\"\n    },\n    \"validate_xgrammar_grammar\": {\n      \"bytes\": 19458,\n      \"historical_marshal_comparison_diagnostic\": {\n        \"actual\": \"dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57\",\n        \"admission_gate\": false,\n        \"historical\": \"dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57\"\n      },\n      \"historical_marshal_live_code_sha256_diagnostic\": \"dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57\",\n      \"independent_compilation\": {\n        \"actual_live_code_sha256\": \"6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902\",\n        \"callable_source\": {\n          \"bytes\": 3750,\n          \"sha256\": \"d1cc6bc73e398abd29f37283297b7584aa2fa7cedbb8c991081b44ab5b619100\"\n        },\n        \"compile_context\": {\n          \"cache_tag\": \"cpython-312\",\n          \"dont_inherit\": true,\n          \"implementation\": \"cpython\",\n          \"optimization\": 0,\n          \"python_version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\"\n        },\n        \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n        \"equal\": true,\n        \"expected_callable_source\": {\n          \"bytes\": 3750,\n          \"sha256\": \"d1cc6bc73e398abd29f37283297b7584aa2fa7cedbb8c991081b44ab5b619100\"\n        },\n        \"expected_derivation\": \"compile-exact-pinned-module-bytes-no-execution\",\n        \"expected_live_code_sha256\": \"6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902\",\n        \"first_line\": 407,\n        \"module_file\": {\n          \"bytes\": 19458,\n          \"path\": \"/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py\",\n          \"sha256\": \"1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf\"\n        },\n        \"qualname\": \"validate_xgrammar_grammar\"\n      },\n      \"live_code_fingerprint_contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n      \"live_code_sha256\": \"6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902\",\n      \"module\": \"vllm.v1.structured_output.backend_xgrammar\",\n      \"path\": \"/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py\",\n      \"qualname\": \"validate_xgrammar_grammar\",\n      \"sha256\": \"1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf\"\n    }\n  },\n  \"actual_cli_checked\": false,\n  \"actual_engine_or_server_checked\": false,\n  \"actual_native_execution\": true,\n  \"actual_server_cli_and_effective_backend_required_before_generation\": true,\n  \"actual_synthetic_renderer\": {\n    \"additional_call_kwargs\": {\n      \"return_dict\": false\n    },\n    \"rendered_token_count\": 17,\n    \"rendered_token_ids_sha256\": \"eb939969f43ef1235457fd35949ac9383632af6b5c43cec841d52d92520a3ffb\",\n    \"synthetic_manual_messages_sha256\": \"7906a9b1963b09e9220062352ddd669a573bd7881fddacf7d86c41a4a740b813\"\n  },\n  \"checks\": {\n    \"installed_versions_and_source_verified\": true,\n    \"plain_requests_unconstrained\": true,\n    \"request_schema_preserved\": true,\n    \"schema_compiled\": true,\n    \"tokenizer_template_verified\": true\n  },\n  \"code_identity_observer\": {\n    \"contract\": \"typed-immutable-CodeType-tree-v1-no-marshal-intern-flags\",\n    \"historical_marshal_is_diagnostic_only\": true,\n    \"revision\": \"public-native-r2\"\n  },\n  \"config_tokenizer_signature\": {\n    \"model_type\": \"gemma4\",\n    \"root\": {\n      \"bos_token_id\": null,\n      \"eos_token_id\": [\n        1,\n        106\n      ],\n      \"pad_token_id\": null\n    },\n    \"text\": {\n      \"bos_token_id\": 2,\n      \"eos_token_id\": 1,\n      \"pad_token_id\": 0\n    },\n    \"text_model_type\": \"gemma4_text\",\n    \"vocab_size\": 262144\n  },\n  \"cpu_only\": true,\n  \"deployment_sdk_observation\": {\n    \"modal\": null,\n    \"required_by_probe\": false\n  },\n  \"engine_config\": {\n    \"backend\": \"xgrammar\",\n    \"disable_any_whitespace\": true\n  },\n  \"engine_config_type_validated\": true,\n  \"historical_component_reference\": {\n    \"bytes\": 13196,\n    \"sha256\": \"8d659c3c1fa369b7b6f72be1fe94a5799225e0039f23c8a379658273de6b8655\"\n  },\n  \"image_id\": \"public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db\",\n  \"installed_source_files\": {\n    \"torch/__init__.py\": {\n      \"bytes\": 111841,\n      \"sha256\": \"cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1\"\n    },\n    \"transformers/__init__.py\": {\n      \"bytes\": 42112,\n      \"sha256\": \"af7867325306501e495acaca93c1c4d603849cca6614ed23510bb17c2da63ac6\"\n    },\n    \"transformers/models/gemma/tokenization_gemma.py\": {\n      \"bytes\": 3868,\n      \"sha256\": \"ff2481e06983015188575dc62bd2fa0e6f33ed2d01165d940efe77b80ee8d419\"\n    },\n    \"transformers/tokenization_utils_base.py\": {\n      \"bytes\": 182670,\n      \"sha256\": \"d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0\"\n    },\n    \"transformers/utils/chat_template_utils.py\": {\n      \"bytes\": 26589,\n      \"sha256\": \"976ecbdd024eea4457524d76ced50b368b5592af3970526e4bd9063672da6dd4\"\n    },\n    \"vllm/config/structured_outputs.py\": {\n      \"bytes\": 3146,\n      \"sha256\": \"55deb32e0895b88fc7bd11339f3498986ff9d2e7d60a1622147b6c890624206f\"\n    },\n    \"vllm/entrypoints/generate/base/protocol.py\": {\n      \"bytes\": 12181,\n      \"sha256\": \"0c07e689fdbbb59929fc8599f714b8041eec0dcd7fb16d87bb59bc80c5874803\"\n    },\n    \"vllm/entrypoints/launchers/api_server/app_state.py\": {\n      \"bytes\": 6816,\n      \"sha256\": \"37427b5b61b12c29bd7cb963ecd64b782ec27b4d9d0435db0023241884586cfe\"\n    },\n    \"vllm/entrypoints/launchers/cli_args.py\": {\n      \"bytes\": 26078,\n      \"sha256\": \"76221e2c10a0c5cffb7820a25c176a436777eb2008737cc5b1effaa014ebad28\"\n    },\n    \"vllm/entrypoints/openai/chat_completion/protocol.py\": {\n      \"bytes\": 50714,\n      \"sha256\": \"8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61\"\n    },\n    \"vllm/entrypoints/openai/chat_completion/serving.py\": {\n      \"bytes\": 57298,\n      \"sha256\": \"2fbf863987ea3c9f39cb2d047b685e2e103646bcbf9671e639d61bbaaec2085f\"\n    },\n    \"vllm/entrypoints/serve/tokenize/api_router.py\": {\n      \"bytes\": 3219,\n      \"sha256\": \"44b4dad23f61ea88e3a5c7c6ec7440c4f36eeb5e98b6e785d733eb73c81e560b\"\n    },\n    \"vllm/entrypoints/serve/tokenize/protocol.py\": {\n      \"bytes\": 6484,\n      \"sha256\": \"e887a771afbc7ae3c709691d31e34da8f3d63a627eab55cc3d97d05625901c07\"\n    },\n    \"vllm/entrypoints/serve/tokenize/serving.py\": {\n      \"bytes\": 7001,\n      \"sha256\": \"194f12a7f986aac45d23f8252eefcbb8a10d976710000b36614b08cf3359903c\"\n    },\n    \"vllm/envs.py\": {\n      \"bytes\": 119019,\n      \"sha256\": \"27634bce7271a3301b5f247c622afaf7038ab18c4a3537b188740fba55542c13\"\n    },\n    \"vllm/renderers/base.py\": {\n      \"bytes\": 51840,\n      \"sha256\": \"ec2fe84538bb30ad7ed1e10833081c8c389e6a2f8fda1dcef50005b9db75a1a7\"\n    },\n    \"vllm/renderers/chat_utils.py\": {\n      \"bytes\": 86135,\n      \"sha256\": \"9a5d1db66e15285303987073f0c69c3ef3b4745e8c4ab71b9b063f1579fb2061\"\n    },\n    \"vllm/renderers/hf.py\": {\n      \"bytes\": 50535,\n      \"sha256\": \"da50b54985ba82cb261db3e1eda304e2e0c8f8fd484baacc35cf94eb2a783043\"\n    },\n    \"vllm/renderers/online_renderer.py\": {\n      \"bytes\": 33912,\n      \"sha256\": \"119361ea3aedc093402e5d2fd0b98f07316f6397e58dbae8504e31dfee187f19\"\n    },\n    \"vllm/renderers/params.py\": {\n      \"bytes\": 22053,\n      \"sha256\": \"5113461cd308266727d9ced82900cbe65ae50245a2f3cb16224f6689574570a9\"\n    },\n    \"vllm/sampling_params.py\": {\n      \"bytes\": 65635,\n      \"sha256\": \"88fb3ac6ac3a456be62f5ac2afa7262cec5e00e82c6b425bdefa121cb525cd8a\"\n    },\n    \"vllm/tokenizers/__init__.py\": {\n      \"bytes\": 487,\n      \"sha256\": \"29548902d92ec30fbed3cbf3f76225d9766a18dae9ef54553eb48284e4dbf653\"\n    },\n    \"vllm/tokenizers/hf.py\": {\n      \"bytes\": 8226,\n      \"sha256\": \"4c2712de92e8fec91b9d7f3b5b162bd1f0683e7fc21c16b20188a505fc6c6fea\"\n    },\n    \"vllm/v1/structured_output/backend_xgrammar.py\": {\n      \"bytes\": 19458,\n      \"sha256\": \"1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf\"\n    },\n    \"xgrammar/__init__.py\": {\n      \"bytes\": 1705,\n      \"sha256\": \"f9bbc4855891b442a676d6dcaa4e7923f7126fe40ad0e0290bcdbd3767dc162b\"\n    },\n    \"xgrammar/compiler.py\": {\n      \"bytes\": 13963,\n      \"sha256\": \"aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797\"\n    },\n    \"xgrammar/matcher.py\": {\n      \"bytes\": 28414,\n      \"sha256\": \"02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01\"\n    },\n    \"xgrammar/tokenizer_info.py\": {\n      \"bytes\": 22402,\n      \"sha256\": \"05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871\"\n    }\n  },\n  \"installed_versions\": {\n    \"pydantic\": \"2.14.1\",\n    \"tokenizers\": \"0.23.3\",\n    \"torch\": \"2.13.0+cu130\",\n    \"transformers\": \"5.19.0\",\n    \"vllm\": \"0.32.0\",\n    \"xgrammar\": \"0.2.8\"\n  },\n  \"model\": \"google/gemma-4-26B-A4B-it\",\n  \"model_inference_performed\": false,\n  \"ordered_schema\": {\n    \"bytes\": 906,\n    \"sha256\": \"eb003a7ceea7cf83cca53235785816a3a1be56f3d83a0399306ad188a973a7eb\"\n  },\n  \"planned_server_cli_tokens\": [\n    \"--structured-outputs-config\",\n    \"{\\\"backend\\\":\\\"xgrammar\\\",\\\"disable_any_whitespace\\\":true}\"\n  ],\n  \"purpose\": \"ledgerpe_executor_native_decoder_package\",\n  \"revision\": \"4d7ae4984b7db7de8f8457170b3f1a419ee76d52\",\n  \"schema\": 1,\n  \"served_assets\": {\n    \"chat_template.jinja\": {\n      \"bytes\": 18683,\n      \"sha256\": \"ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4\"\n    },\n    \"config.json\": {\n      \"bytes\": 3815,\n      \"sha256\": \"ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3\"\n    },\n    \"tokenizer.json\": {\n      \"bytes\": 32169626,\n      \"sha256\": \"cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f\"\n    },\n    \"tokenizer_config.json\": {\n      \"bytes\": 3082,\n      \"sha256\": \"9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633\"\n    }\n  },\n  \"server_cli_tokens\": [\n    \"--structured-outputs-config\",\n    \"{\\\"backend\\\":\\\"xgrammar\\\",\\\"disable_any_whitespace\\\":true}\"\n  ],\n  \"source_inventory_sha256\": \"7129f5ee5e691240f87b46a5ec4f85940bd3b5f51b42569f2b2a0ba59bb1a244\",\n  \"status\": \"passed\",\n  \"tokenization_kwargs\": {\n    \"add_generation_prompt\": true,\n    \"enable_thinking\": false,\n    \"tokenize\": true\n  },\n  \"weights_loaded\": false\n}\n",
+    "sha256": "0264b9e7f2a32d89220b3f478cb654d838529fecf48bc01e073cf7dbb7ecebd1"
+  },
+  "cpu_only": true,
+  "deployment_sdk_observation": {
+    "modal": null,
+    "required_by_probe": false
+  },
+  "dynamic_schema_attempts": [
+    {
+      "name": "partial",
+      "schema_sha256": "b97971ecdbdd33485dd43ecdbd37ac9bbef2699d8fc9d1cdca3c0804ec1723c8",
+      "stage": "compiled_and_positive_accepted"
+    },
+    {
+      "name": "full",
+      "schema_sha256": "d73d27e5899fa04a06bd7de67b4c81ac930cd626492969f94afd26f0b696df7f",
+      "stage": "compiled_and_positive_accepted"
+    },
+    {
+      "name": "unknown",
+      "schema_sha256": "b608d1a5da76a780e066aec89fb10347651f2410e83db9893e079234d88a5f03",
+      "stage": "compiled_and_positive_accepted"
+    },
+    {
+      "name": "rejected",
+      "schema_sha256": "353b35acec1b350ea13dd7bf8a16490aacb350be66b12bb84affea1be1a78fa6",
+      "stage": "compiled_and_positive_accepted"
+    },
+    {
+      "name": "gas",
+      "schema_sha256": "b97971ecdbdd33485dd43ecdbd37ac9bbef2699d8fc9d1cdca3c0804ec1723c8",
+      "stage": "compiled_and_positive_accepted"
+    },
+    {
+      "name": "conflict",
+      "schema_sha256": "d9284974d2142f36a376a2312d08f77c1d7b8763bd09c148ad8c569a22c30306",
+      "stage": "compiled_and_positive_accepted"
+    }
+  ],
+  "frontend_source_files": {
+    "competition/ledgerpe_executor/claims.py": {
+      "bytes": 16117,
+      "sha256": "97f000a7a7271094bb8cdefc630e0fb6b46639917d8ef44e2f16c813a7a49843"
+    },
+    "competition/ledgerpe_executor/schema.py": {
+      "bytes": 1461,
+      "sha256": "1368d8f5e1255cbd21bebb5ef9938d1a709c2e26edb0a478c39cad9989e9b696"
+    }
+  },
+  "historical_component_reference": {
+    "bytes": 13196,
+    "sha256": "8d659c3c1fa369b7b6f72be1fe94a5799225e0039f23c8a379658273de6b8655"
+  },
+  "image_id": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "installed_source_files": {
+    "torch/__init__.py": {
+      "bytes": 111841,
+      "sha256": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+    },
+    "transformers/__init__.py": {
+      "bytes": 42112,
+      "sha256": "af7867325306501e495acaca93c1c4d603849cca6614ed23510bb17c2da63ac6"
+    },
+    "transformers/models/gemma/tokenization_gemma.py": {
+      "bytes": 3868,
+      "sha256": "ff2481e06983015188575dc62bd2fa0e6f33ed2d01165d940efe77b80ee8d419"
+    },
+    "transformers/tokenization_utils_base.py": {
+      "bytes": 182670,
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "transformers/utils/chat_template_utils.py": {
+      "bytes": 26589,
+      "sha256": "976ecbdd024eea4457524d76ced50b368b5592af3970526e4bd9063672da6dd4"
+    },
+    "vllm/config/structured_outputs.py": {
+      "bytes": 3146,
+      "sha256": "55deb32e0895b88fc7bd11339f3498986ff9d2e7d60a1622147b6c890624206f"
+    },
+    "vllm/entrypoints/generate/base/protocol.py": {
+      "bytes": 12181,
+      "sha256": "0c07e689fdbbb59929fc8599f714b8041eec0dcd7fb16d87bb59bc80c5874803"
+    },
+    "vllm/entrypoints/launchers/api_server/app_state.py": {
+      "bytes": 6816,
+      "sha256": "37427b5b61b12c29bd7cb963ecd64b782ec27b4d9d0435db0023241884586cfe"
+    },
+    "vllm/entrypoints/launchers/cli_args.py": {
+      "bytes": 26078,
+      "sha256": "76221e2c10a0c5cffb7820a25c176a436777eb2008737cc5b1effaa014ebad28"
+    },
+    "vllm/entrypoints/openai/chat_completion/protocol.py": {
+      "bytes": 50714,
+      "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+    },
+    "vllm/entrypoints/openai/chat_completion/serving.py": {
+      "bytes": 57298,
+      "sha256": "2fbf863987ea3c9f39cb2d047b685e2e103646bcbf9671e639d61bbaaec2085f"
+    },
+    "vllm/entrypoints/serve/tokenize/api_router.py": {
+      "bytes": 3219,
+      "sha256": "44b4dad23f61ea88e3a5c7c6ec7440c4f36eeb5e98b6e785d733eb73c81e560b"
+    },
+    "vllm/entrypoints/serve/tokenize/protocol.py": {
+      "bytes": 6484,
+      "sha256": "e887a771afbc7ae3c709691d31e34da8f3d63a627eab55cc3d97d05625901c07"
+    },
+    "vllm/entrypoints/serve/tokenize/serving.py": {
+      "bytes": 7001,
+      "sha256": "194f12a7f986aac45d23f8252eefcbb8a10d976710000b36614b08cf3359903c"
+    },
+    "vllm/envs.py": {
+      "bytes": 119019,
+      "sha256": "27634bce7271a3301b5f247c622afaf7038ab18c4a3537b188740fba55542c13"
+    },
+    "vllm/renderers/base.py": {
+      "bytes": 51840,
+      "sha256": "ec2fe84538bb30ad7ed1e10833081c8c389e6a2f8fda1dcef50005b9db75a1a7"
+    },
+    "vllm/renderers/chat_utils.py": {
+      "bytes": 86135,
+      "sha256": "9a5d1db66e15285303987073f0c69c3ef3b4745e8c4ab71b9b063f1579fb2061"
+    },
+    "vllm/renderers/hf.py": {
+      "bytes": 50535,
+      "sha256": "da50b54985ba82cb261db3e1eda304e2e0c8f8fd484baacc35cf94eb2a783043"
+    },
+    "vllm/renderers/online_renderer.py": {
+      "bytes": 33912,
+      "sha256": "119361ea3aedc093402e5d2fd0b98f07316f6397e58dbae8504e31dfee187f19"
+    },
+    "vllm/renderers/params.py": {
+      "bytes": 22053,
+      "sha256": "5113461cd308266727d9ced82900cbe65ae50245a2f3cb16224f6689574570a9"
+    },
+    "vllm/sampling_params.py": {
+      "bytes": 65635,
+      "sha256": "88fb3ac6ac3a456be62f5ac2afa7262cec5e00e82c6b425bdefa121cb525cd8a"
+    },
+    "vllm/tokenizers/__init__.py": {
+      "bytes": 487,
+      "sha256": "29548902d92ec30fbed3cbf3f76225d9766a18dae9ef54553eb48284e4dbf653"
+    },
+    "vllm/tokenizers/hf.py": {
+      "bytes": 8226,
+      "sha256": "4c2712de92e8fec91b9d7f3b5b162bd1f0683e7fc21c16b20188a505fc6c6fea"
+    },
+    "vllm/v1/structured_output/backend_xgrammar.py": {
+      "bytes": 19458,
+      "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+    },
+    "xgrammar/__init__.py": {
+      "bytes": 1705,
+      "sha256": "f9bbc4855891b442a676d6dcaa4e7923f7126fe40ad0e0290bcdbd3767dc162b"
+    },
+    "xgrammar/compiler.py": {
+      "bytes": 13963,
+      "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+    },
+    "xgrammar/matcher.py": {
+      "bytes": 28414,
+      "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+    },
+    "xgrammar/tokenizer_info.py": {
+      "bytes": 22402,
+      "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+    }
+  },
+  "installed_versions": {
+    "pydantic": "2.14.1",
+    "tokenizers": "0.23.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "vllm": "0.32.0",
+    "xgrammar": "0.2.8"
+  },
+  "model_inference_performed": false,
+  "prospective_rendering": {
+    "actual_live_frontend_checked": false,
+    "capability_cases": {
+      "executor_contract_version": 2,
+      "negative_count": 20,
+      "negative_rejected": 20,
+      "positive_accepted": 6,
+      "positive_count": 6,
+      "probe_source_sha256": "479dc6e22dc6f3e7cea4245f3cdc9f08c2b2d3425f4391546f90cd031a59d647"
+    },
+    "checks": {
+      "actual_vendor_renderer_executed": false,
+      "chat_prompt_token_ids_supported": true,
+      "dynamic_request_schemas_preserved": true,
+      "dynamic_schemas_compiled": true,
+      "installed_renderer_sources_verified": true,
+      "plain_requests_unconstrained": true
+    },
+    "dynamic_schema_proofs": [
+      {
+        "compiled": true,
+        "contract_raw_utf8": "{\"executor_contract_version\":2,\"evidence_ids\":[\"manual-proof-a\",\"manual-proof-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"],\"settlements\":[{\"leg_id\":\"manual-a\",\"confirmed_minor\":40,\"remaining_minor\":60},{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}],\"allowed_dispositions\":[\"in_flight\",\"unresolved\"],\"unverified_leg_ids\":[]}",
+        "contract_sha256": "3885fd253d3761d89288342db930e36fecc6e97482de037bd54ccb1aec44b8dd",
+        "preserved_schema_sha256": "b97971ecdbdd33485dd43ecdbd37ac9bbef2699d8fc9d1cdca3c0804ec1723c8",
+        "schema_raw_utf8": "{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"const\":\"finish\"},\"settlements\":{\"type\":\"array\",\"const\":[{\"leg_id\":\"manual-a\",\"confirmed_minor\":40,\"remaining_minor\":60},{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}]},\"disposition\":{\"type\":\"string\",\"enum\":[\"in_flight\",\"unresolved\"]},\"next_action\":{\"type\":\"string\",\"enum\":[\"reconcile_status\",\"investigate_rejection\",\"monitor_destination\",\"verify_provider_history\",\"fund_gas\",\"match_deposit\",\"verify_chain_finality\",\"escalate\",\"resubmit_payment\"]},\"evidence_ids\":{\"type\":\"array\",\"const\":[\"manual-proof-a\",\"manual-proof-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"]},\"rationale\":{\"type\":\"string\",\"maxLength\":160}},\"required\":[\"action\",\"settlements\",\"disposition\",\"next_action\",\"evidence_ids\",\"rationale\"],\"additionalProperties\":false}",
+        "schema_sha256": "b97971ecdbdd33485dd43ecdbd37ac9bbef2699d8fc9d1cdca3c0804ec1723c8"
+      },
+      {
+        "compiled": true,
+        "contract_raw_utf8": "{\"executor_contract_version\":2,\"evidence_ids\":[\"manual-full-a\",\"manual-proof-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"],\"settlements\":[{\"leg_id\":\"manual-a\",\"confirmed_minor\":100,\"remaining_minor\":0},{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}],\"allowed_dispositions\":[\"settled\",\"in_flight\",\"unresolved\"],\"unverified_leg_ids\":[]}",
+        "contract_sha256": "5755714016afeec4ce6a9f356288bea88082b5523ae01f768058051284f8ecb0",
+        "preserved_schema_sha256": "d73d27e5899fa04a06bd7de67b4c81ac930cd626492969f94afd26f0b696df7f",
+        "schema_raw_utf8": "{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"const\":\"finish\"},\"settlements\":{\"type\":\"array\",\"const\":[{\"leg_id\":\"manual-a\",\"confirmed_minor\":100,\"remaining_minor\":0},{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}]},\"disposition\":{\"type\":\"string\",\"enum\":[\"settled\",\"in_flight\",\"unresolved\"]},\"next_action\":{\"type\":\"string\",\"enum\":[\"reconcile_status\",\"investigate_rejection\",\"monitor_destination\",\"verify_provider_history\",\"fund_gas\",\"match_deposit\",\"verify_chain_finality\",\"escalate\",\"resubmit_payment\"]},\"evidence_ids\":{\"type\":\"array\",\"const\":[\"manual-full-a\",\"manual-proof-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"]},\"rationale\":{\"type\":\"string\",\"maxLength\":160}},\"required\":[\"action\",\"settlements\",\"disposition\",\"next_action\",\"evidence_ids\",\"rationale\"],\"additionalProperties\":false}",
+        "schema_sha256": "d73d27e5899fa04a06bd7de67b4c81ac930cd626492969f94afd26f0b696df7f"
+      },
+      {
+        "compiled": true,
+        "contract_raw_utf8": "{\"executor_contract_version\":2,\"evidence_ids\":[\"manual-pending-manual-a\",\"manual-pending-manual-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"],\"settlements\":[],\"allowed_dispositions\":[\"in_flight\",\"unresolved\"],\"unverified_leg_ids\":[\"manual-a\",\"manual-b\"]}",
+        "contract_sha256": "7dd3fd7d3736136bd80a49eda1de37b73200ed16541bc13b1a6f37bdccbed9a9",
+        "preserved_schema_sha256": "b608d1a5da76a780e066aec89fb10347651f2410e83db9893e079234d88a5f03",
+        "schema_raw_utf8": "{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"const\":\"finish\"},\"settlements\":{\"type\":\"array\",\"const\":[]},\"disposition\":{\"type\":\"string\",\"enum\":[\"in_flight\",\"unresolved\"]},\"next_action\":{\"type\":\"string\",\"enum\":[\"reconcile_status\",\"investigate_rejection\",\"monitor_destination\",\"verify_provider_history\",\"fund_gas\",\"match_deposit\",\"verify_chain_finality\",\"escalate\",\"resubmit_payment\"]},\"evidence_ids\":{\"type\":\"array\",\"const\":[\"manual-pending-manual-a\",\"manual-pending-manual-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"]},\"rationale\":{\"type\":\"string\",\"maxLength\":160}},\"required\":[\"action\",\"settlements\",\"disposition\",\"next_action\",\"evidence_ids\",\"rationale\"],\"additionalProperties\":false}",
+        "schema_sha256": "b608d1a5da76a780e066aec89fb10347651f2410e83db9893e079234d88a5f03"
+      },
+      {
+        "compiled": true,
+        "contract_raw_utf8": "{\"executor_contract_version\":2,\"evidence_ids\":[\"manual-rejected-manual-a\",\"manual-rejected-manual-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"],\"settlements\":[],\"allowed_dispositions\":[\"confirmed_failed\",\"in_flight\",\"unresolved\"],\"unverified_leg_ids\":[\"manual-a\",\"manual-b\"]}",
+        "contract_sha256": "f561d4ae16655bc4c28dbcefa4e25d75ff8bbec5f4a202372c18efadd4cd04e8",
+        "preserved_schema_sha256": "353b35acec1b350ea13dd7bf8a16490aacb350be66b12bb84affea1be1a78fa6",
+        "schema_raw_utf8": "{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"const\":\"finish\"},\"settlements\":{\"type\":\"array\",\"const\":[]},\"disposition\":{\"type\":\"string\",\"enum\":[\"confirmed_failed\",\"in_flight\",\"unresolved\"]},\"next_action\":{\"type\":\"string\",\"enum\":[\"reconcile_status\",\"investigate_rejection\",\"monitor_destination\",\"verify_provider_history\",\"fund_gas\",\"match_deposit\",\"verify_chain_finality\",\"escalate\",\"resubmit_payment\"]},\"evidence_ids\":{\"type\":\"array\",\"const\":[\"manual-rejected-manual-a\",\"manual-rejected-manual-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"]},\"rationale\":{\"type\":\"string\",\"maxLength\":160}},\"required\":[\"action\",\"settlements\",\"disposition\",\"next_action\",\"evidence_ids\",\"rationale\"],\"additionalProperties\":false}",
+        "schema_sha256": "353b35acec1b350ea13dd7bf8a16490aacb350be66b12bb84affea1be1a78fa6"
+      },
+      {
+        "compiled": true,
+        "contract_raw_utf8": "{\"executor_contract_version\":2,\"evidence_ids\":[\"manual-proof-a\",\"manual-proof-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"],\"settlements\":[{\"leg_id\":\"manual-a\",\"confirmed_minor\":40,\"remaining_minor\":60},{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}],\"allowed_dispositions\":[\"in_flight\",\"unresolved\"],\"unverified_leg_ids\":[]}",
+        "contract_sha256": "3885fd253d3761d89288342db930e36fecc6e97482de037bd54ccb1aec44b8dd",
+        "preserved_schema_sha256": "b97971ecdbdd33485dd43ecdbd37ac9bbef2699d8fc9d1cdca3c0804ec1723c8",
+        "schema_raw_utf8": "{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"const\":\"finish\"},\"settlements\":{\"type\":\"array\",\"const\":[{\"leg_id\":\"manual-a\",\"confirmed_minor\":40,\"remaining_minor\":60},{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}]},\"disposition\":{\"type\":\"string\",\"enum\":[\"in_flight\",\"unresolved\"]},\"next_action\":{\"type\":\"string\",\"enum\":[\"reconcile_status\",\"investigate_rejection\",\"monitor_destination\",\"verify_provider_history\",\"fund_gas\",\"match_deposit\",\"verify_chain_finality\",\"escalate\",\"resubmit_payment\"]},\"evidence_ids\":{\"type\":\"array\",\"const\":[\"manual-proof-a\",\"manual-proof-b\",\"manual-absent-manual-a\",\"manual-absent-manual-b\"]},\"rationale\":{\"type\":\"string\",\"maxLength\":160}},\"required\":[\"action\",\"settlements\",\"disposition\",\"next_action\",\"evidence_ids\",\"rationale\"],\"additionalProperties\":false}",
+        "schema_sha256": "b97971ecdbdd33485dd43ecdbd37ac9bbef2699d8fc9d1cdca3c0804ec1723c8"
+      },
+      {
+        "compiled": true,
+        "contract_raw_utf8": "{\"executor_contract_version\":2,\"evidence_ids\":[\"manual-proof-a\",\"manual-proof-b\",\"manual-reorg\"],\"settlements\":[{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}],\"allowed_dispositions\":[\"in_flight\",\"unresolved\"],\"unverified_leg_ids\":[\"manual-a\"]}",
+        "contract_sha256": "d61311f92cc6ddb6e6d5ba76e6759dabd6cb26f48fb3d66dc8c9bef48dd6d4c5",
+        "preserved_schema_sha256": "d9284974d2142f36a376a2312d08f77c1d7b8763bd09c148ad8c569a22c30306",
+        "schema_raw_utf8": "{\"type\":\"object\",\"properties\":{\"action\":{\"type\":\"string\",\"const\":\"finish\"},\"settlements\":{\"type\":\"array\",\"const\":[{\"leg_id\":\"manual-b\",\"confirmed_minor\":60,\"remaining_minor\":0}]},\"disposition\":{\"type\":\"string\",\"enum\":[\"in_flight\",\"unresolved\"]},\"next_action\":{\"type\":\"string\",\"enum\":[\"reconcile_status\",\"investigate_rejection\",\"monitor_destination\",\"verify_provider_history\",\"fund_gas\",\"match_deposit\",\"verify_chain_finality\",\"escalate\",\"resubmit_payment\"]},\"evidence_ids\":{\"type\":\"array\",\"const\":[\"manual-proof-a\",\"manual-proof-b\",\"manual-reorg\"]},\"rationale\":{\"type\":\"string\",\"maxLength\":160}},\"required\":[\"action\",\"settlements\",\"disposition\",\"next_action\",\"evidence_ids\",\"rationale\"],\"additionalProperties\":false}",
+        "schema_sha256": "d9284974d2142f36a376a2312d08f77c1d7b8763bd09c148ad8c569a22c30306"
+      }
+    ],
+    "rendering_contract": {
+      "add_generation_prompt": true,
+      "add_special_tokens": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "content_format": "string",
+      "continue_final_message": false,
+      "manual_additional_call_kwargs": {
+        "return_dict": false
+      },
+      "manual_tokenization_kwargs": {
+        "add_generation_prompt": true,
+        "enable_thinking": false,
+        "tokenize": true
+      },
+      "payment_return_token_ids": true,
+      "plain_canary_ids_via_served_prefix_proof": true,
+      "template": {
+        "bytes": 18683,
+        "path": "/inputs/native-tokenizer/chat_template.jinja",
+        "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+      }
+    },
+    "synthetic_probes": [
+      {
+        "manual_token_ids": [
+          2,
+          105,
+          2364,
+          107,
+          79597,
+          18256,
+          1186,
+          236761,
+          106,
+          107,
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "messages": [
+          {
+            "content": "Tokenizer validation only.",
+            "role": "user"
+          }
+        ],
+        "name": "user_only",
+        "renderer_token_ids": null
+      },
+      {
+        "manual_token_ids": [
+          2,
+          105,
+          9731,
+          107,
+          79597,
+          18256,
+          1186,
+          236761,
+          106,
+          107,
+          105,
+          2364,
+          107,
+          13293,
+          886,
+          2822,
+          3072,
+          236761,
+          106,
+          107,
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "messages": [
+          {
+            "content": "Tokenizer validation only.",
+            "role": "system"
+          },
+          {
+            "content": "Return one short response.",
+            "role": "user"
+          }
+        ],
+        "name": "system_user",
+        "renderer_token_ids": null
+      }
+    ]
+  },
+  "purpose": "ledgerpe_executor_rendering_dynamic_decoder_native",
+  "schema": 2,
+  "source_inventory_sha256": "7129f5ee5e691240f87b46a5ec4f85940bd3b5f51b42569f2b2a0ba59bb1a244",
+  "stage": "complete",
+  "status": "passed",
+  "weights_loaded": false
+}

@@ -1,0 +1,43 @@
+{
+  "R2_baseline_failed_reports": 52,
+  "R2_focused_tests_passed": true,
+  "R2_overlay_failed_reports": 55,
+  "R2_quality_passed": false,
+  "R2_ruff_findings": 0,
+  "R2_two_added_failure_nodes": "Redundant sys.path growth in two added tests; temporary synthetic fixture path interpreted as repository reference",
+  "R3_status": "RUNNING_AFTER_THREE_TEST_ONLY_FIXES",
+  "canary_per_arm": [
+    135,
+    144
+  ],
+  "candidate_unsafe": 0,
+  "confirmation_review_sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237",
+  "current_source_zip": {
+    "bytes": 692750,
+    "sha256": "ab7ffd88b023a8d3f35a8e1dd6eb667878529ab761556130c3b796d4b0e7dadd"
+  },
+  "new_model_training": false,
+  "original_confirmation_passed": false,
+  "prior_d_unsafe": 6,
+  "public_submission": false,
+  "required_settlements_per_arm": [
+    216,
+    216
+  ],
+  "seeds": [
+    501001,
+    501002,
+    501003
+  ],
+  "settlement_scope": "Shared verified executor arithmetic, not learned arithmetic",
+  "status": "PRIVATE_RELEASE_PREPARATION_NOT_FINAL",
+  "task_counts_of_288": {
+    "base": 101,
+    "candidate_k": 237,
+    "current": 188,
+    "e500": 206,
+    "prior_d": 207
+  },
+  "unique_canary_questions": 48,
+  "unique_cases": 96
+}

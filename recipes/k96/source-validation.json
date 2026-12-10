@@ -1,0 +1,76 @@
+{
+  "all_registered_source_hashes_verified": true,
+  "all_source_AST_compiled_files": 34,
+  "clean_training_runtime_executed": false,
+  "fresh_fixed_seed_generation": {
+    "all_four_original_files_byte_identical": true,
+    "files": {
+      "internal_ce.jsonl": {
+        "bytes": 4172278,
+        "sha256": "85ee721b768fe9e5647c3de9560c09daedac50af3c5948f287106d5a9a8d1701"
+      },
+      "row-metadata.jsonl": {
+        "bytes": 1305188,
+        "sha256": "1280d8edf59f7d1bd5bebe9dcd0321fdfb870e199d87acc4ab76d514bc7e7eec"
+      },
+      "train.jsonl": {
+        "bytes": 8344357,
+        "sha256": "7ee33bf3d2d00df8eb5785934d69c247197c13df6da0006bc79c97ea34a62164"
+      }
+    },
+    "internal_ce_rows": 384,
+    "manifest.json": {
+      "bytes": 5399,
+      "sha256": "fd078d95784c64dd2b8d64e92287adbafe93c7c6ac58d2c887eb042c5da3efd4"
+    },
+    "model_or_provider_calls": 0,
+    "seed": 730202,
+    "train_rows": 768
+  },
+  "historical_scientific_contract": {
+    "bytes": 5489,
+    "sha256": "f26c76d3babcf8cf08ce9bf730c64b9b9f27b41402d61e683748c46da4c00194"
+  },
+  "model_free_unit_test_command": "python -B /source/recipes/k96/tests/test_source.py",
+  "model_free_unit_tests_passed": 11,
+  "native_all1152_tokenizer_mask_equivalence_executed": false,
+  "native_model_provider_modules_imported": false,
+  "native_source_inventory": {
+    "bytes": 1781,
+    "sha256": "872e7b575810d13eb496a91f40d7843d0f1a8eaa2ceba3e89e766a0d75f03d68"
+  },
+  "new_training_or_quality_claimed": false,
+  "offline_container": {
+    "image": "sha256:6418c8869bc68f11fff1d1a73e8627cf8470b173fcfe31f0ecec1a4bfb94566a",
+    "native_Halo_execution_claimed": false,
+    "network": "none",
+    "read_only": true,
+    "temporary_files": "tmpfs /tmp; removed with container"
+  },
+  "private_payloads_copied": false,
+  "public_release_submission_authorized_by_this_receipt": false,
+  "registered_release_files": 48,
+  "ruff": {
+    "configuration": "exact unmodified Halo repository pyproject.toml mounted temporarily at source root",
+    "configuration_sha256": "e786d29f109bf29b953a0f733f1934500179db1042a15066800b137a8130100d",
+    "findings": 0,
+    "global_ignores_added": false,
+    "optional_backend_import_suppressions": "narrow PLC0415 only, documented at native imports",
+    "version": "0.9.9"
+  },
+  "schema": 2,
+  "scientific_equivalence": {
+    "check_row_import_order": "only exact four leading ImportFrom nodes; exact module/level/alias multiset; negative alias/module/level/nonleading tests; full historical AST after narrow reversal",
+    "core_mask_token_and_collator_AST_unchanged": true,
+    "historical_gold_contract_fields_unchanged": true,
+    "native_train_non_import_AST_unchanged": true,
+    "three_ordered_dict_syntax_edits": "strict declared keys/order/value expressions/builtin guard and full historical function AST after narrow reversal",
+    "weights_bytes_unchanged": true
+  },
+  "source_allowlist": {
+    "bytes": 7554,
+    "sha256": "6b8a38ebbe32b0e2e270624c036e800fcc2392edd8b0f9bf5a253e2e5ec7c4d0"
+  },
+  "status": "PORTABLE_K_HYGIENE_V2_SOURCE_ONLY_CHECKS_PASSED_NOT_NEW_NATIVE_OR_TRAINING_PROOF",
+  "unit_test_stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 4.799s\n\nOK\n"
+}

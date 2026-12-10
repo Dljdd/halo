@@ -1,0 +1,15 @@
+{
+  "repo_id": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "card_license": "apache-2.0",
+  "license_name": null,
+  "license_link": "https://ai.google.dev/gemma/docs/gemma_4_license",
+  "files": {
+    "README.md": {
+      "bytes": 27979,
+      "sha256": "4f463225c4fe49ec120115b0f9bb6713ff1556293a909903ffdae3df7bf974da"
+    }
+  },
+  "anonymous": true,
+  "weights_downloaded": false
+}

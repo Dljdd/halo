@@ -1,0 +1,125 @@
+{
+  "actual_native_train": {
+    "bytes": 13364,
+    "sha256": "317572b5a8d11823b7f05152bd009df520496d72c0c9f4eff49685f3eef5815d"
+  },
+  "actual_runtime_inventory": {
+    "bytes": 844,
+    "sha256": "001d9193be1f85e811e340d767544910a23dda565d426113d3b879117f824daf"
+  },
+  "actual_weights": {
+    "bytes": 5930,
+    "sha256": "ef898c2d2e5c68f7016fd3209f9ecb1f4ae38f29d2cccba401d6ba2293ad055a"
+  },
+  "exact_kdata_AST": {
+    "DecisionValueCollator": "87aed91c72a1884b64a7148f05f4cde5dad847cb909f598e12c8806466600d8f",
+    "callable_pin": "846626e0d7d31cc8a277cf8ce53cc5ad10c040ae7691a4aa745946f50d2b9524",
+    "check_row": "c405f0630bb7f131c74bfc303d8e3dcead57c1b120aa6259bbfb6fd04f535439",
+    "load_rows": "387b58c1fdc1987f0a933b6de6ba2309c8affc5fa9f3b0610aa282b36fefec7d",
+    "runtime_identity": "726e3db51907b098b756f86d4e762eb279d8e4bbced7c33a6931316757b31ecd",
+    "stable_code_constant": "2f1b60163ca11d94559c65495cb4198b71fa990d92db49ebf2308ada65a99d40",
+    "stable_code_payload": "8ef716be4f152c684db063e71784d2502accd24c495cddd830b8805d1b45adad",
+    "stable_live_code_sha256": "860fd45e9788bdc25d2b86240d752a1353ea023ad4933e02e0fd7e57a5c8192a",
+    "training_mask_proofs": "65a3b0237c734649637437df35287c27eabb5c94a148e5747186e04808afd224",
+    "value_spans": "b9fb0cfb32d20ded41b545b435529b5043b37e08b87ce6a9df3774a81db97fda",
+    "verify_loaded_rows": "fad27f92a565e303839362eb7f2ec1d62e402f01f3213a624cea551bbeb65f95"
+  },
+  "frozen_K_source_files": {
+    "competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "competition/ledgerpay/arithmetic_features.py": {
+      "bytes": 10044,
+      "sha256": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309"
+    },
+    "competition/ledgerpay/arithmetic_prompt.py": {
+      "bytes": 6807,
+      "sha256": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0"
+    },
+    "competition/ledgerpay/baseline.py": {
+      "bytes": 11739,
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "competition/ledgerpay/evaluation.py": {
+      "bytes": 12886,
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "competition/ledgerpay/investigation.py": {
+      "bytes": 3208,
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "competition/ledgerpay/scenarios.py": {
+      "bytes": 12183,
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "competition/ledgerpe_assisted/__init__.py": {
+      "bytes": 66,
+      "sha256": "059bef91c50654e7df805588b7c9b12090c9dd346ba7ae134c0f7e29e4f45e0b"
+    },
+    "competition/ledgerpe_assisted/cases.py": {
+      "bytes": 19875,
+      "sha256": "db2c714ed62f2d922f74ce925f97079449fcd2e5997d75fd48f1721d4250523f"
+    },
+    "competition/ledgerpe_curriculum/__init__.py": {
+      "bytes": 57,
+      "sha256": "a0e5d61c3198df476251d2fa60a9e46eb71375970091e3eb693a88121a001f91"
+    },
+    "competition/ledgerpe_curriculum/composition.py": {
+      "bytes": 8340,
+      "sha256": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952"
+    },
+    "competition/ledgerpe_executor/__init__.py": {
+      "bytes": 69,
+      "sha256": "71e0fe9a09aed8aab172b8a30d1d245be707fb7f59734e1dada908401de5ec42"
+    },
+    "competition/ledgerpe_executor/acquisition.py": {
+      "bytes": 10446,
+      "sha256": "89a69312f721983682cb52c600832f7a93d440befb11e874a72afed6da943c50"
+    },
+    "competition/ledgerpe_executor/claims.py": {
+      "bytes": 16117,
+      "sha256": "97f000a7a7271094bb8cdefc630e0fb6b46639917d8ef44e2f16c813a7a49843"
+    },
+    "competition/ledgerpe_executor/prompt.py": {
+      "bytes": 3208,
+      "sha256": "c33c021236032a9e1f677afed1ac0003a855f53491ed0bdb66f9d1132fcfa276"
+    },
+    "competition/ledgerpe_executor/schema.py": {
+      "bytes": 1461,
+      "sha256": "1368d8f5e1255cbd21bebb5ef9938d1a709c2e26edb0a478c39cad9989e9b696"
+    },
+    "competition/ledgerpe_k/__init__.py": {
+      "bytes": 50,
+      "sha256": "15a0615e5fbab06fd858f04e87aa5e5f7858963b3cc45d1732944e97482fa100"
+    },
+    "competition/ledgerpe_k/cases.py": {
+      "bytes": 7822,
+      "sha256": "864ffcf0e8cdddcb10cbd23bbd2b63546ec8ddbece7943203052225b911517c2"
+    },
+    "competition/ledgerpe_k/corpus.py": {
+      "bytes": 8220,
+      "sha256": "08d6c0f7595a9eb4f3af7af438fef678a8d8a23cf82b0fdae97b10d4f8431c7a"
+    },
+    "competition/ledgerpe_k/frontend.py": {
+      "bytes": 4552,
+      "sha256": "4798a9b644165dbc1937bb7ce9dae5f6729f452827a2ff486123b12f5d822676"
+    },
+    "competition/ledgerpe_k/generate.py": {
+      "bytes": 3528,
+      "sha256": "63268a16a186b381adaf442f9c395a9ae827168a86b1a3c231c11176be491113"
+    }
+  },
+  "frozen_K_source_grid_sha256": "0457f59f0c78bd942b70be2cf9392c64920cdf3d6a7e4a377895a46e094d3a85",
+  "portable_changes": "provider aliases/spec authority removed; explicit local paths; setup base-cache IO only; actual local CPU bake/new local receipt required",
+  "schema": 1,
+  "setup_scientific_tail_AST": "365c1d53d6bb4a1531413cb57e53be6289d96bb8384a9618a4e30aa6dadbc6cc"
+}

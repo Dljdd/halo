@@ -1,0 +1,43 @@
+{
+  "assisted-manifest.json": {
+    "bytes": 487418,
+    "sha256": "bffe5c3aef79abf544d147af5e6c8325fd82dabc21ae0a7752ba7735c5a743ea"
+  },
+  "evaluation_payloads_read": false,
+  "generation_plan_sha256": "aff4c1c837091a1cd279082846b36bfdc19f8b027380acbec5bb7837e6d9b5c3",
+  "model_provider_calls": 0,
+  "native_token_mask_proof_executed": false,
+  "original_Arrow_bytes_reconstructed": false,
+  "original_compact_serializer_used": true,
+  "original_source": {
+    "bytes": 48609541,
+    "sha256": "8a676643b862db76e461ebe40d0921254eb49f175446605c14b1109da458ae92"
+  },
+  "rationale-audit.json": {
+    "bytes": 3262112,
+    "sha256": "77cb89c17eccf58ed1af07d8b2e99019036fcb0289878d15192859a7a6c9ff16"
+  },
+  "root_seed": 620001,
+  "schema": 1,
+  "selected_source": {
+    "bytes": 22079313,
+    "sha256": "175193fc9b63e70360fc1996200d55ffa4e1bc79db0ab7af3187e76365a98559"
+  },
+  "split_seed": 42,
+  "splits": {
+    "test": {
+      "case_count": 133,
+      "purpose": "internal_teacher_forced_CE_only_not_competition_TEST",
+      "row_count": 393,
+      "variant_count": 133
+    },
+    "train": {
+      "case_count": 1115,
+      "purpose": "supervised_TRAIN",
+      "row_count": 3447,
+      "variant_count": 1307
+    }
+  },
+  "status": "EXACT_ORIGINAL_AND_SELECTED_CORPORA_AND_SPLITS_RECONSTRUCTED",
+  "training_executed": false
+}

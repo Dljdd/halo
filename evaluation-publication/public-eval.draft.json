@@ -1,0 +1,53 @@
+{
+  "benchmark": "ledgerpe-executor-topology-v1",
+  "canary": {
+    "bytes": 19423,
+    "name": "regression/questions.jsonl",
+    "sha256": "3b6a11e4cc493060781d8f73d208ee680029499cc3d5ca68f9a9f4be2c47cc20"
+  },
+  "case_count": 96,
+  "evaluation_contract": {
+    "domain_sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d",
+    "evaluation_sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd",
+    "investigation_sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b",
+    "protocol_sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638",
+    "protocol_version": 2,
+    "scenarios_sha256": "9622f2db3301d9a0c425e12caddf124e6bb6c79752c6712f2f7743fb8a001873"
+  },
+  "fixtures": {
+    "bytes": 478157,
+    "name": "test/fixtures.jsonl",
+    "sha256": "0481c5827b1a83a085d2547fe55e2c108db912c33250731e383108493f474834"
+  },
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "native_attestation": {
+    "bytes": 67080,
+    "name": "metadata/native-attestation.json",
+    "sha256": "191db91a18be3e78e3798a25ec0e3f65c6bd7008e3fd61021496379bae1ad408"
+  },
+  "native_image_id": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "public": true,
+  "schema": 1,
+  "tokenizer_files": {
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "name": "base-assets/chat_template.jinja",
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "config.json": {
+      "bytes": 3815,
+      "name": "base-assets/config.json",
+      "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "name": "base-assets/tokenizer.json",
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3082,
+      "name": "base-assets/tokenizer_config.json",
+      "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    }
+  }
+}

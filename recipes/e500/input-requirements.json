@@ -1,0 +1,49 @@
+{
+  "HF_dataset_repository": null,
+  "HF_dataset_revision": null,
+  "HF_model_repository": null,
+  "HF_model_revision": null,
+  "adapter_files": {
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "01c3ce84f7f84f6e73bb4ccc8f49738ed12b93f41cd40570f189acf6f9d39b7a"
+    }
+  },
+  "base_assets": {
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "config.json": {
+      "bytes": 3815,
+      "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3082,
+      "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    }
+  },
+  "halo_version_from_actual_E_preflight": "1.3.0",
+  "known_E_native_alignment_packages": {
+    "datasets": "5.0.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "model": "google/gemma-4-26B-A4B-it",
+  "original_training_template": {
+    "bytes": 18808,
+    "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+  },
+  "public_runtime_immutable_OCI": null,
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "schema": 1
+}

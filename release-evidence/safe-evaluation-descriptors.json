@@ -1,0 +1,80 @@
+{
+  "bootstrap": {
+    "canary_clusters": 48,
+    "payment_clusters": 96,
+    "resamples": 10000,
+    "seed": 502001
+  },
+  "canary_manifest": {
+    "bytes": 443,
+    "name": "regression/manifest.json",
+    "sha256": "0cfefc50d5409c604d1be1deb399073a0603dc84938240c5059c4a3736330d47"
+  },
+  "canary_question_count": 48,
+  "canary_questions": {
+    "bytes": 19423,
+    "name": "regression/questions.jsonl",
+    "sha256": "3b6a11e4cc493060781d8f73d208ee680029499cc3d5ca68f9a9f4be2c47cc20"
+  },
+  "canary_seeds": [
+    501001,
+    501002,
+    501003
+  ],
+  "canary_subjects": [
+    "business_ethics",
+    "high_school_statistics",
+    "international_law",
+    "logical_fallacies",
+    "medical_genetics",
+    "marketing"
+  ],
+  "historical_native_attestation": {
+    "bytes": 67080,
+    "name": "metadata/native-attestation.json",
+    "sha256": "191db91a18be3e78e3798a25ec0e3f65c6bd7008e3fd61021496379bae1ad408"
+  },
+  "historical_native_image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "new_public_native_attestation": null,
+  "original_G_manifest": {
+    "bytes": 11604,
+    "name": "metadata/original-G-manifest.json",
+    "sha256": "9d909f247553aabacaaa24a82f71c356d74ef69a9e70e473b95ec39345680d18"
+  },
+  "original_G_split_test": {
+    "case_count": 96,
+    "case_ids_sha256": "1139f54b15d4031b360cdc8a8ec79a3d0b86a6974fd6a4f0736b8ec4e666f7bd",
+    "cases": "test/cases.jsonl",
+    "evaluation_contract_sha256": "b2cad658011ce364ded4e33b227abd8f4e5797c43cfb0010e0ac5c402f273324",
+    "fixtures": "test/fixtures.jsonl",
+    "generation_seed": 520111,
+    "inference_seeds": [
+      501001,
+      501002,
+      501003
+    ],
+    "leg_count": 4,
+    "network_class_count": 3,
+    "required_case_ids_sha256": "03eaaa5109a721c74aec22fe7d9af79ca3187f37b8b506c4028d7a3aff784774",
+    "required_settlement_count": 72
+  },
+  "payment_fixture": {
+    "bytes": 478157,
+    "name": "test/fixtures.jsonl",
+    "sha256": "0481c5827b1a83a085d2547fe55e2c108db912c33250731e383108493f474834"
+  },
+  "payment_gold_cases": {
+    "bytes": 104716,
+    "name": "test/cases.jsonl",
+    "sha256": "5cd78dfcd00b709e37a0f0541a41cbcb872dc98d725105955decc28ccd4d8c4c"
+  },
+  "payment_seeds": [
+    501001,
+    501002,
+    501003
+  ],
+  "publication_condition": "actual canonical confirmation_passed true plus all release gates; no publication yet",
+  "schema": 1,
+  "scope": "SAFE_METADATA_ONLY_NO_FIXTURE_CONTENT",
+  "selection_scope": "Full originalGTEST96 and full48 MMLU; no subsetting/regeneration/reorder permitted"
+}

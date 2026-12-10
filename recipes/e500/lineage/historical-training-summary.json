@@ -1,0 +1,309 @@
+{
+  "fresh_native_proof_executed_in_this_draft": false,
+  "historical_commands": [
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpe-evidence-e-500/smoke.yaml",
+      "-n",
+      "1"
+    ],
+    [
+      "halo",
+      "launch",
+      "sft",
+      "/tmp/ledgerpay-smoke/ledgerpe-evidence-e-500/smoke.yaml",
+      "-n",
+      "1",
+      "--resume_from_checkpoint=/tmp/ledgerpay-smoke/ledgerpe-evidence-e-500/checkpoints/checkpoint-499"
+    ]
+  ],
+  "historical_native_alignment_proof": {
+    "actor_marker_examples": [
+      {
+        "decision_index": 0,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1086,
+          1087,
+          1088,
+          1089,
+          1090,
+          1091,
+          1092
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 1,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1513,
+          1514,
+          1515,
+          1516,
+          1517,
+          1518,
+          1519
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 2,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1965,
+          1966,
+          1967,
+          1968,
+          1969,
+          1970,
+          1971
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      },
+      {
+        "decision_index": 3,
+        "decoded": [
+          "<|turn>",
+          "model",
+          "\n",
+          "<|channel>",
+          "thought",
+          "\n",
+          "<channel|>"
+        ],
+        "labels": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ],
+        "positions": [
+          1088,
+          1089,
+          1090,
+          1091,
+          1092,
+          1093,
+          1094
+        ],
+        "token_ids": [
+          105,
+          4368,
+          107,
+          100,
+          45518,
+          107,
+          101
+        ]
+      }
+    ],
+    "actor_marker_token_count": 7,
+    "actor_marker_token_ids": [
+      105,
+      4368,
+      107,
+      100,
+      45518,
+      107,
+      101
+    ],
+    "case_disjoint": true,
+    "cpu_proof_only_override": {
+      "use_cpu": true
+    },
+    "decision_rows": 3840,
+    "generation_or_scoring_api_calls": false,
+    "gpu_config_sha256": "2a79948740a66a313d6e6942ca179f302b129e0413fdc7fefcf80bf4b5c7fa39",
+    "gpu_used": false,
+    "historical_turns_unchanged": true,
+    "maximum_sequence_tokens": 4905,
+    "model_quality_validated": false,
+    "native_include_marker": true,
+    "original_gpu_bf16": true,
+    "packages": {
+      "datasets": "5.0.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    },
+    "padding_batch": {
+      "actor_marker_tokens_supervised": 26880,
+      "batch_size": 4,
+      "decision_rows": 3840,
+      "history_tokens_masked": 7282854,
+      "json_tokens_supervised": 428753,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 3196033,
+      "passed": true,
+      "terminators_supervised": 3840
+    },
+    "passed": true,
+    "production_and_training_prefix_byte_and_token_equal": true,
+    "production_batch": {
+      "actor_marker_tokens_supervised": 26880,
+      "batch_size": 1,
+      "decision_rows": 3840,
+      "history_tokens_masked": 7282854,
+      "json_tokens_supervised": 428753,
+      "ownership_mismatches": 0,
+      "padding_tokens_masked": 0,
+      "passed": true,
+      "terminators_supervised": 3840
+    },
+    "schema": 1,
+    "scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+    "split_case_counts": {
+      "test": 133,
+      "train": 1115
+    },
+    "split_row_counts": {
+      "test": 393,
+      "train": 3447
+    },
+    "stock_completion_policy_sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987",
+    "supervision_contract": "native_final_assistant_marker_json_terminator",
+    "tokenizer_files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "verifier_sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e",
+    "weights_loaded": false
+  },
+  "historical_training_runtime": {
+    "cuda": true,
+    "device_count": 1,
+    "free_bytes": 149572157440,
+    "halo": "1.3.0",
+    "modal": "1.7.0",
+    "name": "NVIDIA H200",
+    "torch": "2.11.0+cu130"
+  },
+  "schema": 1,
+  "selected_frontend_binding": {
+    "assisted_manifest_sha256": "b20f155edcafc325df8b23af7d9d22128df6a3b1d26d2482d23f9ffb2056613d",
+    "assisted_source_sha256": "175193fc9b63e70360fc1996200d55ffa4e1bc79db0ab7af3187e76365a98559",
+    "config_sha256": "2a79948740a66a313d6e6942ca179f302b129e0413fdc7fefcf80bf4b5c7fa39",
+    "contract": "ledgerpe-selected-curriculum-native-alignment-v1",
+    "expected_splits_sha256": "34a0b1433712cece0a65f2f5d110291acc8a1524f8e3235cc550d78f7ebca15c",
+    "frontend_representation": "ledgerpe-selected-curriculum-v1",
+    "generation_max_tokens": 768,
+    "history_only_action_occurrences_in_selected_rows": 384,
+    "history_only_actions": 192,
+    "max_length": 8192,
+    "original_source_sha256": "8a676643b862db76e461ebe40d0921254eb49f175446605c14b1109da458ae92",
+    "past_action_mask_contract": "all_prior_tokens_-100_only_final_actor_JSON_EOS",
+    "schema": 1,
+    "selected_case_rows_sha256": "790f6deb04a039cf197bfa8e5e7a3c39bb474c9efcfac1f731b3ea78bb53e585",
+    "selection_audit_sha256": "99c64d2e895f1a7af8f3f1981a8ab8eee50e4a9c47b5d9d688e35700d5989df2",
+    "selection_groups_sha256": "8c7b739ab00752ec2d90825c081ba0fa8bb8666a806b6700ca68079d97f99633",
+    "selection_variants_sha256": "56127af51e9bf4c283e7f8b1c831b8d7bdec58c22cf836e17da4cc8827313bbd",
+    "source_pins": {
+      "D_transform": "db7dab308e3c7f3164a77fe056d8053f45c5e6c5d4bab15d6ebcd4d9bda6240f",
+      "arithmetic_features": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309",
+      "arithmetic_prompt": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0",
+      "assisted_alignment": "923ee39e776af66203e7ba46bcd49b4686bf450db39097f93999e035f63dfdf2",
+      "composition": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952",
+      "curriculum": "b6e889cf44b81b1d591c26dbf63a5b3d7af41a9e07401824591ba5e805c10733",
+      "native_alignment": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e",
+      "training_bundle": "8e3ea68daedf591211dc72e25ef6688bbe56e6732817d3a6dba9d732a8f2b2d9",
+      "training_frontend": "bd7dabb070b08f96fdeede1e10c8435f7748b5e7e2f564318da389fc0e412ee0"
+    },
+    "source_row_sha256_contract": "sha256_canonical_ordered_selected_decision_rows_per_unique_case_all_variants",
+    "split_case_counts": {
+      "test": 133,
+      "train": 1115
+    },
+    "tokenizer_files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    }
+  },
+  "source_model_copy": {
+    "bytes": 6295662,
+    "sha256": "60b47daaff8270dd8f0a668521f94c2399bd2723cd1cc332858ddd51909fa7e8"
+  }
+}

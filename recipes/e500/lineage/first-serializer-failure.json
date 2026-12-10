@@ -1,0 +1,14 @@
+{
+  "error": "Original corpus differs: stop; no filtering, repair, redraw or retry",
+  "evaluation_payloads_read": false,
+  "model_provider_calls": 0,
+  "original_source": {
+    "bytes": 49259901,
+    "sha256": "f72575107f59ee1aaa294bf35fc31d4a65fa69000f2d2fbd15fec0ce999cc988"
+  },
+  "root_seed": 620001,
+  "schema": 1,
+  "split_seed": 42,
+  "status": "STOPPED_NO_RETRY",
+  "training_executed": false
+}

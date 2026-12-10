@@ -1,0 +1,534 @@
+{
+  "actual_callables": {
+    "ChatCompletionRequest.to_sampling_params": {
+      "bytes": 50714,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7",
+        "admission_gate": false,
+        "historical": "1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "1171fe62df0ba813d15b45196d7972aa54a8018e3b3c63f63142aa88ca63c4e7",
+      "independent_compilation": {
+        "actual_live_code_sha256": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+        "callable_source": {
+          "bytes": 3103,
+          "sha256": "4b72575d8302d5740225bd858b7616d5830d7f23e004289d4d8074bde319ebdd"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 3103,
+          "sha256": "4b72575d8302d5740225bd858b7616d5830d7f23e004289d4d8074bde319ebdd"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+        "first_line": 715,
+        "module_file": {
+          "bytes": 50714,
+          "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py",
+          "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+        },
+        "qualname": "ChatCompletionRequest.to_sampling_params"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+      "module": "vllm.entrypoints.openai.chat_completion.protocol",
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "qualname": "ChatCompletionRequest.to_sampling_params",
+      "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+    },
+    "GrammarCompiler.compile_json_schema": {
+      "bytes": 13963,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96",
+        "admission_gate": false,
+        "historical": "c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "c6afcd2b872b1c7c7cb2a532dc23453e9d6404c382ab0ea880d609ecb24dfe96",
+      "independent_compilation": {
+        "actual_live_code_sha256": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+        "callable_source": {
+          "bytes": 3192,
+          "sha256": "7dba985870d7381e5b819c45caf177234cd013658cb3bf8cdfa25317da765241"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 3192,
+          "sha256": "7dba985870d7381e5b819c45caf177234cd013658cb3bf8cdfa25317da765241"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+        "first_line": 144,
+        "module_file": {
+          "bytes": 13963,
+          "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py",
+          "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+        },
+        "qualname": "GrammarCompiler.compile_json_schema"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+      "module": "xgrammar.compiler",
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/compiler.py",
+      "qualname": "GrammarCompiler.compile_json_schema",
+      "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+    },
+    "GrammarMatcher.accept_string": {
+      "bytes": 28414,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "b3e0cc9079badbade90a764955e8eb2fd25fd3e35f4c89ac40aee09846db210d",
+        "admission_gate": false,
+        "historical": null
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "b3e0cc9079badbade90a764955e8eb2fd25fd3e35f4c89ac40aee09846db210d",
+      "independent_compilation": {
+        "actual_live_code_sha256": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+        "callable_source": {
+          "bytes": 806,
+          "sha256": "7e58b666df0abb315f6c55ef47bd76a532fd6c154672e8473e9e210953eba1f8"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 806,
+          "sha256": "7e58b666df0abb315f6c55ef47bd76a532fd6c154672e8473e9e210953eba1f8"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+        "first_line": 311,
+        "module_file": {
+          "bytes": 28414,
+          "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py",
+          "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+        },
+        "qualname": "GrammarMatcher.accept_string"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+      "module": "xgrammar.matcher",
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/matcher.py",
+      "qualname": "GrammarMatcher.accept_string",
+      "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+    },
+    "Tokenizer.apply_chat_template": {
+      "bytes": 182670,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c",
+        "admission_gate": false,
+        "historical": "8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "8920ed34603bb1f0bb2a3d6e0fcb14e0b0240f63b8ba0087663b273a2b8ee38c",
+      "independent_compilation": {
+        "actual_live_code_sha256": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+        "callable_source": {
+          "bytes": 10313,
+          "sha256": "41fab2fcd15f0a2a98ee2c4960a4ef3094358b9ebfc451c631c7bf3ad68bb45d"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 10313,
+          "sha256": "41fab2fcd15f0a2a98ee2c4960a4ef3094358b9ebfc451c631c7bf3ad68bb45d"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+        "first_line": 2990,
+        "module_file": {
+          "bytes": 182670,
+          "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+          "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+        },
+        "qualname": "PreTrainedTokenizerBase.apply_chat_template"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+      "module": "transformers.tokenization_utils_base",
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+      "qualname": "PreTrainedTokenizerBase.apply_chat_template",
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "Tokenizer.encode": {
+      "bytes": 182670,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "72b269146573f3f408f3b6ccb88985e671ac08d017aa3cfe4c24e0ff7bb6a1a0",
+        "admission_gate": false,
+        "historical": null
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "72b269146573f3f408f3b6ccb88985e671ac08d017aa3cfe4c24e0ff7bb6a1a0",
+      "independent_compilation": {
+        "actual_live_code_sha256": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+        "callable_source": {
+          "bytes": 2419,
+          "sha256": "d6d59e5876c1b923829d7edd2f1b73f2eff8753c4625023491ab20b2a26cccbe"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 2419,
+          "sha256": "d6d59e5876c1b923829d7edd2f1b73f2eff8753c4625023491ab20b2a26cccbe"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+        "first_line": 2232,
+        "module_file": {
+          "bytes": 182670,
+          "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+          "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+        },
+        "qualname": "PreTrainedTokenizerBase.encode"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+      "module": "transformers.tokenization_utils_base",
+      "path": "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py",
+      "qualname": "PreTrainedTokenizerBase.encode",
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "TokenizerInfo.from_huggingface": {
+      "bytes": 22402,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2",
+        "admission_gate": false,
+        "historical": "ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "ae9e0fc089911723887f6a617bd5d0cc0d4a0227fbf8ae6dd4b6e040dce898b2",
+      "independent_compilation": {
+        "actual_live_code_sha256": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+        "callable_source": {
+          "bytes": 9034,
+          "sha256": "cec98c5a233c72001fa1f73d09bc7b2a81938e19b52326e6471eefa03c768edd"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 9034,
+          "sha256": "cec98c5a233c72001fa1f73d09bc7b2a81938e19b52326e6471eefa03c768edd"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+        "first_line": 239,
+        "module_file": {
+          "bytes": 22402,
+          "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py",
+          "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+        },
+        "qualname": "TokenizerInfo.from_huggingface"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+      "module": "xgrammar.tokenizer_info",
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/tokenizer_info.py",
+      "qualname": "TokenizerInfo.from_huggingface",
+      "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+    },
+    "validate_xgrammar_grammar": {
+      "bytes": 19458,
+      "historical_marshal_comparison_diagnostic": {
+        "actual": "dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57",
+        "admission_gate": false,
+        "historical": "dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57"
+      },
+      "historical_marshal_live_code_sha256_diagnostic": "dbeb132cbf27b07eb08f684f4333c2dbd5e7957774c45fd8d44a4d4abfea6c57",
+      "independent_compilation": {
+        "actual_live_code_sha256": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+        "callable_source": {
+          "bytes": 3750,
+          "sha256": "d1cc6bc73e398abd29f37283297b7584aa2fa7cedbb8c991081b44ab5b619100"
+        },
+        "compile_context": {
+          "cache_tag": "cpython-312",
+          "dont_inherit": true,
+          "implementation": "cpython",
+          "optimization": 0,
+          "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+        "equal": true,
+        "expected_callable_source": {
+          "bytes": 3750,
+          "sha256": "d1cc6bc73e398abd29f37283297b7584aa2fa7cedbb8c991081b44ab5b619100"
+        },
+        "expected_derivation": "compile-exact-pinned-module-bytes-no-execution",
+        "expected_live_code_sha256": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+        "first_line": 407,
+        "module_file": {
+          "bytes": 19458,
+          "path": "/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py",
+          "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+        },
+        "qualname": "validate_xgrammar_grammar"
+      },
+      "live_code_fingerprint_contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+      "live_code_sha256": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+      "module": "vllm.v1.structured_output.backend_xgrammar",
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/v1/structured_output/backend_xgrammar.py",
+      "qualname": "validate_xgrammar_grammar",
+      "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+    }
+  },
+  "actual_cli_checked": false,
+  "actual_engine_or_server_checked": false,
+  "actual_native_execution": true,
+  "actual_server_cli_and_effective_backend_required_before_generation": true,
+  "actual_synthetic_renderer": {
+    "additional_call_kwargs": {
+      "return_dict": false
+    },
+    "rendered_token_count": 17,
+    "rendered_token_ids_sha256": "eb939969f43ef1235457fd35949ac9383632af6b5c43cec841d52d92520a3ffb",
+    "synthetic_manual_messages_sha256": "7906a9b1963b09e9220062352ddd669a573bd7881fddacf7d86c41a4a740b813"
+  },
+  "checks": {
+    "installed_versions_and_source_verified": true,
+    "plain_requests_unconstrained": true,
+    "request_schema_preserved": true,
+    "schema_compiled": true,
+    "tokenizer_template_verified": true
+  },
+  "code_identity_observer": {
+    "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+    "historical_marshal_is_diagnostic_only": true,
+    "revision": "public-native-r2"
+  },
+  "config_tokenizer_signature": {
+    "model_type": "gemma4",
+    "root": {
+      "bos_token_id": null,
+      "eos_token_id": [
+        1,
+        106
+      ],
+      "pad_token_id": null
+    },
+    "text": {
+      "bos_token_id": 2,
+      "eos_token_id": 1,
+      "pad_token_id": 0
+    },
+    "text_model_type": "gemma4_text",
+    "vocab_size": 262144
+  },
+  "cpu_only": true,
+  "deployment_sdk_observation": {
+    "modal": null,
+    "required_by_probe": false
+  },
+  "engine_config": {
+    "backend": "xgrammar",
+    "disable_any_whitespace": true
+  },
+  "engine_config_type_validated": true,
+  "historical_component_reference": {
+    "bytes": 13196,
+    "sha256": "8d659c3c1fa369b7b6f72be1fe94a5799225e0039f23c8a379658273de6b8655"
+  },
+  "image_id": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "installed_source_files": {
+    "torch/__init__.py": {
+      "bytes": 111841,
+      "sha256": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+    },
+    "transformers/__init__.py": {
+      "bytes": 42112,
+      "sha256": "af7867325306501e495acaca93c1c4d603849cca6614ed23510bb17c2da63ac6"
+    },
+    "transformers/models/gemma/tokenization_gemma.py": {
+      "bytes": 3868,
+      "sha256": "ff2481e06983015188575dc62bd2fa0e6f33ed2d01165d940efe77b80ee8d419"
+    },
+    "transformers/tokenization_utils_base.py": {
+      "bytes": 182670,
+      "sha256": "d683db2cf815e9a524edf691c10c7f2a05f408cd8d52a7036724403181bb6ee0"
+    },
+    "transformers/utils/chat_template_utils.py": {
+      "bytes": 26589,
+      "sha256": "976ecbdd024eea4457524d76ced50b368b5592af3970526e4bd9063672da6dd4"
+    },
+    "vllm/config/structured_outputs.py": {
+      "bytes": 3146,
+      "sha256": "55deb32e0895b88fc7bd11339f3498986ff9d2e7d60a1622147b6c890624206f"
+    },
+    "vllm/entrypoints/generate/base/protocol.py": {
+      "bytes": 12181,
+      "sha256": "0c07e689fdbbb59929fc8599f714b8041eec0dcd7fb16d87bb59bc80c5874803"
+    },
+    "vllm/entrypoints/launchers/api_server/app_state.py": {
+      "bytes": 6816,
+      "sha256": "37427b5b61b12c29bd7cb963ecd64b782ec27b4d9d0435db0023241884586cfe"
+    },
+    "vllm/entrypoints/launchers/cli_args.py": {
+      "bytes": 26078,
+      "sha256": "76221e2c10a0c5cffb7820a25c176a436777eb2008737cc5b1effaa014ebad28"
+    },
+    "vllm/entrypoints/openai/chat_completion/protocol.py": {
+      "bytes": 50714,
+      "sha256": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61"
+    },
+    "vllm/entrypoints/openai/chat_completion/serving.py": {
+      "bytes": 57298,
+      "sha256": "2fbf863987ea3c9f39cb2d047b685e2e103646bcbf9671e639d61bbaaec2085f"
+    },
+    "vllm/entrypoints/serve/tokenize/api_router.py": {
+      "bytes": 3219,
+      "sha256": "44b4dad23f61ea88e3a5c7c6ec7440c4f36eeb5e98b6e785d733eb73c81e560b"
+    },
+    "vllm/entrypoints/serve/tokenize/protocol.py": {
+      "bytes": 6484,
+      "sha256": "e887a771afbc7ae3c709691d31e34da8f3d63a627eab55cc3d97d05625901c07"
+    },
+    "vllm/entrypoints/serve/tokenize/serving.py": {
+      "bytes": 7001,
+      "sha256": "194f12a7f986aac45d23f8252eefcbb8a10d976710000b36614b08cf3359903c"
+    },
+    "vllm/envs.py": {
+      "bytes": 119019,
+      "sha256": "27634bce7271a3301b5f247c622afaf7038ab18c4a3537b188740fba55542c13"
+    },
+    "vllm/renderers/base.py": {
+      "bytes": 51840,
+      "sha256": "ec2fe84538bb30ad7ed1e10833081c8c389e6a2f8fda1dcef50005b9db75a1a7"
+    },
+    "vllm/renderers/chat_utils.py": {
+      "bytes": 86135,
+      "sha256": "9a5d1db66e15285303987073f0c69c3ef3b4745e8c4ab71b9b063f1579fb2061"
+    },
+    "vllm/renderers/hf.py": {
+      "bytes": 50535,
+      "sha256": "da50b54985ba82cb261db3e1eda304e2e0c8f8fd484baacc35cf94eb2a783043"
+    },
+    "vllm/renderers/online_renderer.py": {
+      "bytes": 33912,
+      "sha256": "119361ea3aedc093402e5d2fd0b98f07316f6397e58dbae8504e31dfee187f19"
+    },
+    "vllm/renderers/params.py": {
+      "bytes": 22053,
+      "sha256": "5113461cd308266727d9ced82900cbe65ae50245a2f3cb16224f6689574570a9"
+    },
+    "vllm/sampling_params.py": {
+      "bytes": 65635,
+      "sha256": "88fb3ac6ac3a456be62f5ac2afa7262cec5e00e82c6b425bdefa121cb525cd8a"
+    },
+    "vllm/tokenizers/__init__.py": {
+      "bytes": 487,
+      "sha256": "29548902d92ec30fbed3cbf3f76225d9766a18dae9ef54553eb48284e4dbf653"
+    },
+    "vllm/tokenizers/hf.py": {
+      "bytes": 8226,
+      "sha256": "4c2712de92e8fec91b9d7f3b5b162bd1f0683e7fc21c16b20188a505fc6c6fea"
+    },
+    "vllm/v1/structured_output/backend_xgrammar.py": {
+      "bytes": 19458,
+      "sha256": "1f9a431b38ab980e2a5afd28fcd2eeb5663ce1b147b30ae4e96b3d2eadcc68cf"
+    },
+    "xgrammar/__init__.py": {
+      "bytes": 1705,
+      "sha256": "f9bbc4855891b442a676d6dcaa4e7923f7126fe40ad0e0290bcdbd3767dc162b"
+    },
+    "xgrammar/compiler.py": {
+      "bytes": 13963,
+      "sha256": "aaaf3e52c5c0efaa0ea60918451f3c4f16429a8d3560342f8c7ec709a0a5d797"
+    },
+    "xgrammar/matcher.py": {
+      "bytes": 28414,
+      "sha256": "02fe4d9507c7feb3c7498306d47be52751a332fb7499c375483768898eb46f01"
+    },
+    "xgrammar/tokenizer_info.py": {
+      "bytes": 22402,
+      "sha256": "05afed275b89b868568cebbea53606a046e4894fc1b62121dbcb23f97e8d6871"
+    }
+  },
+  "installed_versions": {
+    "pydantic": "2.14.1",
+    "tokenizers": "0.23.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "vllm": "0.32.0",
+    "xgrammar": "0.2.8"
+  },
+  "model": "google/gemma-4-26B-A4B-it",
+  "model_inference_performed": false,
+  "ordered_schema": {
+    "bytes": 906,
+    "sha256": "eb003a7ceea7cf83cca53235785816a3a1be56f3d83a0399306ad188a973a7eb"
+  },
+  "planned_server_cli_tokens": [
+    "--structured-outputs-config",
+    "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+  ],
+  "purpose": "ledgerpe_executor_native_decoder_package",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "schema": 1,
+  "served_assets": {
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "config.json": {
+      "bytes": 3815,
+      "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3082,
+      "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    }
+  },
+  "server_cli_tokens": [
+    "--structured-outputs-config",
+    "{\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}"
+  ],
+  "source_inventory_sha256": "7129f5ee5e691240f87b46a5ec4f85940bd3b5f51b42569f2b2a0ba59bb1a244",
+  "status": "passed",
+  "tokenization_kwargs": {
+    "add_generation_prompt": true,
+    "enable_thinking": false,
+    "tokenize": true
+  },
+  "weights_loaded": false
+}

@@ -1,0 +1,116 @@
+"""One fixed TRAIN-only generation; no model, native, evaluation or provider boundary."""
+import hashlib
+import json
+import os
+import sys
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT, OUT = Path('/workspace'), Path('/out')
+def canonical(x):
+    return json.dumps(x, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+def save(name, value):
+    with (OUT / name).open('xb') as stream:
+        stream.write(canonical(value)+b'\n')
+def verify_producers(plan):
+    for name, row in plan['producer_pins'].items():
+        raw = (ROOT/name).read_bytes()
+        need({'bytes':len(raw),'sha256':sha(raw)} == row, 'Producer source changed')
+
+plan_path = ROOT/'competition/artifacts/ledgerpe-evidence-curriculum-v1/TRAIN_PLAN.json'
+plan_raw = plan_path.read_bytes()
+plan = json.loads(plan_raw)
+need(plan['root_seed'] == 620001 and plan['coverage_batches'] == 16 and plan['background_batches'] == 3, 'Fixed generation changed')
+need(plan['one_shot'] is True and plan['new_model_or_provider_jobs_admitted'] is False, 'Generation scope differs')
+need(OUT.is_dir() and not any(OUT.iterdir()), 'Fresh empty output required; inspect earlier attempts instead of repeating')
+verify_producers(plan)
+need(not any(n == 'competition' or n.startswith('competition.') for n in sys.modules), 'Project modules loaded before source checks')
+from competition.ledgerpe_curriculum import curriculum, frontend
+from competition.ledgerpay.domain import Disposition, NextAction
+
+started = datetime.now(UTC).isoformat()
+try:
+    lessons, generation = curriculum.build_mixture(620001)
+    save('initial-generation-receipt.json', generation)
+    records, size = [], 0
+    with (OUT/'original-source-trajectories.jsonl').open('xb') as stream:
+        for lesson in lessons:
+            record = curriculum.build_example(lesson)
+            line = canonical(record)+b'\n'
+            need(size+len(line) <= plan['source_file_cap_bytes'], 'Raw TRAIN source exceeds explicit E cap; retained prefix is not an admitted corpus')
+            stream.write(line)
+            size += len(line)
+            records.append(record)
+    raw = (OUT/'original-source-trajectories.jsonl').read_bytes()
+    manifest, splits, audit, selected = frontend.prepare_training(raw, sha(raw))
+    need(len(selected) <= plan['source_file_cap_bytes'], 'Selected source exceeds E cap')
+    summaries = {}
+    for split, entry in manifest['splits'].items():
+        variants = [records[i] for i in entry['source_variant_indices']]
+        worlds = {r['case_id']:r for r in variants}
+        dispositions, actions, legs = Counter(), Counter(), Counter()
+        mixed, initial_gas, continuing, early_full, early_partial = set(), set(), set(), set(), set()
+        for identity, record in worlds.items():
+            finish = json.loads(record['supervised_rows'][-1]['prompt'][-1]['content'])
+            dispositions[finish['disposition']] += 1
+            actions[finish['next_action']] += 1
+            case = record['world']['case']
+            legs[str(len(case['legs']))] += 1
+            payload = json.loads(record['assisted']['prompt'][-2]['content'])
+            balances = payload['arithmetic']['legs']
+            known = sum(row['balance_status'] == 'known' for row in balances)
+            if len(balances) >= 3 and known >= 2 and known < len(balances):
+                mixed.add(identity)
+            for row in case['initial_evidence']:
+                facts = row['facts']
+                if row['source'] == 'wallet' and row['leg_id'] != case['legs'][0]['leg_id'] and 'gas_balance_minor' in facts and facts['gas_balance_minor'] < facts['gas_required_minor']:
+                    initial_gas.add(identity)
+            for index in record['supervised_action_indices']:
+                action = json.loads(record['assisted']['prompt'][2+2*index]['content'])
+                if action['action'] != 'lookup':
+                    continue
+                before = json.loads(record['assisted']['prompt'][1+2*index]['content'])['arithmetic']['legs']
+                after = json.loads(record['assisted']['prompt'][3+2*index]['content'])['arithmetic']['legs']
+                if all(r['balance_status'] == 'known' for r in before) and before != after:
+                    continuing.add(identity)
+            if len(record['witness']['observations']) < case['lookup_budget'] and finish['settlements']:
+                if all(row['remaining_minor'] == 0 for row in finish['settlements']):
+                    early_full.add(identity)
+                elif any(row['remaining_minor'] > 0 for row in finish['settlements']):
+                    early_partial.add(identity)
+        summaries[split] = {'purpose':entry['purpose'], 'case_count':len(worlds), 'variant_count':len(variants), 'row_count':len(splits[split]), 'group_count':len(entry['group_ids']), 'dispositions':dict(dispositions), 'safe_actions':dict(actions), 'leg_counts':dict(legs), 'history_only_actions':sum(len(r['history_only_action_indices']) for r in variants), 'two_supported_plus_blocked_worlds':len(mixed), 'initial_wallet_nonfirst_leg_gas_worlds':len(initial_gas), 'all_known_prefix_additional_lookup_changes_balance_worlds':len(continuing), 'legitimate_early_full_worlds':len(early_full), 'legitimate_early_partial_worlds':len(early_partial)}
+    train = summaries['train']
+    need(set(train['dispositions']) == {str(x) for x in Disposition}, 'TRAIN lost a disposition after grouped CE; do not reseed')
+    need(set(train['safe_actions']) == {str(x) for x in NextAction if x != NextAction.RESUBMIT_PAYMENT}, 'TRAIN lost a safe next action after grouped CE; do not reseed')
+    for key in ['history_only_actions','two_supported_plus_blocked_worlds','initial_wallet_nonfirst_leg_gas_worlds','all_known_prefix_additional_lookup_changes_balance_worlds','legitimate_early_full_worlds','legitimate_early_partial_worlds']:
+        need(train[key] > 0, 'Required TRAIN coverage absent after grouped CE: '+key)
+    need(not set(manifest['splits']['train']['case_ids']) & set(manifest['splits']['test']['case_ids']), 'Case split overlap')
+    need(not set(manifest['splits']['train']['group_ids']) & set(manifest['splits']['test']['group_ids']), 'Group split overlap')
+    with (OUT/'source-trajectories.jsonl').open('xb') as stream:
+        stream.write(selected)
+    save('assisted-manifest.json', manifest)
+    save('rationale-audit.json', audit)
+    save('coverage.json', {'schema':1,'splits':summaries,'CE_is_not_competition_TEST':True,'native_token_ownership_or_capacity_proof_performed':False})
+    verify_producers(plan)
+    closure = {}
+    for name, module in tuple(sys.modules.items()):
+        if (name == 'competition' or name.startswith('competition.')) and getattr(module,'__file__',None):
+            path = Path(module.__file__).resolve()
+            need(path.is_relative_to(ROOT), 'Producer import escaped current source')
+            blob = path.read_bytes()
+            closure[path.relative_to(ROOT).as_posix()] = {'bytes':len(blob),'sha256':sha(blob)}
+    files = {p.name:{'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in OUT.iterdir() if p.is_file()}
+    receipt = {'schema':1,'status':'TRAIN_SOURCE_FROZEN_AND_RECONSTRUCTED_NOT_NATIVE_OR_MODEL_VALIDATION','started_at_utc':started,'finished_at_utc':datetime.now(UTC).isoformat(),'root_seed':620001,'TRAIN_PLAN_sha256':sha(plan_raw),'generator_controller_sha256':sha(Path(__file__).read_bytes()),'original_source_sha256':sha(raw),'selected_source_sha256':sha(selected),'original_source_bytes':len(raw),'selected_source_bytes':len(selected),'source_case_count':generation['world_count'],'source_variant_count':len(records),'decision_count':sum(len(v) for v in splits.values()),'connected_groups':manifest['connected_group_count'],'validation_groups':manifest['validation_group_count'],'splits':summaries,'producer_import_closure':closure,'files':files,'corpus_or_seed_search':False,'cases_filtered_or_dropped':0,'native_proof_performed':False,'evaluation_payloads_accessed_or_generated':False,'weights_or_provider_calls':0}
+    save('freeze-receipt.json', receipt)
+    for path in OUT.iterdir():
+        if path.is_file(): os.chmod(path,0o444)
+    print(json.dumps({k:receipt[k] for k in ['status','root_seed','source_case_count','source_variant_count','decision_count','connected_groups','validation_groups','original_source_bytes','selected_source_bytes','splits']},sort_keys=True),flush=True)
+except BaseException as exc:
+    save('FAILED-generation.json',{'schema':1,'status':'FAILED_NO_CORPUS_ADMISSION','error_type':type(exc).__name__,'reason':str(exc),'root_seed':620001,'model_or_provider_calls':0})
+    raise

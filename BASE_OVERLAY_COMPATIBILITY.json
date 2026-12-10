@@ -1,0 +1,30 @@
+{
+  "Python_explicit_root_README_references_found": false,
+  "all_science_code_test_native_bytes_unchanged": true,
+  "base_commit": "f08583f65e4bb927f0f3d61d6d16daaa01ef7824",
+  "baseline_tree_source": "Read-only git ls-tree exact organizer base",
+  "current_overlay_intersection_with_base": [],
+  "doc_links_updated": [
+    "competition/PUBLIC_EVALUATION.md",
+    "competition/SUBMISSION_PREPARATION.md"
+  ],
+  "old_zip_intersection_with_base": [
+    "README.md"
+  ],
+  "rename": {
+    "body": {
+      "bytes": 6940,
+      "sha256": "ac14ba8fd56d8a9e10430d33bc4ab7f5f0b16216a2b4f43ed29b39fbb92ca8d3"
+    },
+    "body_byte_identical": true,
+    "from": "README.md",
+    "to": "LEDGERPE.md"
+  },
+  "schema": 1,
+  "status": "DOC_PATH_ONLY_BASE_OVERLAY_COLLISION_CORRECTED",
+  "superseded_zip": {
+    "bytes": 659064,
+    "name": "ledgerpe-final-source-bundle-private-r8-single-erratum.zip",
+    "sha256": "3569a02d9fd50a34cb9af35f3e973d011ceb78fdfa4fc885b57c767d9fc7b55b"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "HF_writes": 0,
+  "actual_dataset_id": null,
+  "actual_dataset_revision": null,
+  "external_asset_index": {
+    "name": "release-assets.json",
+    "repo_id": null,
+    "revision": null,
+    "sha256": null,
+    "status": "PENDING_UNRELEASED"
+  },
+  "files": [
+    {
+      "descriptor": {
+        "bytes": 478157,
+        "name": "test/fixtures.jsonl",
+        "sha256": "0481c5827b1a83a085d2547fe55e2c108db912c33250731e383108493f474834"
+      },
+      "role": "typed_scenario_fixtures",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 104716,
+        "name": "test/cases.jsonl",
+        "sha256": "5cd78dfcd00b709e37a0f0541a41cbcb872dc98d725105955decc28ccd4d8c4c"
+      },
+      "role": "visible_cases",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 11604,
+        "name": "metadata/original-G-manifest.json",
+        "sha256": "9d909f247553aabacaaa24a82f71c356d74ef69a9e70e473b95ec39345680d18"
+      },
+      "role": "original_G_manifest",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 19423,
+        "name": "regression/questions.jsonl",
+        "sha256": "3b6a11e4cc493060781d8f73d208ee680029499cc3d5ca68f9a9f4be2c47cc20"
+      },
+      "role": "full48_canary",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 443,
+        "name": "regression/manifest.json",
+        "sha256": "0cfefc50d5409c604d1be1deb399073a0603dc84938240c5059c4a3736330d47"
+      },
+      "role": "canary_manifest",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 67080,
+        "name": "metadata/native-attestation.json",
+        "sha256": "191db91a18be3e78e3798a25ec0e3f65c6bd7008e3fd61021496379bae1ad408"
+      },
+      "role": "historical_native_reference",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 3815,
+        "name": "base-assets/config.json",
+        "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+      },
+      "role": "BASE_renderer_config.json",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 32169626,
+        "name": "base-assets/tokenizer.json",
+        "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+      },
+      "role": "BASE_renderer_tokenizer.json",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 3082,
+        "name": "base-assets/tokenizer_config.json",
+        "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+      },
+      "role": "BASE_renderer_tokenizer_config.json",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 18683,
+        "name": "base-assets/chat_template.jinja",
+        "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+      },
+      "role": "BASE_renderer_chat_template.jinja",
+      "source_status": "PRIVATE_EXACT_COPY_VERIFIED_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 91468,
+        "image_id": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+        "name": "native-public-r8/envelope.json",
+        "sha256": "1ed87131bddc2e7775a2ba99ec3d56fca0502e8da4f2d504ec932bb676e1bf2b"
+      },
+      "role": "new_public_native_envelope",
+      "source_status": "ACTUAL_R8_CPU_PROOF_VERIFIED_PRIVATE_COPY_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": null,
+        "name": "ledgerpe-source.zip",
+        "sha256": null
+      },
+      "role": "source_bundle",
+      "source_status": "SOURCE_ONLY_BUNDLE_REBUILD_AFTER_METADATA_REVIEW"
+    },
+    {
+      "descriptor": {
+        "bytes": null,
+        "name": "bootstrap.py",
+        "sha256": null
+      },
+      "role": "bootstrap",
+      "source_status": "SOURCE_ONLY_HELPER_PIN_AFTER_METADATA_REVIEW"
+    },
+    {
+      "descriptor": {
+        "bytes": 2135,
+        "name": "public-eval.json",
+        "sha256": "8c1a150fbc10867913c8ec4a4380616dc7b82fa22efe63f5d3a7fc6e293c599b"
+      },
+      "role": "public_eval_manifest",
+      "source_status": "PRIVATE_FROZEN_FULL_CONTRACT_MANIFEST_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": 3708,
+        "name": "evaluation-lineage.json",
+        "sha256": "59984f8860c9789ac43712316928f69b73b7b5b90c740a421ca3b2e5058b878a"
+      },
+      "role": "evaluation_lineage",
+      "source_status": "PRIVATE_LINEAGE_METADATA_NOT_ONLINE"
+    },
+    {
+      "descriptor": {
+        "bytes": null,
+        "name": "README.md",
+        "sha256": null
+      },
+      "role": "dataset_card",
+      "source_status": "DRAFT_ONLY"
+    }
+  ],
+  "fixture_bodies_opened_by_assembly": true,
+  "private_copy_authorization": "Explicit Root delegation for exact private review copy; no public writes",
+  "private_payload_materialized": true,
+  "proposed_dataset_id": "dylowisp/ledgerpe-halo-k-evaluation",
+  "provider_calls": 0,
+  "publicly_online": false,
+  "question_bodies_opened_by_assembly": true,
+  "required_future_semantic_checks": [
+    "Exact full96fixture bytes/SHA; no scenario regeneration",
+    "Exact visible96cases bytes/SHA and positional canonical asdict(fixture.case) equivalence",
+    "Derived scenario_contract canonical compact SHA must equal original b2cad658011ce364ded4e33b227abd8f4e5797c43cfb0010e0ac5c402f273324; embed full contract object, not hash string",
+    "Exact ordered case-ID hash1139f54b15d4031b360cdc8a8ec79a3d0b86a6974fd6a4f0736b8ec4e666f7bd and required72case-ID hash03eaaa5109a721c74aec22fe7d9af79ca3187f37b8b506c4028d7a3aff784774",
+    "Exact full48canary bytes/SHA and original443byte provenance; six original subjects/eightquestions each; no filtering or reordering",
+    "Both original validators and cross-envelope scientific/renderer/frontend equality for actual new proof",
+    "Real upload plus anonymous immutable API/file readback before assigning any public refs"
+  ],
+  "schema": 1,
+  "status": "PRIVATE_EXACT_PAYLOAD_PREPARED_NOT_ONLINE_OR_PUBLISHED;ORIGINAL_CONFIRMATION_FALSE"
+}

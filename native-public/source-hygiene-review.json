@@ -1,0 +1,94 @@
+{
+  "active_helper_files": {
+    "PROBE.py": {
+      "bytes": 39573,
+      "sha256": "65ec5acd742df2612728254bb4c3be4b753411d6ce4487c463762185ea2b101c"
+    },
+    "SYNTHETIC.py": {
+      "bytes": 6586,
+      "sha256": "8981d134a219739d8eb482d0f59b3860678cf8283495663b5b7d1e9031d50360"
+    }
+  },
+  "active_inputs": {
+    "bytes": 6235,
+    "sha256": "9a73fc84b2e6d439a784b6363d18dad70798e8f9fb5f22713b18c67f3a470844"
+  },
+  "active_source_count": 34,
+  "active_source_inventory_sha256": "c8a20ab60b288bb912fd825a07f03f3c9178191596c170f4c54db12efdb4dd10",
+  "actual_R8_proofs_modified": false,
+  "archives": {
+    "historical-public42.inventory.json": {
+      "bytes": 7279,
+      "sha256": "6a760119167aa29b66a8084aca8c485c67b0ab434f4e3f3c57bf7b7b371735fc"
+    },
+    "historical-public42.zip": {
+      "bytes": 132788,
+      "sha256": "1109cc98f5230e1e6ad95d2cbb4567beec2b34890e49c7cec5f9566370ff0abd"
+    }
+  },
+  "historical_R8": {
+    "inputs": {
+      "bytes": 6235,
+      "sha256": "a518402b14130517e4618490bb2020070f752ecd700226afea884430cdc8b549"
+    },
+    "probe": {
+      "bytes": 39967,
+      "sha256": "479dc6e22dc6f3e7cea4245f3cdc9f08c2b2d3425f4391546f90cd031a59d647"
+    },
+    "recorded_execution_source_changed": false,
+    "source_inventory_sha256": "7129f5ee5e691240f87b46a5ec4f85940bd3b5f51b42569f2b2a0ba59bb1a244"
+  },
+  "model_calls": 0,
+  "new_actual_native_execution_performed": false,
+  "provider_calls": 0,
+  "public_writes": 0,
+  "reference_archives": {
+    "reference.inventory.json": {
+      "bytes": 1815,
+      "sha256": "64d0fe435aece0531f56012f6fdc85cbd5d7755be96229d98bac7e52bdc875d3"
+    },
+    "reference.zip": {
+      "bytes": 37214,
+      "sha256": "de220ce12eb658bf665ba7302eeb8ec3d5ac0120b6060f3baf33c4837dd6c7e9"
+    }
+  },
+  "science": {
+    "active_PROBE_and_SYNTHETIC_non_top_import_AST_equal_actual_R8": true,
+    "all_original_probe_scientific_guards_retained": true,
+    "claims_and_schema_byte_exact": true,
+    "native_validator_and_select_native_proof_AST_unchanged": true,
+    "no_grade_case_claim_schema_vendor_pin_changes": true
+  },
+  "scope": "NEXT/native-public plus byte-exact historical-public42 archival packaging only; assembly remains unsealed",
+  "source_change": {
+    "PROBE": "stdlib imports lifted, optional frontend imports retained with two narrow PLC0415 comments, formatting/import ordering",
+    "SYNTHETIC": "import ordering and formatting",
+    "frontend_changed_from_R8": [
+      "competition/ledgerpe_executor/server.py"
+    ],
+    "frontend_edits_performed_by_this_cleanup": false,
+    "source_only_checks": "closed archive loader and hash/tamper tests; preserved observer/contract assertions and JSON-newline stdout"
+  },
+  "status": "SOURCE_HYGIENE_AND_ARCHIVAL_BOUNDARY_REVIEW_PASSED_NOT_NEW_NATIVE_EVIDENCE",
+  "validation": {
+    "all_cli_stdout": "single valid JSON document plus newline; empty stderr",
+    "ruff_check_native_public": "passed without ignored rules or configuration changes",
+    "ruff_configuration": "Root-provided temporary baseline configuration, unmodified and excluded from artifact inventories",
+    "ruff_version": "0.9.9",
+    "runtime": "existing SDK Docker image sha256:6418c8869bc68f11fff1d1a73e8627cf8470b173fcfe31f0ecec1a4bfb94566a --rm --pull=never --network none; read-only source for tests",
+    "tests": {
+      "check_archives.py": {
+        "checks": 10,
+        "exit_code": 0
+      },
+      "check_contract.py": {
+        "checks": 6,
+        "exit_code": 0
+      },
+      "check_observer.py": {
+        "checks": 7,
+        "exit_code": 0
+      }
+    }
+  }
+}

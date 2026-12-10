@@ -1,0 +1,301 @@
+{
+  "code_files": [
+    "README.md",
+    "MODEL_CARD.draft.md",
+    "DATASET_CARD.draft.md",
+    "generate_data.py",
+    "prepare.py",
+    "effective-recipe.json",
+    "input-requirements.json",
+    "source-inventory.json",
+    "release-status.json",
+    "source/competition/ledgerpay/__init__.py",
+    "source/competition/ledgerpay/arithmetic_features.py",
+    "source/competition/ledgerpay/arithmetic_prompt.py",
+    "source/competition/ledgerpay/baseline.py",
+    "source/competition/ledgerpay/contrastive_curriculum.py",
+    "source/competition/ledgerpay/domain.py",
+    "source/competition/ledgerpay/evaluation.py",
+    "source/competition/ledgerpay/investigation.py",
+    "source/competition/ledgerpay/model_reference.py",
+    "source/competition/ledgerpay/protocol.py",
+    "source/competition/ledgerpay/run_smoke.py",
+    "source/competition/ledgerpay/scenarios.py",
+    "source/competition/ledgerpay/training_alignment.py",
+    "source/competition/ledgerpay/training_preflight.py",
+    "source/competition/ledgerpe_assisted/__init__.py",
+    "source/competition/ledgerpe_assisted/admission.py",
+    "source/competition/ledgerpe_assisted/alignment.py",
+    "source/competition/ledgerpe_assisted/runner.py",
+    "source/competition/ledgerpe_assisted/training.py",
+    "source/competition/ledgerpe_assisted/training_bundle.py",
+    "source/competition/ledgerpe_curriculum/__init__.py",
+    "source/competition/ledgerpe_curriculum/composition.py",
+    "source/competition/ledgerpe_curriculum/curriculum.py",
+    "source/competition/ledgerpe_curriculum/frontend.py",
+    "source/competition/ledgerpe_evaluation/__init__.py",
+    "source/competition/ledgerpe_evaluation/data.py",
+    "lineage/e500-parent-lineage.json",
+    "lineage/historical-training-summary.json",
+    "lineage/original-generation-plan.json",
+    "lineage/original-generation-driver.py.txt",
+    "lineage/original-generation-freeze-receipt.json",
+    "lineage/first-serializer-failure.json",
+    "lineage/serializer-diagnostic.json",
+    "lineage/fresh-fixed-seed-reproduction.json",
+    "source-validation.json"
+  ],
+  "dataset_files": [
+    "recovered-original-inputs/alignment-manifest.json",
+    "recovered-original-inputs/assisted-manifest.json",
+    "recovered-original-inputs/gemma-aligned.jinja",
+    "recovered-original-inputs/gemma-smoke.yaml",
+    "recovered-original-inputs/original-source-trajectories.jsonl",
+    "recovered-original-inputs/rationale-audit.json",
+    "recovered-original-inputs/source-trajectories.jsonl",
+    "verified-data/train.jsonl",
+    "verified-data/test.jsonl"
+  ],
+  "dataset_public_id": null,
+  "dataset_public_revision": null,
+  "from_scratch_reproduction": "PASS_EXACT_ORIGINAL_COMPACT_SERIALIZER_FIXED620001;FIRST_FAILURE_RETAINED",
+  "model_files": [
+    "recovered-original-adapter/adapter_config.json",
+    "recovered-original-adapter/adapter_model.safetensors"
+  ],
+  "model_public_id": null,
+  "model_public_revision": null,
+  "payload_files": {
+    "DATASET_CARD.draft.md": {
+      "bytes": 3698,
+      "sha256": "9eb79ba9c1008d715433216c69abd6276da7cd07a32c29c495454ba03b289b69"
+    },
+    "MODEL_CARD.draft.md": {
+      "bytes": 3243,
+      "sha256": "1d0286ffdb48b1d55f13f12a9edb72f4e5eabb4fc525c5e9e1aa8b4f5fe602fb"
+    },
+    "README.md": {
+      "bytes": 7142,
+      "sha256": "2c4f95555b16085de28cfb0468fc19e4ae9bf24cd3f88f78765a2f13e06a87a8"
+    },
+    "effective-recipe.json": {
+      "bytes": 1438,
+      "sha256": "620c012cc487d57a52be3e0d869f98655a47cd4232a6d16290b71626e762ac0a"
+    },
+    "generate_data.py": {
+      "bytes": 5953,
+      "sha256": "037b3431bbf94660ddf4fd34a55925c4e58cb2e2a4ea1a4fda31083e99c4a32a"
+    },
+    "input-requirements.json": {
+      "bytes": 1513,
+      "sha256": "ce51a7ec9d065af32ade211d20a81cfacbc357be2c6ee88ca4b0cf0560a6cdb1"
+    },
+    "lineage/e500-parent-lineage.json": {
+      "bytes": 18276,
+      "sha256": "5cd73125f6c2165149ae8b6da1061cf98db75f9c58c1203c70b82e2413dbcb07"
+    },
+    "lineage/first-serializer-failure.json": {
+      "bytes": 404,
+      "sha256": "3de5ddc78eaaa0bdd0dd99ab2e51ce5ca9f84a08c82ff239f9bdb40041af4ed9"
+    },
+    "lineage/fresh-fixed-seed-reproduction.json": {
+      "bytes": 1328,
+      "sha256": "7367396ce1a8373d546431316d4e4c8c8029a0890750bf65a2b7e0e9722e4f7c"
+    },
+    "lineage/historical-training-summary.json": {
+      "bytes": 8631,
+      "sha256": "1cdd0b861376ff80031cc428728b0b4b26caceade0ab1dc924086fec48f2964d"
+    },
+    "lineage/original-generation-driver.py.txt": {
+      "bytes": 8817,
+      "sha256": "a288bd135967b29f5e7957680d6433f1899a01fadcbf151a5cbc7af78ac2c73d"
+    },
+    "lineage/original-generation-freeze-receipt.json": {
+      "bytes": 5699,
+      "sha256": "9e206d744704b93b7f701b5cafd8dfc57cfd11551644ba64fefd67535f133b44"
+    },
+    "lineage/original-generation-plan.json": {
+      "bytes": 2461,
+      "sha256": "aff4c1c837091a1cd279082846b36bfdc19f8b027380acbec5bb7837e6d9b5c3"
+    },
+    "lineage/serializer-diagnostic.json": {
+      "bytes": 9200,
+      "sha256": "3713c84b7ae32727b219540ea3eff67e27d05ddffc9304b6304515ea489e6670"
+    },
+    "prepare.py": {
+      "bytes": 4059,
+      "sha256": "72e63657fd7c51e60a4ce7ef49289e1bec7eeb1f292aba1c15bfaa7981352665"
+    },
+    "recovered-original-adapter/adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "recovered-original-adapter/adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "01c3ce84f7f84f6e73bb4ccc8f49738ed12b93f41cd40570f189acf6f9d39b7a"
+    },
+    "recovered-original-inputs/alignment-manifest.json": {
+      "bytes": 626827,
+      "sha256": "b784bd518d54ea4ba4330b55201689e3ff321451891952645ac772b3621de351"
+    },
+    "recovered-original-inputs/assisted-manifest.json": {
+      "bytes": 487418,
+      "sha256": "bffe5c3aef79abf544d147af5e6c8325fd82dabc21ae0a7752ba7735c5a743ea"
+    },
+    "recovered-original-inputs/gemma-aligned.jinja": {
+      "bytes": 18808,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "recovered-original-inputs/gemma-smoke.yaml": {
+      "bytes": 1230,
+      "sha256": "c459fec7318292bc1be9fcc6ffc47d4fa805de15c4dc1897c64e64c4d3708f49"
+    },
+    "recovered-original-inputs/original-source-trajectories.jsonl": {
+      "bytes": 48609541,
+      "sha256": "8a676643b862db76e461ebe40d0921254eb49f175446605c14b1109da458ae92"
+    },
+    "recovered-original-inputs/rationale-audit.json": {
+      "bytes": 3262112,
+      "sha256": "77cb89c17eccf58ed1af07d8b2e99019036fcb0289878d15192859a7a6c9ff16"
+    },
+    "recovered-original-inputs/source-trajectories.jsonl": {
+      "bytes": 22079313,
+      "sha256": "175193fc9b63e70360fc1996200d55ffa4e1bc79db0ab7af3187e76365a98559"
+    },
+    "release-status.json": {
+      "bytes": 1958,
+      "sha256": "f3c6d8ee3e6d3dbb33fc49e1b7bd4be3b6065b9609ea05da3b93c0710f1d19b5"
+    },
+    "source-inventory.json": {
+      "bytes": 10734,
+      "sha256": "4b101e97b7829b117b2a85933c25cd9f923a029dbf909572f9346056b77a6ff4"
+    },
+    "source-validation.json": {
+      "bytes": 966,
+      "sha256": "f2a518d0f6b39fa048cbca67b56b7a74c7b9b6c9ad15ba8e0bd20ecad5f10130"
+    },
+    "source/competition/ledgerpay/__init__.py": {
+      "bytes": 75,
+      "sha256": "dfcc0cc0bdd02c19098d99090e83347f1e5e5e762a73d6630b9fed961dbc6bf5"
+    },
+    "source/competition/ledgerpay/arithmetic_features.py": {
+      "bytes": 10044,
+      "sha256": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309"
+    },
+    "source/competition/ledgerpay/arithmetic_prompt.py": {
+      "bytes": 6807,
+      "sha256": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0"
+    },
+    "source/competition/ledgerpay/baseline.py": {
+      "bytes": 11739,
+      "sha256": "967bacb045b05bda2c0c86934eb4cbcf7924ee393706c700d9f90498d296530a"
+    },
+    "source/competition/ledgerpay/contrastive_curriculum.py": {
+      "bytes": 19441,
+      "sha256": "bc62ef5b64e9e5c61147180848c738cdec530ade70b34c674232c0def75e6b3e"
+    },
+    "source/competition/ledgerpay/domain.py": {
+      "bytes": 3401,
+      "sha256": "ceb76a06aa87330986e8d6e3bb1017104991dc5c8143ccdc862733c9c020f10d"
+    },
+    "source/competition/ledgerpay/evaluation.py": {
+      "bytes": 12886,
+      "sha256": "2f563b040d01bb918d5c4fe82133bf9d6d39c3c26b45c8704bd1ca3a073939bd"
+    },
+    "source/competition/ledgerpay/investigation.py": {
+      "bytes": 3208,
+      "sha256": "e9834419f91ce59a0f1ca8710742750c9b4a5e93feaab60b6ca403d2bed62f1b"
+    },
+    "source/competition/ledgerpay/model_reference.py": {
+      "bytes": 170,
+      "sha256": "3830a5916e7906739e82b83b2c68610084efbaea47b4540ad6b862f8a530893e"
+    },
+    "source/competition/ledgerpay/protocol.py": {
+      "bytes": 6908,
+      "sha256": "f40a3daceeea4e67af1ad5f19337f5f10bdf0ee22bdf09dc55ab155837c60638"
+    },
+    "source/competition/ledgerpay/run_smoke.py": {
+      "bytes": 26631,
+      "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+    },
+    "source/competition/ledgerpay/scenarios.py": {
+      "bytes": 12183,
+      "sha256": "55fc5d94b8835924c2182e05fa1be1e602745257fd456d22e950e189dcd9f96f"
+    },
+    "source/competition/ledgerpay/training_alignment.py": {
+      "bytes": 36306,
+      "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+    },
+    "source/competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    "source/competition/ledgerpe_assisted/__init__.py": {
+      "bytes": 66,
+      "sha256": "059bef91c50654e7df805588b7c9b12090c9dd346ba7ae134c0f7e29e4f45e0b"
+    },
+    "source/competition/ledgerpe_assisted/admission.py": {
+      "bytes": 16555,
+      "sha256": "f0a74b31530bf33f13054b8299d4c9eafb7caf3cdcdfd65795d25928a6f69cb9"
+    },
+    "source/competition/ledgerpe_assisted/alignment.py": {
+      "bytes": 24365,
+      "sha256": "923ee39e776af66203e7ba46bcd49b4686bf450db39097f93999e035f63dfdf2"
+    },
+    "source/competition/ledgerpe_assisted/runner.py": {
+      "bytes": 27585,
+      "sha256": "c3f84144376f0f59cb972219f7b487cf2af3d8c277dff69c47ef749781419dd7"
+    },
+    "source/competition/ledgerpe_assisted/training.py": {
+      "bytes": 10007,
+      "sha256": "db7dab308e3c7f3164a77fe056d8053f45c5e6c5d4bab15d6ebcd4d9bda6240f"
+    },
+    "source/competition/ledgerpe_assisted/training_bundle.py": {
+      "bytes": 14002,
+      "sha256": "8e3ea68daedf591211dc72e25ef6688bbe56e6732817d3a6dba9d732a8f2b2d9"
+    },
+    "source/competition/ledgerpe_curriculum/__init__.py": {
+      "bytes": 57,
+      "sha256": "a0e5d61c3198df476251d2fa60a9e46eb71375970091e3eb693a88121a001f91"
+    },
+    "source/competition/ledgerpe_curriculum/composition.py": {
+      "bytes": 8340,
+      "sha256": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952"
+    },
+    "source/competition/ledgerpe_curriculum/curriculum.py": {
+      "bytes": 18236,
+      "sha256": "b6e889cf44b81b1d591c26dbf63a5b3d7af41a9e07401824591ba5e805c10733"
+    },
+    "source/competition/ledgerpe_curriculum/frontend.py": {
+      "bytes": 12084,
+      "sha256": "bd7dabb070b08f96fdeede1e10c8435f7748b5e7e2f564318da389fc0e412ee0"
+    },
+    "source/competition/ledgerpe_evaluation/__init__.py": {
+      "bytes": 88,
+      "sha256": "a26f08d694999020318b163d6feac0f30745feb6de64359fc1a3f161b38c616b"
+    },
+    "source/competition/ledgerpe_evaluation/data.py": {
+      "bytes": 10227,
+      "sha256": "84dacb764bf600c9038bc6c88aecd29b366407c0676edb102b3e48ee416aaff5"
+    },
+    "verified-data/test.jsonl": {
+      "bytes": 2059114,
+      "sha256": "fb51f3e77577856fb37e580e7affdced7456f13692d8f855ca25de56356b0464"
+    },
+    "verified-data/train.jsonl": {
+      "bytes": 20020199,
+      "sha256": "0df9cb78d9e9d282a144cf8deb3db2f026cee9a7b810ec9217027d83abeb8ce7"
+    }
+  },
+  "private_preparation_evidence_excluded": [
+    "read_volume_metadata.py",
+    "recover_training_inputs.py",
+    "recover_parent_adapter.py",
+    "data/",
+    "recovered-original-inputs/recovery-report.json",
+    "recovered-original-adapter/recovery-report.json",
+    "lineage/input-volume-metadata.json"
+  ],
+  "schema": 1,
+  "status": "PROPOSED_LOCAL_FILE_PLAN_NOT_AN_UPLOAD"
+}

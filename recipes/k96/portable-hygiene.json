@@ -1,0 +1,273 @@
+{
+  "changed_files_before_inventory_regeneration": {
+    "README.md": {
+      "after": {
+        "bytes": 5876,
+        "sha256": "6ea953ba4c0ef3d01001c1ed41af6669c9c4bda53c206561d9626bcaaf174097"
+      },
+      "before": {
+        "bytes": 4799,
+        "sha256": "3493e233028ac111c539f62314b5579351a71e0c169e3067299dee18d74002b4"
+      }
+    },
+    "generate_data.py": {
+      "after": {
+        "bytes": 3339,
+        "sha256": "d0757c75a8753dfadc6495e002b99648c8064d2fb5ee953fb2830fa75096c5c1"
+      },
+      "before": {
+        "bytes": 2994,
+        "sha256": "004bde48400f2c9baa2fd66e7d29a03799b015a5754a5429f6503055a0ce1cd1"
+      }
+    },
+    "historical-scientific-ast-contract.json": {
+      "after": {
+        "bytes": 5489,
+        "sha256": "f26c76d3babcf8cf08ce9bf730c64b9b9f27b41402d61e683748c46da4c00194"
+      },
+      "before": null
+    },
+    "native/kdata.py": {
+      "after": {
+        "bytes": 26831,
+        "sha256": "1e68a80adeff17fdb42d3a043cef9da63cb055cafd5ee06f2a4201a1c16ed0e2"
+      },
+      "before": {
+        "bytes": 23337,
+        "sha256": "219bce530a80c7927a64d96665ab624b0056d952ebc246cb4064a3e5842bba76"
+      }
+    },
+    "native/local_actor.py": {
+      "after": {
+        "bytes": 20317,
+        "sha256": "df5c761973705d9f124094b5c3deefb9a1bfa03a2380716bdb6f560fb4683611"
+      },
+      "before": {
+        "bytes": 18802,
+        "sha256": "4fb7a7159cbf6526cfa716de46645c31cea91b2f4c60363e34597b42fda99ff4"
+      }
+    },
+    "native/native_train.py": {
+      "after": {
+        "bytes": 12950,
+        "sha256": "c68492cda22dc0c6f74538aed8cfb49f3ed21544e2cd17939707e7a2ca92a91a"
+      },
+      "before": {
+        "bytes": 13364,
+        "sha256": "317572b5a8d11823b7f05152bd009df520496d72c0c9f4eff49685f3eef5815d"
+      }
+    },
+    "native/structural.py": {
+      "after": {
+        "bytes": 4348,
+        "sha256": "abfbb8a3830cdb22368aea0c9fea811f52c6a64776c239eaa1ae557749a9e8e5"
+      },
+      "before": {
+        "bytes": 4318,
+        "sha256": "bd2c2742d05a2b400f614bb85564bf2afa41151d902a584cb4fe9f7b955634e5"
+      }
+    },
+    "prepare.py": {
+      "after": {
+        "bytes": 5555,
+        "sha256": "7ec0aebc08914b15f762066a34666fe99995bc163454e8f273f279dbbff55e25"
+      },
+      "before": {
+        "bytes": 5129,
+        "sha256": "1abfa04d7f432c84557266302879e9800994f5b2d8710037f3957f78db203343"
+      }
+    },
+    "run_local.py": {
+      "after": {
+        "bytes": 13329,
+        "sha256": "694750cebd357aca6c4ce52b68a2fd3ba9c9c8537e5daed5d7d9cdbe5d7ea95d"
+      },
+      "before": {
+        "bytes": 12210,
+        "sha256": "11ac0a68f4b71591c07d73e900b4add20a682c234885a8ebcdef35fe5f3e20fd"
+      }
+    },
+    "scientific-ast-contract.json": {
+      "after": {
+        "bytes": 13354,
+        "sha256": "0df1967a759108d5feab3129d2047e37573d9ee6015550de9763b79f67988043"
+      },
+      "before": {
+        "bytes": 5489,
+        "sha256": "f26c76d3babcf8cf08ce9bf730c64b9b9f27b41402d61e683748c46da4c00194"
+      }
+    },
+    "source/competition/ledgerpe_k/corpus.py": {
+      "after": {
+        "bytes": 9277,
+        "sha256": "192be09c78d96a5439dc64fbe07d7ee4da249ec0ad5586d8e554e459d37d893f"
+      },
+      "before": {
+        "bytes": 8220,
+        "sha256": "08d6c0f7595a9eb4f3af7af438fef678a8d8a23cf82b0fdae97b10d4f8431c7a"
+      }
+    },
+    "source/competition/ledgerpe_k/generate.py": {
+      "after": {
+        "bytes": 4011,
+        "sha256": "4839b596e877483ea94f8b5c9c0091591fb2380b94936e31d980dc89c7fb38fc"
+      },
+      "before": {
+        "bytes": 3528,
+        "sha256": "63268a16a186b381adaf442f9c395a9ae827168a86b1a3c231c11176be491113"
+      }
+    },
+    "tests/test_source.py": {
+      "after": {
+        "bytes": 15623,
+        "sha256": "be50413a002bf121d5d6e247139d82db609289e532554570fe73776a042a4638"
+      },
+      "before": {
+        "bytes": 6478,
+        "sha256": "90d89a3fabef9cb6dee39ea147d35a941048d43a765b0dcf1fcee3f3a301b40b"
+      }
+    }
+  },
+  "check_row_leading_import_order_scope": {
+    "function": "check_row",
+    "historical_order": [
+      {
+        "aliases": [
+          [
+            "tokenize_rendered",
+            null
+          ]
+        ],
+        "level": 0,
+        "module": "halo.data.chat_render"
+      },
+      {
+        "aliases": [
+          [
+            "is_valid_example",
+            null
+          ]
+        ],
+        "level": 0,
+        "module": "halo.data.pipeline.rejected_rows"
+      },
+      {
+        "aliases": [
+          [
+            "render_row_conversation",
+            null
+          ],
+          [
+            "tokenize_training_row",
+            null
+          ]
+        ],
+        "level": 0,
+        "module": "halo.data.pipeline.text_rows"
+      },
+      {
+        "aliases": [
+          [
+            "PADDED_SPAN_POLICY",
+            null
+          ],
+          [
+            "resolve_completion_spans",
+            null
+          ]
+        ],
+        "level": 0,
+        "module": "halo.data.completion_spans"
+      }
+    ],
+    "note": "The only admitted import edit is ordering of these exact four already-loaded modules in check_row. Native bake captures runtime_identity before setup/check_row; native training captures runtime_identity and setup before training_mask_proofs/check_row. runtime_identity directly loads chat_render, completion_spans and text_rows; text_rows imports rejected_rows. These concrete source modules define all listed aliases. This is not a claim that arbitrary module imports commute.",
+    "only_leading_contiguous_ImportFrom_group": true
+  },
+  "global_lint_ignores_added": false,
+  "historical_actual_native_train": {
+    "bytes": 13364,
+    "sha256": "317572b5a8d11823b7f05152bd009df520496d72c0c9f4eff49685f3eef5815d"
+  },
+  "historical_actual_runtime_inventory": {
+    "bytes": 844,
+    "sha256": "001d9193be1f85e811e340d767544910a23dda565d426113d3b879117f824daf"
+  },
+  "historical_scientific_contract": {
+    "bytes": 5489,
+    "sha256": "f26c76d3babcf8cf08ce9bf730c64b9b9f27b41402d61e683748c46da4c00194"
+  },
+  "keyword_dict_syntax_scope": {
+    "check_row": {
+      "assignment": "proof",
+      "historical_full_function_AST": "c405f0630bb7f131c74bfc303d8e3dcead57c1b120aa6259bbfb6fd04f535439",
+      "keyword_only_no_unpacking": true,
+      "ordered_keys": [
+        "split",
+        "index",
+        "row_sha256",
+        "target_sha256",
+        "full_tokens",
+        "full_render_sha256",
+        "input_ids_sha256",
+        "attention_mask_sha256",
+        "stock_labels_sha256",
+        "selected_labels_sha256",
+        "assistant_content_span",
+        "native_assistant_token_span",
+        "assistant_target_with_terminator_tokens",
+        "decision_value_spans",
+        "selected_tokens",
+        "selected_token_count",
+        "stock_supervised_token_count"
+      ]
+    },
+    "runtime_identity": {
+      "assignment": "calls",
+      "historical_full_function_AST": "726e3db51907b098b756f86d4e762eb279d8e4bbced7c33a6931316757b31ecd",
+      "keyword_only_no_unpacking": true,
+      "ordered_keys": [
+        "configure_run_tokenizer",
+        "build_chat_row_processor",
+        "render_row_conversation",
+        "tokenize_training_row",
+        "render_chat_template",
+        "tokenize_rendered",
+        "select_data_collator",
+        "padded_collator",
+        "resolve_completion_spans",
+        "resolve_eos_token_ids",
+        "native_tokenizer_loader",
+        "raw_dataset_loader"
+      ]
+    },
+    "setup": {
+      "assignment": "defaults",
+      "historical_full_function_AST": "2065f914f6c7f42f7f10d96ebe56e891d21969c006a3181694c9f1d7886018a7",
+      "keyword_only_no_unpacking": true,
+      "ordered_keys": [
+        "padding_free",
+        "model_supports_system_role",
+        "interleaved_thinking",
+        "tokenizer_backend",
+        "system_prompt",
+        "tools_field",
+        "reasoning_effort_field",
+        "added_special_tokens",
+        "eos_token",
+        "bos_token",
+        "pad_to_multiple_of"
+      ]
+    }
+  },
+  "native_train_non_import_AST_unchanged": true,
+  "new_model_or_provider_calls": 0,
+  "only_narrow_optional_native_import_suppressions": true,
+  "original_gold_contract_fields_preserved": true,
+  "portable_native_train": {
+    "bytes": 12950,
+    "sha256": "c68492cda22dc0c6f74538aed8cfb49f3ed21544e2cd17939707e7a2ca92a91a"
+  },
+  "schema": 1,
+  "status": "PORTABLE_K_STYLE_V2_SOURCE_EQUIVALENCE_NOT_NEW_NATIVE_OR_TRAINING_PROOF",
+  "weights_bytes_unchanged": true
+}

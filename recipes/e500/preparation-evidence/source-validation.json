@@ -1,0 +1,21 @@
+{
+  "GPU_or_provider_compute_jobs": 0,
+  "HF_writes": 0,
+  "all12_added_generation_dependencies_original_metadata_verified": true,
+  "all_release_planned_files_exist_and_rehashed": true,
+  "complete44field_recipe_checked_with_only3_explicit_path_relocations": true,
+  "exact_adapter2_raw_files_verified": true,
+  "exact_original_inputs7_api_recovery_verified": true,
+  "first_failed_serializer_receipt_preserved": true,
+  "from_scratch_generation_exact_original_selected_manifest_audit_and_splits_verified": true,
+  "from_scratch_generation_pass_claimed": true,
+  "native_CPU_or_model_execution": false,
+  "original_training_sources_verified": 14,
+  "planned_file_count": 55,
+  "portable_generator_and_prepare_help_imports_passed": true,
+  "recovered_source_frontend_rows_and_metadata_verified": true,
+  "schema": 1,
+  "serializer_root_cause_crypto_diagnostic_verified": true,
+  "source_files_verified": 26,
+  "source_vs_generated_six_payload_byte_equality": true
+}

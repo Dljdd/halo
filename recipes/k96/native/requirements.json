@@ -1,0 +1,122 @@
+{
+  "adapter_files": {
+    "adapter_config.json": {
+      "bytes": 7742,
+      "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 23013024,
+      "sha256": "01c3ce84f7f84f6e73bb4ccc8f49738ed12b93f41cd40570f189acf6f9d39b7a"
+    }
+  },
+  "base_files": {
+    "chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "config.json": {
+      "bytes": 3815,
+      "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+    },
+    "generation_config.json": {
+      "bytes": 208,
+      "sha256": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de"
+    },
+    "model-00001-of-00002.safetensors": {
+      "bytes": 49907246508,
+      "sha256": "1127684971bbca40465435a5cad69d67ad603bf5e61c6dfd5561fae4a3bcfdb3"
+    },
+    "model-00002-of-00002.safetensors": {
+      "bytes": 1704763408,
+      "sha256": "aab47033e1e8a492ef8e581efae1cf36478d0433567e7729b3c1728bc8970db7"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 103196,
+      "sha256": "907826a6e46ff454272bd6db1fee629d5531a2303be22986d825a0871d7dc7a7"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3082,
+      "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    }
+  },
+  "fresh_state": {
+    "_step_count": 1,
+    "initial_lr": 0.0,
+    "last_epoch": 0,
+    "optimizer_class": "torch.optim.adamw.AdamW"
+  },
+  "model": "google/gemma-4-26B-A4B-it",
+  "original_scientific_recipe_raw": {
+    "bytes": 2138,
+    "sha256": "0eb563f4f6a822ce5ec728f02d8d812e08495d251fa101aa253341dfe716de86"
+  },
+  "recipe": {
+    "bytes": 1685,
+    "sha256": "9835105cd8aee480b24507d87826ad95d94d461cb931d7c75ce208b57d5b8658"
+  },
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "runtime": {
+    "api_sources": {
+      "build_chat_row_processor": {
+        "bytes": 6851,
+        "sha256": "4364b3a9831402be93b5e704e439f0f155ce4449f474f1a2f57a28fa98f6d4d0"
+      },
+      "configure_run_tokenizer": {
+        "bytes": 22582,
+        "sha256": "f129acd87e1e421b06f0f6ae1fd6232071cc41da085eda4a98f8bfee47aa6c62"
+      },
+      "native_tokenizer_loader": {
+        "bytes": 56692,
+        "sha256": "b37db400e4327417d5a72b71747215f1ade3a569308cb57d0d3388fe9208c627"
+      },
+      "padded_collator": {
+        "bytes": 4857,
+        "sha256": "1a602afce1ab2a2f30417e7904bd613a4655004d9c3068b90aa88dc4c4e46487"
+      },
+      "raw_dataset_loader": {
+        "bytes": 79631,
+        "sha256": "ea755fddc5a1d3f56179d4ed9a376cfa7289162c2aab8c8e0e533d0b46365fb6"
+      },
+      "resolve_completion_spans": {
+        "bytes": 25246,
+        "sha256": "bbce22331ad55bf2f69bb31f0e5b14b76b609b1ad1196def147de15daf362987"
+      },
+      "resolve_eos_token_ids": {
+        "bytes": 8609,
+        "sha256": "a7070e2d4ad6121ac271549324c38284b179ae24463b4a052c0e57af65cbafe1"
+      },
+      "select_data_collator": {
+        "bytes": 6498,
+        "sha256": "efb97567c5805bf8cf722d93455235f317a8a653ffeb75f14db52867e2c8d4d3"
+      },
+      "tokenize_rendered": {
+        "bytes": 18760,
+        "sha256": "cbb07839cdd37433d968610f8a0002da6c550f1769e8cfacbb81ff056d5e1512"
+      },
+      "tokenize_training_row": {
+        "bytes": 6851,
+        "sha256": "4364b3a9831402be93b5e704e439f0f155ce4449f474f1a2f57a28fa98f6d4d0"
+      }
+    },
+    "versions": {
+      "datasets": "5.0.1",
+      "halo": "1.3.0",
+      "tokenizers": "0.23.1",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1",
+      "trl": "1.14.2"
+    }
+  },
+  "serving_template": {
+    "bytes": 18683,
+    "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "training_template": {
+    "bytes": 18792,
+    "sha256": "ea9d7aa8830a0664c1601037f4e8ebfa943ec1a8da3b8726e6f081e580d753a9"
+  }
+}

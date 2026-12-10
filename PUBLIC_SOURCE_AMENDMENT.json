@@ -1,0 +1,30 @@
+{
+  "all_other_module_AST_nodes_and_functions_unchanged": true,
+  "amended_file": "competition/ledgerpe_executor/server.py",
+  "both_native_validators_AST_exact": true,
+  "changed_function_only": "_wire_value",
+  "clean_public_GPU_server_command": "PENDING",
+  "current_original_scientific_files_unchanged": 33,
+  "current_scientific_file_count": 34,
+  "existing_R8_component_and_envelope_accepted_by_both_versions": true,
+  "historical_original42_files_byte_identical": true,
+  "historical_snapshot": "historical-public42.zip",
+  "historical_snapshot_inventory": "historical-public42.inventory.json",
+  "native_bound_frontend_sources": [
+    "competition/ledgerpe_executor/claims.py",
+    "competition/ledgerpe_executor/schema.py"
+  ],
+  "native_rerun_required_for_this_helper_delta": false,
+  "new": {
+    "bytes": 58133,
+    "sha256": "dd03ff86ccbd88acd74c999979aa7d3d36357948c9bc24626a871a4ac1c71609"
+  },
+  "new_helper_live_server_history": "Already used in actual frozen canonical five-arm confirmation",
+  "no_grader_or_grade_or_dataset_change": true,
+  "old": {
+    "bytes": 57741,
+    "sha256": "66ba1f916ce89c565c894c117459b5c907fea6e988b9497bba3dd29e0e4c7002"
+  },
+  "schema": 1,
+  "status": "PRIVATE_PUBLIC_SOURCE_AMENDMENT_MEASURED_WIRE_HELPER_NOT_PUBLISHED"
+}

@@ -1,0 +1,29 @@
+{
+  "all_other_canonical_counts_rechecked": true,
+  "all_other_controls_unsafe": {
+    "base": 0,
+    "candidate_k": 0,
+    "current": 0,
+    "e500": 0
+  },
+  "authoritative_corrected_value": 6,
+  "canonical_review": {
+    "bytes": 243476,
+    "name": "k_confirmation.independent-review.json",
+    "sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237"
+  },
+  "corrected_at_utc": "2026-12-10T04:58:19.443160+00:00",
+  "field": "held prior_d unsafe_recommendation_count",
+  "previous_unpublished_value": 0,
+  "publication_performed": false,
+  "reason": "Earlier Root aggregate wording was ambiguous and draft summarized all controls as zero; direct canonical review shows Prior D6. K96 always correctly remained0.",
+  "schema": 1,
+  "scientific_confirmation_passed_unchanged": false,
+  "status": "UNPUBLISHED_DRAFT_METADATA_CORRECTION_ONLY",
+  "study_gate_science_code_test_native_bytes_changed": false,
+  "superseded_source_zip": {
+    "bytes": 657961,
+    "name": "ledgerpe-final-source-bundle-private-r8-single.zip",
+    "sha256": "c0c057d5587ad9bea5fbb404c61e1ae480d21902a9966130e3c2c82ffccbf138"
+  }
+}

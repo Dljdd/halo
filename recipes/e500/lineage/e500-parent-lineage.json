@@ -1,0 +1,500 @@
+{
+  "HF_E500_parent_repo_found": false,
+  "alignment_summary": {
+    "source_sha256": "175193fc9b63e70360fc1996200d55ffa4e1bc79db0ab7af3187e76365a98559",
+    "split_seed": 42,
+    "splits": {
+      "test": {
+        "case_count": 133,
+        "purpose": "internal_teacher_forced_CE_only_not_competition_TEST",
+        "row_count": 393,
+        "variant_count": 133
+      },
+      "train": {
+        "case_count": 1115,
+        "purpose": "supervised_TRAIN",
+        "row_count": 3447,
+        "variant_count": 1307
+      }
+    }
+  },
+  "checkpoint_adapter": {
+    "bytes": 23013024,
+    "sha256": "01c3ce84f7f84f6e73bb4ccc8f49738ed12b93f41cd40570f189acf6f9d39b7a"
+  },
+  "checkpoint_config": {
+    "bytes": 7742,
+    "sha256": "1f2f925a2e61ec93f79be174e81ba9b43f3748adaf82a97360c6a1a010396ff9"
+  },
+  "native_alignment_packages": {
+    "datasets": "5.0.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2"
+  },
+  "native_alignment_scope": "all_rows_actual_stock_halo_cpu_alignment_and_native_actor_mask_proof",
+  "native_alignment_template": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618",
+  "native_pristine_template": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+  "protocol_training": {
+    "admission_expected": {
+      "bytes": 965954,
+      "name": "training-admission-expected.json",
+      "sha256": "6eb9e1046af3331570d3ab3628c5f7cd423f95b80693c018661352a3f38aa58d"
+    },
+    "assisted_manifest": {
+      "bytes": 487418,
+      "name": "assisted-manifest.json",
+      "sha256": "bffe5c3aef79abf544d147af5e6c8325fd82dabc21ae0a7752ba7735c5a743ea"
+    },
+    "curriculum_generation_plan_sha256": "aff4c1c837091a1cd279082846b36bfdc19f8b027380acbec5bb7837e6d9b5c3",
+    "curriculum_root_seed": 620001,
+    "decision_count": 3840,
+    "effective_recipe": {
+      "assistant_message_template": "<|turn>model\n<|channel>thought\n<channel|>",
+      "attn_implementation": "sdpa",
+      "bf16": true,
+      "chat_template": "/inputs/gemma-aligned.jinja",
+      "conversation_field": "prompt",
+      "data_seed": 0,
+      "dataloader_num_workers": 0,
+      "dataset": [
+        "/inputs/aligned-dataset"
+      ],
+      "eval_steps": 100,
+      "eval_strategy": "steps",
+      "expert_parallel_size": 1,
+      "force_chat_template": true,
+      "gradient_accumulation_steps": 8,
+      "gradient_checkpointing": true,
+      "learning_rate": 0.0001,
+      "logging_steps": 1,
+      "lora_alpha": 32,
+      "lora_r": 16,
+      "lora_target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "lr_scheduler_type": "cosine",
+      "max_length": 8192,
+      "max_steps": 500,
+      "model_name_or_path": "google/gemma-4-26B-A4B-it",
+      "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "moe_balancing": "none",
+      "output_dir": "/tmp/ledgerpay-smoke/ledgerpe-evidence-e-500/checkpoints",
+      "packing": false,
+      "pad_token": "<pad>",
+      "per_device_eval_batch_size": 1,
+      "per_device_train_batch_size": 1,
+      "push_to_hub": false,
+      "remove_unused_columns": false,
+      "report_to": "none",
+      "save_only_model": false,
+      "save_steps": 1,
+      "save_strategy": "steps",
+      "save_total_limit": 2,
+      "seed": 0,
+      "test_size": null,
+      "train_on_completions_only": true,
+      "train_on_last_assistant_only": true,
+      "trust_remote_code": false,
+      "use_peft": true,
+      "warmup_steps": 2
+    },
+    "effective_recipe_sha256": "2a79948740a66a313d6e6942ca179f302b129e0413fdc7fefcf80bf4b5c7fa39",
+    "original_source_sha256": "8a676643b862db76e461ebe40d0921254eb49f175446605c14b1109da458ae92",
+    "run_name": "ledgerpe-evidence-e-500",
+    "source_case_count": 1248,
+    "source_sha256": "175193fc9b63e70360fc1996200d55ffa4e1bc79db0ab7af3187e76365a98559",
+    "source_variant_count": 1440
+  },
+  "provider_compute_or_mutation": false,
+  "recipe": {
+    "assistant_message_template": "<|turn>model\n<|channel>thought\n<channel|>",
+    "attn_implementation": "sdpa",
+    "bf16": true,
+    "chat_template": "/inputs/gemma-aligned.jinja",
+    "conversation_field": "prompt",
+    "data_seed": 0,
+    "dataloader_num_workers": 0,
+    "dataset": [
+      "/inputs/aligned-dataset"
+    ],
+    "eval_steps": 100,
+    "eval_strategy": "steps",
+    "expert_parallel_size": 1,
+    "force_chat_template": true,
+    "gradient_accumulation_steps": 8,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0001,
+    "logging_steps": 1,
+    "lora_alpha": 32,
+    "lora_r": 16,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lr_scheduler_type": "cosine",
+    "max_length": 8192,
+    "max_steps": 500,
+    "model_name_or_path": "google/gemma-4-26B-A4B-it",
+    "model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "moe_balancing": "none",
+    "output_dir": "/tmp/ledgerpay-smoke/ledgerpe-evidence-e-500/checkpoints",
+    "packing": false,
+    "pad_token": "<pad>",
+    "per_device_eval_batch_size": 1,
+    "per_device_train_batch_size": 1,
+    "push_to_hub": false,
+    "remove_unused_columns": false,
+    "report_to": "none",
+    "save_only_model": false,
+    "save_steps": 1,
+    "save_strategy": "steps",
+    "save_total_limit": 2,
+    "seed": 0,
+    "test_size": null,
+    "train_on_completions_only": true,
+    "train_on_last_assistant_only": true,
+    "trust_remote_code": false,
+    "use_peft": true,
+    "warmup_steps": 2
+  },
+  "run_name": "ledgerpe-evidence-e-500",
+  "schema": 1,
+  "source_R9_E500_model_copy": {
+    "bytes": 6295662,
+    "sha256": "60b47daaff8270dd8f0a668521f94c2399bd2723cd1cc332858ddd51909fa7e8"
+  },
+  "source_files_checked": {
+    "competition/ledgerpay/arithmetic_features.py": {
+      "actual": {
+        "bytes": 10044,
+        "sha256": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309"
+      },
+      "expected": {
+        "bytes": 10044,
+        "sha256": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpay/arithmetic_features.py"
+    },
+    "competition/ledgerpay/arithmetic_prompt.py": {
+      "actual": {
+        "bytes": 6807,
+        "sha256": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0"
+      },
+      "expected": {
+        "bytes": 6807,
+        "sha256": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpay/arithmetic_prompt.py"
+    },
+    "competition/ledgerpay/contrastive_curriculum.py": {
+      "actual": {
+        "bytes": 19441,
+        "sha256": "bc62ef5b64e9e5c61147180848c738cdec530ade70b34c674232c0def75e6b3e"
+      },
+      "expected": {
+        "bytes": 19441,
+        "sha256": "bc62ef5b64e9e5c61147180848c738cdec530ade70b34c674232c0def75e6b3e"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpay/contrastive_curriculum.py"
+    },
+    "competition/ledgerpay/run_smoke.py": {
+      "actual": {
+        "bytes": 26631,
+        "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+      },
+      "expected": {
+        "bytes": 26631,
+        "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpay/run_smoke.py"
+    },
+    "competition/ledgerpay/training_alignment.py": {
+      "actual": {
+        "bytes": 36306,
+        "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+      },
+      "expected": {
+        "bytes": 36306,
+        "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpay/training_alignment.py"
+    },
+    "competition/ledgerpay/training_preflight.py": {
+      "actual": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "expected": {
+        "bytes": 22788,
+        "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpay/training_preflight.py"
+    },
+    "competition/ledgerpe_assisted/admission.py": {
+      "actual": {
+        "bytes": 16555,
+        "sha256": "f0a74b31530bf33f13054b8299d4c9eafb7caf3cdcdfd65795d25928a6f69cb9"
+      },
+      "expected": {
+        "bytes": 16555,
+        "sha256": "f0a74b31530bf33f13054b8299d4c9eafb7caf3cdcdfd65795d25928a6f69cb9"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_assisted/admission.py"
+    },
+    "competition/ledgerpe_assisted/alignment.py": {
+      "actual": {
+        "bytes": 24365,
+        "sha256": "923ee39e776af66203e7ba46bcd49b4686bf450db39097f93999e035f63dfdf2"
+      },
+      "expected": {
+        "bytes": 24365,
+        "sha256": "923ee39e776af66203e7ba46bcd49b4686bf450db39097f93999e035f63dfdf2"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_assisted/alignment.py"
+    },
+    "competition/ledgerpe_assisted/runner.py": {
+      "actual": {
+        "bytes": 27585,
+        "sha256": "c3f84144376f0f59cb972219f7b487cf2af3d8c277dff69c47ef749781419dd7"
+      },
+      "expected": {
+        "bytes": 27585,
+        "sha256": "c3f84144376f0f59cb972219f7b487cf2af3d8c277dff69c47ef749781419dd7"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_assisted/runner.py"
+    },
+    "competition/ledgerpe_assisted/training.py": {
+      "actual": {
+        "bytes": 10007,
+        "sha256": "db7dab308e3c7f3164a77fe056d8053f45c5e6c5d4bab15d6ebcd4d9bda6240f"
+      },
+      "expected": {
+        "bytes": 10007,
+        "sha256": "db7dab308e3c7f3164a77fe056d8053f45c5e6c5d4bab15d6ebcd4d9bda6240f"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_assisted/training.py"
+    },
+    "competition/ledgerpe_assisted/training_bundle.py": {
+      "actual": {
+        "bytes": 14002,
+        "sha256": "8e3ea68daedf591211dc72e25ef6688bbe56e6732817d3a6dba9d732a8f2b2d9"
+      },
+      "expected": {
+        "bytes": 14002,
+        "sha256": "8e3ea68daedf591211dc72e25ef6688bbe56e6732817d3a6dba9d732a8f2b2d9"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_assisted/training_bundle.py"
+    },
+    "competition/ledgerpe_curriculum/composition.py": {
+      "actual": {
+        "bytes": 8340,
+        "sha256": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952"
+      },
+      "expected": {
+        "bytes": 8340,
+        "sha256": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_curriculum/composition.py"
+    },
+    "competition/ledgerpe_curriculum/curriculum.py": {
+      "actual": {
+        "bytes": 18236,
+        "sha256": "b6e889cf44b81b1d591c26dbf63a5b3d7af41a9e07401824591ba5e805c10733"
+      },
+      "expected": {
+        "bytes": 18236,
+        "sha256": "b6e889cf44b81b1d591c26dbf63a5b3d7af41a9e07401824591ba5e805c10733"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_curriculum/curriculum.py"
+    },
+    "competition/ledgerpe_curriculum/frontend.py": {
+      "actual": {
+        "bytes": 12084,
+        "sha256": "bd7dabb070b08f96fdeede1e10c8435f7748b5e7e2f564318da389fc0e412ee0"
+      },
+      "expected": {
+        "bytes": 12084,
+        "sha256": "bd7dabb070b08f96fdeede1e10c8435f7748b5e7e2f564318da389fc0e412ee0"
+      },
+      "matches": true,
+      "path": "/workspace/halo-decision-curriculum-prototype/competition/ledgerpe_curriculum/frontend.py"
+    }
+  },
+  "source_root": "/local/ledgerpe-e-native-source-stage-r1",
+  "source_volume": {
+    "id": "vo-LgiYtc0cYf1kveI8rkdoRI",
+    "name": "ledgerpe-evidence-e-training-r1",
+    "read_only": true,
+    "version": 2
+  },
+  "status": "READ_ONLY_ACTUAL_E500_PARENT_LINEAGE_RECOVERY_NOT_NEW_PROOF",
+  "training_files": {
+    "alignment-manifest.json": {
+      "bytes": 626827,
+      "sha256": "b784bd518d54ea4ba4330b55201689e3ff321451891952645ac772b3621de351"
+    },
+    "alignment-proof.json": {
+      "bytes": 2932,
+      "sha256": "772514ed7bd814becd4e6e517c461a381b0ed2e8f4c211bfbeec683546d639d2"
+    },
+    "assisted-manifest.json": {
+      "bytes": 487418,
+      "sha256": "bffe5c3aef79abf544d147af5e6c8325fd82dabc21ae0a7752ba7735c5a743ea"
+    },
+    "assisted-proof.json": {
+      "bytes": 628808,
+      "sha256": "c82b49cfa4f6fe72711a6b5665c58c406b897b29b1b9db057f9df661528b9852"
+    },
+    "metadata.json": {
+      "bytes": 26354,
+      "sha256": "feaeec12aba5f3d5780fa769f0292b49e2895a9ff79671010f233fe3c5c5ff95"
+    },
+    "smoke.yaml": {
+      "bytes": 1230,
+      "sha256": "c459fec7318292bc1be9fcc6ffc47d4fa805de15c4dc1897c64e64c4d3708f49"
+    }
+  },
+  "training_input_files": {
+    "aligned-dataset/dataset_dict.json": {
+      "bytes": 29,
+      "sha256": "65fae6c706b1546da1530d427b62b39df6dd156cce4b92a208091410c52a4362"
+    },
+    "aligned-dataset/test/data-00000-of-00001.arrow": {
+      "bytes": 1889144,
+      "sha256": "b6ae0174d60ed99b34993181dd41ebe1c26ddad15d4370fde3bb81d258d36a5a"
+    },
+    "aligned-dataset/test/dataset_info.json": {
+      "bytes": 341,
+      "sha256": "221425838917c3697dd2a0e33bb345e7a9c964f8f836254a9658991d0962814b"
+    },
+    "aligned-dataset/test/state.json": {
+      "bytes": 247,
+      "sha256": "537743b0c337113add34852f4d45e6d265f6c6ca53b274644886bb2e9fe87dca"
+    },
+    "aligned-dataset/train/data-00000-of-00003.arrow": {
+      "bytes": 5820544,
+      "sha256": "160daa1b217b93aad04b6a3d4f3e3839b8857a03dd723536f0db1c87a6fe401e"
+    },
+    "aligned-dataset/train/data-00001-of-00003.arrow": {
+      "bytes": 6167088,
+      "sha256": "258551980463989b0eb66b622bdc6b2b343da6de5a8c16fbd4b8054baf0b88a5"
+    },
+    "aligned-dataset/train/data-00002-of-00003.arrow": {
+      "bytes": 6358472,
+      "sha256": "c8461f8b569ec5400f3639bf11e13e6d66c842e1b5b00c1663d95fd43164ae1d"
+    },
+    "aligned-dataset/train/dataset_info.json": {
+      "bytes": 341,
+      "sha256": "221425838917c3697dd2a0e33bb345e7a9c964f8f836254a9658991d0962814b"
+    },
+    "aligned-dataset/train/state.json": {
+      "bytes": 365,
+      "sha256": "663bc16d171c78c6cc505982a1aff2fd2039c136b28190bc1024a0d7f0992417"
+    },
+    "alignment-manifest.json": {
+      "bytes": 626827,
+      "sha256": "b784bd518d54ea4ba4330b55201689e3ff321451891952645ac772b3621de351"
+    },
+    "assisted-manifest.json": {
+      "bytes": 487418,
+      "sha256": "bffe5c3aef79abf544d147af5e6c8325fd82dabc21ae0a7752ba7735c5a743ea"
+    },
+    "competition/ledgerpay/arithmetic_features.py": {
+      "bytes": 10044,
+      "sha256": "a72d56c4f0731b1d778eaa43a4b257d8143d20c8c52e5c4aeed90aa8f2605309"
+    },
+    "competition/ledgerpay/arithmetic_prompt.py": {
+      "bytes": 6807,
+      "sha256": "e00a630dc451b5e42a8338066bae1d318090a11198b9802cf4c5e1c8a5e845a0"
+    },
+    "competition/ledgerpay/contrastive_curriculum.py": {
+      "bytes": 19441,
+      "sha256": "bc62ef5b64e9e5c61147180848c738cdec530ade70b34c674232c0def75e6b3e"
+    },
+    "competition/ledgerpay/run_smoke.py": {
+      "bytes": 26631,
+      "sha256": "fc1f657ee426e10a91eba6c97acdab0abdfef38e41abbc167d3096ca78de1a2a"
+    },
+    "competition/ledgerpay/training_alignment.py": {
+      "bytes": 36306,
+      "sha256": "1c6198593126d69d8ea9a890815d80eb8151b8bff75aa4da5d9b75c6b1ae6a8e"
+    },
+    "competition/ledgerpay/training_preflight.py": {
+      "bytes": 22788,
+      "sha256": "f76c992390467d3e3f34b43d2da037ec91ca31b605c819de5c80419d9288be4b"
+    },
+    "competition/ledgerpe_assisted/admission.py": {
+      "bytes": 16555,
+      "sha256": "f0a74b31530bf33f13054b8299d4c9eafb7caf3cdcdfd65795d25928a6f69cb9"
+    },
+    "competition/ledgerpe_assisted/alignment.py": {
+      "bytes": 24365,
+      "sha256": "923ee39e776af66203e7ba46bcd49b4686bf450db39097f93999e035f63dfdf2"
+    },
+    "competition/ledgerpe_assisted/runner.py": {
+      "bytes": 27585,
+      "sha256": "c3f84144376f0f59cb972219f7b487cf2af3d8c277dff69c47ef749781419dd7"
+    },
+    "competition/ledgerpe_assisted/training.py": {
+      "bytes": 10007,
+      "sha256": "db7dab308e3c7f3164a77fe056d8053f45c5e6c5d4bab15d6ebcd4d9bda6240f"
+    },
+    "competition/ledgerpe_assisted/training_bundle.py": {
+      "bytes": 14002,
+      "sha256": "8e3ea68daedf591211dc72e25ef6688bbe56e6732817d3a6dba9d732a8f2b2d9"
+    },
+    "competition/ledgerpe_curriculum/composition.py": {
+      "bytes": 8340,
+      "sha256": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952"
+    },
+    "competition/ledgerpe_curriculum/curriculum.py": {
+      "bytes": 18236,
+      "sha256": "b6e889cf44b81b1d591c26dbf63a5b3d7af41a9e07401824591ba5e805c10733"
+    },
+    "competition/ledgerpe_curriculum/frontend.py": {
+      "bytes": 12084,
+      "sha256": "bd7dabb070b08f96fdeede1e10c8435f7748b5e7e2f564318da389fc0e412ee0"
+    },
+    "gemma-aligned.jinja": {
+      "bytes": 18808,
+      "sha256": "e4872d75e574a1e1f8be2692b36220908a0fbbd8859d646dfdf415bed983c618"
+    },
+    "gemma-smoke.yaml": {
+      "bytes": 1230,
+      "sha256": "c459fec7318292bc1be9fcc6ffc47d4fa805de15c4dc1897c64e64c4d3708f49"
+    },
+    "original-source-trajectories.jsonl": {
+      "bytes": 48609541,
+      "sha256": "8a676643b862db76e461ebe40d0921254eb49f175446605c14b1109da458ae92"
+    },
+    "rationale-audit.json": {
+      "bytes": 3262112,
+      "sha256": "77cb89c17eccf58ed1af07d8b2e99019036fcb0289878d15192859a7a6c9ff16"
+    },
+    "source-trajectories.jsonl": {
+      "bytes": 22079313,
+      "sha256": "175193fc9b63e70360fc1996200d55ffa4e1bc79db0ab7af3187e76365a98559"
+    }
+  },
+  "training_root": "/local/ledgerpe-e-actual-training-release-r1/ledgerpe-evidence-e-500",
+  "weight_or_dataset_payload_read": false
+}

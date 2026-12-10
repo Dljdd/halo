@@ -1,0 +1,55 @@
+{
+  "active_runtime_code": false,
+  "archive": {
+    "bytes": 37214,
+    "name": "reference.zip",
+    "sha256": "de220ce12eb658bf665ba7302eeb8ec3d5ac0120b6060f3baf33c4837dd6c7e9"
+  },
+  "file_count": 10,
+  "files": {
+    "r1/PROBE.py": {
+      "bytes": 34016,
+      "sha256": "459264cca9d79b912a1e820dac0219b974016a8a38e16dd2a9f98463c4332042"
+    },
+    "r1/SYNTHETIC.py": {
+      "bytes": 6646,
+      "sha256": "44f86b3b82acad40060a502eeab19639658d0b6e68a03b41c6bcb24a6e470118"
+    },
+    "r1/historical-component.json": {
+      "bytes": 13196,
+      "sha256": "8d659c3c1fa369b7b6f72be1fe94a5799225e0039f23c8a379658273de6b8655"
+    },
+    "r1/inputs.json": {
+      "bytes": 6235,
+      "sha256": "417d0502d8f99dc92b08bf21f15787992bdf2f26bfae4ea1cb2366afbdb97918"
+    },
+    "r1/proof-contract.json": {
+      "bytes": 2009,
+      "sha256": "fda274b013d23309c323cbd43fd8b87f02cb77be17adbcc99f396289ab34c5de"
+    },
+    "r8/PROBE.py": {
+      "bytes": 39967,
+      "sha256": "479dc6e22dc6f3e7cea4245f3cdc9f08c2b2d3425f4391546f90cd031a59d647"
+    },
+    "r8/SYNTHETIC.py": {
+      "bytes": 6646,
+      "sha256": "44f86b3b82acad40060a502eeab19639658d0b6e68a03b41c6bcb24a6e470118"
+    },
+    "r8/historical-component.json": {
+      "bytes": 13196,
+      "sha256": "8d659c3c1fa369b7b6f72be1fe94a5799225e0039f23c8a379658273de6b8655"
+    },
+    "r8/inputs.json": {
+      "bytes": 6235,
+      "sha256": "a518402b14130517e4618490bb2020070f752ecd700226afea884430cdc8b549"
+    },
+    "r8/proof-contract.json": {
+      "bytes": 2602,
+      "sha256": "e5fc5d763026a8d8e09d255f565eddbdc4e1cbf9278064d74ccd6786ef8942f2"
+    }
+  },
+  "historical_only": true,
+  "purpose": "Unused R1 preparation and exact historical R8 helper cohort; not active helper code or a new execution",
+  "schema": 1,
+  "total_uncompressed_bytes": 130748
+}

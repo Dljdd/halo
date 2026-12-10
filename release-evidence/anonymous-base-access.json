@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-10T04:08:38.682127+00:00",
+  "repo_id": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "anonymous_requests": true,
+  "credentials_sent": false,
+  "API_gated": false,
+  "config_HEAD_status": 200,
+  "first_weight_filename": "model-00001-of-00002.safetensors",
+  "first_weight_HEAD_status": 200,
+  "first_weight_content_length": 49907246508,
+  "weights_downloaded": false,
+  "evidence_scope": "Read-only anonymous API metadata and HEAD checks, not full weight byte verification; no public mirror required"
+}

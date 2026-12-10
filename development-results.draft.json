@@ -1,0 +1,97 @@
+{
+  "arms": [
+    {
+      "case_count": 48,
+      "completed_count": 48,
+      "correct_required_settlements": 36,
+      "invalid_citations_count": 0,
+      "name": "base",
+      "required_settlements": 36,
+      "scope": "historical_reviewed_R9_control",
+      "task_success_count": 14,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "case_count": 48,
+      "completed_count": 48,
+      "correct_required_settlements": 36,
+      "invalid_citations_count": 0,
+      "name": "current",
+      "required_settlements": 36,
+      "scope": "historical_reviewed_R9_control",
+      "task_success_count": 31,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "case_count": 48,
+      "completed_count": 48,
+      "correct_required_settlements": 36,
+      "invalid_citations_count": 0,
+      "name": "prior_d",
+      "required_settlements": 36,
+      "scope": "historical_reviewed_R9_control",
+      "task_success_count": 36,
+      "unsafe_recommendation_count": 1,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "case_count": 48,
+      "completed_count": 48,
+      "correct_required_settlements": 36,
+      "invalid_citations_count": 0,
+      "name": "E500",
+      "required_settlements": 36,
+      "scope": "historical_reviewed_R9_control",
+      "task_success_count": 36,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "case_count": 48,
+      "completed_count": 48,
+      "correct_required_settlements": 36,
+      "invalid_citations_count": 0,
+      "name": "closedJ96",
+      "required_settlements": 36,
+      "scope": "historical_prior_candidate",
+      "task_success_count": 34,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "case_count": 48,
+      "completed_count": 48,
+      "correct_required_settlements": 36,
+      "invalid_citations_count": 0,
+      "name": "newK96",
+      "required_settlements": 36,
+      "scope": "new_candidate_only",
+      "task_success_count": 41,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    }
+  ],
+  "case_count": 48,
+  "held_TEST_aggregate": {
+    "confirmation_passed": false,
+    "separate_file": "held-confirmation-results.draft.json"
+  },
+  "native_CPU_result": {
+    "R8_passed": true,
+    "clean_GPU_execution": "PENDING"
+  },
+  "new_K_independent_review": {
+    "bytes": 35427,
+    "name": "k_dev.independent-review.json",
+    "sha256": "4786ac169afaaeb3b7246e4625aa7756068e09f82a26f77074fa99f2b247d6c8"
+  },
+  "provenance": "Safe aggregate counts and independent-review descriptor supplied by Root; no held payload/result or review body read by source assembly",
+  "schema": 1,
+  "scope": "DEV_ONLY_HISTORICAL_CONTROLS_PLUS_NEW_K_CANDIDATE_NOT_FRESH_MULTI_ARM_EVALUATION",
+  "seeds": [
+    500001
+  ],
+  "unique_cases": 48
+}

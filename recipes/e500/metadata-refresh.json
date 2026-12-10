@@ -1,0 +1,39 @@
+{
+  "composition": {
+    "bytes": 8340,
+    "matches_original_generation_pin": false,
+    "original_generation_pin": {
+      "bytes": 8136,
+      "sha256": "21d85a4db94faeeb4f65d80f68ba4aef3054435eea1c3d6cccdc4ce08050f491"
+    },
+    "role": "original_training_source_verified_against_actual_E500",
+    "sha256": "af9891622d19c7433d16164a2ea434def9ad9619fe09c74ea86748961c4fe952"
+  },
+  "generation_closure_matches_training_sources": 19,
+  "metadata_scope": "preparation-evidence reports describe the upstream55file draft, not files bundled here or a new runtime execution",
+  "original_generation_import_closure": 20,
+  "original_training_sources": 14,
+  "payload_bodies_read_or_copied_by_this_refresh": false,
+  "runtime_and_publication_gaps": [
+    "Public immutable training runtime5.24.1 OCI not yet verified",
+    "Fresh target-runtime all-row native CPU alignment proof not run in draft",
+    "Authorized public uploads and immutable readback remain undone"
+  ],
+  "schema": 1,
+  "source_assembly_generation_executed": false,
+  "source_assembly_native_proof_executed": false,
+  "source_bodies_unchanged": 26,
+  "status": "SOURCE_ONLY_CURRENT_E500_METADATA_REFRESH_NOT_REPRODUCTION_OR_PUBLICATION",
+  "supported_cli_bytes_already_match_upstream": true,
+  "upstream_code_files_rehashed": 44,
+  "upstream_data_and_weight_files_metadata_and_sizes_only_checked": 11,
+  "upstream_exact_parent_adapter_and_original_inputs_recovered": true,
+  "upstream_first_serializer_failure_preserved": true,
+  "upstream_from_scratch_fixed_seed_reproduction_verified": true,
+  "upstream_plan": {
+    "bytes": 12245,
+    "sha256": "c829a9bd41af8e860da99119976ef8596815ffd0a749f283ef1db874c9f7d3bd"
+  },
+  "upstream_plan_files": 55,
+  "upstream_serializer_fix": "compact sorted-key JSON; whitespace-only controller correction"
+}

@@ -1,0 +1,75 @@
+{
+  "actual_runtime_still_required": true,
+  "deployment_sdk_observation": "actual importlib.metadata Modal version or null, separately observed; no import, requirement or forged distribution",
+  "historical_R8_observed_source": {
+    "archive": "reference.zip:r8/",
+    "archive_inventory": {
+      "bytes": 1815,
+      "sha256": "64d0fe435aece0531f56012f6fdc85cbd5d7755be96229d98bac7e52bdc875d3"
+    },
+    "executed_source_is_active_hygienic_source": false,
+    "inputs": {
+      "bytes": 6235,
+      "sha256": "a518402b14130517e4618490bb2020070f752ecd700226afea884430cdc8b549"
+    },
+    "probe": {
+      "bytes": 39967,
+      "sha256": "479dc6e22dc6f3e7cea4245f3cdc9f08c2b2d3425f4391546f90cd031a59d647"
+    },
+    "source_inventory_sha256": "7129f5ee5e691240f87b46a5ec4f85940bd3b5f51b42569f2b2a0ba59bb1a244"
+  },
+  "historical_component_unchanged": true,
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "inputs": {
+    "bytes": 6235,
+    "sha256": "9a73fc84b2e6d439a784b6363d18dad70798e8f9fb5f22713b18c67f3a470844"
+  },
+  "native_proofs_generated": false,
+  "observer": {
+    "contract": "typed-immutable-CodeType-tree-v1-no-marshal-intern-flags",
+    "historical_marshal": "diagnostic-only; never admission",
+    "independent_expected_code": "compile exact pinned module file bytes at actual filename/current Python/dont_inherit=True/current optimization; select qualname+firstline; never execute compiled code",
+    "mutable_defaults_or_closure_state_hashed": false,
+    "revision": "public-native-r2",
+    "utility_source": "K runtime001d kdata.py five function ASTs; active source hygiene preserves historical R8 ASTs"
+  },
+  "original_probe_inputs_historical_component_unchanged": false,
+  "outputs": {
+    "component.json": {
+      "purpose": "ledgerpe_executor_native_decoder_package",
+      "required_actual_status": "passed",
+      "schema": 1,
+      "validator": "competition.ledgerpe_executor.server._verify_component_attestation"
+    },
+    "envelope.json": {
+      "purpose": "ledgerpe_executor_rendering_dynamic_decoder_native",
+      "required_actual_status": "passed",
+      "schema": 2,
+      "validator": "competition.ledgerpe_executor.server.verify_decoder_attestation"
+    }
+  },
+  "probe": {
+    "bytes": 39573,
+    "sha256": "65ec5acd742df2612728254bb4c3be4b753411d6ce4487c463762185ea2b101c"
+  },
+  "scientific_equivalence": {
+    "common_ordered_schema": "actual request normalization and compilation required",
+    "dynamic_positive_cases": 6,
+    "frontend_sources": "all34 current frontend source pins; native claims.py and schema.py byte exact to historical R8",
+    "installed_sources": "all original scientific source descriptors plus unchanged renderer closure; no subset comparison",
+    "installed_versions": {
+      "pydantic": "2.14.1",
+      "tokenizers": "0.23.3",
+      "torch": "2.13.0+cu130",
+      "transformers": "5.19.0",
+      "vllm": "0.32.0",
+      "xgrammar": "0.2.8"
+    },
+    "manual_token_probes": 2,
+    "negative_rejections": 20,
+    "project_source_count": 34,
+    "source_inventory_sha256": "c8a20ab60b288bb912fd825a07f03f3c9178191596c170f4c54db12efdb4dd10",
+    "tokenizer_assets": "original four assets and original special-token/vocabulary signature"
+  },
+  "status": "SOURCE_ONLY_HYGIENIC_HELPERS_EXPECTED_OUTPUT_CONTRACT_NOT_NEW_NATIVE_EVIDENCE"
+}

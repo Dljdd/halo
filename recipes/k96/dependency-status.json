@@ -1,0 +1,23 @@
+{
+  "E500_public_match_found_in_known_refs": false,
+  "E500_public_repo": null,
+  "E500_public_revision": null,
+  "actual_historical_K_CPU2_receipt_reference": {
+    "bytes": 17382,
+    "sha256": "544cb865fec95460c5df56ce7632bedf66e409e8f975f7304ec44f3fea638336"
+  },
+  "actual_parent_lineage_metadata": {
+    "bytes": 18276,
+    "sha256": "5cd73125f6c2165149ae8b6da1061cf98db75f9c58c1203c70b82e2413dbcb07"
+  },
+  "fresh_actual_local_native_CPU_gate_required": true,
+  "generator_executed_in_draft_preparation": false,
+  "historical_receipt_bytes_included": false,
+  "inference_5_19_image_is_training_5_24_substitute": false,
+  "model_or_native_execution_performed_in_draft_preparation": false,
+  "public_private_corpus_release_authorized": false,
+  "schema": 1,
+  "status": "SOURCE_ONLY_DRAFT_CLEAN_RUNTIME_NOT_EXECUTED_PUBLICATION_HOLD",
+  "training_public_OCI_status": "NOT_YET_VERIFIED",
+  "training_public_immutable_OCI": null
+}

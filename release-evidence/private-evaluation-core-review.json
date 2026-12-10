@@ -1,0 +1,144 @@
+{
+  "R8_actual_native_execution": true,
+  "actual_live_code_fingerprints": {
+    "component/ChatCompletionRequest.to_sampling_params": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+    "component/GrammarCompiler.compile_json_schema": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+    "component/GrammarMatcher.accept_string": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+    "component/Tokenizer.apply_chat_template": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+    "component/Tokenizer.encode": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+    "component/TokenizerInfo.from_huggingface": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+    "component/validate_xgrammar_grammar": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902",
+    "envelope/ChatCompletionRequest.to_sampling_params": "6d62917e0706913795a11b980452117091748979189f9c6ee2918d22696b32aa",
+    "envelope/GrammarCompiler.compile_json_schema": "7e82c23f6f116a982de273b124b9896636e3931865ea0112469891b7b259be7a",
+    "envelope/GrammarMatcher.accept_string": "a1a226c54b3e9febbd64418bf9da99c30fce8ed7af48f55039ac077463fe2b2e",
+    "envelope/Tokenizer.apply_chat_template": "55945b8733f0da4326126791fb0ec253f19fb5c534523715bd5317f057a1e4f4",
+    "envelope/Tokenizer.encode": "dda33083eebe04483a6518e37a80d6b681a39703c0c3b05d53cad2340bb320f6",
+    "envelope/TokenizerInfo.from_huggingface": "41d3d32cac83ab6bd2a38b1cb912962d102fcef2633da3cf6cf03d6b796b5e51",
+    "envelope/validate_xgrammar_grammar": "6f0ce469e30a7213e4ad505878b0fb1efbc5b79c5f0aeeb08085a720c85cf902"
+  },
+  "all_observed_sandboxes_terminal": true,
+  "canary_count": 48,
+  "case_count": 96,
+  "case_ids_sha256": "1139f54b15d4031b360cdc8a8ec79a3d0b86a6974fd6a4f0736b8ec4e666f7bd",
+  "clean_GPU_model_server_and_token_free_full_download_execution": "PENDING; private held run and CPU proof are distinct from clean public command reproduction",
+  "component": {
+    "bytes": 23601,
+    "sha256": "0264b9e7f2a32d89220b3f478cb654d838529fecf48bc01e073cf7dbb7ecebd1"
+  },
+  "confirmation_passed": false,
+  "controller": {
+    "bytes": 13006,
+    "sha256": "b69017cc43e14451e623d4f151b8fd39709cc1b62715f050e731e21ccb16411b"
+  },
+  "deployment": "Public ECR digest with ENTRYPOINT[] override under Modal Sandbox; not a bare/pristine-image attestation",
+  "envelope": {
+    "bytes": 91468,
+    "sha256": "1ed87131bddc2e7775a2ba99ec3d56fca0502e8da4f2d504ec932bb676e1bf2b"
+  },
+  "evaluation_contract_sha256": "b2cad658011ce364ded4e33b227abd8f4e5797c43cfb0010e0ac5c402f273324",
+  "files": {
+    "base-assets/chat_template.jinja": {
+      "bytes": 18683,
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "base-assets/config.json": {
+      "bytes": 3815,
+      "sha256": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3"
+    },
+    "base-assets/processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "base-assets/tokenizer.json": {
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "base-assets/tokenizer_config.json": {
+      "bytes": 3082,
+      "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    },
+    "metadata/native-attestation.json": {
+      "bytes": 67080,
+      "sha256": "191db91a18be3e78e3798a25ec0e3f65c6bd7008e3fd61021496379bae1ad408"
+    },
+    "metadata/original-G-manifest.json": {
+      "bytes": 11604,
+      "sha256": "9d909f247553aabacaaa24a82f71c356d74ef69a9e70e473b95ec39345680d18"
+    },
+    "native-public-r8/component.json": {
+      "bytes": 23601,
+      "sha256": "0264b9e7f2a32d89220b3f478cb654d838529fecf48bc01e073cf7dbb7ecebd1"
+    },
+    "native-public-r8/controller.json": {
+      "bytes": 13006,
+      "sha256": "b69017cc43e14451e623d4f151b8fd39709cc1b62715f050e731e21ccb16411b"
+    },
+    "native-public-r8/envelope.json": {
+      "bytes": 91468,
+      "sha256": "1ed87131bddc2e7775a2ba99ec3d56fca0502e8da4f2d504ec932bb676e1bf2b"
+    },
+    "public-eval.json": {
+      "bytes": 2135,
+      "sha256": "8c1a150fbc10867913c8ec4a4380616dc7b82fa22efe63f5d3a7fc6e293c599b"
+    },
+    "regression/manifest.json": {
+      "bytes": 443,
+      "sha256": "0cfefc50d5409c604d1be1deb399073a0603dc84938240c5059c4a3736330d47"
+    },
+    "regression/questions.jsonl": {
+      "bytes": 19423,
+      "sha256": "3b6a11e4cc493060781d8f73d208ee680029499cc3d5ca68f9a9f4be2c47cc20"
+    },
+    "test/cases.jsonl": {
+      "bytes": 104716,
+      "sha256": "5cd78dfcd00b709e37a0f0541a41cbcb872dc98d725105955decc28ccd4d8c4c"
+    },
+    "test/fixtures.jsonl": {
+      "bytes": 478157,
+      "sha256": "0481c5827b1a83a085d2547fe55e2c108db912c33250731e383108493f474834"
+    }
+  },
+  "limited_submission_scope": "Measured improvement over original BASE and E500 parent; original all-four criterion remains failed",
+  "native_execution_by_reviewer": false,
+  "new_native_override": {
+    "bytes": 91468,
+    "image_id": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "name": "native-public-r8/envelope.json",
+    "sha256": "1ed87131bddc2e7775a2ba99ec3d56fca0502e8da4f2d504ec932bb676e1bf2b"
+  },
+  "original34_source_pins_verified": 34,
+  "original_frozen_confirmation_decoder_replayed": true,
+  "original_native": {
+    "bytes": 67080,
+    "sha256": "191db91a18be3e78e3798a25ec0e3f65c6bd7008e3fd61021496379bae1ad408"
+  },
+  "private_copy_authorization": "Explicit Root delegation for exact private copy in current task",
+  "provider_calls_by_reviewer": 0,
+  "provider_image_id": "im-zzNYrikAa1qhzfITVUTz4M",
+  "public42_vs_held_request_transport_difference": {
+    "file": "competition/ledgerpe_executor/server.py",
+    "held_confirmation": {
+      "bytes": 58133,
+      "sha256": "dd03ff86ccbd88acd74c999979aa7d3d36357948c9bc24626a871a4ac1c71609"
+    },
+    "public42": {
+      "bytes": 57741,
+      "sha256": "66ba1f916ce89c565c894c117459b5c907fea6e988b9497bba3dd29e0e4c7002"
+    },
+    "scope": "Only _wire_value raw request-body serializer validation differs; all other server ASTs and both native validators exact. Private data decoder does not call it. Clean GPU/server compatibility remains pending."
+  },
+  "public_eval_manifest": {
+    "bytes": 2135,
+    "name": "public-eval.json",
+    "sha256": "8c1a150fbc10867913c8ec4a4380616dc7b82fa22efe63f5d3a7fc6e293c599b"
+  },
+  "publication_authorized_by_this_receipt": false,
+  "publication_performed": false,
+  "publicly_online": false,
+  "renderer_frontend_tokenization_equivalence": true,
+  "required_case_ids_sha256": "03eaaa5109a721c74aec22fe7d9af79ca3187f37b8b506c4028d7a3aff784774",
+  "required_settlement_count": 72,
+  "schema": 1,
+  "scientific_package_and_source_equivalence_except_unused_Modal_SDK": true,
+  "status": "PRIVATE_EXACT_EVALUATION_PACKET_AND_R8_NATIVE_REVIEW_PASSED_NOT_PUBLISHED"
+}

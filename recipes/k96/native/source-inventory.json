@@ -1,0 +1,54 @@
+{
+  "files": {
+    "assets/processor_config.json": {
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "assets/training.jinja": {
+      "bytes": 18792,
+      "sha256": "ea9d7aa8830a0664c1601037f4e8ebfa943ec1a8da3b8726e6f081e580d753a9"
+    },
+    "expected-cohort.json": {
+      "bytes": 9015,
+      "sha256": "0e2bee3606ccc88441d213a18e8ed43d253796be5bac5c51a30e0eb6e15187df"
+    },
+    "fixed-recipe.json": {
+      "bytes": 1685,
+      "sha256": "9835105cd8aee480b24507d87826ad95d94d461cb931d7c75ce208b57d5b8658"
+    },
+    "kdata.py": {
+      "bytes": 26831,
+      "sha256": "1e68a80adeff17fdb42d3a043cef9da63cb055cafd5ee06f2a4201a1c16ed0e2"
+    },
+    "local_actor.py": {
+      "bytes": 20317,
+      "sha256": "df5c761973705d9f124094b5c3deefb9a1bfa03a2380716bdb6f560fb4683611"
+    },
+    "merge_arithmetic.py": {
+      "bytes": 24908,
+      "sha256": "bd35ff8515f8d684d17d0c57797366d19390610a4158da0416091333a73701b0"
+    },
+    "merge_report.py": {
+      "bytes": 7532,
+      "sha256": "5749af5d5703e2b4dcb3630975286ea13f21e3cd6ec4600a1fa8d4c356a48e93"
+    },
+    "native_train.py": {
+      "bytes": 12950,
+      "sha256": "c68492cda22dc0c6f74538aed8cfb49f3ed21544e2cd17939707e7a2ca92a91a"
+    },
+    "requirements.json": {
+      "bytes": 4003,
+      "sha256": "37d8dd1dddd7ae6e0b1bcd57d6995df877f92d52c2400a0757e41c59823fadcb"
+    },
+    "structural.py": {
+      "bytes": 4348,
+      "sha256": "abfbb8a3830cdb22368aea0c9fea811f52c6a64776c239eaa1ae557749a9e8e5"
+    },
+    "weights.py": {
+      "bytes": 5930,
+      "sha256": "ef898c2d2e5c68f7016fd3209f9ecb1f4ae38f29d2cccba401d6ba2293ad055a"
+    }
+  },
+  "purpose": "CURRENT_PORTABLE_LOCAL_NATIVE_HYGIENE_V2_SOURCE_NOT_HISTORICAL_CLOUD_BUNDLE",
+  "schema": 1
+}

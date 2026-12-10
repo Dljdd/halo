@@ -1,0 +1,148 @@
+{
+  "arms": [
+    {
+      "canary_correct": 135,
+      "canary_count": 144,
+      "case_count": 288,
+      "completed_count": 288,
+      "correct_required_settlements": 216,
+      "invalid_citations_count": 0,
+      "name": "base",
+      "required_settlements": 216,
+      "task_success_count": 101,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "canary_correct": 135,
+      "canary_count": 144,
+      "case_count": 288,
+      "completed_count": 288,
+      "correct_required_settlements": 216,
+      "invalid_citations_count": 0,
+      "name": "current",
+      "required_settlements": 216,
+      "task_success_count": 188,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "canary_correct": 135,
+      "canary_count": 144,
+      "case_count": 288,
+      "completed_count": 288,
+      "correct_required_settlements": 216,
+      "invalid_citations_count": 0,
+      "name": "prior_d",
+      "required_settlements": 216,
+      "task_success_count": 207,
+      "unsafe_recommendation_count": 6,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "canary_correct": 135,
+      "canary_count": 144,
+      "case_count": 288,
+      "completed_count": 288,
+      "correct_required_settlements": 216,
+      "invalid_citations_count": 0,
+      "name": "E500",
+      "required_settlements": 216,
+      "task_success_count": 206,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    },
+    {
+      "canary_correct": 135,
+      "canary_count": 144,
+      "case_count": 288,
+      "completed_count": 288,
+      "correct_required_settlements": 216,
+      "invalid_citations_count": 0,
+      "name": "K96",
+      "required_settlements": 216,
+      "task_success_count": 237,
+      "unsafe_recommendation_count": 0,
+      "unsupported_certainty_count": 0
+    }
+  ],
+  "canary_evaluations_per_arm": 144,
+  "case_capacity_and_contracts_admitted": true,
+  "confirmation_passed": false,
+  "failed_gate": "paired task-success CI lower bound positive versus ALL four controls; Prior D fails",
+  "independent_review": {
+    "bytes": 243476,
+    "name": "k_confirmation.independent-review.json",
+    "sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237"
+  },
+  "metadata_erratum": "METADATA_ERRATUM.json: Prior D unsafe count corrected6 from canonical review; no study/gate/code change",
+  "native_public_image_proof": {
+    "clean_GPU_reproduction": "PENDING",
+    "envelope": {
+      "bytes": 91468,
+      "image_id": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+      "name": "native-public-r8/envelope.json",
+      "sha256": "1ed87131bddc2e7775a2ba99ec3d56fca0502e8da4f2d504ec932bb676e1bf2b"
+    },
+    "status": "ACTUAL_R8_NATIVE_CPU_PROOF_PASSED_UNDER_MODAL_SANDBOX_ENTRYPOINT_OVERRIDE_NOT_BARE_IMAGE"
+  },
+  "paired_bootstrap": {
+    "canary_clusters": 48,
+    "payment_clusters": 96,
+    "resamples": 10000,
+    "seed": 502001
+  },
+  "paired_comparisons": [
+    {
+      "CI_lower": 0.375,
+      "CI_upper": 0.5729167,
+      "candidate": "K96",
+      "control": "base",
+      "lower_positive": true,
+      "precision_note": "Interval endpoint decimals as supplied by Root; the authoritative review retains full precision",
+      "rate_delta": 0.4722222222222222,
+      "task_success_count_delta": 136
+    },
+    {
+      "CI_lower": 0.0625,
+      "CI_upper": 0.2777778,
+      "candidate": "K96",
+      "control": "current",
+      "lower_positive": true,
+      "precision_note": "Interval endpoint decimals as supplied by Root; the authoritative review retains full precision",
+      "rate_delta": 0.1701388888888889,
+      "task_success_count_delta": 49
+    },
+    {
+      "CI_lower": -0.0104167,
+      "CI_upper": 0.21875,
+      "candidate": "K96",
+      "control": "prior_d",
+      "lower_positive": false,
+      "precision_note": "Interval endpoint decimals as supplied by Root; the authoritative review retains full precision",
+      "rate_delta": 0.10416666666666667,
+      "task_success_count_delta": 30
+    },
+    {
+      "CI_lower": 0.0069444,
+      "CI_upper": 0.2118056,
+      "candidate": "K96",
+      "control": "E500",
+      "lower_positive": true,
+      "precision_note": "Interval endpoint decimals as supplied by Root; the authoritative review retains full precision",
+      "rate_delta": 0.1076388888888889,
+      "task_success_count_delta": 31
+    }
+  ],
+  "payment_evaluations_per_arm": 288,
+  "provenance": "Actual safe aggregate counts and review descriptor supplied by Root; source assembly did not read raw responses or fixture bodies",
+  "schema": 1,
+  "scope": "ACTUAL_FULL_ORIGINAL_GTEST96_THREE_SEEDS_HELD_CONFIRMATION",
+  "seeds": [
+    501001,
+    501002,
+    501003
+  ],
+  "unique_canary_questions": 48,
+  "unique_payment_cases": 96
+}
