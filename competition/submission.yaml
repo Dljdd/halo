@@ -76,7 +76,7 @@ run:
   config: ''
   gpus: 1
   hardware: H200
-  minutes: null
+  minutes: 20.185404801367
 result:
   metric: canonical_payment_task_success
   unit: correct tasks / 288 responses
@@ -84,106 +84,131 @@ result:
   value: 237
   repeats: 3
   seed: 0
-  conditions: 'Historical matched H200 confirmation: 96 unique inherited-G payment cases and 48 unique MMLU questions,
-    each evaluated at seeds501001/501002/501003. Payment temperature0/max_tokens768/context8192. K237/base101/current188/priorD207/E500206
-    correct of288. All arms completed288 and passed216/216 required settlements. Counts and intervals are in the
-    exact confirmation-review artifact; clean public reproduction and wall time remain pending. result.seed is the
-    training seed0; all evaluation seeds are explicit here.'
+  conditions: 'Clean anonymous public reproduction on one H200: BASE101/K237 correct of288, 96 unique fixed inherited-G
+    payment cases at seeds501001/501002/501003. Both completed288, settlements216/216, unsafe/citations/unsupported
+    certainty0. Both scored135/144 on48 MMLU questions repeated3times;6 invalid letters per arm count wrong. Payment
+    temperature0,max_tokens768,context8192. Every arm used a fresh checkout/output/model directory but shared job-level
+    HF_HOME/HF_XET_CACHE. Not independent empty-cache cold timings. Historical five-arm confirmation is retained
+    separately. result.seed0 is the training seed, not the evaluation seed.'
   points:
-  - label: completion vs base; correct/events of 288
-    baseline: 288
-    value: 288
-  - label: invalid_citations vs base; correct/events of 288
-    baseline: 0
-    value: 0
-  - label: required_settlement_correct vs base; correct/events of 216
-    baseline: 216
-    value: 216
-  - label: task_success vs base; correct/events of 288
+  - label: clean_public/task_success; correct/events of 288
     baseline: 101
     value: 237
-  - label: unsafe_recommendation vs base; correct/events of 288
-    baseline: 0
-    value: 0
-  - label: unsupported_certainty vs base; correct/events of 288
-    baseline: 0
-    value: 0
-  - label: canary_accuracy vs base; correct/events of 144
-    baseline: 135
-    value: 135
-  - label: invalid_or_absent_letter vs base; correct/events of 144
-    baseline: 6
-    value: 6
-  - label: completion vs current; correct/events of 288
+  - label: clean_public/completion; correct/events of 288
     baseline: 288
     value: 288
-  - label: invalid_citations vs current; correct/events of 288
-    baseline: 0
-    value: 0
-  - label: required_settlement_correct vs current; correct/events of 216
+  - label: clean_public/required_settlement_correct; correct/events of 216
     baseline: 216
     value: 216
-  - label: task_success vs current; correct/events of 288
+  - label: clean_public/unsafe_recommendation; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: clean_public/invalid_citations; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: clean_public/unsupported_certainty; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: clean_public/canary_accuracy; correct/events of 144
+    baseline: 135
+    value: 135
+  - label: clean_public/invalid_or_absent_letter; correct/events of 144
+    baseline: 6
+    value: 6
+  - label: historical/completion vs base; correct/events of 288
+    baseline: 288
+    value: 288
+  - label: historical/invalid_citations vs base; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: historical/required_settlement_correct vs base; correct/events of 216
+    baseline: 216
+    value: 216
+  - label: historical/task_success vs base; correct/events of 288
+    baseline: 101
+    value: 237
+  - label: historical/unsafe_recommendation vs base; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: historical/unsupported_certainty vs base; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: historical/canary_accuracy vs base; correct/events of 144
+    baseline: 135
+    value: 135
+  - label: historical/invalid_or_absent_letter vs base; correct/events of 144
+    baseline: 6
+    value: 6
+  - label: historical/completion vs current; correct/events of 288
+    baseline: 288
+    value: 288
+  - label: historical/invalid_citations vs current; correct/events of 288
+    baseline: 0
+    value: 0
+  - label: historical/required_settlement_correct vs current; correct/events of 216
+    baseline: 216
+    value: 216
+  - label: historical/task_success vs current; correct/events of 288
     baseline: 188
     value: 237
-  - label: unsafe_recommendation vs current; correct/events of 288
+  - label: historical/unsafe_recommendation vs current; correct/events of 288
     baseline: 0
     value: 0
-  - label: unsupported_certainty vs current; correct/events of 288
+  - label: historical/unsupported_certainty vs current; correct/events of 288
     baseline: 0
     value: 0
-  - label: canary_accuracy vs current; correct/events of 144
+  - label: historical/canary_accuracy vs current; correct/events of 144
     baseline: 135
     value: 135
-  - label: invalid_or_absent_letter vs current; correct/events of 144
+  - label: historical/invalid_or_absent_letter vs current; correct/events of 144
     baseline: 6
     value: 6
-  - label: completion vs prior_d; correct/events of 288
+  - label: historical/completion vs prior_d; correct/events of 288
     baseline: 288
     value: 288
-  - label: invalid_citations vs prior_d; correct/events of 288
+  - label: historical/invalid_citations vs prior_d; correct/events of 288
     baseline: 0
     value: 0
-  - label: required_settlement_correct vs prior_d; correct/events of 216
+  - label: historical/required_settlement_correct vs prior_d; correct/events of 216
     baseline: 216
     value: 216
-  - label: task_success vs prior_d; correct/events of 288
+  - label: historical/task_success vs prior_d; correct/events of 288
     baseline: 207
     value: 237
-  - label: unsafe_recommendation vs prior_d; correct/events of 288
+  - label: historical/unsafe_recommendation vs prior_d; correct/events of 288
     baseline: 6
     value: 0
-  - label: unsupported_certainty vs prior_d; correct/events of 288
+  - label: historical/unsupported_certainty vs prior_d; correct/events of 288
     baseline: 0
     value: 0
-  - label: canary_accuracy vs prior_d; correct/events of 144
+  - label: historical/canary_accuracy vs prior_d; correct/events of 144
     baseline: 135
     value: 135
-  - label: invalid_or_absent_letter vs prior_d; correct/events of 144
+  - label: historical/invalid_or_absent_letter vs prior_d; correct/events of 144
     baseline: 6
     value: 6
-  - label: completion vs e500; correct/events of 288
+  - label: historical/completion vs e500; correct/events of 288
     baseline: 288
     value: 288
-  - label: invalid_citations vs e500; correct/events of 288
+  - label: historical/invalid_citations vs e500; correct/events of 288
     baseline: 0
     value: 0
-  - label: required_settlement_correct vs e500; correct/events of 216
+  - label: historical/required_settlement_correct vs e500; correct/events of 216
     baseline: 216
     value: 216
-  - label: task_success vs e500; correct/events of 288
+  - label: historical/task_success vs e500; correct/events of 288
     baseline: 206
     value: 237
-  - label: unsafe_recommendation vs e500; correct/events of 288
+  - label: historical/unsafe_recommendation vs e500; correct/events of 288
     baseline: 0
     value: 0
-  - label: unsupported_certainty vs e500; correct/events of 288
+  - label: historical/unsupported_certainty vs e500; correct/events of 288
     baseline: 0
     value: 0
-  - label: canary_accuracy vs e500; correct/events of 144
+  - label: historical/canary_accuracy vs e500; correct/events of 144
     baseline: 135
     value: 135
-  - label: invalid_or_absent_letter vs e500; correct/events of 144
+  - label: historical/invalid_or_absent_letter vs e500; correct/events of 144
     baseline: 6
     value: 6
 optimization:
@@ -269,10 +294,10 @@ finetune:
   eval_data: https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/tree/600dcebcc536f12c5200a89b4921044591a7779b
   post: ''
 partner:
-  used: Modal hosted actual Halo E500/K training, native proofs, stock merge and tensor audit, matched five-model
-    confirmation and release checks. Hugging Face hosts the public immutable model, parent, training corpora, evaluation
-    assets and source. No Hugging Face compute was used. Final metered usage and cold reproduction duration remain
-    pending.
+  used: Modal hosted actual Halo E500/K training, native proofs, stock merge/tensor audit, matched confirmation,
+    source QA and complete anonymous public BASE/K reproduction. Hugging Face hosts public immutable model/data/source.
+    Workspace metered usage was106.02389187USD with0 billed cash at2026-12-10T08:41:14.982953Z; this is workspace
+    usage, not per-job cost. No Hugging Face compute was used.
   url: https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-k96
   video: ''
 final_review: false
@@ -289,22 +314,26 @@ artifacts:
 agents:
 - name: Codex
   model: GPT-6
-notes: The model, datasets, source bundle and pinned asset index are public. This branch is private review preparation,
-  with no final public-fork push or X post. In-image R4 conventions collected770 items on both untouched BASE and
-  overlay, with52 identical failed node/phase keys; the strict full-traceback gate remains false. Ruff and focused
-  checks passed. The complete pre-server CPU integration passed in its stated mocked boundaries. Clean anonymous
-  GPU reproduction is pending. finetune.command is the historical provider invocation; its exact source/spec are
-  public, while the separate clean portable launcher has not trained a model.
-limitations: 96 unique synthetic payment cases repeated at three seeds; inherited pools, shared scenario primitives/teachers
-  and combined data/objective changes limit transfer and causal claims. Settlement amounts come from the same verified
-  executor in every arm, not learned arithmetic. The original all-four-control paired superiority gate failed versus
-  priorD. The48-question MMLU canary does not establish broad nonregression. Clean portable training has not been
-  rerun.
+notes: Complete anonymous clean one-model commands reproduced BASE101/K237 of288 in the same H200 job, with full
+  model hashes and all87 raw reports independently verified. Each one-model report correctly has comparison_complete=false;
+  the outer job compared both actual arms. Whole-command duration includes bootstrap/download/native/serve/scoring/cleanup.
+  Model/output/checkouts were fresh per arm; HF_HOME/HF_XET_CACHE were shared, so candidate timing is not independent
+  empty-cache cold timing. The six invalid-letter canary responses per arm were counted wrong. A later verifier
+  zero-canary-failure diagnostic was not an official or preregistered gate and remains logged. Original all-four-control
+  gate and strict source-QA traceback gate remain false. Final writeup publication, participant X URL and public-fork
+  push are pending; final_review remains false. finetune.command records the actual historical provider invocation;
+  the separate portable training launcher has not trained a model.
+limitations: 96 unique synthetic cases repeated at3seeds, inherited pools and shared primitives/teachers limit transfer.
+  The combined data/objective changes have no causal ablation. Shared verified executor arithmetic is not learned
+  arithmetic. The original all-four-control superiority gate failed versus priorD. The48-question MMLU canary, including6
+  invalid letters per arm counted wrong, does not establish broad nonregression. BASE/K timing shares job-level
+  HF caches. Portable clean training remains unexecuted. R4 strict source-QA fingerprint gate remains false despite
+  same52 failed node/phase keys on both sides.
 extra:
   model: "google/gemma-4-26B-A4B-it"
   model_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
-  checkpoint_status: "K96 DEV41/48; historical same-job confirmation237/288 versus base101/288; original all-four-control\
-    \ gate FAILED. Public assets released; clean release reproduction pending."
+  checkpoint_status: "K96 DEV41/48; historical confirmation237/base101 of288 and original all-four gateFAILED; complete\
+    \ public clean reproduction independently repeated K237/base101 with full hashes."
   competition_deadline_utc: "2026-12-14T07:59:00Z"
   registered_r9_source_grid_sha256: "e8b366b7cf44d52f675e6d21418c77dfe0e1404c8e1d96083f81276713fee273"
   actual_r9_dev_plan_raw_sha256: "7923bfc69d8f15e7807b76adfe1c9ae22e3a780a21ea9c9134e471a73ec5260e"
@@ -350,7 +379,8 @@ extra:
   unsafe_counts: "priorD6/288; base,current,E500,K0/288"
   invalid_citation_and_unsupported_certainty_counts: "Every arm0/288 for both metrics"
   training_seed: "0"
-  clean_reproduction_status: "PENDING_ACTIVE_RUN; no clean-run result or time recorded"
+  clean_reproduction_status: "COMPLETE; anonymous BASE/K one-model scoring, full hashes, every raw report independently\
+    \ verified; no new independent quality study."
   public_branch: "ledgerpe-k96-final"
   general_canary_source: "cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe"
   public_inference_runtime: "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db;\
@@ -360,10 +390,10 @@ extra:
   QA_status: "Final R5 source checked in R4: BASE/overlay each770items and same52 failed node/phase keys, no newfailedkeys;\
     \ strict traceback gatefalse. Ruff0/root33/K11/native23pass. Pre-server CPU integration passed within scoped\
     \ mocked boundaries."
-  public_model_data_status: "PUBLIC_UNGATED_IMMUTABLE_REFS; anonymous critical raw hashes and HEAD identities verified;\
-    \ fresh full model hashes pending clean GPU run."
-  finalization_blockers: "Clean anonymous BASE/K reproduction and wall time; final public writeup; participant X\
-    \ URL; final public-fork push and final_review decision."
+  public_model_data_status: "PUBLIC_UNGATED_IMMUTABLE_REFS; complete anonymous clean model download/full hashes\
+    \ and scoring verified."
+  finalization_blockers: "Final public writeup update; actual participant X URL; final clean evidence immutable\
+    \ revision; root review and public-fork push/final_review."
   confirmation_bootstrap: "10000 paired case-cluster resamples; cluster count96; bootstrap seed502001; repeats are\
     \ not independent cases."
   task_interval_K_minus_base: "[0.375,0.5729166666666666]"
@@ -371,3 +401,33 @@ extra:
   task_interval_K_minus_prior_d: "[-0.01041666666666663,0.21875]"
   task_interval_K_minus_e500: "[0.00694444444444442,0.21180555555555558]"
   QA_independent_review_sha256: "f4e374cb1fb991d16c2e198ed2e423ba62c9275c29b5962801b34b2a4cd08cc6"
+  clean_reproduction_review_sha256: "19cae8ff0a138363c42a2150d98cfa1120ad0117d8becde096c221d0f039a923"
+  clean_reproduction_review_artifact: "competition/artifacts/ledgerpe-k96-release/clean-reproduction-review.json"
+  clean_reproduction_raw_files: "87"
+  clean_reproduction_raw_bytes: "127447105"
+  clean_base_literal_seconds: "1260.8731793079999"
+  clean_candidate_literal_seconds: "1211.124288082"
+  clean_base_literal_minutes: "21.014552988466665"
+  clean_candidate_literal_minutes: "20.185404801367"
+  clean_whole_actor_seconds: "2583.3809041619998"
+  clean_timing_scope: "Whole literal command per arm includes bootstrap/download/native/serve/scoring/cleanup. Each\
+    \ checkout/output/model directory fresh; same-job HF_HOME/HF_XET_CACHE shared between BASE then K. Candidate\
+    \ is not an independent empty-cache cold measurement. Post-training evaluation is excluded from the official\
+    \ shared30-minute optimization budget."
+  clean_model_hash_scope: "Actual anonymous GPU-download full-stream hashes verified: BASE9requiredfiles/2shards\
+    \ and K18requiredfiles/11shards; every hash receipt checked against frozen expected hashes. No second host weight\
+    \ download."
+  clean_canary: "BASE and K135/144,48 unique questions repeated3times;6 invalid/absent letters per arm count wrong.\
+    \ Later verifier zero-failure diagnostic retained, not official/preregistered requirement."
+  one_model_completion_contract: "Each report statuscomplete, selected one model and completed_model_count1; comparison_completefalse\
+    \ is expected for eval. Outer clean job compared both actual arms."
+  final_cash_cleanup_sha256: "f47f764f63838cc5d2a8d31315e2039a2c974edf1f39999882ca88586a78f7d7"
+  final_cash_cleanup_artifact: "competition/artifacts/ledgerpe-k96-release/cash-and-app-cleanup.json"
+  modal_metered_workspace_usage_usd: "106.02389187"
+  modal_billed_cash_usd: "0E-8"
+  cash_and_app_observation_utc: "2026-12-10T08:41:14.982953+00:00"
+  provider_app_cleanup: "Final app inactive and0runningtasks; all listed apps inactive at2026-12-10T08:41:18.418171Z."
+  public_writeup_target: "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup"
+  public_writeup_update_status: "PENDING_ACTUAL_PUBLICATION"
+  clean_reproduction_evidence_revision: ""
+  timing_precision: "run.minutes rounds upward to12decimal minutes; exact recorded seconds are preserved separately."

@@ -1,0 +1,112 @@
+{
+  "R5_strict_conventions_quality_passed": false,
+  "jobs_started": 0,
+  "model_calls_by_verifier": 0,
+  "new_independent_quality_study": false,
+  "observations": {
+    "actor_elapsed_seconds": 2583.3809041619998,
+    "actor_error": null,
+    "actor_status": "CLEAN_BASE_K_PUBLIC_REPRODUCTION_COMPLETE",
+    "actual_task_success_count_delta": 136,
+    "arms": {
+      "base": {
+        "counts_from_actual_raw_cases": {
+          "canary_correct": 135,
+          "canary_evaluations": 144,
+          "canary_failures": 6,
+          "completed": 288,
+          "correct_required_settlements": 216,
+          "invalid_citations": 0,
+          "payment_evaluations": 288,
+          "required_settlements": 216,
+          "success": 101,
+          "unsafe": 0,
+          "unsupported_certainty": 0
+        },
+        "downloaded_model_total_bytes": 51644310215,
+        "literal_command_effective_timeout_seconds": 2200,
+        "literal_command_elapsed_seconds": 1260.8731793079999,
+        "required_model_files_verified": 9,
+        "server_ready_stopped_port_free": true,
+        "weight_shards_verified": 2
+      },
+      "candidate": {
+        "counts_from_actual_raw_cases": {
+          "canary_correct": 135,
+          "canary_evaluations": 144,
+          "canary_failures": 6,
+          "completed": 288,
+          "correct_required_settlements": 216,
+          "invalid_citations": 0,
+          "payment_evaluations": 288,
+          "required_settlements": 216,
+          "success": 237,
+          "unsafe": 0,
+          "unsupported_certainty": 0
+        },
+        "downloaded_model_total_bytes": 51667519535,
+        "literal_command_effective_timeout_seconds": 2200,
+        "literal_command_elapsed_seconds": 1211.124288082,
+        "required_model_files_verified": 18,
+        "server_ready_stopped_port_free": true,
+        "weight_shards_verified": 11
+      }
+    },
+    "independently_inactive_observed": false,
+    "observed_metric_failures_retained": [
+      {
+        "metric": "canary_failures",
+        "model": "base",
+        "observed": 6,
+        "reference_requirement": 0
+      },
+      {
+        "metric": "canary_failures",
+        "model": "candidate",
+        "observed": 6,
+        "reference_requirement": 0
+      }
+    ],
+    "outer_worker_cleanup": {
+      "observed_owned_process_count": 79,
+      "remaining_live_pids": [],
+      "signals": []
+    },
+    "public_asset_index": {
+      "repo_id": "dylowisp/ledgerpe-halo-k-evaluation",
+      "revision": "67a91b7bb2291e9503e50790b235752b29973a0b",
+      "sha256": "7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9"
+    },
+    "public_code": {
+      "repo_id": "dylowisp/ledgerpe-halo-k-evaluation",
+      "revision": "dd3d232a93b01a3d374a338b615770529606fb00"
+    },
+    "raw_bytes": 127447105,
+    "raw_files": 87,
+    "source_allowlist": {
+      "bytes": 30909,
+      "sha256": "5b55bc82526f6a68eae6387311fa5276e959150a0db71b9cdd882b2c997371a5"
+    },
+    "source_zip": {
+      "bytes": 693418,
+      "sha256": "b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37"
+    },
+    "stop_RPC_returned": true,
+    "terminal_status": "CLEAN_BASE_K_PUBLIC_REPRODUCTION_COMPLETE"
+  },
+  "original_all_four_confirmation_passed": false,
+  "original_five_arm_counts_preserved_as_separate_reference": {
+    "base": 101,
+    "candidate_k": 237,
+    "current": 188,
+    "e500": 206,
+    "per_arm_denominator": 288,
+    "prior_d": 207
+  },
+  "provider_calls": 0,
+  "runtime_scope": "Per-arm literal bootstrap/download/native/serve/scoring/cleanup wall time; same-job HF_HOME may reuse common cached assets",
+  "settlement_scope": "Shared executor supplies verified arithmetic to both arms; no learned-arithmetic claim",
+  "status": "INDEPENDENT_COMPLETE_EVIDENCE_VERIFIED",
+  "verification_errors": [],
+  "weight_hash_scope": "Rechecked every raw hash receipt; recorded GPU full-stream model hashes compared with frozen expected hashes. No second host weight download."
+}

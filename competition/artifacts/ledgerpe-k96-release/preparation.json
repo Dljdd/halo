@@ -22,16 +22,37 @@
   "R5_ruff_findings": 0,
   "R5_scientific_or_grade_changes": false,
   "R5_unit_tests": 33,
+  "all_listed_apps_inactive": true,
   "canary_per_arm": [
     135,
     144
   ],
   "candidate_unsafe": 0,
-  "clean_reproduction": "ACTIVE_R3_ANONYMOUS_BASE_K_RUN; no result or measured duration yet",
+  "clean_cache_scope": "Fresh per-arm checkout/output/modeldirectory; shared job HF_HOME/HF_XET_CACHE; not independent empty-cache cold timings.",
+  "clean_canary_invalid_letters_per_arm": 6,
+  "clean_literal_seconds": {
+    "base": 1260.8731793079999,
+    "candidate": 1211.124288082
+  },
+  "clean_one_model_comparison_complete_false_is_expected": true,
+  "clean_reproduction": "COMPLETE_VERIFIED_ANONYMOUS_BASE_K_SAME_SCORES_AND_FULL_REQUIRED_WEIGHT_HASHES",
+  "clean_reproduction_raw": {
+    "bytes": 127447105,
+    "files": 87
+  },
+  "clean_reproduction_review": {
+    "bytes": 3972,
+    "sha256": "19cae8ff0a138363c42a2150d98cfa1120ad0117d8becde096c221d0f039a923"
+  },
+  "clean_whole_actor_seconds": 2583.3809041619998,
   "confirmation_review_sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237",
   "current_source_zip": {
     "bytes": 693418,
     "sha256": "b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37"
+  },
+  "final_cash_cleanup": {
+    "bytes": 1189,
+    "sha256": "f47f764f63838cc5d2a8d31315e2039a2c974edf1f39999882ca88586a78f7d7"
   },
   "final_review": false,
   "historical_training_spec": {
@@ -66,5 +87,6 @@
     "prior_d": 207
   },
   "unique_canary_questions": 48,
-  "unique_cases": 96
+  "unique_cases": 96,
+  "workspace_billed_cash_usd": "0E-8"
 }

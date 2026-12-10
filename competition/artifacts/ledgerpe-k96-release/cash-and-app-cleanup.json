@@ -1,0 +1,36 @@
+{
+  "all_listed_apps_inactive": true,
+  "app_check_at_utc": "2026-12-10T08:41:18.418171+00:00",
+  "checked_at_utc": "2026-12-10T08:41:14.982953+00:00",
+  "final_app_id": "ap-yxIspWnXeutFufxrAUQDM0",
+  "final_app_inactive": true,
+  "final_app_running_tasks": 0,
+  "listed_active_app_count": 0,
+  "listed_app_count": 7,
+  "new_compute_jobs_started_by_observation": false,
+  "schema": 1,
+  "source_pins": {
+    "account-snapshot.json": {
+      "bytes": 343837,
+      "sha256": "2542a950541967c13dfed8c330bb7cb78b93f69b3dd4e1c5a228d4fe48b072a6"
+    },
+    "app-states.json": {
+      "bytes": 1878,
+      "sha256": "37e6a717d42515cc49b405bf4fba8689e608c10d2e7b6085daa2c73db776fe4f"
+    },
+    "workspace-rates.json": {
+      "bytes": 11330,
+      "sha256": "83a244ea2e6def635f196fba5785dd302b2434118bc2ece720336445ee99043d"
+    }
+  },
+  "status": "FINAL_CASH_ZERO_AND_NO_RUNNING_APPS_OBSERVED",
+  "user_confirmed_policy": {
+    "cash_spend_limit_usd": "0",
+    "credits_only": true,
+    "spend_limit_not_exposed_by_API": true,
+    "usage_limit_usd": "200"
+  },
+  "workspace_billed_cash_usd": "0E-8",
+  "workspace_metered_usage_usd": "106.02389187",
+  "workspace_scope_not_per_job_cost": true
+}
