@@ -32,7 +32,7 @@ verified; the new K release assets remain private. No public writes are authoriz
    matched results and end-to-end wall time including downloads. Measure the full cold command duration; per-model `--seconds` defaults are
    not measurements. The current official manifest explicitly excludes retraining
    and model evaluation from its30-minute rerun budget; do not impose that
-   optimization limit on this post-training evaluation. Keep the finite5000-second
+   optimization limit on this post-training evaluation. Keep the finite3300-second
    command bound and report any actual timeout without reducing cases/seeds/checks.
 5. Create the isolated final branch from the acknowledged base, copy the release
    allowlist, and fill the official unchanged-schema `submission.yaml` plus

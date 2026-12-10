@@ -1,5 +1,6 @@
-Private release preparation; no final public submission.
-Original all-four-control scientific gate: FAILED.
-Current source ZIP SHA256: ab7ffd88b023a8d3f35a8e1dd6eb667878529ab761556130c3b796d4b0e7dadd.
-Paired R3 conventions recheck running; R2 failures preserved.
-Clean BASE/K model reproduction has not yet run.
+Private release review branch; final_reviewfalse.
+Model confirmation K237/288 versusBASE101/288; originalall4gateFAILED.
+Public model/data assets and raw reports available.
+R3noaddedfailingnodekeys; existing52baselinefailures retained.
+ProviderstartupCPUproofpasses; R5correctedruntimeflags unit33/Ruff0 pass.
+CompleteCPUpre-servertest and cleanGPUscoring pending.

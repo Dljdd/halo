@@ -1,4 +1,5 @@
 """Release admission checks with invented metadata; no native/model execution."""
+import argparse
 import copy
 import hashlib
 import importlib.util
@@ -13,6 +14,10 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
+import bootstrap
+from competition.ledgerpay.serve_evaluate import bounded_runtime
+from competition.ledgerpe_public.admission import arguments
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("ledgerpe_release_admission", ROOT / "release.py")
 release = importlib.util.module_from_spec(spec)
@@ -20,6 +25,36 @@ spec.loader.exec_module(release)
 
 
 class ReleaseAdmissionTests(unittest.TestCase):
+    def test_all_public_cli_defaults_are_admitted_by_the_unchanged_runtime_guard(self):
+        class ParsedDefaultError(Exception):
+            def __init__(self, seconds):
+                self.seconds = seconds
+
+        actual_parse = argparse.ArgumentParser.parse_args
+
+        def capture_default(parser, *args, **kwargs):
+            parsed = actual_parse(parser, *args, **kwargs)
+            raise ParsedDefaultError(parsed.seconds)
+
+        bootstrap_args = ["eval", "--code-repo", "example/code", "--code-revision", "a" * 40,
+                          "--bundle-sha256", "b" * 64, "--assets-repo", "example/assets",
+                          "--assets-revision", "c" * 40, "--assets-sha256", "d" * 64,
+                          "--work-dir", "/tmp/unused-bootstrap"]
+        release_args = ["eval", "--assets", "unused-assets.json", "--assets-sha256", "a" * 64,
+                        "--scratch", "/tmp/unused-scratch", "--output", "/tmp/unused-output"]
+        evaluator_args = ["--model", "example/model", "--model-revision", "a" * 40,
+                          "--data", "example/data", "--data-revision", "b" * 40,
+                          "--manifest-sha256", "c" * 64, "--scratch", "/tmp/unused-scratch",
+                          "--output", "/tmp/unused-output"]
+        for entry, argv in ((bootstrap.main, bootstrap_args), (release.main, release_args),
+                            (arguments, evaluator_args)):
+            with self.subTest(entry=entry.__module__), mock.patch.object(
+                    argparse.ArgumentParser, "parse_args", capture_default):
+                with self.assertRaises(ParsedDefaultError) as captured:
+                    entry(argv)
+                with bounded_runtime(captured.exception.seconds):
+                    pass
+
     def manifest(self):
         value = json.loads((ROOT / "release-assets.json").read_bytes())
         value["status"] = "RELEASED_IMMUTABLE_REFS"

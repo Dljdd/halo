@@ -3,16 +3,16 @@
   "current_original_scientific_sources_unchanged": 33,
   "files": {
     "ASSEMBLY_STATUS.json": {
-      "bytes": 4838,
-      "sha256": "8be937ff75dfd1c1f08d38115c6d441790152abe949f553a445081c9d19cf079"
+      "bytes": 5284,
+      "sha256": "203eecc89538605a42dbc91c7e88b8817ef5dddd6ac35e2408afcbae0900faf4"
     },
     "BASE_OVERLAY_COMPATIBILITY.json": {
       "bytes": 976,
       "sha256": "9ea4bc7a7ec37348326e0767b45bf1b7b183f364a10fa274214fbec7173a39fd"
     },
     "BOOTSTRAP_COMMAND.draft.txt": {
-      "bytes": 3885,
-      "sha256": "06df3587a4756335fcb27b6a5ffee025e8ae9eccd11563115967998f844b7db6"
+      "bytes": 3886,
+      "sha256": "720a39f25b0caa2bcaa63df764ffa21143746da8554aad05bdfad62b37751d9d"
     },
     "IDENTITY_CORRECTION.md": {
       "bytes": 567,
@@ -20,7 +20,7 @@
     },
     "LEDGERPE.md": {
       "bytes": 8049,
-      "sha256": "364e4547a2479999eac86ff70d7cee15b60be8d2156707e19822b7cdd62af7af"
+      "sha256": "75a11914da44fbf55855505e1f1867b4eff1da632e3dff1d329dbc5dbf9daa28"
     },
     "METADATA_ERRATUM.json": {
       "bytes": 1128,
@@ -32,7 +32,7 @@
     },
     "REPRODUCTION_GATES.draft.md": {
       "bytes": 5189,
-      "sha256": "1ddb3e0757cc9edba9c8e8aa9c51f329b0fc124d448f322e8765a4b69547d574"
+      "sha256": "599daccfc72de2b4982b7cdde700f23ad2b21dac63d48c1e4f88a397d88e3ccc"
     },
     "WRITEUP.draft.md": {
       "bytes": 6565,
@@ -40,7 +40,7 @@
     },
     "bootstrap.py": {
       "bytes": 10484,
-      "sha256": "50a05aa0414620aa530a010b81f6eb10c0d0db2e34fbf063ed0228a6b9f7b09b"
+      "sha256": "9503f6a0eabf36cd22e3cee821c7498efbbf3c46a3641bc5b376f68b16f668fd"
     },
     "competition/PUBLIC_EVALUATION.md": {
       "bytes": 13702,
@@ -195,8 +195,8 @@
       "sha256": "1840ffc3ff913dfcfd576bf725a03c0be6ae1941f5f29613bf4cd7af0f244bde"
     },
     "competition/ledgerpe_public/admission.py": {
-      "bytes": 9783,
-      "sha256": "b65239fcc43704e3919f69c02f72d1c20bd1b8423d8a6b7a606cd6af00ec068c"
+      "bytes": 9811,
+      "sha256": "84f4a23462b979cb9a960a9b7b0faaedb740159e1b9d4de6c3a43956ceb37c14"
     },
     "competition/ledgerpe_public/evaluate.py": {
       "bytes": 11734,
@@ -731,8 +731,8 @@
       "sha256": "9d91bf52643e3d230e6b9882e576ba809557926cf2af121f371e88761e11f08c"
     },
     "release.py": {
-      "bytes": 13838,
-      "sha256": "1fb10fc3a5d568392e1855d85c4215b7214713026b0d2e4dc07052a4ea8a9031"
+      "bytes": 13866,
+      "sha256": "9f175398c45c6d79af41d8be103575ddea12274ea785749b961eb02661544786"
     },
     "tests/test_bootstrap.py": {
       "bytes": 6940,
@@ -743,8 +743,8 @@
       "sha256": "0331fb31a9bf2cf64ebb4080abbf742c47f00b8f6d48ea06402e1fb345925b01"
     },
     "tests/test_release.py": {
-      "bytes": 13425,
-      "sha256": "92168f85e90a5522e246bb6ebd5fc2022a8a67d6c3108915bba840747c5bf6a3"
+      "bytes": 15363,
+      "sha256": "f065c780faf8f48618f337f0578704d03491964db132046006e4f43206ade4d0"
     },
     "tests/test_wire_body.py": {
       "bytes": 2936,
@@ -756,6 +756,6 @@
   "schema": 1,
   "source_file_count": 188,
   "status": "PRIVATE_SOURCE_ONLY_OVERLAY_NOT_PUBLIC_RELEASE_AUTHORIZATION",
-  "total_bytes": 1832557,
+  "total_bytes": 1834998,
   "weights_raw_corpora_protected_fixtures_included": false
 }

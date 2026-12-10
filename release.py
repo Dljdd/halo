@@ -141,7 +141,7 @@ def evaluate(args, assets, source_pin):
     require(not scratch.is_relative_to(output) and not output.is_relative_to(scratch), "Scratch and output must be disjoint")
     for path in (scratch, output):
         require(not path.exists() and path.parent.is_dir(), "Fresh directory with existing parent required: " + str(path))
-    require(args.seconds > 0, "Positive per-model lifecycle deadline required")
+    require(1 <= args.seconds <= 3300, "Per-model lifecycle deadline must be between one and 3300 seconds")
     # Validation above precedes all network activity. The original evaluator performs
     # both original/new native validation, full runtime/source checks and server cleanup.
     from huggingface_hub import hf_hub_download  # noqa: PLC0415 -- optional eval backend.
@@ -207,7 +207,7 @@ def main(argv=None):
         if name in ("eval", "compare"):
             command.add_argument("--scratch", required=True)
             command.add_argument("--output", required=True)
-            command.add_argument("--seconds", type=int, default=5000)
+            command.add_argument("--seconds", type=int, default=3300)
             if name == "eval":
                 command.add_argument("--model", choices=("base", "candidate"), default="candidate",
                                      help="Score exactly one asset-index model; never inferred from checkout")

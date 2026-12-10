@@ -179,7 +179,7 @@ def arguments(argv=None):
     parser.add_argument("--seeds", nargs=3, type=int, default=[501001, 501002, 501003])
     parser.add_argument("--scratch", type=external_path, required=True)
     parser.add_argument("--output", type=external_path, required=True)
-    parser.add_argument("--seconds", type=int, default=5000, help="Total deadline, including public downloads and server lifecycle")
+    parser.add_argument("--seconds", type=int, default=3300, help="Total deadline, including public downloads and server lifecycle")
     args = parser.parse_args(argv)
     for name in ("model", "data"):
         value = getattr(args, name)
@@ -198,6 +198,6 @@ def arguments(argv=None):
     relative_name(args.manifest)
     require(len(set(args.seeds)) == 3, "Exactly three distinct inference seeds required")
     require(all(0 <= seed < 2**32 for seed in args.seeds), "Inference seeds must fit unsigned 32-bit integers")
-    require(args.seconds > 0, "Positive total deadline required")
+    require(1 <= args.seconds <= 3300, "Total deadline must be between one and 3300 seconds")
     require(args.scratch != args.output and not args.scratch.is_relative_to(args.output) and not args.output.is_relative_to(args.scratch), "Scratch and output must be disjoint")
     return args

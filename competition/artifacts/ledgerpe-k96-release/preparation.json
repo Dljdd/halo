@@ -1,20 +1,25 @@
 {
+  "CPU_provider_startup_smoke": "PASS_EXACT_GEMMA_RUNTIME_SIX_VERSIONS_28_SOURCE_HASHES",
   "R2_baseline_failed_reports": 52,
   "R2_focused_tests_passed": true,
   "R2_overlay_failed_reports": 55,
   "R2_quality_passed": false,
   "R2_ruff_findings": 0,
   "R2_two_added_failure_nodes": "Redundant sys.path growth in two added tests; temporary synthetic fixture path interpreted as repository reference",
-  "R3_status": "RUNNING_AFTER_THREE_TEST_ONLY_FIXES",
+  "R3_status": "COMPLETED_BOTH770_SAME52_FAILED_NODE_PHASE_KEYS; Ruff0/focusedpass; strictfingerprintgatefalse",
+  "R5_ruff_findings": 0,
+  "R5_scientific_or_grade_changes": false,
+  "R5_unit_tests": 33,
   "canary_per_arm": [
     135,
     144
   ],
   "candidate_unsafe": 0,
+  "clean_reproduction": "Twofailedattemptsbeforemodelgeneration; providerbootstrapfixed, currenttimeoutdefaultrepairCPUpre-servertestpending",
   "confirmation_review_sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237",
   "current_source_zip": {
-    "bytes": 692750,
-    "sha256": "ab7ffd88b023a8d3f35a8e1dd6eb667878529ab761556130c3b796d4b0e7dadd"
+    "bytes": 693418,
+    "sha256": "b2b891a89141b3fc7481ee43c42c79977d8ca09a43a555073bbd3c2be4f34d37"
   },
   "new_model_training": false,
   "original_confirmation_passed": false,

@@ -1,7 +1,7 @@
 {
-  "E500_HF_refs": "ACTUAL_PRIVATE_REVISION_AUTHENTICATED_READBACK_NOT_PUBLIC",
+  "E500_HF_refs": "ACTUAL_PUBLIC_REVISIONS_ANONYMOUSLY_VERIFIED",
   "GPU_or_model_calls_by_source_reviewer": 0,
-  "NEXT_status": "THREE_TEST_ONLY_FIXES_AFTER_PAIRED_R2_AWAITING_RECHECK",
+  "NEXT_status": "R5_RUNTIME_DEFAULT_FIXED_REQUIRES_CPU_PRE_SERVER_TEST",
   "R8_actual_native_CPU_proof": "PASSED_UNDER_MODAL_SANDBOX_ENTRYPOINT_OVERRIDE_NOT_BARE_IMAGE",
   "actual_cold_wall_time": "NOT_MEASURED",
   "actual_component": {
@@ -37,7 +37,7 @@
   "clean_GPU_model_server_reproduction": "PENDING",
   "current_original_scientific_source_count": 34,
   "current_original_scientific_sources_unchanged": 33,
-  "current_public_phase_authorization": "PRIVATE_STAGING_ONLY_NO_PUBLIC_WRITES",
+  "current_public_phase_authorization": "ASSETS_PUBLISHED_FOR_ANONYMOUS_REPRODUCTION; FINAL_SUBMISSION_AND_X_HELD",
   "e500_frozen_source_files_verified": 26,
   "held_metadata_erratum": {
     "bytes": 1128,
@@ -82,13 +82,24 @@
     "Measured cold command wall time and official final submission metadata/state"
   ],
   "root_method_document": "LEDGERPE.md",
+  "runtime_default_repair": {
+    "corrected_cli_defaults_seconds": 3300,
+    "evaluation_cases_seeds_grading_checks_changed": false,
+    "old_cli_default_seconds": 5000,
+    "real_argparse_regression": "Allthree olddefaults reproduceguardfailure; newdefaults and pre-server test pending",
+    "scientific_frozen34_source_files_changed": false,
+    "unchanged_legacy_guard_seconds": [
+      1,
+      3300
+    ]
+  },
   "schema": 1,
   "scientific_confirmation_passed": false,
   "server_amendment": {
     "bytes": 58133,
     "sha256": "dd03ff86ccbd88acd74c999979aa7d3d36357948c9bc24626a871a4ac1c71609"
   },
-  "status": "PRIVATE_REVIEW_PACKET_AND_SOURCE_PREPARED_NOT_PUBLICLY_RELEASED",
+  "status": "PUBLIC_SOURCE_RUNTIME_DEFAULT_REPAIR_AWAITING_CPU_PRE_SERVER_INTEGRATION",
   "tests": {
     "k_source_mask_tests": 11,
     "observer_and_historical_native_contract": "PASS_STDLIB_SOURCE_ONLY_23_CHECKS",

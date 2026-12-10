@@ -144,7 +144,7 @@ def main(argv=None):
     parser.add_argument("--work-dir", required=True, help="Fresh external bootstrap directory")
     parser.add_argument("--scratch", help="Fresh external evaluator scratch")
     parser.add_argument("--output", help="Fresh external evaluation reports")
-    parser.add_argument("--seconds", type=int, default=5000, help="Per-model evaluator lifecycle deadline")
+    parser.add_argument("--seconds", type=int, default=3300, help="Per-model evaluator lifecycle deadline")
     parser.add_argument("--model", choices=("base", "candidate"), default="candidate",
                         help="Official eval scores exactly one selected model")
     parser.add_argument("--inputs", help="Fresh external K input materialization directory")

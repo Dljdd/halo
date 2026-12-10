@@ -50,7 +50,7 @@ model's completion; full per-case and canary reports remain available.
 the official invocation. No cold-download duration follows from source tests or the per-model timeout
 default. Official manifest section2 excludes retraining and model evaluation
 from its30-minute rerun budget; this post-training scorer retains its finite
-5000-second bound and must report actual end-to-end duration.
+3300-second bound and must report actual end-to-end duration.
 
 `BOOTSTRAP_COMMAND.draft.txt` contains the literal command template usable from
 both a clean BASE and submission checkout, where these new files may be absent.

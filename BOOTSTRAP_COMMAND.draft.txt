@@ -7,7 +7,7 @@ Selection never depends on Git HEAD. Keep this template outside the source bundl
 submission manifest can reference an already uploaded source bundle and later
 asset index without creating a self-referential revision.
 
-python - <<'PY'
+python3 - <<'PY'
 import hashlib
 import os
 from pathlib import Path
