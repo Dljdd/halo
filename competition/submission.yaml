@@ -5,7 +5,7 @@ partner_tracks:
 title: Ledgerpe decision-focused payment investigations
 description: Four-leg synthetic coverage and decision-value-only Halo SFT improve payment investigation over the
   Gemma4 base and E500 parent. The original all-four-control superiority gate remains failed.
-base_commit: f08583f65e4bb927f0f3d61d6d16daaa01ef7824
+base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 run:
   command: |
     python3 - <<'PY'
@@ -290,7 +290,7 @@ agents:
 - name: Codex
   model: GPT-6
 notes: The model, datasets, source bundle and pinned asset index are public. This branch is private review preparation,
-  with no final public-fork push or X post. In-image R3 conventions collected770 items on both untouched BASE and
+  with no final public-fork push or X post. In-image R4 conventions collected770 items on both untouched BASE and
   overlay, with52 identical failed node/phase keys; the strict full-traceback gate remains false. Ruff and focused
   checks passed. The complete pre-server CPU integration passed in its stated mocked boundaries. Clean anonymous
   GPU reproduction is pending. finetune.command is the historical provider invocation; its exact source/spec are
@@ -357,8 +357,9 @@ extra:
     \ Modal Function clears ENTRYPOINT, adds python alias and provider-parent ENV metadata; not bare Docker."
   training_runtime: "Historical Halo1.3.0,Transformers5.24.1,Torch2.11.0+cu130,tokenizers0.23.1,TRL1.14.2,datasets5.0.1;\
     \ inference runtime is distinct."
-  QA_status: "R3 same52 failed node/phase keys on BASE/overlay,770items each; strict traceback comparison false.\
-    \ R5 root33 tests and pre-server CPU integration passed within scoped mocked boundaries."
+  QA_status: "Final R5 source checked in R4: BASE/overlay each770items and same52 failed node/phase keys, no newfailedkeys;\
+    \ strict traceback gatefalse. Ruff0/root33/K11/native23pass. Pre-server CPU integration passed within scoped\
+    \ mocked boundaries."
   public_model_data_status: "PUBLIC_UNGATED_IMMUTABLE_REFS; anonymous critical raw hashes and HEAD identities verified;\
     \ fresh full model hashes pending clean GPU run."
   finalization_blockers: "Clean anonymous BASE/K reproduction and wall time; final public writeup; participant X\
@@ -369,3 +370,4 @@ extra:
   task_interval_K_minus_current: "[0.0625,0.2777777777777778]"
   task_interval_K_minus_prior_d: "[-0.01041666666666663,0.21875]"
   task_interval_K_minus_e500: "[0.00694444444444442,0.21180555555555558]"
+  QA_independent_review_sha256: "f4e374cb1fb991d16c2e198ed2e423ba62c9275c29b5962801b34b2a4cd08cc6"

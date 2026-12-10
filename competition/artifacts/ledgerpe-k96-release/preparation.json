@@ -8,6 +8,17 @@
   "R2_ruff_findings": 0,
   "R2_two_added_failure_nodes": "Redundant sys.path growth in two added tests; temporary synthetic fixture path interpreted as repository reference",
   "R3_status": "COMPLETED_BOTH770_SAME52_FAILED_NODE_PHASE_KEYS; Ruff0/focusedpass; strictfingerprintgatefalse",
+  "R4_focused_checks": {
+    "K": 11,
+    "Ruff_findings": 0,
+    "native": 23,
+    "root": 33
+  },
+  "R4_independent_review": {
+    "bytes": 2948,
+    "sha256": "f4e374cb1fb991d16c2e198ed2e423ba62c9275c29b5962801b34b2a4cd08cc6"
+  },
+  "R4_status": "FINAL_R5_SOURCE_CHECKED; BOTH770_SAME52_FAILED_NODE_PHASE_KEYS; no newfailedkeys; strictfingerprintgatefalse",
   "R5_ruff_findings": 0,
   "R5_scientific_or_grade_changes": false,
   "R5_unit_tests": 33,

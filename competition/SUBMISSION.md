@@ -35,9 +35,10 @@ inputs/proofs, trains and audits without those mounts; it has not been executed.
 
 Reused work includes Halo, Google Gemma, MMLU, vLLM and XGrammar. Modal hosted the
 actual training, audits and evaluations; Hugging Face hosts the public artifacts.
-No Hugging Face compute was used. In-image conventions retain52 failed node/phase
-keys on both BASE and overlay; the strict traceback gate remains false. Ruff and
-focused checks passed. The scoped pre-server CPU integration passed.
+No Hugging Face compute was used. Final-source R4 conventions collected770 items
+on each side and retain52 failed node/phase keys on both BASE and overlay, with
+no added failed keys; the strict traceback gate remains false. Ruff0 and
+root33/K11/native23 focused checks passed. The scoped pre-server CPU integration passed.
 
 The current branch is private review preparation. The final writeup, participant
 X URL and public-fork push remain pending; `final_review` stays false.
