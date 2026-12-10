@@ -1,0 +1,12 @@
+{
+  "author_name": "Dylan | LedgerPe",
+  "author_url": "https://x.com/dylowisp",
+  "canonical_post_url": "https://x.com/dylowisp/status/2131105357271564529",
+  "checked_at_utc": "2026-12-10T19:18:46.388910+00:00",
+  "new_compute_jobs": 0,
+  "post_modified": false,
+  "public_oembed_html": "<blockquote class=\"twitter-tweet\" data-dnt=\"true\"><p lang=\"en\" dir=\"ltr\">We fine-tuned Gemma with Halo for <a href=\"https://x.com/LedgerPeLabs?ref_src=twsrc%5Etfw\">@LedgerPeLabs</a> payment investigations. Successes went from 101 to 237 out of 288 runs (96 synthetic cases × 3 seeds), reproduced on H200. A shared executor handles settlement math.<br><br>Code, model, data, limits: <a href=\"https://t.co/TZezGqYzey\">https://t.co/TZezGqYzey</a>…</p>&mdash; Dylan | LedgerPe (@dylowisp) <a href=\"https://x.com/dylowisp/status/2131105357271564529?ref_src=twsrc%5Etfw\">December 10, 2026</a></blockquote>\n\n",
+  "resolved_writeup_url": "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup",
+  "schema": 1,
+  "status": "PUBLIC_X_POST_AUTHOR_CONTENT_AND_WRITEUP_LINK_VERIFIED"
+}

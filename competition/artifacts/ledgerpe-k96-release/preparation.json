@@ -22,6 +22,8 @@
   "R5_ruff_findings": 0,
   "R5_scientific_or_grade_changes": false,
   "R5_unit_tests": 33,
+  "X_post_url": "https://x.com/dylowisp/status/2131105357271564529",
+  "X_post_verification": "PUBLIC_AUTHOR_CONTENT_AND_WRITEUP_LINK_VERIFIED",
   "all_listed_apps_inactive": true,
   "all_non_target_old_blobs_unchanged": true,
   "canary_per_arm": [
@@ -59,7 +61,7 @@
     "bytes": 1189,
     "sha256": "f47f764f63838cc5d2a8d31315e2039a2c974edf1f39999882ca88586a78f7d7"
   },
-  "final_review": false,
+  "final_review": true,
   "historical_training_spec": {
     "bytes": 1061,
     "sha256": "91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c"
@@ -79,7 +81,7 @@
   },
   "public_final_evidence_revision": "b0652451e76781033810685cafc0e4046637a381",
   "public_model_data": "PUBLIC_UNGATED_CURRENT_IMMUTABLE_REFS",
-  "public_submission": false,
+  "public_submission": true,
   "required_settlements_per_arm": [
     216,
     216
@@ -90,7 +92,7 @@
     501003
   ],
   "settlement_scope": "Shared verified executor arithmetic, not learned arithmetic",
-  "status": "PRIVATE_RELEASE_PREPARATION_NOT_FINAL",
+  "status": "FINAL_REVIEW_FOR_PUBLIC_FORK",
   "task_counts_of_288": {
     "base": 101,
     "candidate_k": 237,

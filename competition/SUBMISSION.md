@@ -1,7 +1,7 @@
 # Ledgerpe payment investigations
 
 Track: `ft-gemma`; model: `google/gemma-4-26B-A4B-it`. Team lead: @Dljdd.
-Hugging Face and X: @dylowisp. Intended public branch: `Dljdd/halo:ledgerpe-k96-final`.
+Hugging Face and X: @dylowisp. Final public branch: `Dljdd/halo:ledgerpe-k96-final`.
 
 Clean anonymous H200 reproduction scored K 237/288 tasks versus BASE 101/288.
 The benchmark has 96 unique synthetic payment cases repeated at three seeds.
@@ -41,8 +41,9 @@ records zero billed cash and no running apps. Final-source R4 QA retains the sam
 Ruff and root/K/native focused checks passed.
 
 The final evidence and [updated writeup](https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup) are public, with complete
-anonymous file verification recorded in the manifest. Participant X URL and
-public-fork push remain pending; `final_review` stays false.
+anonymous file verification recorded in the manifest. The public [X post](https://x.com/dylowisp/status/2131105357271564529)
+links the writeup. This is the final reviewed version for public branch
+`ledgerpe-k96-final`, with `final_review: true`.
 
 ## Acknowledgment
 

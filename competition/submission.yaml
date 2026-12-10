@@ -292,7 +292,7 @@ finetune:
         '--output', str(directory / 'reports'), '--model', selected_model, 'eval'])
     PY
   eval_data: https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/tree/600dcebcc536f12c5200a89b4921044591a7779b
-  post: ''
+  post: https://x.com/dylowisp/status/2131105357271564529
 partner:
   used: Modal hosted actual Halo E500/K training, native proofs, stock merge/tensor audit, matched confirmation,
     source QA and complete anonymous public BASE/K reproduction. Hugging Face hosts public immutable model/data/source.
@@ -300,7 +300,7 @@ partner:
     usage, not per-job cost. No Hugging Face compute was used.
   url: https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-k96
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - https://github.com/whitecircle/halo
@@ -323,7 +323,8 @@ notes: Complete anonymous clean one-model commands reproduced BASE 101/K 237 of 
   gate and strict source-QA traceback gate remain false. The final evidence public commit has all 169 files, 137963837
   bytes, anonymously read back with matching SHA256; every non-target old blob identity stayed unchanged. The updated
   linked Space is published at its recorded immutable revision; all 4 payload files, 57481 bytes, were anonymously
-  read back with matching hashes. Participant X URL and public-fork push are pending; final_review remains false.
+  read back with matching hashes. The verified participant X post links the public writeup; this is the final
+  reviewed version for public branch ledgerpe-k96-final.
   finetune.command records the actual historical provider invocation; the separate portable training launcher has
   not trained a model.
 limitations: 96 unique synthetic cases repeated at 3 seeds, inherited pools and shared primitives/teachers limit
@@ -396,7 +397,7 @@ extra:
     \ passed within scoped mocked boundaries."
   public_model_data_status: "PUBLIC_UNGATED_IMMUTABLE_REFS; complete anonymous clean model download/full hashes\
     \ and scoring verified."
-  finalization_blockers: "Participant X URL; root final history/schema review and public-fork push/final_review."
+  finalization_blockers: "None; participant X post verified and final review authorized for ledgerpe-k96-final."
   confirmation_bootstrap: "10000 paired case-cluster resamples; cluster count 96; bootstrap seed 502001; repeats\
     \ are not independent cases."
   task_interval_K_minus_base: "[0.375,0.5729166666666666]"
@@ -448,3 +449,5 @@ extra:
   public_writeup_revision: "9c3c124456d78625ff889820016e42de47fa099c"
   public_writeup_receipt_sha256: "89527b16c8b925db59fe62a315aea6e79d83bada8ed93de997418d00b1ddf67a"
   public_writeup_receipt_artifact: "competition/artifacts/ledgerpe-k96-release/writeup-publication.json"
+  X_post_verification_artifact: "competition/artifacts/ledgerpe-k96-release/x-post-verification.json"
+  X_post_verification_sha256: "722a051d065382b3de50e5d90987bb815461188828c2a2c2642b1aa33e742fbd"
