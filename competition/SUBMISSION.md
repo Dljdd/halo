@@ -40,8 +40,9 @@ records zero billed cash and no running apps. Final-source R4 QA retains the sam
 52 failed node/phase keys on both sides; its strict traceback gate remains false.
 Ruff and root/K/native focused checks passed.
 
-Final writeup publication, participant X URL and public-fork push remain pending;
-`final_review` stays false.
+The final evidence and [updated writeup](https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup) are public, with complete
+anonymous file verification recorded in the manifest. Participant X URL and
+public-fork push remain pending; `final_review` stays false.
 
 ## Acknowledgment
 

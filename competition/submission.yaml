@@ -84,12 +84,12 @@ result:
   value: 237
   repeats: 3
   seed: 0
-  conditions: 'Clean anonymous public reproduction on one H200: BASE101/K237 correct of288, 96 unique fixed inherited-G
-    payment cases at seeds501001/501002/501003. Both completed288, settlements216/216, unsafe/citations/unsupported
-    certainty0. Both scored135/144 on48 MMLU questions repeated3times;6 invalid letters per arm count wrong. Payment
-    temperature0,max_tokens768,context8192. Every arm used a fresh checkout/output/model directory but shared job-level
-    HF_HOME/HF_XET_CACHE. Not independent empty-cache cold timings. Historical five-arm confirmation is retained
-    separately. result.seed0 is the training seed, not the evaluation seed.'
+  conditions: 'Clean anonymous public reproduction on one H200: BASE 101/K 237 correct of 288, 96 unique fixed inherited-G
+    payment cases at seeds 501001/501002/501003. Both completed 288, settlements 216/216, unsafe/citations/unsupported
+    certainty 0. Both scored 135/144 on 48 MMLU questions repeated 3 times; 6 invalid letters per arm count wrong.
+    Payment temperature 0, max_tokens 768, context 8192. Every arm used a fresh checkout/output/model directory
+    but shared job-level HF_HOME/HF_XET_CACHE. Not independent empty-cache cold timings. Historical five-arm confirmation
+    is retained separately. result.seed 0 is the training seed, not the evaluation seed.'
   points:
   - label: clean_public/task_success; correct/events of 288
     baseline: 101
@@ -296,7 +296,7 @@ finetune:
 partner:
   used: Modal hosted actual Halo E500/K training, native proofs, stock merge/tensor audit, matched confirmation,
     source QA and complete anonymous public BASE/K reproduction. Hugging Face hosts public immutable model/data/source.
-    Workspace metered usage was106.02389187USD with0 billed cash at2026-12-10T08:41:14.982953Z; this is workspace
+    Workspace metered usage was 106.02389187 USD with 0 billed cash at 2026-12-10T08:41:14.982953Z; this is workspace
     usage, not per-job cost. No Hugging Face compute was used.
   url: https://huggingface.co/dylowisp/ledgerpe-gemma4-halo-k96
   video: ''
@@ -308,32 +308,35 @@ builds_on:
 - https://huggingface.co/datasets/cais/mmlu
 - https://github.com/vllm-project/vllm
 - https://github.com/mlc-ai/xgrammar
-writeup: ''
+writeup: https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup
 artifacts:
 - competition/artifacts/ledgerpe-k96-release
 agents:
 - name: Codex
   model: GPT-6
-notes: Complete anonymous clean one-model commands reproduced BASE101/K237 of288 in the same H200 job, with full
-  model hashes and all87 raw reports independently verified. Each one-model report correctly has comparison_complete=false;
+notes: Complete anonymous clean one-model commands reproduced BASE 101/K 237 of 288 in the same H200 job, with full
+  model hashes and all 87 raw reports independently verified. Each one-model report correctly has comparison_complete=false;
   the outer job compared both actual arms. Whole-command duration includes bootstrap/download/native/serve/scoring/cleanup.
   Model/output/checkouts were fresh per arm; HF_HOME/HF_XET_CACHE were shared, so candidate timing is not independent
   empty-cache cold timing. The six invalid-letter canary responses per arm were counted wrong. A later verifier
   zero-canary-failure diagnostic was not an official or preregistered gate and remains logged. Original all-four-control
-  gate and strict source-QA traceback gate remain false. Final writeup publication, participant X URL and public-fork
-  push are pending; final_review remains false. finetune.command records the actual historical provider invocation;
-  the separate portable training launcher has not trained a model.
-limitations: 96 unique synthetic cases repeated at3seeds, inherited pools and shared primitives/teachers limit transfer.
-  The combined data/objective changes have no causal ablation. Shared verified executor arithmetic is not learned
-  arithmetic. The original all-four-control superiority gate failed versus priorD. The48-question MMLU canary, including6
-  invalid letters per arm counted wrong, does not establish broad nonregression. BASE/K timing shares job-level
-  HF caches. Portable clean training remains unexecuted. R4 strict source-QA fingerprint gate remains false despite
-  same52 failed node/phase keys on both sides.
+  gate and strict source-QA traceback gate remain false. The final evidence public commit has all 169 files, 137963837
+  bytes, anonymously read back with matching SHA256; every non-target old blob identity stayed unchanged. The updated
+  linked Space is published at its recorded immutable revision; all 4 payload files, 57481 bytes, were anonymously
+  read back with matching hashes. Participant X URL and public-fork push are pending; final_review remains false.
+  finetune.command records the actual historical provider invocation; the separate portable training launcher has
+  not trained a model.
+limitations: 96 unique synthetic cases repeated at 3 seeds, inherited pools and shared primitives/teachers limit
+  transfer. The combined data/objective changes have no causal ablation. Shared verified executor arithmetic is
+  not learned arithmetic. The original all-four-control superiority gate failed versus priorD. The 48-question MMLU
+  canary, including 6 invalid letters per arm counted wrong, does not establish broad nonregression. BASE/K timing
+  shares job-level HF caches. Portable clean training remains unexecuted. R4 strict source-QA fingerprint gate remains
+  false despite the same 52 failed node/phase keys on both sides.
 extra:
   model: "google/gemma-4-26B-A4B-it"
   model_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
-  checkpoint_status: "K96 DEV41/48; historical confirmation237/base101 of288 and original all-four gateFAILED; complete\
-    \ public clean reproduction independently repeated K237/base101 with full hashes."
+  checkpoint_status: "K96 DEV 41/48; historical confirmation 237/base 101 of 288 and original all-four gate FAILED;\
+    \ complete public clean reproduction independently repeated K 237/base 101 with full hashes."
   competition_deadline_utc: "2026-12-14T07:59:00Z"
   registered_r9_source_grid_sha256: "e8b366b7cf44d52f675e6d21418c77dfe0e1404c8e1d96083f81276713fee273"
   actual_r9_dev_plan_raw_sha256: "7923bfc69d8f15e7807b76adfe1c9ae22e3a780a21ea9c9134e471a73ec5260e"
@@ -343,8 +346,8 @@ extra:
   K_study_id: "ledgerpe-k-decision-focus-v1"
   confirmation_review_sha256: "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237"
   confirmation_payment_seeds: "501001,501002,501003"
-  confirmation_canary: "All arms135/144 on48 unique MMLU questions repeated3 times"
-  confirmation_gate: "FAILED solely because K-minus-priorD95% paired case-cluster interval includes zero"
+  confirmation_canary: "All arms 135/144 on 48 unique MMLU questions repeated 3 times"
+  confirmation_gate: "FAILED solely because K-minus-priorD 95% paired case-cluster interval includes zero"
   checkpoint_revision: "20c0d398b66bc9cf44a0ed3fae8e944bcb69bed0"
   training_dataset_revision: "80046e6de2036c14771ca10fbd553937bbd43e33"
   parent_e500: "dylowisp/ledgerpe-gemma4-halo-e500-parent@afe28cb99292eebed5e4b7f991dbbb75d85667f5"
@@ -364,13 +367,14 @@ extra:
   historical_training_spec_source: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-decision-focus/resolve/80046e6de2036c14771ca10fbd553937bbd43e33/method/train-result.json"
   historical_training_spec_sha256: "91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c"
   historical_training_spec_reconstruction: "Canonical sorted compact JSON plus newline of externally_pinned_logical_spec\
-    \ in the public method/train-result.json; exact1061bytes. Its provider mount paths describe the actual historical\
+    \ in the public method/train-result.json; exact 1061 bytes. Its provider mount paths describe the actual historical\
     \ run, not portable input authority."
   portable_training_command: "bash competition/artifacts/ledgerpe-k96-release/portable-train-command.txt"
   portable_training_status: "NOT_EXECUTED; public input materialization and fresh native proof/training/stock merge/audit\
     \ are specified, not claimed measured."
-  training_recipe: "96 fresh-AdamW updates from E500; training/data seed0; TRAIN768/internalCE384 at corpus seed730202;\
-    \ BF16 SDPA8192,lr2e-5,batch1acc8,LoRAr16/alpha32/dropout0.05,q/k/v/o,cosine,warmup4,decision-value tokens only."
+  training_recipe: "96 fresh-AdamW updates from E500; training/data seed 0; TRAIN 768/internal CE 384 at corpus\
+    \ seed 730202; BF16, SDPA 8192, lr 2e-5, batch 1 accumulation 8, LoRA rank 16/alpha 32/dropout 0.05, q/k/v/o,\
+    \ cosine, warmup 4, decision-value tokens only."
   unique_payment_cases: "96"
   unique_canary_questions: "48"
   task_counts_of288: "base101,current188,priorD207,E500206,K237"
@@ -385,17 +389,16 @@ extra:
   general_canary_source: "cais/mmlu@c30699e8356da336a370243923dbaf21066bb9fe"
   public_inference_runtime: "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db;\
     \ Modal Function clears ENTRYPOINT, adds python alias and provider-parent ENV metadata; not bare Docker."
-  training_runtime: "Historical Halo1.3.0,Transformers5.24.1,Torch2.11.0+cu130,tokenizers0.23.1,TRL1.14.2,datasets5.0.1;\
-    \ inference runtime is distinct."
-  QA_status: "Final R5 source checked in R4: BASE/overlay each770items and same52 failed node/phase keys, no newfailedkeys;\
-    \ strict traceback gatefalse. Ruff0/root33/K11/native23pass. Pre-server CPU integration passed within scoped\
-    \ mocked boundaries."
+  training_runtime: "Historical Halo 1.3.0, Transformers 5.24.1, Torch 2.11.0+cu130, tokenizers 0.23.1, TRL 1.14.2,\
+    \ datasets 5.0.1; inference runtime is distinct."
+  QA_status: "Final R5 source checked in R4: BASE/overlay each had 770 items and the same 52 failed node/phase keys,\
+    \ no new failed keys; strict traceback gate false. Ruff 0/root 33/K 11/native 23 passed. Pre-server CPU integration\
+    \ passed within scoped mocked boundaries."
   public_model_data_status: "PUBLIC_UNGATED_IMMUTABLE_REFS; complete anonymous clean model download/full hashes\
     \ and scoring verified."
-  finalization_blockers: "Final public writeup update; actual participant X URL; final clean evidence immutable\
-    \ revision; root review and public-fork push/final_review."
-  confirmation_bootstrap: "10000 paired case-cluster resamples; cluster count96; bootstrap seed502001; repeats are\
-    \ not independent cases."
+  finalization_blockers: "Participant X URL; root final history/schema review and public-fork push/final_review."
+  confirmation_bootstrap: "10000 paired case-cluster resamples; cluster count 96; bootstrap seed 502001; repeats\
+    \ are not independent cases."
   task_interval_K_minus_base: "[0.375,0.5729166666666666]"
   task_interval_K_minus_current: "[0.0625,0.2777777777777778]"
   task_interval_K_minus_prior_d: "[-0.01041666666666663,0.21875]"
@@ -410,24 +413,38 @@ extra:
   clean_base_literal_minutes: "21.014552988466665"
   clean_candidate_literal_minutes: "20.185404801367"
   clean_whole_actor_seconds: "2583.3809041619998"
-  clean_timing_scope: "Whole literal command per arm includes bootstrap/download/native/serve/scoring/cleanup. Each\
-    \ checkout/output/model directory fresh; same-job HF_HOME/HF_XET_CACHE shared between BASE then K. Candidate\
-    \ is not an independent empty-cache cold measurement. Post-training evaluation is excluded from the official\
-    \ shared30-minute optimization budget."
-  clean_model_hash_scope: "Actual anonymous GPU-download full-stream hashes verified: BASE9requiredfiles/2shards\
-    \ and K18requiredfiles/11shards; every hash receipt checked against frozen expected hashes. No second host weight\
-    \ download."
-  clean_canary: "BASE and K135/144,48 unique questions repeated3times;6 invalid/absent letters per arm count wrong.\
-    \ Later verifier zero-failure diagnostic retained, not official/preregistered requirement."
-  one_model_completion_contract: "Each report statuscomplete, selected one model and completed_model_count1; comparison_completefalse\
-    \ is expected for eval. Outer clean job compared both actual arms."
+  clean_timing_scope: "Whole literal command includes anonymous bootstrap/source/index/model download, native checks,\
+    \ server startup, all grading and server cleanup. Excludes provider container startup, preceding checkout preparation\
+    \ and following outer full-model hashing. Fresh per-arm runtime/model/output directories; same-job HF_HOME/HF_XET_CACHE\
+    \ shared, so candidate is not an independent empty-cache cold measurement."
+  clean_model_hash_scope: "Actual anonymous GPU-download full-stream hashes verified: BASE 9 required files/2 shards\
+    \ and K 18 required files/11 shards; every hash receipt checked against frozen expected hashes. No second host\
+    \ weight download."
+  clean_canary: "BASE and K 135/144, 48 unique questions repeated 3 times; 6 invalid/absent letters per arm count\
+    \ wrong. Later verifier zero-failure diagnostic retained, not official/preregistered requirement."
+  one_model_completion_contract: "Each report has status complete, selected one model and completed_model_count\
+    \ 1; comparison_complete false is expected for eval. Outer clean job compared both actual arms."
   final_cash_cleanup_sha256: "f47f764f63838cc5d2a8d31315e2039a2c974edf1f39999882ca88586a78f7d7"
   final_cash_cleanup_artifact: "competition/artifacts/ledgerpe-k96-release/cash-and-app-cleanup.json"
   modal_metered_workspace_usage_usd: "106.02389187"
   modal_billed_cash_usd: "0E-8"
   cash_and_app_observation_utc: "2026-12-10T08:41:14.982953+00:00"
-  provider_app_cleanup: "Final app inactive and0runningtasks; all listed apps inactive at2026-12-10T08:41:18.418171Z."
+  provider_app_cleanup: "Final app inactive and 0 running tasks; all listed apps inactive at 2026-12-10T08:41:18.418171Z."
   public_writeup_target: "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup"
-  public_writeup_update_status: "PENDING_ACTUAL_PUBLICATION"
-  clean_reproduction_evidence_revision: ""
-  timing_precision: "run.minutes rounds upward to12decimal minutes; exact recorded seconds are preserved separately."
+  public_writeup_update_status: "PUBLISHED_PUBLIC_EXACT_FILES_ALL_ANONYMOUS_RAW_SHA256_VERIFIED; 4 files, 57481\
+    \ bytes; all non-target old Git/LFS identities unchanged."
+  clean_reproduction_evidence_revision: "b0652451e76781033810685cafc0e4046637a381"
+  timing_precision: "run.minutes rounds upward to 12 decimal minutes; exact recorded seconds are preserved separately."
+  clean_reproduction_public_review: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/resolve/b0652451e76781033810685cafc0e4046637a381/reproduction/final-r5/independent-review.json"
+  clean_reproduction_public_addendum: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/resolve/b0652451e76781033810685cafc0e4046637a381/reproduction/final-r5/independent-review.addendum.json"
+  clean_reproduction_public_cash_cleanup: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/resolve/b0652451e76781033810685cafc0e4046637a381/reproduction/final-r5/cash-app-cleanup.json"
+  final_source_QA_evidence: "https://huggingface.co/datasets/dylowisp/ledgerpe-halo-k-evaluation/tree/b0652451e76781033810685cafc0e4046637a381/quality/r4"
+  clean_review_addendum_sha256: "0e29e1c10d54464efc3264ed2d3ec423168e19ba4c9b3d338b1a726085c81a4f"
+  final_evidence_publication_status: "VERIFIED_PUBLIC_EXACT_FILES_ALL_ANONYMOUS_RAW_SHA256_VERIFIED; 169 files,\
+    \ 137963837 bytes; all non-target old Git/LFS identities unchanged."
+  clean_review_addendum_artifact: "competition/artifacts/ledgerpe-k96-release/clean-reproduction-review.addendum.json"
+  final_evidence_publication_receipt_sha256: "bd1d842a97cc2055735e277841d5c98f2219704901a03a8831ecba6c7f983ba8"
+  final_evidence_publication_receipt_artifact: "competition/artifacts/ledgerpe-k96-release/final-evidence-publication.json"
+  public_writeup_revision: "9c3c124456d78625ff889820016e42de47fa099c"
+  public_writeup_receipt_sha256: "89527b16c8b925db59fe62a315aea6e79d83bada8ed93de997418d00b1ddf67a"
+  public_writeup_receipt_artifact: "competition/artifacts/ledgerpe-k96-release/writeup-publication.json"

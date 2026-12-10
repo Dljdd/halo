@@ -1,0 +1,32 @@
+{
+  "X_post_mode": "MANUAL_ONLY",
+  "all_non_target_old_blob_identities_unchanged": true,
+  "current_main_equals_revision": true,
+  "evaluation_README_metadata_update": null,
+  "files": {
+    "README.md": {
+      "bytes": 4605,
+      "sha256": "db19b9f21b1b5824607e57f0e978e233abebd1fbf993d62b1308b2cf0662c2b2"
+    },
+    "evidence.json": {
+      "bytes": 19586,
+      "sha256": "c69b22a85186a116cc7c3a84eda33087ba4cf4822db1283e1258218df2c78674"
+    },
+    "index.html": {
+      "bytes": 22913,
+      "sha256": "5b33e73f4e0d30b07d64a3c4bf99ac1b7fb709909691d24622bdd5e549ba1b99"
+    },
+    "links.json": {
+      "bytes": 10377,
+      "sha256": "50c91725394d25ff592391cc7e99789681c0625f53d1f1cdf0b13c3b18b9fe57"
+    }
+  },
+  "new_compute_jobs": 0,
+  "only_SDK_gitattributes_appends": [],
+  "original_all_four_confirmation_passed": false,
+  "parent_revision": "9f1095b5748edcfc78da76ccb103671a9c8dd0dd",
+  "repo_id": "dylowisp/ledgerpe-halo-writeup",
+  "repo_type": "space",
+  "revision": "9c3c124456d78625ff889820016e42de47fa099c",
+  "status": "PUBLIC_EXACT_FILES_ALL_ANONYMOUS_RAW_SHA256_VERIFIED"
+}

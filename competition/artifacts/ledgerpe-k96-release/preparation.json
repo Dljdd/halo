@@ -23,12 +23,13 @@
   "R5_scientific_or_grade_changes": false,
   "R5_unit_tests": 33,
   "all_listed_apps_inactive": true,
+  "all_non_target_old_blobs_unchanged": true,
   "canary_per_arm": [
     135,
     144
   ],
   "candidate_unsafe": 0,
-  "clean_cache_scope": "Fresh per-arm checkout/output/modeldirectory; shared job HF_HOME/HF_XET_CACHE; not independent empty-cache cold timings.",
+  "clean_cache_scope": "Fresh per-arm checkout/output/model directory; shared job HF_HOME/HF_XET_CACHE; not independent empty-cache cold timings.",
   "clean_canary_invalid_letters_per_arm": 6,
   "clean_literal_seconds": {
     "base": 1260.8731793079999,
@@ -43,6 +44,10 @@
   "clean_reproduction_review": {
     "bytes": 3972,
     "sha256": "19cae8ff0a138363c42a2150d98cfa1120ad0117d8becde096c221d0f039a923"
+  },
+  "clean_review_addendum": {
+    "bytes": 4697,
+    "sha256": "0e29e1c10d54464efc3264ed2d3ec423168e19ba4c9b3d338b1a726085c81a4f"
   },
   "clean_whole_actor_seconds": 2583.3809041619998,
   "confirmation_review_sha256": "4b20165bf19c2d7c0877e7921b5a7df7f1428a83df80d19ff99b4d56a3286237",
@@ -59,6 +64,7 @@
     "bytes": 1061,
     "sha256": "91c510dd15bc1c906df1a4222c69f15c24ae5553bc445be30989cabaea69fa3c"
   },
+  "literal_timing_excludes": "Provider container startup, preceding checkout preparation and following full-model hashing; those are distinct from the literal command timer",
   "new_model_training": false,
   "original_confirmation_passed": false,
   "portable_training": "SOURCE_ONLY_NOT_EXECUTED",
@@ -66,6 +72,12 @@
   "public_asset_index_revision": "67a91b7bb2291e9503e50790b235752b29973a0b",
   "public_asset_index_sha256": "7d457235b397b0b2408cbd2c23def7d458cf6c6f139a8c03b2bc3f34b34fb1d9",
   "public_code_revision": "dd3d232a93b01a3d374a338b615770529606fb00",
+  "public_final_evidence_full_readback": "VERIFIED_ALL169_FILES137963837_BYTES_MATCH_ANONYMOUS_RAW_SHA256",
+  "public_final_evidence_publication_receipt": {
+    "bytes": 29939,
+    "sha256": "bd1d842a97cc2055735e277841d5c98f2219704901a03a8831ecba6c7f983ba8"
+  },
+  "public_final_evidence_revision": "b0652451e76781033810685cafc0e4046637a381",
   "public_model_data": "PUBLIC_UNGATED_CURRENT_IMMUTABLE_REFS",
   "public_submission": false,
   "required_settlements_per_arm": [
@@ -88,5 +100,12 @@
   },
   "unique_canary_questions": 48,
   "unique_cases": 96,
-  "workspace_billed_cash_usd": "0E-8"
+  "updated_writeup_publication": "PUBLIC_EXACT_FILES_ALL_ANONYMOUS_RAW_SHA256_VERIFIED",
+  "workspace_billed_cash_usd": "0E-8",
+  "writeup_publication_receipt": {
+    "bytes": 1099,
+    "sha256": "89527b16c8b925db59fe62a315aea6e79d83bada8ed93de997418d00b1ddf67a"
+  },
+  "writeup_revision": "9c3c124456d78625ff889820016e42de47fa099c",
+  "writeup_url": "https://huggingface.co/spaces/dylowisp/ledgerpe-halo-writeup"
 }
